@@ -184,5 +184,22 @@ window.TOOLS = [
       { label: 'Accounts', value: '401(k)/403(b), SEP, solo 401(k), 457(b), IRA, Roth IRA, spousal IRA' },
       { label: 'Tax year', value: '2025 / 2026' }
     ]
+  },
+  {
+    slug: 'gift-dual-basis',
+    taxYear: 'Structural rule - no annual figures',
+    title: 'When a Gift Has Lost Value',
+    description: 'Drag the donor\'s basis, the value on the gift date and the sale price to see the dual-basis rule for gifted property: a gain zone, a loss zone and a middle band where the donee reports neither. Compare giving the property with the donor selling first.',
+    category: 'property-transactions',
+    status: 'live',
+    url: 'tools/gift-dual-basis/index.html',
+    order: 12,
+    featured: false,
+    facts: [
+      { label: 'Authority', value: 'IRC §1015(a); Treas. Reg. §1.1015-1; IRC §1223(2)' },
+      { label: 'Jurisdiction', value: 'US federal' },
+      { label: 'Model', value: 'Structural; no annual figures' },
+      { label: 'Not modelled', value: '§1015(d) gift-tax increase' }
+    ]
   }
 ];
