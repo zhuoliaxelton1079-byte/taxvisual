@@ -283,7 +283,7 @@
       <h1>Getting Your Own Money Back</h1>
       <p class="standfirst">
         An annuity payment is part your own capital coming back and part income. A fixed exclusion
-        ratio splits every payment the same way — until you have recovered everything you put in.
+        ratio splits every payment the same way until you have recovered everything you put in.
         From the next payment on, the whole thing is taxable.
       </p>
     </div>
@@ -294,7 +294,7 @@
         <div><dt>Tax year</dt><dd>No year selected - user-supplied life expectancy</dd></div>
         <div><dt>Supported situations</dt><dd>A fixed monthly lifetime annuity: tax-free recovery of investment and taxable payments after recovery. Life expectancy is an editable assumption, not an official table lookup.</dd></div>
         <div><dt>Exclusions</dt><dd>Refund and period-certain features, and the deduction for investment left unrecovered at death.</dd></div>
-        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time> &mdash; checked against the model and its documentation; not a tax-law update.</dd></div>
+        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time>: checked against the model and its documentation; not a tax-law update.</dd></div>
       </dl>
     </section>
 
@@ -351,7 +351,7 @@
         <details class="panel sources">
           <summary>
             The source rules
-            <span class="summary-hint">26 U.S.C. &sect;72(b), full text &mdash; optional</span>
+            <span class="summary-hint">26 U.S.C. &sect;72(b), full text (optional)</span>
           </summary>
           <div class="sources-body">
             <p class="src-meta">
@@ -360,7 +360,7 @@
               24 September 2026.
             </p>
             <p>
-              &sect;72 as a whole runs to about 500 provisions &mdash; it covers early-distribution
+              &sect;72 as a whole runs to about 500 provisions. It covers early-distribution
               penalties, plan loans, modified endowment contracts and much else that has nothing to do
               with this calculation. Reproducing all of it here would bury the one rule the tool
               models, so the panel carries <strong>subsection (b) whole</strong>, the provision that
@@ -790,7 +790,7 @@
             [{ v: state.multiple, text: state.multiple.toFixed(1) }],
             function(v){ return num0.format(v); });
     const lbl2 = svgEl('text',{ x:(x0+x1)/2, y:y1+67, 'text-anchor':'middle', class:'axis-text' });
-    lbl2.textContent = 'Years — the expected-return multiple is ' + state.multiple.toFixed(1);
+    lbl2.textContent = 'Years (expected-return multiple ' + state.multiple.toFixed(1) + ')';
     svg.appendChild(lbl2);
 
     const yt = svgEl('text',{ x:x0-48, y:16, class:'axis-text' });
@@ -846,7 +846,7 @@
 
     [
       { v:tax, color:'var(--fill-strong)',  name:'Taxable income' },
-      { v:exc, color:'var(--fill-neutral)', name:'Tax-free — your own investment coming back' }
+      { v:exc, color:'var(--fill-neutral)', name:'Tax-free (your own investment coming back)' }
     ].forEach(function(p){
       if (p.v <= 0) return;
       const seg = document.createElement('div');
@@ -893,14 +893,14 @@
     els.statRecovered.textContent = money(r.recovered);
     els.statRecoveredSub.textContent = r.unrecovered > 0
       ? money(r.unrecovered) + ' still to recover · full recovery at payment ' + num0.format(r.fullAt)
-      : 'fully recovered — every later payment is taxable in full';
+      : 'fully recovered, so every later payment is taxable in full';
 
     els.chartLede.textContent =
       'Investment ' + money(state.investment) + ' against an expected total return of ' +
       money(r.expected) + ' gives an exclusion ratio of ' + pct1.format(r.ratio) + '. ' +
       (r.fullAt > 0
         ? 'That ratio splits every payment identically until the investment runs out at payment ' +
-          num0.format(r.fullAt) + ' — which is twelve times the expected-return multiple, ' +
+          num0.format(r.fullAt) + '. That is twelve times the expected-return multiple, ' +
           'whatever the payment and investment amounts are. After it, nothing is left to exclude.'
         : 'Nothing is excluded, so every payment is taxable in full.');
 

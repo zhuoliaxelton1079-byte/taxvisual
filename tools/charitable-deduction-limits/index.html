@@ -369,7 +369,7 @@
       <div class="kicker">Deductions &middot; Simulation</div>
       <h1>The Charitable Deduction Is Not One Limit</h1>
       <p class="standfirst">
-        Each kind of gift carries its own ceiling &mdash; 60%, 50%, 30% or 20% of AGI &mdash; but they all
+        Each kind of gift carries its own ceiling (60%, 50%, 30% or 20% of AGI), but they all
         draw on a single 50%-of-AGI pool, claimed in a fixed order. A gift early in that order can leave
         a later one with no room even when its own ceiling is nowhere near binding. What does not fit is
         not lost; it carries forward five years.
@@ -389,7 +389,7 @@
         <div><dt>Tax year</dt><dd>2025 mechanics - not a complete 2026 calculation</dd></div>
         <div><dt>Supported situations</dt><dd>Five gift classes and their AGI percentage limits for an itemizer, assuming qualified, substantiated gifts and no incoming carryovers.</dd></div>
         <div><dt>Exclusions</dt><dd>The 2026 0.5%-of-AGI floor, incoming carryovers, conservation contributions, and the capital-gain-property basis election. Carryover shown is not a multi-year projection.</dd></div>
-        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time> &mdash; checked against the model and its documentation; not a tax-law update.</dd></div>
+        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time>: checked against the model and its documentation; not a tax-law update.</dd></div>
       </dl>
     </section>
 
@@ -500,7 +500,7 @@
         <details class="panel sources">
           <summary>
             The source rules
-            <span class="summary-hint">26 U.S.C. &sect;170(b), &sect;170(d) and 26 CFR &sect;1.170A-8, full text &mdash; optional</span>
+            <span class="summary-hint">26 U.S.C. &sect;170(b), &sect;170(d) and 26 CFR &sect;1.170A-8, full text (optional)</span>
           </summary>
           <div class="sources-body">
             <p class="src-meta">
@@ -957,8 +957,8 @@
           <p class="footnote">
             Educational simulation, not tax advice. A model of the 2025 percentage-limit mechanics only:
             it assumes you itemize, that every gift is substantiated and to a qualified organization,
-            and that you carry nothing in from an earlier year &mdash; the worksheet it is ported from
-            says not to use it when you do. It leaves out qualified conservation contributions, the
+            and that you carry nothing in from an earlier year (the worksheet it is ported from
+            says not to use it when you do). It leaves out qualified conservation contributions, the
             election under &sect;170(b)(1)(C)(iii) to deduct capital gain property at basis under the
             higher 50% ceiling, and the 0.5%-of-AGI floor in &sect;170(b)(1)(I) that applies from 2026.
             Source model: ACCTG 410 Individual Taxation Toolbox, &ldquo;Charitable donation
@@ -1419,7 +1419,7 @@
       if (xEnd <= dom.xMin) return;
       svg.appendChild(svgEl('line',{ x1:X(dom.xMin), y1:Y(0), x2:X(xEnd), y2:Y(slope * xEnd),
         stroke: bind ? 'var(--ink-muted)' : 'var(--baseline)', 'stroke-width':1 }));
-      const text = name + (bind ? ' — the limit' : '');
+      const text = name + (bind ? ' (the limit)' : '');
       /* Plex Mono advances 0.6em, so 10px text is 6px a character. Slide
          the label back DOWN its own ray until it fits inside the plot,
          rather than letting it run off the right edge — it has to stay on
@@ -1454,7 +1454,7 @@
         stroke: allIn ? 'var(--ink-muted)' : 'var(--baseline)', 'stroke-width':1 }));
       const t = svgEl('text',{ x:x0 + 5, y:Y(r.gifts) - 6, 'text-anchor':'start',
         class: allIn ? 'anno-text bind' : 'anno-text' });
-      t.textContent = 'everything you gave ' + usd0.format(r.gifts) + (allIn ? ' — the limit' : '');
+      t.textContent = 'everything you gave ' + usd0.format(r.gifts) + (allIn ? ' (the limit)' : '');
       svg.appendChild(t);
     }
 
@@ -1487,7 +1487,7 @@
       svg.appendChild(t);
     });
     const lbl1 = svgEl('text',{ x:(x0+x1)/2, y:y1+38, 'text-anchor':'middle', class:'axis-text' });
-    lbl1.textContent = 'Adjusted gross income — the contribution base every limit is a percentage of';
+    lbl1.textContent = 'Adjusted gross income, the contribution base every limit is a percentage of';
     svg.appendChild(lbl1);
 
     const yt = svgEl('text',{ x:x0-48, y:16, class:'axis-text' });
@@ -1616,7 +1616,7 @@
 
     els.statBinding.textContent =
       b.key === 'none'    ? 'Nothing given yet' :
-      b.key === 'full'    ? 'Nothing — it all deducts' :
+      b.key === 'full'    ? 'Nothing. It all deducts' :
       b.key === 'ceiling' ? 'The ' + pctLabel(b.pct) + ' ceiling on step ' + b.step :
       b.key === 'cross-cg' || b.key === 'cross-other'
                           ? 'The 30% cross-limit on step ' + b.step :
@@ -1723,7 +1723,7 @@
       r.rows.forEach(function(row){
         if (row.carry > 1e-9){
           const c = CLASSES[row.step - 1];
-          out.push(['warn', 'Step ' + row.step + ' (' + c.name.toLowerCase() + '): ' + money(row.carry) + ' waits — ' + whyText(row) + '.']);
+          out.push(['warn', 'Step ' + row.step + ' (' + c.name.toLowerCase() + '): ' + money(row.carry) + ' waits (' + whyText(row) + ').']);
         }
       });
       const sat = saturationAgi(state);
@@ -1775,7 +1775,7 @@
       const c = CLASSES[row.step - 1];
       L.push('  Step ' + row.step + ' ' + c.name + ' [' + CITES[row.step] + ']',
              '    gave ' + money(row.gift) + '   ceiling ' + money(row.ceiling) + ' (' + pctLabel(row.pct) + ')   room ' + (row.room === Infinity ? 'n/a' : money(row.room)),
-             '    deducted ' + money(row.ded) + '   carries forward ' + money(row.carry) + (row.carry > 1e-9 ? '   — ' + whyText(row) : ''));
+             '    deducted ' + money(row.ded) + '   carries forward ' + money(row.carry) + (row.carry > 1e-9 ? '   (' + whyText(row) + ')' : ''));
     });
     L.push(hr, 'RESULT', '  Deducted this year ....................... ' + money(r.total) + (r.gifts > 0 ? '  (' + pct0.format(r.total / r.gifts) + ' of ' + money(r.gifts) + ' given)' : ''));
     L.push('  Carried forward (§170(d)(1), 5 years) .... ' + money(r.carry), '  What limits it ........................... ' + els.statBinding.textContent);

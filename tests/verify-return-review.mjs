@@ -310,5 +310,51 @@ ok(/popupMode:false/.test(src) && /function viewer\(spec, items\)/.test(src) && 
 ok(/<dialog class="docdlg" id="docDlg"/.test(src) && /id="popToggle"/.test(src), 'the dialog and the pop-up switch are on the page', 0, 0);
 ok(/id="filing"/.test(src) && !/id="trace"|id="stats"|renderTrace|renderStats/.test(src), 'the filing block is there; the trace panel and summary figures are gone', 0, 0);
 
+/* ---- the reader on the REAL 2025 layouts ----------------------------------------------------------------
+   tests/fixtures/ellis-irs2025-pdfjs-items.json is what pdf.js 3.11.174 (the page's own pinned copy, run in Chromium)
+   returned for the Ellis sample return: the official 2025 IRS PDFs of Form 1040, Schedules 1, A, B, D and E (page 2),
+   Forms 8949, 8582 (page 1) and 8995, filled with the fictional Ellis figures and made classroom samples (identifiers
+   removed, years printed as 20XX). Built by Pressbook "IRS form replica"/scripts/make_ellis_irs2025_return.py.
+   The synthetic pages above are laid out like the forms; these ARE the forms, so the 2025 page-2 move is tested here. */
+console.log('\n=== The reader on the real 2025 forms (Ellis, pdf.js text) ===');
+{
+  const fx = JSON.parse(fs.readFileSync(path.join(path.dirname(file), '..', '..', 'tests', 'fixtures', 'ellis-irs2025-pdfjs-items.json'), 'utf8'));
+  const info = T.rdAnalyze(clone(fx));
+  const cls = info.pages.map(p => p.form).join(' ');
+  ok(cls === 'f1040p1 f1040p2 sch1 sch1 schA schB schD schD schE f8949 f8949 f8582 f8995', 'all 13 pages are classified; page 2 of Form 1040 is not taken for Schedule A',
+    cls, 'f1040p1 f1040p2 sch1 sch1 schA schB schD schD schE f8949 f8949 f8582 f8995');
+  const want = [
+    ['f1040p1', 'wages', '1z', 185000], ['f1040p1', 'interest', '2b', 1240], ['f1040p1', 'dividends', '3b', 6300], ['f1040p1', 'capgain', '7a', -3000],
+    ['f1040p1', 'sch1income', '8', 48000], ['f1040p1', 'totalincome', '9', 237540], ['f1040p1', 'agi', '11a', 237540],
+    ['f1040p1', 'deduction', '12e', 39100], ['f1040p1', 'qbi', '13a', 9600], ['f1040p1', 'totaldeductions', '14', 48700], ['f1040p1', 'taxable', '15', 188840],
+    ['f1040p2', 'tax', '16', 31016], ['f1040p2', 'totaltax', '24', 31016], ['f1040p2', 'withholding', '25d', 26800], ['f1040p2', 'payments', '33', 26800],
+    ['f1040p2', 'owed', '37', 4216], ['sch1', 'rental', '5', 48000], ['sch1', 'additional', '10', 48000], ['schA', 'total', '17', 39100],
+    ['schB', 'interest', '4', 1240], ['schB', 'dividends', '6', 6300], ['schD', 'st8949', '1b', 4200], ['schD', 'lt8949', '8b', -18500],
+    ['schD', 'shortterm', '7', 4200], ['schD', 'longterm', '15', -18500], ['schD', 'combined', '16', -14300], ['schD', 'allowedloss', '21', -3000],
+    ['schE', 'partnerships', '32', 48000], ['schE', 'total', '41', 48000], ['f8949', 'shortterm', '2 (Part I)', 4200], ['f8949', 'longterm', '2 (Part II)', -18500],
+    ['f8582', 'netloss', '1d', -22000], ['f8582', 'allowed', '11', 0], ['f8995', 'deduction', '15', 9600]];
+  const bad = want.filter(([fk, k, ln, amt]) => { const l = info.forms[fk] && info.forms[fk].lines[k]; return !l || l.ln !== ln || (l.amt === null ? 0 : l.amt) !== amt; })
+    .map(([fk, k]) => fk + '.' + k + '=' + JSON.stringify(info.forms[fk] && info.forms[fk].lines[k] && [info.forms[fk].lines[k].ln, info.forms[fk].lines[k].amt]));
+  ok(bad.length === 0, `all ${want.length} Ellis lines are read with their 2025 line numbers`, bad.join('; ') || 'all', 'all');
+  const l15 = info.forms.f1040p1?.lines.taxable, p2n = info.forms.f1040p2?.pages[0];
+  ok(!!l15 && p2n !== undefined && l15.page === p2n && info.forms.f1040p1.lines.deduction?.page === p2n,
+    '2025: lines 12e-15 are found on page 2 of Form 1040', l15 && l15.page, p2n);
+  const def = T.rdBuildReturn(info);
+  const checks = def.checks;
+  ok(checks.length >= 20 && checks.every(c => c.status === 'ok'), 'every cross-check on the Ellis return passes', checks.filter(c => c.status !== 'ok').map(c => c.name).join('; ') || checks.length + ' ok', '20+ ok');
+  for (const nm of ['line 7a equals Sch. D line 21', 'line 2b equals Sch. B line 4', 'Sch. 1 line 5 equals Sch. E line 41',
+                    'Sch. D line 1b equals Form 8949 line 2 (Part I)', 'Sch. D line 8b equals Form 8949 line 2 (Part II)', 'line 12e equals Sch. A line 17'])
+    ok(checks.some(c => c.name.indexOf(nm) >= 0 && c.status === 'ok'), 'cross-check: ' + nm, 0, 0);
+  const p2 = def.pages.find(p => p.id === 'p2'), p1 = def.pages.find(p => p.id === 'p1');
+  const byId = Object.fromEntries(def.rows.map(r => [r.id, r]));
+  ok(!!p2 && !!p1 && ['12e', '13a', '15'].every(ln => p2.rows.some(id => byId[id].ln === ln)) && !p1.rows.some(id => byId[id].ln === '15'),
+    'the tree puts lines 12e-15 under page 2, where the 2025 form prints them', p2 && p2.rows.map(id => byId[id].ln).join(','), '12e,13a,14,15,...');
+  const kids = key => (def.rows.find(r => r.key === key) || {}).kids || [];
+  ok(kids('f1040p1.capgain').includes('r_schD_allowedloss') && kids('sch1.rental').includes('r_schE_total') && kids('schE.partnerships').includes('r_f8582_allowed'),
+    'the tree runs 1040 7a to Sch. D 21, Sch. 1 line 5 to Sch. E to Form 8582', 0, 0);
+  ok(info.ids.total === 0, 'the masked identifiers do not trip the identifier guard', info.ids.total, 0);
+  ok(info.filing === 'married filing jointly', 'the filing status is read from the marked box', info.filing, 'married filing jointly');
+}
+
 console.log(`\n${fail ? fail + ' of ' + n + ' checks FAILED' : 'All checks passed (' + n + ').'}`);
 process.exit(fail ? 1 : 0);

@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loss Limitation Order | TaxVisual</title>
+<meta name="description" content="Follow one partnership loss through the four limits in the order the law applies them (tax basis, at-risk, passive activity and excess business loss) for five years, and see which hurdle holds each dollar back and when it is finally deducted.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+  /* ---------------------------------------------------------------------
+     Tool-scoped theme, matching the Social Security reference
+     implementation: blue for editable facts, purple for the calculated
+     answer, neutrals for context. Inside each hurdle, the loss that passes
+     is slate, the loss held back is amber and hatched, and a loss that dies
+     on the sale is red and cross-hatched, so no state relies on colour alone.
+     --------------------------------------------------------------------- */
+  :root{
+    color-scheme: light;
+    --tool-surface:#fcfcfb; --page:#f9f9f7; --tool-ink:#0b0b0b; --ink-soft:#52514e; --ink-muted:#75736e;
+    --gridline:#e1e0d9; --baseline:#c3c2b7; --border:rgba(11,11,11,0.10);
+    --tool-accent:#2a78d6; --fact-ink:#1c579e; --answer:#6d28d9; --answer-wash:#f4f0ff;
+    --flow:#4a5568; --held:#a15c00; --lost:#b42318; --warn:#9a5b00; --warn-wash:#fff6e6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      color-scheme: dark;
+      --tool-surface:#1a1a19; --page:#0d0d0d; --tool-ink:#ffffff; --ink-soft:#c3c2b7; --ink-muted:#898781;
+      --gridline:#2c2c2a; --baseline:#383835; --border:rgba(255,255,255,0.10);
+      --tool-accent:#3987e5; --fact-ink:#8bbcf3; --answer:#c4b5fd; --answer-wash:#252033;
+      --flow:#a7b1c2; --held:#f0b357; --lost:#f97066; --warn:#f0b357; --warn-wash:#2a2112;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --tool-surface:#1a1a19; --page:#0d0d0d; --tool-ink:#ffffff; --ink-soft:#c3c2b7; --ink-muted:#898781;
+    --gridline:#2c2c2a; --baseline:#383835; --border:rgba(255,255,255,0.10);
+    --tool-accent:#3987e5; --fact-ink:#8bbcf3; --answer:#c4b5fd; --answer-wash:#252033;
+    --flow:#a7b1c2; --held:#f0b357; --lost:#f97066; --warn:#f0b357; --warn-wash:#2a2112;
+  }
+
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); }
+  .app { background:var(--page); color:var(--tool-ink); font-family:var(--font-sans); padding:28px 16px 40px; }
+  .wrap { max-width:1200px; margin:0 auto; }
+  .masthead { display:flex; flex-direction:column; gap:8px; padding-bottom:16px; margin-bottom:20px; border-bottom:1px solid var(--border); }
+  .kicker { font:11px var(--font-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-muted); }
+  .app h1 { font:600 clamp(24px,3.4vw,32px)/1.2 var(--font-serif); margin:2px 0 0; text-wrap:balance; color:var(--tool-ink); }
+  .standfirst { font-size:15px; color:var(--ink-soft); margin:0; line-height:1.55; max-width:72ch; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  .panel { background:var(--tool-surface); border:1px solid var(--border); border-radius:10px; padding:24px; }
+
+  /* ---- facts ---- */
+  .fact-label, .answer-label { font:600 11px/1.5 var(--font-sans); letter-spacing:.045em; text-transform:uppercase; }
+  .fact-label { color:var(--fact-ink); display:block; margin-bottom:6px; }
+  .answer-label { color:var(--answer); }
+  .facts { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px,1fr)); gap:14px 16px; margin:0 0 8px; }
+  .fact-field { min-width:0; }
+  .inline-choice { display:block; border-bottom:2px solid var(--tool-accent); background:color-mix(in srgb,var(--tool-accent) 7%,var(--tool-surface)); border-radius:4px; }
+  .inline-choice select { width:100%; min-height:38px; border:0; padding:4px 6px; font:500 13px var(--font-sans); color:var(--tool-ink); background:transparent; }
+  .inline-choice option { background:var(--tool-surface); color:var(--tool-ink); }
+  .inline-amount { display:flex; align-items:center; gap:4px; width:100%; padding:1px 8px; border-bottom:2px solid var(--tool-accent); border-radius:4px; background:color-mix(in srgb,var(--tool-accent) 7%,var(--tool-surface)); }
+  .inline-amount > span { font-size:14px; color:var(--ink-soft); }
+  .inline-number { width:100%; min-width:0; border:0; padding:7px 0; background:transparent; color:var(--tool-ink); font:500 14px var(--font-mono); }
+  .inline-choice:focus-within, .inline-amount:focus-within { outline:2px solid var(--tool-accent); outline-offset:2px; }
+  .inline-number:focus-visible, .inline-choice select:focus-visible { outline:none; }
+  .inline-amount.is-off { border-bottom-color:var(--baseline); background:transparent; opacity:.55; }
+  .scenario-line { margin:4px 0 22px; font-size:12.5px; color:var(--ink-muted); }
+  .link-btn { padding:0; border:0; background:none; font:inherit; color:var(--tool-accent); text-decoration:underline; cursor:pointer; }
+  .link-btn[aria-pressed="true"] { color:var(--ink-muted); text-decoration:none; cursor:default; }
+  .link-btn:focus-visible { outline:2px solid var(--tool-accent); outline-offset:2px; }
+  .tip { display:inline; padding:0; border:0; background:none; cursor:pointer; font:inherit; color:inherit; text-transform:inherit; letter-spacing:inherit;
+    text-decoration:underline dotted color-mix(in srgb,currentColor 60%,transparent); text-decoration-thickness:1.5px; text-underline-offset:3px; }
+  .tip:hover { color:var(--tool-accent); text-decoration-color:var(--tool-accent); }
+  .tip:focus-visible { outline:2px solid var(--tool-accent); outline-offset:2px; border-radius:2px; }
+
+  /* ---- answer ---- */
+  .answer-band { display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 24px; align-items:end; padding:16px 18px; margin-bottom:22px; border-radius:8px; background:var(--answer-wash); border-left:3px solid var(--answer); }
+  .answer-total { font:600 clamp(28px,4vw,36px)/1.05 var(--font-mono); color:var(--answer); font-variant-numeric:tabular-nums; }
+  .answer-sentence { margin:0; font:15px/1.5 var(--font-serif); color:var(--tool-ink); }
+  @media (max-width:600px){ .answer-band { grid-template-columns:minmax(0,1fr); } }
+
+  .key { display:flex; flex-wrap:wrap; gap:6px 16px; margin:0 0 10px; padding:0; list-style:none; font-size:12px; color:var(--ink-soft); }
+  .key li { display:flex; align-items:center; gap:6px; }
+  .sw { width:16px; height:10px; border-radius:2px; display:inline-block; flex:none; }
+  .sw.tick { width:2px; height:14px; border-radius:0; background:var(--tool-ink); }
+
+  /* ---- the five-year ledger: rows are hurdles, columns are years ---- */
+  .ledger-scroll { overflow-x:auto; margin:0 -4px; padding:0 4px 6px; }
+  .ledger-scroll:focus-visible { outline:2px solid var(--tool-accent); outline-offset:2px; }
+  .ledger { display:grid; grid-template-columns:minmax(180px,220px) repeat(5, minmax(128px,1fr)); min-width:860px; }
+  .ledger > * { min-width:0; }
+  .lab { position:sticky; left:0; z-index:1; padding:8px 12px 8px 0; background:var(--tool-surface); font-size:12.5px; line-height:1.35; color:var(--ink-soft); border-top:1px solid var(--gridline); }
+  .lab b { display:block; font:600 13px/1.3 var(--font-sans); color:var(--tool-ink); }
+  .lab .cite { display:block; font-size:11px; color:var(--ink-muted); }
+  .lab .step { display:inline-block; width:18px; font:600 12px var(--font-mono); color:var(--ink-muted); }
+  .cell { padding:6px 6px; border-top:1px solid var(--gridline); transition:background var(--transition); }
+  .cell.is-sel, .yh.is-sel { background:color-mix(in srgb,var(--answer) 7%,transparent); }
+  .cell.is-gone { opacity:.45; }
+  .sec { grid-column:1 / -1; padding:18px 0 6px; font:600 11px/1.4 var(--font-sans); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-muted); position:sticky; left:0; }
+  .sec.facts-sec { color:var(--fact-ink); }
+  .sec.answer-sec { color:var(--answer); }
+  .yh { padding:4px 6px 6px; }
+  .year-btn { width:100%; padding:6px 4px; border:1px solid var(--gridline); border-radius:6px; background:transparent; font:600 12.5px var(--font-sans); color:var(--ink-soft); cursor:pointer; }
+  .year-btn[aria-pressed="true"] { border-color:var(--answer); color:var(--answer); background:var(--answer-wash); }
+  .year-btn:focus-visible { outline:2px solid var(--tool-accent); outline-offset:2px; }
+  .year-btn small { display:block; font:500 10.5px var(--font-sans); color:var(--ink-muted); }
+  .ledger .inline-number { font-size:13px; padding:6px 0; text-align:right; }
+  .num-cell { padding:10px 8px; text-align:right; font:500 13px var(--font-mono); font-variant-numeric:tabular-nums; color:var(--tool-ink); }
+  .num-cell.muted { color:var(--ink-muted); }
+
+  .gcell { display:block; width:100%; padding:4px 2px 2px; border:0; border-radius:6px; background:transparent; font:inherit; color:inherit; text-align:left; cursor:pointer; }
+  .gcell:hover .gtrack { box-shadow:inset 0 0 0 1px var(--tool-accent); }
+  .gcell:focus-visible { outline:2px solid var(--tool-accent); outline-offset:1px; }
+  .gtrack { position:relative; height:14px; border-radius:3px; background:color-mix(in srgb,var(--tool-ink) 4%,transparent); }
+  .gbar { position:absolute; left:0; top:0; bottom:0; display:flex; border-radius:3px; overflow:hidden; }
+  .gbar span { display:block; height:100%; min-width:0; }
+  .gbar span + span { box-shadow:inset 1.5px 0 0 var(--tool-surface); }
+  .gbar .pass { background:var(--flow); }
+  .gbar .ded { background:var(--answer); }
+  .gbar .hold { background:repeating-linear-gradient(135deg,var(--held) 0 3px,color-mix(in srgb,var(--held) 35%,var(--tool-surface)) 3px 6px); }
+  .gbar .lost { background:repeating-linear-gradient(45deg,var(--lost) 0 2px,transparent 2px 4px),repeating-linear-gradient(135deg,var(--lost) 0 2px,color-mix(in srgb,var(--lost) 20%,var(--tool-surface)) 2px 4px); }
+  .gbar .new { background:repeating-linear-gradient(90deg,var(--held) 0 2px,color-mix(in srgb,var(--held) 25%,var(--tool-surface)) 2px 5px); }
+  .gcap { position:absolute; top:-4px; bottom:-4px; width:2px; margin-left:-1px; background:var(--tool-ink); pointer-events:none; }
+  .gnums { display:flex; justify-content:space-between; gap:4px; margin-top:5px; font:600 11.5px var(--font-mono); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .g-pass { color:var(--tool-ink); }
+  .g-hold { color:var(--held); }
+  .g-hold.is-lost { color:var(--lost); }
+  .g-ded { color:var(--answer); font-size:13px; }
+  .glim { margin-top:1px; font-size:10.5px; color:var(--ink-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .glim.binds { color:var(--tool-ink); font-weight:600; }
+  .gnone { padding:8px 2px; font-size:11.5px; color:var(--ink-muted); }
+
+  /* ---- where the loss went ---- */
+  .recon { margin-top:26px; padding-top:20px; border-top:1px solid var(--gridline); }
+  .recon h3 { font:600 17px/1.35 var(--font-serif); margin:0 0 10px; }
+  .recon-bar { display:flex; height:28px; border-radius:4px; overflow:hidden; background:color-mix(in srgb,var(--tool-ink) 4%,transparent); }
+  .recon-bar span { display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap; font:600 11px var(--font-mono); color:var(--tool-surface); }
+  .recon-bar span + span { box-shadow:inset 2px 0 0 var(--tool-surface); }
+  .recon-bar .ded { background:var(--answer); }
+  .recon-bar .hold { background:repeating-linear-gradient(135deg,var(--held) 0 4px,color-mix(in srgb,var(--held) 35%,var(--tool-surface)) 4px 8px); color:var(--tool-ink); }
+  .recon-bar .lost { background:repeating-linear-gradient(45deg,var(--lost) 0 2px,color-mix(in srgb,var(--lost) 25%,var(--tool-surface)) 2px 5px); color:var(--tool-ink); }
+  .recon-bar em { font-style:normal; padding:1px 5px; border-radius:3px; background:var(--tool-surface); color:var(--tool-ink); }
+  .recon-list { display:flex; flex-wrap:wrap; gap:4px 22px; margin:10px 0 0; padding:0; list-style:none; font-size:12.5px; color:var(--ink-soft); }
+  .recon-list b { font:600 13px var(--font-mono); color:var(--tool-ink); }
+  .recon-list .sub { color:var(--ink-muted); }
+
+  /* ---- pop-up ---- */
+  .limit-pop { width:min(460px, calc(100vw - 32px)); max-height:calc(100vh - 48px); overflow:auto; margin:auto; padding:20px 22px; border:1px solid var(--border); border-radius:12px;
+    background:var(--tool-surface); color:var(--tool-ink); font-family:var(--font-sans); box-shadow:0 18px 48px rgba(0,0,0,.25); }
+  .limit-pop::backdrop { background:rgba(0,0,0,.28); }
+  .limit-pop.is-fallback { position:fixed; inset:0; z-index:50; }
+  .limit-pop[hidden] { display:none; }
+  .pop-head { display:flex; justify-content:space-between; align-items:start; gap:12px; }
+  .pop-head h4 { margin:0; font:600 17px/1.3 var(--font-serif); }
+  .pop-head .cite { display:block; margin-top:2px; font-size:11.5px; color:var(--ink-muted); }
+  .pop-close { flex:none; width:30px; height:30px; border:1px solid var(--border); border-radius:6px; background:transparent; color:var(--ink-soft); font-size:18px; line-height:1; cursor:pointer; }
+  .pop-close:focus-visible { outline:2px solid var(--tool-accent); outline-offset:2px; }
+  .pop-lede { margin:10px 0 0; font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .pop-table { width:100%; margin:12px 0 0; border-collapse:collapse; font-size:12.5px; }
+  .pop-table td { padding:5px 0; border-bottom:1px solid var(--gridline); vertical-align:top; color:var(--ink-soft); }
+  .pop-table td.num { padding-left:12px; text-align:right; white-space:nowrap; font-family:var(--font-mono); font-variant-numeric:tabular-nums; color:var(--tool-ink); }
+  .pop-table td .cite { display:block; font-size:10.5px; color:var(--ink-muted); }
+  .pop-table tr.total td { font-weight:600; color:var(--tool-ink); }
+  .pop-table tr.total td.num { color:var(--answer); }
+  .pop-table tr.binds td:first-child::after { content:' \2190 binds'; font:600 10.5px var(--font-sans); color:var(--answer); }
+  .pop-why { margin:12px 0 0; padding:10px 12px; border-radius:6px; background:var(--answer-wash); font-size:12.5px; line-height:1.55; }
+
+  .notes { display:grid; gap:8px; margin:20px 0 0; padding:0; list-style:none; }
+  .notes:empty { display:none; }
+  .notes li { display:flex; gap:8px; padding:8px 12px; border-radius:6px; font-size:12.5px; line-height:1.5; background:var(--warn-wash); color:var(--tool-ink); }
+  .notes li::before { content:'\26A0'; flex:none; color:var(--warn); font-weight:600; }
+
+  .evidence { margin-top:24px; border-top:1px solid var(--gridline); }
+  .evidence details { border-bottom:1px solid var(--gridline); }
+  .evidence summary { cursor:pointer; padding:12px 0; font:600 13px var(--font-sans); color:var(--tool-ink); }
+  .evidence summary:focus-visible { outline:2px solid var(--tool-accent); outline-offset:2px; }
+  .evidence .body { padding:0 0 14px; font-size:13px; line-height:1.6; color:var(--ink-soft); }
+  .evidence .body p { margin:6px 0; }
+  .evidence a { color:var(--tool-accent); }
+  .scope-line { margin:14px 0 0; font-size:12px; line-height:1.5; color:var(--ink-muted); }
+  .table-wrap { overflow-x:auto; }
+  .analysis-table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  .analysis-table th, .analysis-table td { text-align:left; padding:5px 10px; border-bottom:1px solid var(--gridline); vertical-align:top; }
+  .analysis-table th { font:600 11px/1.4 var(--font-sans); letter-spacing:.04em; text-transform:uppercase; color:var(--ink-muted); }
+  .analysis-table th.num, .analysis-table td.num { text-align:right; font-family:var(--font-mono); font-variant-numeric:tabular-nums; color:var(--tool-ink); white-space:nowrap; }
+  .analysis-table tr.is-total td { font-weight:600; }
+  .analysis-table tr.group td { padding-top:14px; font:600 11px var(--font-sans); letter-spacing:.04em; text-transform:uppercase; color:var(--fact-ink); border-bottom:0; }
+
+  @media (max-width:600px){ .panel { padding:14px; } .ledger { grid-template-columns:132px repeat(5, minmax(120px,1fr)); min-width:740px; } .lab { font-size:11.5px; } }
+  @media (prefers-reduced-motion: reduce){ .app *{ transition:none !important; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand brand--wordmark" href="../../index.html" aria-label="TaxVisual home">
+        <img class="brand-logo" src="../../assets/img/taxvisual-logo-deep-teal.png" alt="TaxVisual" width="2172" height="724" decoding="async">
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="../../services/index.html">Services</a></li>
+          <li><a href="../../samples/index.html">Samples</a></li>
+          <li><a href="../../tools/index.html" aria-current="true">Tools</a></li>
+          <li><a href="../../resources/index.html">Resources</a></li>
+          <li><a href="../../about/index.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+<div class="app" id="main">
+  <div class="wrap">
+    <div class="masthead">
+      <div class="kicker">Loss limitations &middot; Explorable explanation</div>
+      <h1>Why Can&rsquo;t the Whole Partnership Loss Be Deducted?</h1>
+      <p class="standfirst">A loss must clear four hurdles in order: <button type="button" class="tip" data-pop="basis" aria-haspopup="dialog">basis</button>, <button type="button" class="tip" data-pop="atrisk" aria-haspopup="dialog">at-risk</button>, <button type="button" class="tip" data-pop="passive" aria-haspopup="dialog">passive activity</button> and <button type="button" class="tip" data-pop="ebl" aria-haspopup="dialog">excess business loss</button>. Each hurdle keeps its own carryforward, and each waits for a different thing.</p>
+    </div>
+
+    <section class="panel" aria-labelledby="facts-title">
+      <h2 class="sr-only" id="facts-title">Facts and the five-year ledger</h2>
+      <div class="facts">
+        <div class="fact-field">
+          <label class="fact-label" for="statusSelect">Filing status</label>
+          <span class="inline-choice"><select id="statusSelect"><option value="single">Single</option><option value="joint">Married filing jointly</option></select></span>
+        </div>
+        <div class="fact-field">
+          <label class="fact-label" for="ruleSelect">§461(l) and NOL figures</label>
+          <span class="inline-choice"><select id="ruleSelect"></select></span>
+        </div>
+        <div class="fact-field">
+          <label class="fact-label" for="ownIn">Ownership share</label>
+          <span class="inline-amount"><input class="inline-number" id="ownIn" data-key="own" data-pct type="text" inputmode="decimal" autocomplete="off"><span aria-hidden="true">%</span></span>
+        </div>
+        <div class="fact-field">
+          <label class="fact-label" for="basisIn">Cash basis, start of year 1</label>
+          <span class="inline-amount"><span aria-hidden="true">$</span><input class="inline-number" id="basisIn" data-key="basis0" type="text" inputmode="decimal" autocomplete="off"></span>
+        </div>
+        <div class="fact-field">
+          <label class="fact-label" for="debtIn">Share of <button type="button" class="tip" data-pop="debt" aria-haspopup="dialog">nonrecourse debt</button></label>
+          <span class="inline-amount"><span aria-hidden="true">$</span><input class="inline-number" id="debtIn" data-key="debt" type="text" inputmode="decimal" autocomplete="off"></span>
+        </div>
+        <div class="fact-field">
+          <label class="fact-label" for="materialSelect"><button type="button" class="tip" data-pop="material" aria-haspopup="dialog">Participation</button></label>
+          <span class="inline-choice"><select id="materialSelect"><option value="no">Passive (not material)</option><option value="yes">Materially participates</option></select></span>
+        </div>
+        <div class="fact-field">
+          <label class="fact-label" for="soldSelect">Entire interest <button type="button" class="tip" data-pop="sale" aria-haspopup="dialog">sold</button></label>
+          <span class="inline-choice"><select id="soldSelect"><option value="0">Not sold</option><option value="1">End of year 1</option><option value="2">End of year 2</option><option value="3">End of year 3</option><option value="4">End of year 4</option><option value="5">End of year 5</option></select></span>
+        </div>
+        <div class="fact-field">
+          <label class="fact-label" for="realizedIn">Cash received on the sale</label>
+          <span class="inline-amount" id="realizedWrap"><span aria-hidden="true">$</span><input class="inline-number" id="realizedIn" data-key="realized" type="text" inputmode="decimal" autocomplete="off"></span>
+        </div>
+      </div>
+      <p class="scenario-line">Start from: <button type="button" class="link-btn" data-scenario="workbook">the workbook&rsquo;s passive limited partner</button> &middot; <button type="button" class="link-btn" data-scenario="active">an active owner with a debt-financed loss</button></p>
+
+      <div class="answer-band" aria-live="off">
+        <div>
+          <div class="answer-label" id="answerLabel">Answer</div>
+          <div class="answer-total" id="answerTotal"></div>
+        </div>
+        <p class="answer-sentence" id="answerSentence"></p>
+      </div>
+
+      <ul class="key" aria-label="Key">
+        <li><span class="sw" style="background:var(--flow)"></span>Passes to the next hurdle</li>
+        <li><span class="sw" style="background:repeating-linear-gradient(135deg,var(--held) 0 3px,color-mix(in srgb,var(--held) 35%,var(--tool-surface)) 3px 6px)"></span>Held back, carried to next year &rarr;</li>
+        <li><span class="sw" style="background:repeating-linear-gradient(45deg,var(--lost) 0 2px,transparent 2px 4px),repeating-linear-gradient(135deg,var(--lost) 0 2px,color-mix(in srgb,var(--lost) 20%,var(--tool-surface)) 2px 4px)"></span>Lost on the sale</li>
+        <li><span class="sw tick"></span>The limit</li>
+        <li><span class="sw" style="background:var(--answer)"></span>Deducted</li>
+      </ul>
+
+      <div class="ledger-scroll" role="region" aria-label="Five-year ledger; scrolls sideways on a narrow screen" tabindex="0">
+        <div class="ledger" id="ledger"></div>
+      </div>
+
+      <section class="recon" aria-labelledby="recon-title">
+        <h3 id="recon-title"></h3>
+        <div class="recon-bar" id="reconBar" role="img" aria-labelledby="reconDesc"></div>
+        <p class="sr-only" id="reconDesc"></p>
+        <ul class="recon-list" id="reconList"></ul>
+      </section>
+
+      <ul class="notes" id="notes" aria-label="Things to check"></ul>
+
+      <p class="scope-line">One partnership interest, five years, the four limits in statutory order. Click any hurdle for its calculation. Educational only; not tax advice.</p>
+      <div class="evidence">
+        <details>
+          <summary>Year-by-year calculation</summary>
+          <div class="body"><div class="table-wrap"><table class="analysis-table" id="calcTable"><thead></thead><tbody></tbody></table></div></div>
+        </details>
+        <details>
+          <summary>Scope, sources and limitations</summary>
+          <div class="body">
+            <p><b>Supported:</b> one partner&rsquo;s share of one partnership&rsquo;s ordinary income or loss over five years, single or joint; cash contributions; a constant share of nonrecourse partnership debt (in basis, not at risk); material participation or not, for all five years; a fully taxable sale of the entire interest to an unrelated buyer at the end of any year. The four limits run in the order of Form 461&rsquo;s instructions and §461(l)(6): basis (§704(d)), at-risk (§465), passive activity (§469), then excess business loss (§461(l)). A loss held by §461(l) becomes a net operating loss deducted in later years up to 80% of taxable income (§172(a)(2)).</p>
+            <p><b>Simplifications:</b> the §461(l) threshold and the standard deduction are held at the selected year&rsquo;s amounts for all five years (later years are inflation-indexed and not reviewed here). Taxable income for the 80% NOL limit is approximated as AGI less the standard deduction. The taxpayer&rsquo;s other passive income and the gain on the sale are treated as business income for §461(l); wages are not (§461(l)(3)(A)). Negative AGI in a year is carried as an NOL without the §172(d) modifications. A loss on the sale is limited to $3,000 against other income, and the rest of that capital loss is not tracked.</p>
+            <p><b>Not modelled:</b> distributions; recourse and qualified nonrecourse debt (§465(b)(6)) and changes in debt shares; §751 hot assets and the character of the gain; the $25,000 rental allowance (§469(i)) and real estate professionals; other passive activities&rsquo; own losses; at-risk recapture (§465(e)); sales to related parties or installment sales; partial dispositions; changes in participation between years; the §461(l) and NOL rules for married filing separately.</p>
+            <p><b>Source model:</b> the &ldquo;Loss Limitation Order&rdquo; tab of the ACCTG 410 Individual Taxation workbook, whose five-year example reproduces exactly. That tab leaves out §461(l), debt and material participation; those parts are added here and checked by hand.</p>
+            <p><b>Sources:</b> IRC §§172(a), (b)(1)(A); 461(l); 465(a), (b); 469(a)&ndash;(d), (g)(1)(A), (h)(2); 704(d); 705(a); 722; 741; 752(a), (d); Treas. Reg. §1.704-1(d); <a href="https://www.irs.gov/instructions/i461" rel="noopener">Instructions for Form 461</a> (2025 threshold, Rev. Proc. 2024-40 §2.32; ordering; retrieved October 20, 2026); Rev. Proc. 2025-32 §4.31 for the 2026 threshold, confirmed from secondary reproductions, not from the IRS text; Rev. Proc. 2025-32 and the One Big Beautiful Bill Act for the 2025 and 2026 standard deductions.</p>
+            <p><b>Last scope review:</b> <time datetime="2026-10-20">October 20, 2026</time>. Check current law before relying on any figure.</p>
+          </div>
+        </details>
+      </div>
+      <p class="sr-only" id="liveResult" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</div>
+
+<div class="limit-pop" id="limitPop" popover hidden role="dialog" aria-labelledby="popTitle"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav aria-label="Footer">
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h2>Services</h2>
+            <ul>
+              <li><a href="../../services/index.html">Services overview</a></li>
+              <li><a href="../../services/walkthrough/index.html">Return walkthroughs</a></li>
+              <li><a href="../../services/planning/index.html">Planning packages</a></li>
+              <li><a href="../../services/training/index.html">Firm training &amp; custom tools</a></li>
+              <li><a href="../../services/index.html#preparers">Working with your preparer</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Samples</h2>
+            <ul>
+              <li><a href="../../samples/index.html">All samples</a></li>
+              <li><a href="../../samples/real-marginal-rate/index.html">Sample planning memo</a></li>
+              <li><a href="../../review/1040/index.html">Sample return walkthrough</a></li>
+              <li><a href="../../review/flow-map/index.html">Return flow map</a></li>
+              <li><a href="../../review/how-it-works/index.html">How the walkthrough works</a></li>
+              <li><a href="../../review/privacy/index.html">Privacy</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Tools</h2>
+            <ul>
+              <li><a href="../../tools/index.html">All tools</a></li>
+              <li><a href="../../tools/tax-bracket-ledger/index.html">Income Tax Ledger</a></li>
+              <li><a href="../../tools/comprehensive-tax-calculation/index.html">Comprehensive Tax Calculation</a></li>
+              <li><a href="../../tools/qbi-deduction/index.html">QBI Deduction</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Resources</h2>
+            <ul>
+              <li><a href="../../resources/index.html">Resources</a></li>
+              <li><a href="../../dashboard/index.html">IRS data dashboard</a></li>
+              <li><a href="../../methodology/index.html">Methodology</a></li>
+              <li><a href="../../sitemap/index.html">Site map</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>About</h2>
+            <ul>
+              <li><a href="../../about/index.html">About TaxVisual</a></li>
+              <li><a href="../../contact/index.html">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+      <div class="footer-base">
+        <p class="footer-note">TaxVisual builds return walkthroughs, explorable planning memos and client-ready visuals for tax and wealth professionals. We do not prepare returns. The public tools and samples are educational and are not tax advice.</p>
+        <p class="footer-note"><a href="../../contact/index.html">Start an enquiry</a></p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+(function(){
+  'use strict';
+  function $(id){ return document.getElementById(id); }
+
+  /* ==================================================================
+     MODEL — one partner's share of one partnership's loss, followed for
+     five years through the four limits in the order the law applies them:
+       1 basis           §704(d)   held until basis is restored
+       2 at-risk         §465      held until the amount at risk grows
+       3 passive         §469      held until passive income or a sale
+       4 excess business §461(l)   the excess becomes an NOL (§172)
+     Hurdles 1–3 and the sale are ported from the workbook tab "Loss
+     Limitation Order" (rows in the comments). The debt share, material
+     participation, §461(l) and the NOL are additions; the tab leaves
+     them out (A95).
+     ================================================================== */
+  const YEAR_RULES = {
+    2025: { ebl:{ single:313000, joint:626000 }, std:{ single:15750, joint:31500 } },
+    2026: { ebl:{ single:256000, joint:512000 }, std:{ single:16100, joint:32200 } }
+  };
+  const NOL_LIMIT = 0.8;
+  const CAP_LOSS_LIMIT = 3000;
+  const YEARS = 5;
+  /* The workbook's facts (B8–F15). */
+  const WORKBOOK = { status:'single', ruleYear:2026, own:0.3, basis0:20000, debt:0, material:false, soldIn:5, realized:20000,
+    entity:[-180000, 30000, 10000, 10000, 0], contrib:[0, 30000, 0, 0, 0],
+    otherPassive:[10000, 8000, 2000, 2000, 0], agiBefore:[60000, 63000, 65000, 67000, 70000] };
+  /* An active owner whose loss is financed by nonrecourse debt: every hurdle but passive binds. */
+  const ACTIVE = { status:'single', ruleYear:2026, own:0.5, basis0:400000, debt:300000, material:true, soldIn:0, realized:0,
+    entity:[-1800000, -100000, 200000, 300000, 300000], contrib:[0, 0, 0, 0, 0],
+    otherPassive:[0, 0, 0, 0, 0], agiBefore:[450000, 450000, 450000, 450000, 450000] };
+
+  function lossOrder(f){
+    const R = YEAR_RULES[f.ruleYear];
+    if (!R) throw new RangeError('No reviewed figures for ' + f.ruleYear);
+    const threshold = R.ebl[f.status], std = R.std[f.status];
+    let basis = f.basis0 + f.debt, atRisk = f.basis0;   /* §752(a): debt is in basis; nonrecourse debt is not at risk */
+    let held1 = 0, held2 = 0, held3 = 0, nol = 0;
+    const years = [];
+    for (let t = 0; t < YEARS; t++){
+      const n = t + 1;
+      const active = !f.soldIn || n <= f.soldIn;
+      const sold = f.soldIn === n;
+      const share = active ? f.entity[t] * f.own : 0;                 /* row 19 */
+      const income = Math.max(share, 0), loss = Math.max(-share, 0);  /* rows 20–21 */
+      const contrib = active ? f.contrib[t] : 0;
+      const other = f.otherPassive[t];
+
+      /* Hurdle 1 — basis (rows 27–34). Held losses are retested each year. */
+      const b = { begin:basis, contrib:contrib, income:income, loss:loss, carriedIn:held1 };
+      b.limit = b.begin + contrib + income;
+      b.test = loss + held1;
+      b.pass = Math.min(b.test, b.limit);
+      b.hold = b.test - b.pass;
+      b.end = b.limit - b.pass;
+
+      /* The sale (rows 69–71): amount realized includes relief of the debt share (§752(d)). */
+      const realized = sold ? f.realized + f.debt : 0;
+      const gain = sold ? realized - b.end : 0;
+
+      /* Hurdle 2 — at-risk (rows 40–46). Gain on the disposition adds to the amount at risk. */
+      const a = { begin:atRisk, add:contrib + income, gainAdd:sold ? Math.max(gain, 0) : 0, carriedIn:held2 };
+      a.limit = a.begin + a.add + a.gainAdd;
+      a.test = b.pass + held2;
+      a.pass = Math.min(a.test, a.limit);
+      a.hold = a.test - a.pass;
+      a.end = a.limit - a.pass;
+
+      /* Hurdle 3 — passive (rows 53–63). A sale of the entire interest frees everything (§469(g)(1)(A)). */
+      const p = { carriedIn:held3, material:f.material, sold:sold };
+      p.test = a.pass + held3;
+      p.income = f.material ? 0 : income + other + Math.max(gain, 0);
+      p.limit = (f.material || sold) ? Infinity : p.income;
+      p.pass = Math.min(p.test, p.limit);
+      p.hold = p.test - p.pass;
+      p.vsIncome = f.material ? 0 : Math.min(p.pass, p.income);
+      p.freed = f.material ? 0 : p.pass - p.vsIncome;
+
+      /* Hurdle 4 — excess business loss (§461(l)), applied after §469. */
+      const e = { test:p.pass, income:income + other + Math.max(gain, 0), threshold:threshold };
+      e.limit = e.income + threshold;
+      e.pass = Math.min(e.test, e.limit);
+      e.hold = e.test - e.pass;
+
+      /* AGI (rows 75–79), then the NOL carryforward (§172). */
+      const gainInAgi = gain >= 0 ? gain : Math.max(gain, -CAP_LOSS_LIMIT);
+      const agiPre = f.agiBefore[t] + income + gainInAgi - e.pass;
+      const nolNew = Math.min(e.pass, Math.max(0, -agiPre));
+      const o = { carriedIn:nol, ti:agiPre - std, std:std };
+      o.limit = NOL_LIMIT * Math.max(0, o.ti);
+      o.pass = Math.min(nol, o.limit);
+      o.hold = nol - o.pass;
+      o.fromEbl = e.hold; o.fromAgi = nolNew;
+      o.out = o.hold + e.hold + nolNew;
+      nol = o.out;
+      const agi = agiPre - o.pass;
+      const deducted = e.pass - nolNew + o.pass;
+      const expired = sold ? b.hold + a.hold : 0;   /* basis- and at-risk-held losses die with the interest */
+
+      years.push({ n:n, active:active, sold:sold, share:share, income:income, loss:loss, contrib:contrib, other:other,
+        agiBefore:f.agiBefore[t], b:b, a:a, p:p, e:e, o:o, realized:realized, gain:gain, gainInAgi:gainInAgi,
+        capLossUnused:gain < -CAP_LOSS_LIMIT ? -gain - CAP_LOSS_LIMIT : 0, agiPre:agiPre, nolNew:nolNew,
+        agi:agi, deducted:deducted, expired:expired });
+
+      held1 = sold ? 0 : b.hold; held2 = sold ? 0 : a.hold; held3 = p.hold;
+      basis = sold ? 0 : b.end; atRisk = sold ? 0 : a.end;
+    }
+    const sum = function(fn){ return years.reduce(function(s, y){ return s + fn(y); }, 0); };
+    const carried = { basis:held1, atRisk:held2, passive:held3, nol:nol };
+    const totals = { loss:sum(function(y){ return y.loss; }), deducted:sum(function(y){ return y.deducted; }),
+      expired:sum(function(y){ return y.expired; }), vsPassive:sum(function(y){ return y.p.vsIncome; }),
+      freed:sum(function(y){ return y.p.freed; }), nolUsed:sum(function(y){ return y.o.pass; }),
+      carried:carried, carriedTotal:held1 + held2 + held3 + nol };
+    return { threshold:threshold, std:std, years:years, totals:totals };
+  }
+
+  /* ============================ VIEW ============================ */
+  const usd0 = new Intl.NumberFormat('en-US', { style:'currency', currency:'USD', maximumFractionDigits:0 });
+  const num0 = new Intl.NumberFormat('en-US', { maximumFractionDigits:0 });
+  const num2 = new Intl.NumberFormat('en-US', { maximumFractionDigits:2 });
+  function money(v){ const r = Math.round(v); return r < 0 ? '−' + usd0.format(-r) : usd0.format(r); }
+  function short(v){ const r = Math.round(v); return r < 0 ? '−' + num0.format(-r) : num0.format(r); }
+  function parseAmount(s){
+    const t = String(s).trim(), neg = /^\(.*\)$/.test(t) || /^[−-]/.test(t);
+    const v = parseFloat(t.replace(/[^0-9.]/g, ''));
+    return isFinite(v) ? (neg ? -v : v) : 0;
+  }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+  let state = clone(WORKBOOK);
+  let sel = 1, lastR = null, lastAnnounce = '';
+  const lastPops = {};
+
+  function taxYearChoices(calendarYear){
+    return [calendarYear - 1, calendarYear].map(function(year, k){
+      return { year:year, label:k === 0 ? 'most recent' : 'upcoming', reviewed:!!YEAR_RULES[year] };
+    });
+  }
+  const ruleSel = $('ruleSelect');
+  taxYearChoices(2026).forEach(function(c){
+    const o = document.createElement('option');
+    o.value = c.year; o.textContent = c.year + ' (' + c.label + ')' + (c.reviewed ? '' : ' (review pending)');
+    o.disabled = !c.reviewed; ruleSel.appendChild(o);
+  });
+
+  /* ---- ledger skeleton: built once so inputs keep focus across renders ---- */
+  const FACT_ROWS = [
+    { key:'entity', label:'Partnership income (loss)', sub:'whole partnership, before your share', neg:true, perActive:true },
+    { key:'contrib', label:'Cash you contributed', sub:'adds to basis and at risk', perActive:true },
+    { key:'otherPassive', label:'Other passive income', sub:'from your other activities' },
+    { key:'agiBefore', label:'AGI before the partnership', sub:'includes the other passive income' }
+  ];
+  const GATES = [
+    { key:'b', pop:'basis', step:'1', label:'Basis', cite:'§704(d)' },
+    { key:'a', pop:'atrisk', step:'2', label:'At-risk', cite:'§465' },
+    { key:'p', pop:'passive', step:'3', label:'Passive activity', cite:'§469' },
+    { key:'e', pop:'ebl', step:'4', label:'Excess business loss', cite:'§461(l)' },
+    { key:'o', pop:'nol', step:'↳', label:'NOL carryforward', cite:'§172, 80% of taxable income' }
+  ];
+  function buildLedger(){
+    const L = $('ledger');
+    let h = '<div class="lab" style="border-top:0"></div>';
+    for (let t = 0; t < YEARS; t++) h += '<div class="yh" data-col="' + t + '"><button type="button" class="year-btn" data-year="' + (t + 1) + '" aria-pressed="false">Year ' + (t + 1) + '<small id="yhs' + t + '">&nbsp;</small></button></div>';
+    h += '<div class="sec facts-sec">Facts each year</div>';
+    FACT_ROWS.forEach(function(r){
+      h += '<div class="lab"><b>' + r.label + '</b>' + r.sub + '</div>';
+      for (let t = 0; t < YEARS; t++) h += '<div class="cell" data-col="' + t + '"><span class="inline-amount" id="w-' + r.key + t + '"><input class="inline-number" data-row="' + r.key + '" data-t="' + t + '" type="text" inputmode="decimal" autocomplete="off" aria-label="' + r.label + ', year ' + (t + 1) + '"></span></div>';
+    });
+    h += '<div class="lab"><b>Your share of income (loss)</b>ownership share &times; the partnership&rsquo;s result</div>';
+    for (let t = 0; t < YEARS; t++) h += '<div class="cell num-cell" data-col="' + t + '" id="share' + t + '"></div>';
+    h += '<div class="sec">The hurdles, in order: the loss falls down, and what is held moves right</div>';
+    GATES.forEach(function(g){
+      h += '<div class="lab"><span class="step">' + g.step + '</span><b style="display:inline"><button type="button" class="tip" data-pop="' + g.pop + '" aria-haspopup="dialog">' + g.label + '</button></b><span class="cite">' + g.cite + '</span></div>';
+      for (let t = 0; t < YEARS; t++) h += '<div class="cell" data-col="' + t + '" id="g-' + g.key + t + '"></div>';
+    });
+    h += '<div class="sec answer-sec">On the return</div>';
+    h += '<div class="lab"><b>Loss deducted</b>including NOL used</div>';
+    for (let t = 0; t < YEARS; t++) h += '<div class="cell" data-col="' + t + '" id="g-d' + t + '"></div>';
+    h += '<div class="lab"><b>AGI</b></div>';
+    for (let t = 0; t < YEARS; t++) h += '<div class="cell num-cell" data-col="' + t + '" id="agi' + t + '"></div>';
+    L.innerHTML = h;
+  }
+  buildLedger();
+
+  /* ---- one hurdle cell: a bar of the loss tested, split into pass and hold, with a tick at the limit ---- */
+  function pct(v, scale){ return Math.max(0, Math.min(100, v / scale * 100)); }
+  function gateCell(key, y, t, scale){
+    const g = y[key];
+    const gone = !y.active && key !== 'o' && key !== 'e';
+    if (gone) return '<div class="gnone">Interest sold</div>';
+    const test = key === 'o' ? g.carriedIn : g.test;
+    const extra = key === 'o' ? g.fromEbl + g.fromAgi : 0;
+    if (test <= 0.005 && extra <= 0.005){
+      return '<button type="button" class="gcell" data-cell="' + key + '" data-t="' + t + '" aria-label="' + GATES.find(function(x){ return x.key === key; }).label + ', year ' + (t + 1) + ': nothing to test"><div class="gnone">&mdash;</div></button>';
+    }
+    const lost = y.sold && (key === 'b' || key === 'a') && g.hold > 0;
+    const parts = '<span class="pass" style="flex:' + g.pass + '"></span>' +
+      (g.hold > 0 ? '<span class="' + (lost ? 'lost' : 'hold') + '" style="flex:' + g.hold + '"></span>' : '') +
+      (extra > 0 ? '<span class="new" style="flex:' + extra + '"></span>' : '');
+    const width = pct(test + extra, scale);
+    const capOn = isFinite(g.limit) && g.limit < scale && key !== 'o';
+    const cap = capOn ? '<i class="gcap" style="left:' + pct(g.limit, scale) + '%"></i>' : '';
+    const binds = g.hold > 0.005;
+    let limText;
+    if (key === 'p' && g.material) limText = 'not passive: no limit';
+    else if (key === 'p' && y.sold) limText = 'sold: no limit';
+    else if (key === 'o') limText = '80% limit ' + short(g.limit) + (extra > 0 ? ' · +' + short(extra) + ' new' : '');
+    else limText = 'limit ' + short(g.limit);
+    const holdTxt = key === 'o' ? (g.out > 0 ? short(g.out) + ' →' : '') :
+      (g.hold > 0 ? (lost ? '✕ ' + short(g.hold) : short(g.hold) + ' →') : '');
+    const name = GATES.find(function(x){ return x.key === key; }).label;
+    const aria = name + ', year ' + (t + 1) + ': ' + money(test) + ' tested, ' + money(g.pass) + ' passes' +
+      (g.hold > 0 ? ', ' + money(g.hold) + (lost ? ' lost on the sale' : ' held') : '') + '. Show the calculation.';
+    return '<button type="button" class="gcell" data-cell="' + key + '" data-t="' + t + '" aria-haspopup="dialog" aria-label="' + aria + '">' +
+      '<div class="gtrack"><div class="gbar" style="width:' + width + '%">' + parts + '</div>' + cap + '</div>' +
+      '<div class="gnums"><span class="g-pass">↓ ' + short(g.pass) + '</span><span class="g-hold' + (lost ? ' is-lost' : '') + '">' + holdTxt + '</span></div>' +
+      '<div class="glim' + (binds && key !== 'o' ? ' binds' : '') + '">' + limText + '</div></button>';
+  }
+  function dedCell(y, t, scale){
+    if (y.deducted <= 0.005) return '<div class="gnone">&mdash;</div>';
+    return '<button type="button" class="gcell" data-cell="d" data-t="' + t + '" aria-haspopup="dialog" aria-label="Loss deducted, year ' + (t + 1) + ': ' + money(y.deducted) + '. Show the calculation.">' +
+      '<div class="gtrack"><div class="gbar" style="width:' + pct(y.deducted, scale) + '%"><span class="ded" style="flex:1"></span></div></div>' +
+      '<div class="gnums"><span class="g-ded">' + short(y.deducted) + '</span></div>' +
+      (y.o.pass > 0 ? '<div class="glim">incl. NOL ' + short(y.o.pass) + '</div>' : '') + '</button>';
+  }
+
+  /* ---- the calculation behind each cell, for the pop-up ---- */
+  function cellPop(key, y){
+    const N = 'Year ' + y.n;
+    if (key === 'b'){
+      const g = y.b;
+      return { title:'Basis · ' + N, cite:'§704(d); Reg. §1.704-1(d)',
+        lede:'A loss is deductible only up to the basis in the interest. Basis cannot go below zero.',
+        rows:[['Beginning basis', g.begin, y.n === 1 ? 'cash basis + debt share (§752(a))' : 'last year’s ending basis'], ['+ cash contributed', g.contrib, '§722'], ['+ share of income', g.income, '§705(a)(1)'],
+          ['= basis available (the limit)', g.limit, '', g.hold > 0 ? 'binds' : ''], ['Loss this year', g.loss], ['+ held by basis in earlier years', g.carriedIn, 'retested as if incurred now'],
+          ['= loss tested', g.test], ['Passes to at-risk', g.pass, 'the lesser', 'total'], [y.sold ? 'Lost on the sale' : 'Held, carried to next year', g.hold], ['Ending basis', g.end, '§705(a)(2)']],
+        why:y.sold && g.hold > 0 ? 'A loss held by basis is personal to the partner and does not survive the sale of the interest.' : (g.hold > 0 ? 'Contributions or income in a later year restore basis and let the held loss through.' : '') };
+    }
+    if (key === 'a'){
+      const g = y.a;
+      return { title:'At-risk · ' + N, cite:'§465(a), (b)',
+        lede:'Only what the partner could actually lose counts: cash and property put in, and income left in. Nonrecourse debt is in basis but not at risk.',
+        rows:[['Beginning amount at risk', g.begin], ['+ contributions and share of income', g.add, '§465(b)(1)']]
+          .concat(g.gainAdd > 0 ? [['+ gain on the sale', g.gainAdd, 'income from the activity']] : [])
+          .concat([['= at risk (the limit)', g.limit, '', g.hold > 0 ? 'binds' : ''], ['Loss that cleared basis', y.b.pass], ['+ held at risk in earlier years', g.carriedIn, '§465(a)(2)'],
+          ['= loss tested', g.test], ['Passes to passive', g.pass, '', 'total'], [y.sold ? 'Lost on the sale' : 'Held, carried to next year', g.hold], ['Ending amount at risk', y.sold ? 0 : g.end]]),
+        why:g.hold > 0 && !y.sold ? 'This loss is waiting for more money at risk: a contribution, income, or debt the partner becomes personally liable for.' : '' };
+    }
+    if (key === 'p'){
+      const g = y.p;
+      const rows = [['Loss that cleared at-risk', y.a.pass], ['+ passive losses held from earlier years', g.carriedIn, '§469(b)'], ['= loss tested', g.test]];
+      if (g.material) rows.push(['Limit: none, the partner materially participates', '—', '§469(c)(1)']);
+      else {
+        rows.push(['Passive income: share of partnership income', y.income], ['Passive income: other activities', y.other]);
+        if (y.gain > 0) rows.push(['Passive income: gain on the sale', y.gain]);
+        rows.push([y.sold ? 'Limit: none, the entire interest is sold' : '= passive income (the limit)', y.sold ? '—' : g.limit, y.sold ? '§469(g)(1)(A)' : '', g.hold > 0 ? 'binds' : '']);
+      }
+      rows.push(['Passes to §461(l)', g.pass, '', 'total']);
+      if (g.freed > 0) rows.push([' of which freed by the sale, against other income', g.freed]);
+      rows.push(['Held, carried to next year', g.hold]);
+      return { title:'Passive activity · ' + N, cite:'§469(a), (d)', lede:'A passive loss offsets only passive income, from any passive activity, until the whole interest is sold.', rows:rows,
+        why:g.hold > 0 ? 'Passive income or a fully taxable sale of the entire interest will release this loss.' : '' };
+    }
+    if (key === 'e'){
+      const g = y.e;
+      const rows = [['Loss that cleared the passive rules', g.test], ['Business income: share of partnership income', y.income], ['Business income: other passive activities', y.other]];
+      if (y.gain > 0) rows.push(['Business income: gain on the sale', y.gain]);
+      rows.push(['+ threshold', g.threshold, 'Rev. Proc. for ' + state.ruleYear], ['= the limit', g.limit, '', g.hold > 0 ? 'binds' : ''], ['Deductible this year', g.pass, '', 'total'], ['Excess business loss → NOL', g.hold, '§461(l)(2)']);
+      return { title:'Excess business loss · ' + N, cite:'§461(l)', lede:'After §469, a net business loss can offset at most the threshold of nonbusiness income (wages count as nonbusiness).', rows:rows,
+        why:g.hold > 0 ? 'The excess is not lost: it becomes a net operating loss carried to next year.' : '' };
+    }
+    if (key === 'o'){
+      const g = y.o;
+      return { title:'NOL carryforward · ' + N, cite:'§172(a)(2), (b)(1)(A)', lede:'An NOL is deducted in later years, up to 80% of taxable income figured before the NOL. Approximated here as AGI less the standard deduction.',
+        rows:[['NOL carried in', g.carriedIn], ['AGI before the NOL', y.agiPre], ['− standard deduction', -g.std], ['= taxable income before the NOL', g.ti], ['× 80% (the limit)', g.limit, '', g.carriedIn > g.limit ? 'binds' : ''],
+          ['NOL deducted', g.pass, '', 'total'], ['+ new from §461(l)', g.fromEbl], ['+ new from negative AGI', g.fromAgi, 'approximate, §172(d) ignored'], ['NOL carried to next year', g.out]],
+        why:'' };
+    }
+    return { title:'Loss deducted · ' + N, cite:'What reaches the return', lede:'The loss that cleared all four hurdles, plus any NOL from earlier years.',
+      rows:[['Cleared §461(l)', y.e.pass], ['− part beyond all income (becomes an NOL)', -y.nolNew], ['+ NOL from earlier years', y.o.pass], ['= deducted', y.deducted, '', 'total'],
+        ['AGI before the partnership', y.agiBefore], ['+ share of income', y.income], ['+ gain (loss) on the sale', y.gainInAgi, y.capLossUnused > 0 ? 'capital loss limited to $3,000' : ''], ['− loss and NOL deducted', -(y.e.pass + y.o.pass)], ['= AGI', y.agi, '', 'total']],
+      why:'' };
+  }
+
+  /* ---- the answer for the selected year ---- */
+  function listJoin(a){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  function answerFor(y){
+    const stops = [];
+    if (y.active){
+      if (y.b.hold > 0) stops.push((y.sold ? 'basis kills ' : 'basis holds back ') + money(y.b.hold));
+      if (y.a.hold > 0) stops.push((y.sold ? 'the at-risk rules kill ' : 'the at-risk rules hold back ') + money(y.a.hold));
+      if (y.p.hold > 0) stops.push('the passive rules hold back ' + money(y.p.hold));
+    }
+    if (y.e.hold > 0) stops.push('§461(l) turns ' + money(y.e.hold) + ' into an NOL');
+    const lead = y.loss > 0 ? 'of a ' + money(y.loss) + ' share of loss' + (y.b.carriedIn + y.a.carriedIn + y.p.carriedIn > 0 ? ' and earlier held losses' : '') + ' is deducted in year ' + y.n + '.'
+      : (y.deducted > 0 ? 'of losses held from earlier years is deducted in year ' + y.n + '.' : 'of loss is deducted in year ' + y.n + '.');
+    let s = lead;
+    if (stops.length){ const t = listJoin(stops); s += ' ' + t.charAt(0).toUpperCase() + t.slice(1) + '.'; }
+    if (y.p.freed > 0) s += ' The sale frees ' + money(y.p.freed) + ' of held passive loss against wages and other income.';
+    if (y.o.pass > 0) s += ' ' + money(y.o.pass) + ' of it is NOL from earlier years.';
+    if (!stops.length && y.deducted <= 0 && y.loss <= 0) s += ' Nothing reaches the hurdles this year.';
+    return s;
+  }
+
+  function renderRecon(r){
+    const T = r.totals;
+    $('recon-title').textContent = 'Where the ' + money(T.loss) + ' of loss went, years 1–5';
+    const segs = [['ded', T.deducted, 'Deducted'], ['hold', T.carriedTotal, 'Still carried'], ['lost', T.expired, 'Lost on the sale']].filter(function(s){ return s[1] > 0.005; });
+    const tot = Math.max(T.loss, 1);
+    $('reconBar').innerHTML = segs.map(function(s){ return '<span class="' + s[0] + '" style="width:' + (s[1] / tot * 100) + '%">' + (s[1] / tot > 0.12 ? (s[0] === 'ded' ? short(s[1]) : '<em>' + short(s[1]) + '</em>') : '') + '</span>'; }).join('');
+    const c = T.carried;
+    const carriedBits = [['basis', c.basis], ['at-risk', c.atRisk], ['passive', c.passive], ['NOL', c.nol]].filter(function(x){ return x[1] > 0.005; }).map(function(x){ return x[0] + ' ' + short(x[1]); });
+    const dedBits = [];
+    if (!state.material && T.vsPassive > 0) dedBits.push('against passive income ' + short(T.vsPassive));
+    if (T.freed > 0) dedBits.push('freed by the sale ' + short(T.freed));
+    if (T.nolUsed > 0) dedBits.push('as NOL ' + short(T.nolUsed));
+    $('reconList').innerHTML =
+      '<li>Deducted <b>' + money(T.deducted) + '</b>' + (dedBits.length ? ' <span class="sub">(' + dedBits.join(' · ') + ')</span>' : '') + '</li>' +
+      '<li>Still carried after year 5 <b>' + money(T.carriedTotal) + '</b>' + (carriedBits.length ? ' <span class="sub">(' + carriedBits.join(' · ') + ')</span>' : '') + '</li>' +
+      (T.expired > 0 ? '<li>Lost on the sale <b>' + money(T.expired) + '</b> <span class="sub">(held by basis or at-risk)</span></li>' : '');
+    $('reconDesc').textContent = 'Of ' + money(T.loss) + ': deducted ' + money(T.deducted) + ', still carried ' + money(T.carriedTotal) + ', lost on the sale ' + money(T.expired) + '.';
+  }
+
+  function renderTable(r){
+    const head = '<tr><th scope="col">Line</th>' + r.years.map(function(y){ return '<th scope="col" class="num">Year ' + y.n + '</th>'; }).join('') + '</tr>';
+    const rows = [];
+    function group(t){ rows.push('<tr class="group"><td colspan="6">' + t + '</td></tr>'); }
+    function line(label, fn, total){ rows.push('<tr' + (total ? ' class="is-total"' : '') + '><td>' + label + '</td>' + r.years.map(function(y){ return '<td class="num">' + short(fn(y)) + '</td>'; }).join('') + '</tr>'); }
+    group('Share'); line('Share of income (loss)', function(y){ return y.share; });
+    group('1 Basis §704(d)');
+    line('Basis available', function(y){ return y.b.limit; }); line('Loss tested', function(y){ return y.b.test; });
+    line('Passes', function(y){ return y.b.pass; }, true); line('Held (or lost on the sale)', function(y){ return y.b.hold; }); line('Ending basis', function(y){ return y.b.end; });
+    group('2 At-risk §465');
+    line('Amount at risk available', function(y){ return y.a.limit; }); line('Loss tested', function(y){ return y.a.test; });
+    line('Passes', function(y){ return y.a.pass; }, true); line('Held (or lost on the sale)', function(y){ return y.a.hold; });
+    group('3 Passive §469');
+    line('Loss tested', function(y){ return y.p.test; }); line('Passive income', function(y){ return y.p.income; });
+    line('Passes', function(y){ return y.p.pass; }, true); line(' freed by the sale', function(y){ return y.p.freed; }); line('Held', function(y){ return y.p.hold; });
+    group('Sale');
+    line('Amount realized, incl. debt relief', function(y){ return y.realized; }); line('Gain (loss)', function(y){ return y.gain; });
+    group('4 Excess business loss §461(l)');
+    line('Limit: business income + threshold', function(y){ return y.e.limit; }); line('Passes', function(y){ return y.e.pass; }, true); line('Excess → NOL', function(y){ return y.e.hold; });
+    group('NOL §172');
+    line('NOL deducted', function(y){ return y.o.pass; }); line('NOL carried forward', function(y){ return y.o.out; });
+    group('Return');
+    line('Loss deducted', function(y){ return y.deducted; }, true); line('AGI', function(y){ return y.agi; }, true);
+    $('calcTable').querySelector('thead').innerHTML = head;
+    $('calcTable').querySelector('tbody').innerHTML = rows.join('');
+  }
+
+  function notesFor(r){
+    const out = [];
+    r.years.forEach(function(y){
+      if (y.capLossUnused > 0) out.push('Year ' + y.n + ': the sale produces a ' + money(-y.gain) + ' loss. Only $3,000 offsets other income here; the rest is a capital loss carryover this tool does not follow.');
+      if (y.nolNew > 0) out.push('Year ' + y.n + ': AGI would be negative, so ' + money(y.nolNew) + ' is carried as an NOL. A real NOL computation applies the §172(d) modifications.');
+    });
+    if (state.own <= 0 || state.own > 1) out.push('The ownership share should be between 0% and 100%.');
+    return out;
+  }
+
+  function render(commit){
+    let r;
+    try { r = lossOrder(state); } catch (err){ return; }
+    lastR = r;
+    const scale = Math.max(1, ...r.years.map(function(y){ return Math.max(y.b.test, y.a.test, y.p.test, y.e.test, y.o.carriedIn + y.o.fromEbl + y.o.fromAgi, y.deducted); }));
+    r.years.forEach(function(y, t){
+      $('share' + t).textContent = y.active ? short(y.share) : 'sold';
+      $('share' + t).classList.toggle('muted', !y.active || y.share === 0);
+      GATES.forEach(function(g){ $('g-' + g.key + t).innerHTML = gateCell(g.key, y, t, scale); $('g-' + g.key + t).classList.toggle('is-gone', !y.active && (g.key === 'b' || g.key === 'a' || g.key === 'p')); });
+      $('g-d' + t).innerHTML = dedCell(y, t, scale);
+      $('agi' + t).textContent = short(y.agi);
+      $('yhs' + t).textContent = y.sold ? 'interest sold' : (!y.active ? 'after the sale' : ' ');
+      FACT_ROWS.forEach(function(row){
+        const off = !!row.perActive && !y.active;
+        const w = $('w-' + row.key + t); w.classList.toggle('is-off', off); w.querySelector('input').disabled = off;
+      });
+    });
+    const realizedOff = !state.soldIn;
+    $('realizedWrap').classList.toggle('is-off', realizedOff); $('realizedIn').disabled = realizedOff;
+    document.querySelectorAll('#ledger [data-col]').forEach(function(el){ el.classList.toggle('is-sel', +el.dataset.col === sel - 1); });
+    document.querySelectorAll('.year-btn').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.dataset.year === sel)); });
+
+    const y = r.years[sel - 1];
+    $('answerLabel').textContent = 'Answer · Year ' + y.n;
+    $('answerTotal').textContent = money(y.deducted);
+    $('answerSentence').textContent = answerFor(y);
+    renderRecon(r);
+    renderTable(r);
+    $('notes').innerHTML = notesFor(r).map(function(n){ return '<li>' + n + '</li>'; }).join('');
+    document.querySelectorAll('[data-scenario]').forEach(function(b){
+      const s = b.dataset.scenario === 'workbook' ? WORKBOOK : ACTIVE;
+      const same = Object.keys(s).every(function(k){ return k === 'status' || k === 'ruleYear' || JSON.stringify(s[k]) === JSON.stringify(state[k]); });
+      b.setAttribute('aria-pressed', String(same));
+    });
+    if (commit){
+      const msg = 'Year ' + y.n + ': ' + money(y.deducted) + ' deducted. ' + answerFor(y) + ' Over five years ' + money(r.totals.deducted) + ' deducted, ' + money(r.totals.carriedTotal) + ' still carried.';
+      if (msg !== lastAnnounce){ $('liveResult').textContent = msg; lastAnnounce = msg; }
+    }
+  }
+
+  /* ---- concept pop-ups ---- */
+  const INFO = {
+    basis:function(){ return { title:'Hurdle 1: basis', cite:'§704(d); Reg. §1.704-1(d)(1)', lede:'A partner deducts a loss only up to the adjusted basis of the interest at the end of the year. Basis starts at what was paid, rises with contributions, income and the partner’s share of partnership debt (§752(a)), and falls with losses allowed and distributions (§705).',
+      rows:[], why:'A loss over basis is held and retested every year until basis returns. If the interest is sold first, the held loss is gone.' }; },
+    atrisk:function(){ return { title:'Hurdle 2: at-risk', cite:'§465(a), (b)', lede:'A loss that clears basis must also fit within the amount at risk: money and property contributed, income left in, and debt the partner is personally liable for. Nonrecourse debt raises basis but not the amount at risk, which is why this hurdle can bind when basis does not.',
+      rows:[], why:'A held loss is treated as a deduction of the next year (§465(a)(2)) and waits for more money at risk.' }; },
+    passive:function(){ return { title:'Hurdle 3: passive activity', cite:'§469(a), (c), (d), (g)', lede:'A trade or business in which the taxpayer does not materially participate is passive; a limited partner is presumed not to (§469(h)(2)). Passive losses offset only passive income from any passive activity.',
+      rows:[], why:'Held losses carry forward (§469(b)) until passive income appears or the entire interest is sold in a fully taxable sale to an unrelated buyer, which frees them all (§469(g)(1)(A)).' }; },
+    ebl:function(){ const R = YEAR_RULES[state.ruleYear]; return { title:'Hurdle 4: excess business loss', cite:'§461(l); applied after §469 (§461(l)(6))', lede:'A net loss from all trades or businesses can offset nonbusiness income, such as wages and investment income, only up to a threshold. The excess becomes a net operating loss.',
+      rows:[['Threshold, single, ' + state.ruleYear, R.ebl.single], ['Threshold, married filing jointly', R.ebl.joint]], why:'2025: Rev. Proc. 2024-40. 2026: Rev. Proc. 2025-32, lower because the One Big Beautiful Bill Act reset the inflation base and made the limit permanent.' }; },
+    nol:function(){ return { title:'NOL carryforward', cite:'§172(a)(2), (b)(1)(A)', lede:'A net operating loss from 2021 on carries forward indefinitely, and in each later year it can offset at most 80% of taxable income figured without the NOL deduction.',
+      rows:[], why:'The tool approximates taxable income as AGI less the standard deduction and applies the NOL only in later years.' }; },
+    debt:function(){ return { title:'Nonrecourse debt', cite:'§752(a), (d); §465(b)', lede:'A partner’s share of partnership debt is added to basis as if contributed in cash, so it lets more loss through hurdle 1. If no partner is personally liable it is not at risk, so hurdle 2 stops that extra loss. On a sale, relief from the debt is part of the amount realized.',
+      rows:[], why:'Held constant for all five years. Qualified nonrecourse real estate financing, which is at risk, is not modelled.' }; },
+    material:function(){ return { title:'Material participation', cite:'§469(c)(1), (h); Temp. Reg. §1.469-5T', lede:'Material participation means regular, continuous and substantial involvement, for example more than 500 hours in the year. A materially participating owner’s loss is not passive, so hurdle 3 does not apply, but hurdle 4 often does.',
+      rows:[], why:'The choice applies to all five years.' }; },
+    sale:function(){ return { title:'Selling the entire interest', cite:'§469(g)(1)(A); §1001; §741', lede:'Gain = cash received + debt relief − basis at the end of the year. The basis already reflects every loss allowed, so the gain partly recaptures them. The sale frees all held passive losses, first against the gain and then against any income. Losses held by basis or at-risk are lost.',
+      rows:[], why:'Assumes a fully taxable sale to an unrelated buyer at the end of the year, with no §751 hot assets.' }; }
+  };
+
+  const pop = $('limitPop');
+  const nativePop = typeof pop.showPopover === 'function';
+  if (nativePop) pop.removeAttribute('hidden'); else { pop.removeAttribute('popover'); pop.classList.add('is-fallback'); }
+  let popTrigger = null;
+  function popHtml(p){
+    const rows = p.rows.map(function(row){
+      const v = typeof row[1] === 'string' ? row[1] : (Math.round(row[1]) < 0 ? '&minus;' : '') + usd0.format(Math.abs(Math.round(row[1])));
+      return '<tr' + (row[3] ? ' class="' + row[3] + '"' : '') + '><td>' + row[0] + (row[2] ? '<span class="cite">' + row[2] + '</span>' : '') + '</td><td class="num">' + v + '</td></tr>';
+    }).join('');
+    return '<div class="pop-head"><div><h4 id="popTitle">' + p.title + '</h4><span class="cite">' + p.cite + '</span></div>' +
+      '<button type="button" class="pop-close" aria-label="Close">&times;</button></div>' +
+      '<p class="pop-lede">' + p.lede + '</p>' + (rows ? '<table class="pop-table"><tbody>' + rows + '</tbody></table>' : '') +
+      (p.why ? '<p class="pop-why">' + p.why + '</p>' : '');
+  }
+  function openPop(p, trigger){
+    popTrigger = trigger;
+    pop.innerHTML = popHtml(p);
+    if (nativePop){ if (!pop.matches(':popover-open')) pop.showPopover(); } else pop.hidden = false;
+    pop.querySelector('.pop-close').focus();
+  }
+  function closePop(){ if (nativePop){ if (pop.matches(':popover-open')) pop.hidePopover(); } else { pop.hidden = true; if (popTrigger) popTrigger.focus(); } }
+  if (nativePop) pop.addEventListener('toggle', function(ev){ if (ev.newState === 'closed' && popTrigger && document.contains(popTrigger)) popTrigger.focus(); });
+  else document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && !pop.hidden) closePop(); });
+
+  document.addEventListener('click', function(ev){
+    if (ev.target.closest('.pop-close')){ closePop(); return; }
+    const tip = ev.target.closest('.tip');
+    if (tip && INFO[tip.dataset.pop]){ openPop(INFO[tip.dataset.pop](), tip); return; }
+    const yb = ev.target.closest('.year-btn');
+    if (yb){ sel = +yb.dataset.year; render(true); return; }
+    const c = ev.target.closest('.gcell[data-cell]');
+    if (c){
+      const t = +c.dataset.t, key = c.dataset.cell;
+      sel = t + 1; render(true);
+      const again = document.querySelector('.gcell[data-cell="' + key + '"][data-t="' + t + '"]');
+      openPop(cellPop(key, lastR.years[t]), again || c);
+      return;
+    }
+    const sc = ev.target.closest('[data-scenario]');
+    if (sc){
+      const keep = { status:state.status, ruleYear:state.ruleYear };
+      state = Object.assign(clone(sc.dataset.scenario === 'workbook' ? WORKBOOK : ACTIVE), keep);
+      sel = 1; syncControls(); render(true);
+    }
+  });
+
+  /* ---- inputs ---- */
+  function shownGlobal(el){ const v = state[el.dataset.key]; return el.hasAttribute('data-pct') ? num2.format(v * 100) : num0.format(v); }
+  document.querySelectorAll('.facts .inline-number').forEach(function(el){
+    el.addEventListener('input', function(){ const v = parseAmount(el.value); state[el.dataset.key] = el.hasAttribute('data-pct') ? v / 100 : Math.max(0, v); render(false); });
+    el.addEventListener('change', function(){ el.value = shownGlobal(el); render(true); });
+  });
+  document.querySelectorAll('#ledger .inline-number').forEach(function(el){
+    const row = FACT_ROWS.find(function(r){ return r.key === el.dataset.row; });
+    el.addEventListener('input', function(){ const v = parseAmount(el.value); state[row.key][+el.dataset.t] = row.neg ? v : Math.max(0, v); render(false); });
+    el.addEventListener('change', function(){ el.value = num0.format(state[row.key][+el.dataset.t]); render(true); });
+    el.addEventListener('focus', function(){ if (sel !== +el.dataset.t + 1){ sel = +el.dataset.t + 1; render(false); } });
+  });
+  $('statusSelect').addEventListener('change', function(){ state.status = this.value; render(true); });
+  ruleSel.addEventListener('change', function(){ state.ruleYear = +this.value; render(true); });
+  $('materialSelect').addEventListener('change', function(){ state.material = this.value === 'yes'; render(true); });
+  $('soldSelect').addEventListener('change', function(){ state.soldIn = +this.value; render(true); });
+
+  /* The state is the source of truth: write it into the controls, so a
+     browser that restores old form values on reload cannot disagree with it. */
+  function syncControls(){
+    document.querySelectorAll('.facts .inline-number').forEach(function(el){ el.value = shownGlobal(el); });
+    document.querySelectorAll('#ledger .inline-number').forEach(function(el){ el.value = num0.format(state[el.dataset.row][+el.dataset.t]); });
+    $('statusSelect').value = state.status; ruleSel.value = state.ruleYear;
+    $('materialSelect').value = state.material ? 'yes' : 'no'; $('soldSelect').value = String(state.soldIn);
+  }
+  syncControls();
+  render(false);
+})();
+</script>
+</body>
+</html>

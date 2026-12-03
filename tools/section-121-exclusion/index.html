@@ -343,12 +343,12 @@
         <div><dt>Tax year</dt><dd>Date-based model - no annual tax table</dd></div>
         <div><dt>Supported situations</dt><dd>A home sale using the entered ownership, occupancy and sale dates: eligibility, reduced exclusion, depreciation and nonqualified use. Joint scenarios assume shared ownership/use periods.</dd></div>
         <div><dt>Exclusions</dt><dd>Separate spouse periods, automatic military/Foreign Service or temporary-absence exceptions, vacant-land and home-office allocation, and other special elections. This is not the tax due on a sale.</dd></div>
-        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time> &mdash; checked against the model and its documentation; not a tax-law update.</dd></div>
+        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time>: checked against the model and its documentation; not a tax-law update.</dd></div>
       </dl>
     </section>
 
     <details class="panel sources">
-      <summary>The source rules <span class="summary-hint">26 U.S.C. &sect;121 and Treas. Reg. &sect;&sect;1.121-1, 1.121-3, full text &mdash; optional</span></summary>
+      <summary>The source rules <span class="summary-hint">26 U.S.C. &sect;121 and Treas. Reg. &sect;&sect;1.121-1, 1.121-3, full text (optional)</span></summary>
       <div class="sources-body">
         <p class="src-meta"><strong>Exclusion of gain from the sale of a principal residence.</strong> Reproduced unedited from the U.S. Code and the Code of Federal Regulations as published by the Legal Information Institute, retrieved 8 October 2026. This is a static copy: verify it against the official text (govinfo.gov, ecfr.gov) before relying on it, and check for amendments after the retrieval date.
           <a href="https://www.law.cornell.edu/uscode/text/26/121" target="_blank" rel="noopener">&sect;121 at source</a></p>
@@ -1300,8 +1300,8 @@
     add(svgEl('line', { x1: L, x2: W - R, y1: py(g.eligY), y2: py(g.eligY), 'class': 'ln ln-gain' + (bindGain ? ' bind' : ''), 'data-hl': 'D' }));
     add(svgEl('polyline', { points: pts(g.excPts), 'class': 'ln ln-exc', 'data-hl': 'D' }));
     add(svgEl('text', { x: px(g.xMax), y: py(m.limit) - 7, 'text-anchor': 'end', 'class': 'lbl', 'data-hl': 'C' },
-      'Cap: ' + usd(m.limit) + ' × days ÷ 730, flat from 24 months' + (bindCap ? ' — the limit' : '')));
-    var gl = 'Excludable gain ' + usd(Math.max(m.excludable, 0)) + (g.eligClipped ? ' (above chart)' : '') + (bindGain ? ' — the limit' : '');
+      'Cap: ' + usd(m.limit) + ' × days ÷ 730, flat from 24 months' + (bindCap ? ' (the limit)' : '')));
+    var gl = 'Excludable gain ' + usd(Math.max(m.excludable, 0)) + (g.eligClipped ? ' (above chart)' : '') + (bindGain ? ' (the limit)' : '');
     add(svgEl('text', { x: W - R, y: py(g.eligY) + (g.eligY > g.yMax * .85 ? 15 : -7), 'text-anchor': 'end', 'class': 'lbl', 'data-hl': 'D' }, gl));
 
     if (g.my !== null) {

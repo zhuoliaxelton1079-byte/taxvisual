@@ -393,7 +393,7 @@
       <h1>Taxable Income Is Stacked, Not Pooled</h1>
       <p class="standfirst">
         Ordinary income fills the brackets from the bottom. Every class of capital gain then sits
-        <em>on top of it</em> &mdash; so the bracket a gain lands in depends on how much ordinary income is
+        <em>on top of it</em>, so the bracket a gain lands in depends on how much ordinary income is
         underneath. Each slice pays the lower of two rates: the ordinary rate where it landed, or its own
         preferential ceiling. Where the ceiling is lower, the staircase drops, and that gap is the entire
         benefit of a preferential rate.
@@ -406,7 +406,7 @@
         <div><dt>Tax year</dt><dd>2025</dd></div>
         <div><dt>Supported situations</dt><dd>US federal ordinary income and capital-gain stacking for all four filing statuses, starting from taxable income. Reproduces the source worksheet, including its documented base-tax shortfall of up to $2.09.</dd></div>
         <div><dt>Exclusions</dt><dd>AGI and deduction calculations, credits, payments, alternative minimum tax, net investment income tax, and state tax.</dd></div>
-        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time> &mdash; checked against the model and its documentation; not a tax-law update.</dd></div>
+        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time>: checked against the model and its documentation; not a tax-law update.</dd></div>
       </dl>
     </section>
 
@@ -435,13 +435,13 @@
           </div>
 
           <div class="field compact">
-            <label for="g25Slider">25% gain &mdash; unrecaptured &sect;1250</label>
+            <label for="g25Slider">25% gain (unrecaptured &sect;1250)</label>
             <div class="amount" id="g25Out">$35,000</div>
             <input type="range" id="g25Slider" min="0" max="300000" step="1000" value="35000">
           </div>
 
           <div class="field compact">
-            <label for="g28Slider">28% gain &mdash; collectibles</label>
+            <label for="g28Slider">28% gain (collectibles)</label>
             <div class="amount" id="g28Out">$0</div>
             <input type="range" id="g28Slider" min="0" max="300000" step="1000" value="0">
           </div>
@@ -477,14 +477,14 @@
         <details class="panel sources">
           <summary>
             The source rules
-            <span class="summary-hint">26 U.S.C. &sect;1(h) and &sect;1(j), full text &mdash; optional</span>
+            <span class="summary-hint">26 U.S.C. &sect;1(h) and &sect;1(j), full text (optional)</span>
           </summary>
           <div class="sources-body">
             <p class="src-meta">
               <strong>The maximum capital gains rate, and the bracket structure the capital-gain
               amounts are set against.</strong> &sect;1(h) caps the tax on net capital gain and defines
-              the 28% and 25% classes; the dollar figures the cap turns on &mdash; the
-              <em>maximum zero rate amount</em> and the <em>maximum 15-percent rate amount</em> &mdash; are
+              the 28% and 25% classes; the dollar figures the cap turns on (the
+              <em>maximum zero rate amount</em> and the <em>maximum 15-percent rate amount</em>) are
               defined in &sect;1(j)(5)(B), not in &sect;1(h). Both are reproduced in full, unedited, from the
               U.S. Code as published by the Legal Information Institute, retrieved 1 October 2026.
               <a href="https://www.law.cornell.edu/uscode/text/26/1" target="_blank" rel="noopener">&sect;1 at source</a>
@@ -1223,22 +1223,22 @@
       { key:'ord',  cls:'ord',  label:'Ordinary income',
         short:'Ordinary', from:0,       to:r.r6.D,  amount:r.r6.C,
         mode:'stair', rate:null, pref:null, row:r.r6 },
-      { key:'g25',  cls:'g25',  label:'25% gain — unrecaptured §1250',
+      { key:'g25',  cls:'g25',  label:'25% gain (unrecaptured §1250)',
         short:'25% gain', from:r.r6.D,  to:r.r8.D,  amount:r.r8.C,
         mode: r.r8.E < r.r8.F ? 'stair' : 'flat', rate:r.r8.F, pref:0.25, row:r.r8 },
-      { key:'g28',  cls:'g28',  label:'28% gain — collectibles',
+      { key:'g28',  cls:'g28',  label:'28% gain (collectibles)',
         short:'28% gain', from:r.r8.D,  to:r.r9.D,  amount:r.r9.C,
         mode: r.r9.E < r.r9.F ? 'stair' : 'flat', rate:r.r9.F, pref:0.28, row:r.r9 },
-      { key:'p0',   cls:'pref', label:'0/15/20% gain and QDI — the 0% portion',
+      { key:'p0',   cls:'pref', label:'0/15/20% gain and QDI: the 0% portion',
         short:'0/15/20% gain', from:r.D11,   to:r.r12.D, amount:r.r12.C,
         mode:'flat', rate:r.r12.G, pref:r.r12.F, row:r.r12 },
-      { key:'p12',  cls:'pref', label:'0/15/20% gain and QDI — inside the 12% ordinary bracket',
+      { key:'p12',  cls:'pref', label:'0/15/20% gain and QDI: inside the 12% ordinary bracket',
         short:'0/15/20% gain', from:r.r12.D, to:r.r13.D, amount:r.r13.C,
         mode:'flat', rate:r.r13.G, pref:r.r13.F, row:r.r13 },
-      { key:'p15',  cls:'pref', label:'0/15/20% gain and QDI — the 15% portion',
+      { key:'p15',  cls:'pref', label:'0/15/20% gain and QDI: the 15% portion',
         short:'0/15/20% gain', from:r.r13.D, to:r.r14.D, amount:r.r14.C,
         mode:'flat', rate:r.r14.G, pref:r.r14.F, row:r.r14 },
-      { key:'p20',  cls:'pref', label:'0/15/20% gain and QDI — the 20% portion',
+      { key:'p20',  cls:'pref', label:'0/15/20% gain and QDI: the 20% portion',
         short:'0/15/20% gain', from:r.r14.D, to:r.r15.D, amount:r.r15.C,
         mode:'flat', rate:r.r15.G, pref:r.r15.F, row:r.r15 }
     ];
@@ -1427,7 +1427,7 @@
     var xTitle = svgEl('text', {
       x: PAD.l + pw / 2, y: PAD.t + ph + 38, 'text-anchor':'middle', 'class':'axis-title'
     });
-    xTitle.textContent = 'Taxable income, stacked from the bottom — ordinary first, then each class of gain';
+    xTitle.textContent = 'Taxable income, stacked from the bottom: ordinary first, then each class of gain';
     g.appendChild(xTitle);
     svg.appendChild(g);
 
@@ -1565,7 +1565,7 @@
       cross.setAttribute('x2', X(dollars));
       cross.setAttribute('opacity', 0.28);
       showTip(ev.clientX, ev.clientY,
-        money(Math.round(dollars)) + ' — ' + s.short + '<br>pays ' + pct0.format(paid) +
+        money(Math.round(dollars)) + ': ' + s.short + '<br>pays ' + pct0.format(paid) +
         (Math.abs(paid - ordHere) > 1e-9
           ? '<br>ordinary rate here ' + pct0.format(ordHere)
           : ''));
@@ -1621,7 +1621,7 @@
       var share = total > 0 ? ' · ' + (gp.amount / total * 100).toFixed(gp.amount / total < 0.1 ? 1 : 0) + '%' : '';
       body.innerHTML = '<b>' + money(gp.amount) + (gp.amount > 0 ? share : '') + '</b>' +
                        gp.label +
-                       '<span class="why">' + (gp.amount > 0 ? 'tax ' + money(gp.tax) + ' — ' : '') +
+                       '<span class="why">' + (gp.amount > 0 ? 'tax ' + money(gp.tax) + '; ' : '') +
                        gp.why + '</span>';
       item.appendChild(sw); item.appendChild(body);
       els.ptwLegend.appendChild(item);
@@ -1637,10 +1637,10 @@
       { label:'Taxable income excluding capital gain and QDI', cls:'ord', d:r.r6,  always:true },
       { label:'25% LT capital gain',                           cls:'g25', d:r.r8,  always:true },
       { label:'28% LT capital gain',                           cls:'g28', d:r.r9,  always:true },
-      { label:'0/15/20% gain and QDI — 0% portion',       cls:'pref', d:r.r12, sub:'up to ' + money(r.zeroCeil) + ' of accumulated taxable income' },
-      { label:'0/15/20% gain and QDI — 12% portion',      cls:'pref', d:r.r13, sub:'the band to ' + money(r.twelveCeil) + ', where the ordinary rate is still lower' },
-      { label:'0/15/20% gain and QDI — 15% portion',      cls:'pref', d:r.r14, sub:'up to ' + money(r.fifteenCeil) },
-      { label:'0/15/20% gain and QDI — 20% portion',      cls:'pref', d:r.r15, sub:'everything above it' }
+      { label:'0/15/20% gain and QDI: 0% portion',       cls:'pref', d:r.r12, sub:'up to ' + money(r.zeroCeil) + ' of accumulated taxable income' },
+      { label:'0/15/20% gain and QDI: 12% portion',      cls:'pref', d:r.r13, sub:'the band to ' + money(r.twelveCeil) + ', where the ordinary rate is still lower' },
+      { label:'0/15/20% gain and QDI: 15% portion',      cls:'pref', d:r.r14, sub:'up to ' + money(r.fifteenCeil) },
+      { label:'0/15/20% gain and QDI: 20% portion',      cls:'pref', d:r.r15, sub:'everything above it' }
     ];
 
     clear(els.sheetBody);
@@ -1699,7 +1699,7 @@
 
     els.statTax.textContent = money(r.J17);
     els.statTaxSub.textContent = r.C17 > 0
-      ? 'on ' + money(r.C17) + ' of taxable income — an average rate of ' +
+      ? 'on ' + money(r.C17) + ' of taxable income, an average rate of ' +
         (r.J17 / r.C17 * 100).toFixed(1) + '%'
       : 'no taxable income';
 
@@ -1725,7 +1725,7 @@
     } else {
       els.statTop.textContent = top.short + ', at ' + pct0.format(top.rate);
       els.statTopSub.textContent = top.row.E > top.rate
-        ? 'the ' + pct0.format(top.rate) + ' ceiling binds — the ordinary rate there is ' + pct0.format(top.row.E)
+        ? 'the ' + pct0.format(top.rate) + ' ceiling binds; the ordinary rate there is ' + pct0.format(top.row.E)
         : 'the ordinary rate there is ' + pct0.format(top.row.E);
     }
 
@@ -1742,7 +1742,7 @@
 
     els.footSaving.innerHTML = r.saved > 0.005
       ? 'Total tax <b>' + money(r.J17) + '</b> against <b>' + money(r.H17) +
-        '</b> at ordinary rates throughout — the preferential rates are worth <b>' +
+        '</b> at ordinary rates throughout, so the preferential rates are worth <b>' +
         money(r.saved) + '</b> here.'
       : 'Nothing in this stack reaches a bracket above its own preferential ceiling, so the ' +
         'preferential rates are worth nothing at these figures. Raise the ordinary income and watch ' +

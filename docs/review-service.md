@@ -39,19 +39,38 @@
 >   letter like the "b" of 18b, the box ending in that letter), and its amount is the
 >   number to the right of that box on the box's row. A box or amount beside a
 >   different line's number is never borrowed. Forms read: 1040, Schedules 1, 2, A,
->   C, D, SE, Forms 4797, 8812, 8995, 8960, 4562. Forms recognised but not read
->   (8949, Schedules B, E, 3, Forms 8582, 8959, W-2) and unrecognised pages are listed
->   so they can still be looked at.
+>   B, C, D, E (Part II), SE, Forms 4797, 8582, 8812, 8949, 8995, 8960, 4562. Forms
+>   recognised but not read (Schedule 3, Form 8959, W-2) and unrecognised pages are
+>   listed so they can still be looked at.
+> - **2025 update (27 October 2026).** Run on the real 2025 forms, the reader lost all
+>   of page 2 of Form 1040: the 2025 form moved lines 11b-15 (deductions, QBI,
+>   taxable income) to page 2, and page 2's first lines ("itemized deductions (from
+>   Schedule A)") made it classify as Schedule A. Fixed: page 2 is recognised by its
+>   running head before any title test; a Form 1040 line is looked for on both pages
+>   (a 2024 return keeps them on page 1) and drawn under the page it was found on; the
+>   right-hand "b" lines (2b, 3b, 4b, 5b, 6b) report their own number, not the "a" box
+>   beside them; running heads may print `20XX`. Newly read: Schedule B lines 4 and 6,
+>   Schedule D lines 1b, 8b and 21, Schedule E lines 32 and 41, Form 8582 lines 1d, 9
+>   and 11, Form 8949 line 2 on both pages. New cross-checks: 1040 2b and 3b against
+>   Schedule B, 7a against Schedule D line 21 when there is a net loss (instead of
+>   skipping), 12e against Schedule A line 17, Schedule 1 line 5 against Schedule E
+>   line 41, Schedule D 1b and 8b against the Form 8949 totals.
 > - **What was tested.** The reader was run with the real pdf.js against a real
 >   2024 return (a TaxSlayer practice return, 39 pages): all 43 lines read, 24
->   cross-checks tie. That return is a course solution and is not committed, so
->   `tests/verify-return-review.mjs` (151 checks) uses synthetic pages laid out like
->   an IRS form instead (2025 numbering, blanks, wrapped labels, inner-column amounts,
->   sub-lines, negatives, identifiers, an injected mismatch, the pinned digests and
->   the "no other network call, no storage" design). **2025 and earlier layouts are
->   untested on a real PDF**, and a PDF written by a different tool can split text
->   differently; a misread line can produce a false "difference", which is why the
->   page words findings as questions.
+>   cross-checks tie. That return is a course solution and is not committed. For
+>   2025 there is now a committed real-layout test: the Ellis sample return
+>   (`review/flow-map/`) on the official 2025 IRS PDFs, filled with its fictional
+>   figures and made a classroom sample (identifiers stripped, years 20XX) by the
+>   Pressbook "IRS form replica" script `make_ellis_irs2025_return.py`; the text
+>   pdf.js 3.11.174 returned for it, in Chromium, is
+>   `tests/fixtures/ellis-irs2025-pdfjs-items.json`. All 13 pages classify, all 34
+>   Ellis lines read with their 2025 numbers, all 21 cross-checks tie; the committed
+>   reader before the fix failed 12 of those checks. `tests/verify-return-review.mjs`
+>   (165 checks) also keeps the synthetic pages (blanks, wrapped labels, inner-column
+>   amounts, sub-lines, negatives, identifiers, an injected mismatch, the pinned
+>   digests and the "no other network call, no storage" design). A PDF written by a
+>   different tool can still split text differently; a misread line can produce a
+>   false "difference", which is why the page words findings as questions.
 > - **Surrounding pages.** `review/how-it-works/`, `review/index.html`,
 >   `review/privacy/` and the blurb above the embedded view on `/tools/` were
 >   rewritten on 10 October to match (they had described the older nine-figure
@@ -592,9 +611,16 @@ column 4  Form 1040             9 nodes   lines 1a … 15
 ```
 
 Selecting a node walks the edge list both ways and inks its whole lineage;
-everything else recedes. Five disclosure levels hide columns from the left, so
-the map can be read as the face of the 1040 alone and then opened up one layer at
-a time.
+everything else recedes. The map always shows all five columns, source documents
+included. The model still has five disclosure levels (`flowLayout(level)`, and the
+harness sweeps all of them), but the page no longer offers the "Expand to"
+control: it was removed on request (2026-10-27) so the full trace is always in view.
+
+The right-hand rail is the Detail panel only. Review flags open from the red badge
+on their box (a separate button over the box's corner, since a button cannot hold
+another, into a pop-up with a "Trace this item" action) and are also listed in that
+box's Detail panel. The five planning ideas sit in a list below the board. The
+document pop-up scales each replica to fit, so the whole page shows at once.
 
 ### The two limitations are the point
 
@@ -646,15 +672,20 @@ typed figure.
    border instead, so node text stays full strength in or out of the traced line.
    Edges still dim — they carry no text.
 4. **The "open in the PDF" button was removed.** There is no return PDF; the slot
-   states the workpaper reference and says no document is attached.
+   states the workpaper reference. It now also opens the classroom replica behind
+   the node (`flowDocs()` → `ellis-docs/`): fictional forms filled with the map's
+   figures by the Pressbook "IRS form replica" scripts (`fill_ellis_packet.py`,
+   which re-derives every amount with asserts). The real payer names the map first
+   used (a bank, a fund company, a broker) were replaced with fictional ones to match.
 5. **The level control clipped on a phone.** At 390px the bordered group hid the
    two deepest levels, one of which is the default, making them unreachable. It
-   scrolls now, and the active level is scrolled into view.
+   scrolled, with the active level kept in view, until the control was removed
+   altogether (see above).
 
 ## Where this departs from the tool pattern
 
-Same three departures as the 1040 preview (no single governing statute, no
-workbook to port, tabs), plus one more:
+The first two departures of the 1040 preview (no single governing statute, no
+workbook to port; it no longer has tabs), plus one more:
 
 - **It is a fixed 1040×848 coordinate space, not a fluid layout.** The edges are
   cubic Béziers between box edges, so the geometry has to be deterministic. It sits

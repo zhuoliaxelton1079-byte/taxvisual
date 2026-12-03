@@ -357,10 +357,11 @@
       <div class="kicker">Deductions &middot; Simulation</div>
       <h1>The QBI Deduction and the Two Things That Happen at the Threshold</h1>
       <p class="standfirst">
-        Below a taxable-income threshold the deduction is simply 20% of qualified business income.
-        Cross it and one of two different limits phases in over the next band of income &mdash; a ceiling
+        Below a taxable-income threshold the deduction is 20% of qualified business income.
+        Cross it and one of two different limits phases in over the next band of income: a ceiling
         built from W-2 wages and property for an ordinary business, or, for a specified service business,
-        the income itself draining away to nothing. Same threshold, same band, very different damage.
+        the income itself shrinking to nothing. Both start at the same threshold and run over the same
+        band, but only the service-business phase-out can take the whole deduction.
       </p>
       </div>
       <div class="wp-actions" role="group" aria-label="Share and export">
@@ -377,7 +378,7 @@
         <div><dt>Tax year</dt><dd>No year selected - opens on 2024 worksheet defaults</dd></div>
         <div><dt>Supported situations</dt><dd>One business, including the wage/property limitation and service-business phase-out. Threshold and phase-in range are editable; defaults are $191,950 and $50,000, not an automatically selected current year.</dd></div>
         <div><dt>Exclusions</dt><dd>Business aggregation, losses netted across businesses, qualified REIT dividends, publicly traded partnership income, and a complete annual return calculation.</dd></div>
-        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time> &mdash; checked against the model and its documentation; not a tax-law update.</dd></div>
+        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time>: checked against the model and its documentation; not a tax-law update.</dd></div>
       </dl>
     </section>
 
@@ -448,7 +449,7 @@
         <div class="group">
           <div class="group-head">
             The statutory band
-            <span class="sub">Inputs, not a fixed year &mdash; see the footnote</span>
+            <span class="sub">Inputs, not a fixed year (see the footnote)</span>
           </div>
 
           <div class="field compact">
@@ -474,7 +475,7 @@
         <details class="panel sources">
           <summary>
             The source rules
-            <span class="summary-hint">26 U.S.C. &sect;199A(a), (b), (d) and (e), full text &mdash; optional</span>
+            <span class="summary-hint">26 U.S.C. &sect;199A(a), (b), (d) and (e), full text (optional)</span>
           </summary>
           <div class="sources-body">
             <p class="src-meta">
@@ -1347,7 +1348,7 @@
       svg.appendChild(tx);
     });
     const lbl1 = svgEl('text',{ x:(x0+x1)/2, y:y1+38, 'text-anchor':'middle', class:'axis-text' });
-    lbl1.textContent = 'Taxable income less net capital gain — window centred on the band, not on zero';
+    lbl1.textContent = 'Taxable income less net capital gain (window centred on the band, not on zero)';
     svg.appendChild(lbl1);
 
     const yt = svgEl('text',{ x:x0-48, y:16, class:'axis-text' });
@@ -1412,13 +1413,13 @@
        each limit took, in the order the statute applies them. */
     const parts = [
       { v:r.ded,      color:'var(--step-1)', name:'deducted',
-        why:'§199A(a) — what you actually get' },
+        why:'§199A(a): what you get' },
       { v:r.lostSstb, color:'var(--step-2)', name:'lost to the service-business phase-out',
-        why:'§199A(d)(3) — only ' + pct1.format(r.applic) + ' of the business counts' },
+        why:'§199A(d)(3): only ' + pct1.format(r.applic) + ' of the business counts' },
       { v:r.lostWage, color:'var(--step-3)', name:'lost to the wage and property ceiling',
-        why:'§199A(b)(3)(B) — ' + pct1.format(r.p) + ' of the way through the band' },
+        why:'§199A(b)(3)(B): ' + pct1.format(r.p) + ' of the way through the band' },
       { v:r.lostCap,  color:'var(--step-4)', name:'lost to the 20%-of-taxable-income cap',
-        why:'§199A(a)(2) — applies after everything else' }
+        why:'§199A(a)(2): applies after everything else' }
     ];
 
     parts.forEach(function(p){
@@ -1472,7 +1473,7 @@
 
     els.typeNote.textContent = state.sstb
       ? 'Health, law, accounting, consulting, athletics, financial services and the like, or any '
-        + 'business whose principal asset is the reputation or skill of its people — §199A(d)(2).'
+        + 'business whose principal asset is the reputation or skill of its people (§199A(d)(2)).'
       : 'Any trade or business that is not a specified service trade or business.';
 
     els.statDed.textContent = money(r.ded);
@@ -1486,12 +1487,12 @@
         ? 'each extra dollar of taxable income costs you ' + cents(slope).replace('−','') +
           ' of deduction, on top of the tax on the dollar itself'
         : slope > 1e-9
-          ? 'still climbing — the 20%-of-taxable-income cap is what is binding here'
+          ? 'still climbing; the 20%-of-taxable-income cap is what binds here'
           : (r.zone === 'above' ? 'past the band; the limit no longer moves' : 'nothing changes here');
 
     els.statBinding.textContent =
       b === 'none' ? 'No business income yet' :
-      b === 'full' ? 'Nothing — you get the full 20%' :
+      b === 'full' ? 'Nothing. You get the full 20%' :
       b === 'sstb' ? 'The service-business phase-out' :
       b === 'wage' ? 'The wage and property ceiling' :
                      'The 20%-of-taxable-income cap';
@@ -1501,7 +1502,7 @@
       b === 'full' ? 'below the threshold, or your wages and property are large enough' :
       b === 'sstb' ? money(r.lostSstb) + ' gone because only ' + pct1.format(r.applic) +
                      ' of a service business counts this far into the band' :
-      b === 'wage' ? money(r.lostWage) + ' gone — 50% of wages is ' + money(r.wageOnly) +
+      b === 'wage' ? money(r.lostWage) + ' gone: 50% of wages is ' + money(r.wageOnly) +
                      ', 25% of wages plus 2.5% of property is ' + money(r.wageProp) :
                      money(r.lostCap) + ' gone because the deduction cannot exceed 20% of taxable income';
 
