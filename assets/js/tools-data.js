@@ -218,5 +218,22 @@ window.TOOLS = [
       { label: 'Forms', value: '709 and 706' },
       { label: 'Years', value: '2006–2026 exclusion amounts' }
     ]
+  },
+  {
+    slug: 'gift-dual-basis',
+    taxYear: 'Structural rule - no annual figures',
+    title: 'When a Gift Has Lost Value',
+    description: 'Drag the donor\'s basis, the value on the gift date and the sale price to see the dual-basis rule for gifted property: a gain zone, a loss zone and a middle band where the donee reports neither. Compare giving the property with the donor selling first.',
+    category: 'property-transactions',
+    status: 'live',
+    url: 'tools/gift-dual-basis/index.html',
+    order: 14,
+    featured: false,
+    facts: [
+      { label: 'Authority', value: 'IRC §1015(a); Treas. Reg. §1.1015-1; IRC §1223(2)' },
+      { label: 'Jurisdiction', value: 'US federal' },
+      { label: 'Model', value: 'Structural; no annual figures' },
+      { label: 'Not modelled', value: '§1015(d) gift-tax increase' }
+    ]
   }
 ];
