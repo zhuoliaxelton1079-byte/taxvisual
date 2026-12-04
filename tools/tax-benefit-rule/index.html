@@ -301,7 +301,7 @@
         <div><dt>Tax year</dt><dd>No year selected - user-supplied amounts</dd></div>
         <div><dt>Supported situations</dt><dd>The taxable part of a state tax refund tied to deductions in one earlier year. Enter the standard deduction and other amounts for the year being tested.</dd></div>
         <div><dt>Exclusions</dt><dd>Limits on the state and local tax deduction itself and refunds relating to more than one deduction year.</dd></div>
-        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time> &mdash; checked against the model and its documentation; not a tax-law update.</dd></div>
+        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time>: checked against the model and its documentation; not a tax-law update.</dd></div>
       </dl>
     </section>
 
@@ -353,7 +353,7 @@
         <details class="panel sources">
           <summary>
             The source rules
-            <span class="summary-hint">26 U.S.C. &sect;111 and 26 CFR &sect;1.111-1, full text &mdash; optional</span>
+            <span class="summary-hint">26 U.S.C. &sect;111 and 26 CFR &sect;1.111-1, full text (optional)</span>
           </summary>
           <div class="sources-body">
             <p class="src-meta">
@@ -745,7 +745,7 @@
         stroke: isBinding ? 'var(--ink-muted)' : 'var(--baseline)', 'stroke-width':1 }));
       const t = svgEl('text',{ x:x1, y:Y(c.v)-6, 'text-anchor':'end',
         class: isBinding ? 'anno-text bind' : 'anno-text' });
-      t.textContent = c.name + ' ' + usd0.format(c.v) + (isBinding ? ' — the limit' : '');
+      t.textContent = c.name + ' ' + usd0.format(c.v) + (isBinding ? ' (the limit)' : '');
       svg.appendChild(t);
     });
 
@@ -815,7 +815,7 @@
             EXCESS_Y, function(v){ return X(v + S); },
             [{ v:0, text:'$0' }]);
     const lbl2 = svgEl('text',{ x:(x0+x1)/2, y:y1+67, 'text-anchor':'middle', class:'axis-text' });
-    lbl2.textContent = 'Excess over the standard deduction — what the limits are measured on';
+    lbl2.textContent = 'Excess over the standard deduction, which the limits are measured on';
     svg.appendChild(lbl2);
 
     const yt = svgEl('text',{ x:x0-48, y:16, class:'axis-text' });
@@ -851,7 +851,7 @@
       'excess over the standard deduction of ' + money(S) + ', which is what the limits are measured ' +
       'on. Nothing is included while itemized deductions stay below ' + money(S) + '. Above that, one ' +
       'dollar is included for each dollar of excess, until the amount stops at ' + money(capAt) +
-      ' — the lesser of the related tax of ' + money(T) + ' and the refund of ' + money(R) +
+      ', the lesser of the related tax of ' + money(T) + ' and the refund of ' + money(R) +
       '. At ' + money(state.itemized) + ' of itemized deductions, ' + money(r.included) + ' is included.';
   }
 

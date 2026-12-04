@@ -175,7 +175,7 @@
     <div class="container page-header">
       <p class="eyebrow reveal"><a href="../index.html">Samples</a> &middot; Explorable memo</p>
       <h1 class="reveal">Your real marginal rate in retirement</h1>
-      <p class="reveal">Why the next dollar of a retiree&rsquo;s income can cost far more than their tax bracket says &mdash; and what that means for a Roth conversion this year.</p>
+      <p class="reveal">Why the next dollar of a retiree&rsquo;s income can cost far more than their tax bracket says, and what that means for a Roth conversion this year.</p>
       <p class="memo-meta reveal">Fictional case &middot; Tax year 2026 &middot; Federal income tax and Medicare premiums &middot; Every figure recalculates as the facts change</p>
     </div>
 
@@ -185,7 +185,7 @@
         <div><dt>Tax year</dt><dd>2026; Medicare estimates use 2026 premium tiers</dd></div>
         <div><dt>Supported situations</dt><dd>US federal ordinary-income planning for single or joint filers, assuming age 65 or older, Medicare Parts B and D, and the standard deduction. Uses 2026 premium tiers as a proxy for 2028 premiums.</dd></div>
         <div><dt>Exclusions</dt><dd>State tax, qualified dividends, capital gains, itemizing, credits and net investment income tax. The future Medicare premium estimate is not a published 2028 schedule.</dd></div>
-        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time> &mdash; checked against the model and its documentation; not a tax-law update.</dd></div>
+        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time>: checked against the model and its documentation; not a tax-law update.</dd></div>
       </dl>
     </section>
 
@@ -251,7 +251,7 @@
         <div class="memo-body">
           <section aria-labelledby="issue-title">
             <h2 id="issue-title"><span class="tag">Issue</span>What does the next dollar of income really cost?</h2>
-            <p>The couple are considering converting part of a traditional IRA to a Roth IRA this year. The conversion is taxed as ordinary income. The question is not just which bracket they are in, but what each extra dollar actually costs once every rule that keys off their income is counted &mdash; and whether converting now beats paying tax on the same money later.</p>
+            <p>The couple are considering converting part of a traditional IRA to a Roth IRA this year. The conversion is taxed as ordinary income. Their bracket is only part of the answer. The question is what each extra dollar costs once every rule that keys off their income is counted, and whether converting now beats paying tax on the same money later.</p>
           </section>
 
           <section aria-labelledby="answer-title">
@@ -273,7 +273,7 @@
             <details class="law">
               <summary>2. Taxation of Social Security benefits</summary>
               <div>
-                <p>Provisional income is other income plus tax-exempt interest plus half the benefits. Above <span class="num">$32,000</span> (joint) or <span class="num">$25,000</span> (single), each extra dollar makes 50&cent; of benefits taxable; above <span class="num">$44,000</span> or <span class="num">$34,000</span>, 85&cent; &mdash; until 85% of the benefits are taxable. These thresholds have never been indexed for inflation. In the 85&cent; zone one extra dollar of IRA income adds $1.85 of taxable income.</p>
+                <p>Provisional income is other income plus tax-exempt interest plus half the benefits. Above <span class="num">$32,000</span> (joint) or <span class="num">$25,000</span> (single), each extra dollar makes 50&cent; of benefits taxable; above <span class="num">$44,000</span> or <span class="num">$34,000</span>, 85&cent;, until 85% of the benefits are taxable. These thresholds have never been indexed for inflation. In the 85&cent; zone one extra dollar of IRA income adds $1.85 of taxable income.</p>
                 <p class="cite">IRC &sect;86</p>
               </div>
             </details>
@@ -331,7 +331,7 @@
           <section aria-labelledby="concl-title">
             <h2 id="concl-title"><span class="tag">Conclusion</span>What to do this year</h2>
             <div class="answer"><p id="conclusion"></p></div>
-            <p style="margin-top: var(--space-4)">This memo answers one question &mdash; what converting costs <em>now</em>. A full recommendation also weighs the future rate more carefully (required distributions, a surviving spouse filing single, heirs&rsquo; brackets), where the tax on the conversion is paid from, and state tax.</p>
+            <p style="margin-top: var(--space-4)">This memo answers one question: what converting costs <em>now</em>. A full recommendation also weighs the future rate more carefully (required distributions, a surviving spouse filing single, heirs&rsquo; brackets), where the tax on the conversion is paid from, and state tax.</p>
           </section>
 
           <section aria-labelledby="limits-title">
@@ -350,7 +350,7 @@
             <ul>
               <li>William Reichenstein and William Meyer, &ldquo;Understanding the Tax Torpedo and Its Implications for Various Retirees,&rdquo; <em>Journal of Financial Planning</em>, July 2018.</li>
               <li>William Reichenstein and William Meyer, research on Roth conversions and income-related Medicare premiums, Financial Planning Association, February 2020.</li>
-              <li>Alex Rees-Jones and Dmitry Taubinsky, &ldquo;Measuring &lsquo;Schmeduling&rsquo;,&rdquo; <em>Review of Economic Studies</em>, 2020 &mdash; on how often people mistake their average rate for their marginal rate.</li>
+              <li>Alex Rees-Jones and Dmitry Taubinsky, &ldquo;Measuring &lsquo;Schmeduling&rsquo;,&rdquo; <em>Review of Economic Studies</em>, 2020, on how often people mistake their average rate for their marginal rate.</li>
               <li>IRS Rev. Proc. 2025-32 (2026 inflation adjustments); IRC &sect;&sect;1, 63, 86, 151(d)(5)(C); Pub. L. 119-21.</li>
               <li>CMS 2026 Medicare Parts B and D premiums; SSA POMS HI 01101.020 (2026 income-related monthly adjustment amounts).</li>
             </ul>
@@ -656,7 +656,7 @@
       // Short answer
       const gap = d.total - d.b;
       $('short-answer').innerHTML = f.conv > 0
-        ? 'Converting <span class="num">' + usd.format(f.conv) + '</span> adds <span class="num">' + usd.format(atC.tax - at0.tax) + '</span> of federal income tax &mdash; an average of <span class="num">' + pct(avg) + '</span> on every converted dollar' +
+        ? 'Converting <span class="num">' + usd.format(f.conv) + '</span> adds <span class="num">' + usd.format(atC.tax - at0.tax) + '</span> of federal income tax, an average of <span class="num">' + pct(avg) + '</span> on every converted dollar' +
           (dIrmaa > 0 ? ', plus <span class="num">' + usd.format(dIrmaa) + '</span> a year of Medicare surcharges' : '') +
           '. At that point the next dollar costs <span class="num">' + pct(d.total) + '</span>' + (gap > 1e-9 ? ', although ' + who + '&rsquo;s bracket is only <span class="num">' + pct(d.b) + '</span>.' : ', the same as the bracket.')
         + (hump.length && Math.max(...hump.map(sg => sg.d.total)) > d.total + 1e-9 ? ' Along the way, part of the conversion is taxed at up to <span class="num">' + pct(Math.max(...hump.map(sg => sg.d.total))) + '</span> while the bracket says <span class="num">' + pct(hump.reduce((a, sg) => sg.d.total > a.d.total ? sg : a).d.base) + '</span>.' : '')

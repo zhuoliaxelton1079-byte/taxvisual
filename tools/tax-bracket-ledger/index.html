@@ -331,7 +331,7 @@
         <div><dt>Tax year</dt><dd>2025</dd></div>
         <div><dt>Supported situations</dt><dd>US federal ordinary-income brackets for single filers, starting from taxable income.</dd></div>
         <div><dt>Exclusions</dt><dd>Other filing statuses, deduction and credit calculations, preferential capital-gain rates, and state tax.</dd></div>
-        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time> &mdash; checked against the model and its documentation; not a tax-law update.</dd></div>
+        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time>: checked against the model and its documentation; not a tax-law update.</dd></div>
       </dl>
     </section>
 
@@ -368,7 +368,7 @@
       <main class="ledger">
         <section class="panel">
           <h3>Bracket breakdown</h3>
-          <p class="sub">Each bracket's tax bill as its own bar, left to right from the 10% bracket to the 37% bracket — the <strong>connected dots trace the marginal rate</strong> climbing from bracket to bracket on the axis at right. The table below spells out the calculation, bracket by bracket.</p>
+          <p class="sub">Each bracket's tax bill as its own bar, left to right from the 10% bracket to the 37% bracket. The <strong>connected dots trace the marginal rate</strong> climbing from bracket to bracket on the axis at right. The table below spells out the calculation, bracket by bracket.</p>
 
           <div class="charts-row">
             <div class="chart-block bar-block">
@@ -404,7 +404,7 @@
 
         <section class="panel">
           <h3>Tax owed vs. taxable income</h3>
-          <p class="sub">The total tax bill as taxable income rises from $0 to $800,000 — the line bends at each bracket boundary, where the slope steps up to that bracket's marginal rate. Move the mouse along the curve to check any income; the solid dot tracks the amount set on the left.</p>
+          <p class="sub">The total tax bill as taxable income rises from $0 to $800,000. The line bends at each bracket boundary, where the slope steps up to that bracket's marginal rate. Move the mouse along the curve to check any income; the solid dot tracks the amount set on the left.</p>
           <div class="linechart-wrap">
             <svg id="lineChart" viewBox="0 0 760 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Line chart of total tax owed against taxable income, 2025 single filer"></svg>
           </div>
@@ -737,7 +737,7 @@
 
     if (reached.length === 0){
       var msg = el('text', {x:(x0+x1)/2, y:(y0+y1)/2, 'text-anchor':'middle', 'class':'bc-empty'});
-      msg.textContent = 'No tax yet — raise the income to fill in a bracket';
+      msg.textContent = 'No tax yet. Raise the income to fill in a bracket';
       barChartEl.appendChild(msg);
       barChartEl.appendChild(el('line', {x1:x0, x2:x1, y1:y1, y2:y1, 'class':'bc-axis'}));
       return;

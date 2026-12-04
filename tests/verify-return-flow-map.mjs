@@ -1,4 +1,5 @@
 import fs from 'fs';
+import path from 'path';
 
 /* ===========================================================================
    review/flow-map/index.html
@@ -40,12 +41,12 @@ function extract(name){
 const names = ['flowNodes','flowEdges','flowFlags','flowIdeas','flowKindLabels',
                'flowColumns','flowLevels','parseAmt','fmtAmt','flowGraph',
                'lineageOf','flowLayout','edgePath','headerStats','detailFor',
-               'mapDescription'];
+               'mapDescription','flowDocs'];
 const code = names.map(extract).join('\n');
 const { flowNodes, flowEdges, flowFlags, flowIdeas, flowKindLabels,
         flowColumns, flowLevels, parseAmt, fmtAmt, flowGraph,
         lineageOf, flowLayout, edgePath, headerStats, detailFor,
-        mapDescription } =
+        mapDescription, flowDocs } =
   new Function(code + '; return {' + names.join(',') + '};')();
 
 let fail = 0;
@@ -399,6 +400,17 @@ ok(roundTrip.every(n => fmtAmt(parseAmt(n.amt)) === n.amt),
    'every numeric amount round-trips', roundTrip.length + ' amounts', 'all');
 ok(flowColumns().length === 5 && flowLevels().length === 5,
    'five columns, five levels', flowColumns().length, 5);
+
+/* ---- 8. every node opens a classroom replica that exists --------------- */
+console.log('\nDocuments behind the nodes:');
+const DOCS = flowDocs();
+const docDir = path.join(path.dirname(process.argv[2]), 'ellis-docs');
+const noDoc = ids.filter(id => !(DOCS[id] || []).length);
+ok(noDoc.length === 0, 'every node has at least one document', noDoc.join(' ') || 'none missing', 'none missing');
+const strayDoc = Object.keys(DOCS).filter(id => !G.byId[id]);
+ok(strayDoc.length === 0, 'no document is keyed to a missing node', strayDoc.join(' ') || 'none', 'none');
+const missingFiles = [].concat(...Object.values(DOCS)).map(d => d[0]).filter(f => !fs.existsSync(path.join(docDir, f)));
+ok(missingFiles.length === 0, 'every document file exists in ellis-docs/', missingFiles.join(' ') || 'all present', 'all present');
 
 console.log('\n' + (fail === 0
   ? 'All checks passed.'

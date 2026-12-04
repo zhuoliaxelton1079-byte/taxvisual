@@ -45,11 +45,11 @@
       <div class="prose reveal">
 
         <h2>The tree</h2>
-        <p>Form 1040 page 1 and page 2 are the roots. Open a line to see the schedule lines that flow into it &mdash; line 8 from Schedule 1, line 13 from Form 8995, line 19 from Schedule 8812 &mdash; and open those to reach what feeds <em>them</em>: Schedule C under Schedule 1, Form 4562 under Schedule C, the W-2s and the 83(b) election under wages. Select a line or a document and the page unfolds it in place, with the form or document itself, so you can read the figure where it was printed. Several can stay open at once. If you would rather have a pop-up, there is a switch for that.</p>
+        <p>Form 1040 page 1 and page 2 are the roots. Open a line to see the schedule lines that flow into it (line 8 from Schedule 1, line 13 from Form 8995, line 19 from Schedule 8812), and open those to reach what feeds <em>them</em>: Schedule C under Schedule 1, Form 4562 under Schedule C, the W-2s and the 83(b) election under wages. Select a line or a document and the page unfolds it in place, with the form or document itself, so you can read the figure where it was printed. Several can stay open at once. If you would rather have a pop-up, there is a switch for that.</p>
         <p>The built-in sample is a fictional married-filing-jointly 2025 return, with replica source documents behind it. The board header shows its filing status and dependents.</p>
 
         <h2>Reading your own return</h2>
-        <p>Below the sample there is a place to choose a <strong>text-based PDF of a filed return</strong> &mdash; Form 1040 and its schedules, exported from your tax software. Redact it first: names, Social Security numbers, employer numbers, addresses, bank numbers and the preparer&rsquo;s details are not needed, and the page stops and asks if it still sees something that looks like an identifier.</p>
+        <p>Below the sample there is a place to choose a <strong>text-based PDF of a filed return</strong>: Form 1040 and its schedules, exported from your tax software. Redact it first: names, Social Security numbers, employer numbers, addresses, bank numbers and the preparer&rsquo;s details are not needed, and the page stops and asks if it still sees something that looks like an identifier.</p>
         <ul>
           <li><strong>Lines are recognised by their label, not their number.</strong> The form prints &ldquo;This is your adjusted gross income&rdquo; on line 11 in 2024 and on line 11a in 2025. The page looks for the label, finds the printed line-number box that goes with it, reads the amount beside that box, and shows you the number the form printed.</li>
           <li><strong>The tree is built from what it found.</strong> Each schedule line is placed under the Form 1040 line it feeds, following the form instructions. A blank line with nothing beneath it is left out.</li>
@@ -59,25 +59,24 @@
         <h2>The cross-checks</h2>
         <p>A line that one form carries to another must be the same number on both. With a return read, the page makes every comparison it can:</p>
         <ul>
-          <li><strong>Carried lines</strong> &mdash; Form 1040 line 8 against Schedule 1 line 10, line 10 against Schedule 1 line 26, line 13 against Form 8995, line 19 against Schedule 8812, line 23 against Schedule 2 line 21, and the links beneath them: Schedule C into Schedule 1 and Schedule SE, Schedule SE into Schedules 1 and 2, Form 4797 into Schedule D and Schedule 1, Form 8960 into Schedule 2.</li>
-          <li><strong>The arithmetic of Form 1040</strong> &mdash; total income is the sum of the income lines, adjusted gross income is total income less adjustments, taxable income is AGI less the deductions, total tax is tax after credits plus other taxes, and the refund or the amount owed follows from payments.</li>
-          <li><strong>Schedule D</strong> &mdash; the net is short-term plus long-term.</li>
+          <li><strong>Carried lines:</strong> Form 1040 lines 2b and 3b against Schedule B, line 8 against Schedule 1 line 10, line 10 against Schedule 1 line 26, the deduction line against Schedule A, the QBI deduction against Form 8995, line 19 against Schedule 8812, line 23 against Schedule 2 line 21, and the links beneath them: Schedule C into Schedule 1 and Schedule SE, Schedule SE into Schedules 1 and 2, Schedule E into Schedule 1, Form 4797 into Schedule D and Schedule 1, the Form 8949 totals into Schedule D, Form 8960 into Schedule 2.</li>
+          <li><strong>The arithmetic of Form 1040:</strong> total income is the sum of the income lines, adjusted gross income is total income less adjustments, taxable income is AGI less the deductions, total tax is tax after credits plus other taxes, and the refund or the amount owed follows from payments.</li>
+          <li><strong>Schedule D:</strong> the net is short-term plus long-term, and when the net is a loss, Form 1040's capital-gain line must equal the limited loss on Schedule D line 21.</li>
         </ul>
         <p>Differences within one dollar are treated as rounding. A difference is flagged on the line and listed above the tree, and it is a <em>question</em>, not a conclusion: it can be a rounding, a page missing from the file, two Schedule Cs where the page compares one, or a line the page has read differently from your software. When everything ties, that proves only that these lines are consistent with each other.</p>
 
         <h2>The forms it reads</h2>
         <ul>
-          <li><strong>Read for amounts</strong> &mdash; Form 1040 (both pages), Schedules 1, 2, A, C, D and SE, and Forms 4562, 4797, 8812, 8960 and 8995.</li>
-          <li><strong>Recognised, not read</strong> &mdash; Form 8949, Schedules B, E and 3, Forms 8582 and 8959, and W-2s. They appear as pages you can open.</li>
-          <li><strong>Everything else</strong> &mdash; state returns, worksheets, e-file authorisations and the like are listed as other pages.</li>
+          <li><strong>Read for amounts:</strong> Form 1040 (both pages), Schedules 1, 2, A, B, C, D, E (partnerships and S corporations) and SE, and Forms 4562, 4797, 8582, 8812, 8949, 8960 and 8995.</li>
+          <li><strong>Recognised, not read:</strong> Schedule 3, Form 8959 and W-2s. They appear as pages you can open.</li>
+          <li><strong>Everything else:</strong> state returns, worksheets, e-file authorisations and the like are listed as other pages.</li>
         </ul>
 
         <h2>What it cannot establish</h2>
-        <p>Worth being blunt about, because these are the limits that matter:</p>
         <ul>
           <li><strong>It cannot tell you that anything is right.</strong> It reads what the return says and checks that it is consistent with itself. It does not recompute the tax and cannot see the documents behind a return that does not include them. A wrong figure that is wrong everywhere agrees with itself.</li>
           <li><strong>It cannot tell you that you qualify for anything.</strong> Eligibility for credits and most deductions turns on facts that never appear on the forms.</li>
-          <li><strong>Reading a PDF is imperfect.</strong> It was built and tested on a 2024 return, where it read every line it covers. Other years are expected to read because lines are found by label, but they have only been tested on synthetic pages, and a PDF written by different software can split its text differently. A misread can show up as a false difference, which is why differences are worded as questions. Scanned returns have no selectable text and are refused.</li>
+          <li><strong>Reading a PDF is imperfect.</strong> It is tested on a real 2024 return and on a fictional sample return printed on the official 2025 forms, and read every line it covers on both. Lines are found by label, so other years are expected to read, but a PDF written by different software can split its text differently. A misread can show up as a false difference, which is why differences are worded as questions. Scanned returns have no selectable text and are refused.</li>
           <li><strong>It does not see names or addresses.</strong> Redacting them is up to you.</li>
           <li><strong>It is not tax advice</strong>, and nothing it says should drive a filing decision on its own.</li>
         </ul>
@@ -86,7 +85,7 @@
 
       <div class="placeholder reveal">
         <p class="eyebrow">To be built</p>
-        <p>Reading the totals on Form 8949, Schedules B and E and Form 8582, and a second tax year tested on a real return. If there is a form or a line you keep wanting it to read, that is useful to know.</p>
+        <p>Reading Schedule 3, Schedule 1-A (new for 2025) and Form 8959, and testing a 2025 return printed by tax software rather than built from the blank forms. If there is a form or a line you keep wanting it to read, that is useful to know.</p>
         <p><a href="../../contact/index.html">Tell us what it should read next</a></p>
       </div>
 

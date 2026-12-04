@@ -38,7 +38,7 @@
     <div class="container page-header">
       <p class="eyebrow reveal"><a href="../index.html">Return review</a></p>
       <h1 class="reveal">Your return does not leave your browser</h1>
-      <p class="reveal">That claim is load-bearing for a page that asks to see a tax return, so here is precisely what it means, what the one exception is, and how you can check it yourself.</p>
+      <p class="reveal">A page that asks to see a tax return has to back that up. Here is what it means, the one exception, and how you can check it yourself.</p>
     </div>
 
     <div class="container page-body">
@@ -62,9 +62,9 @@
         <p>Reading a PDF needs a PDF parser, and writing one by hand is not realistic. The preview uses <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener">pdf.js</a>, fetched from a public CDN <strong>only if you actually choose a PDF file</strong>. If you only use the built-in sample, no third-party code is ever fetched.</p>
         <p>When it is fetched, it is pinned and verified before any of it runs:</p>
         <ul>
-          <li>The library is loaded with <strong>subresource integrity</strong> &mdash; the browser itself refuses to execute it unless its SHA-384 digest matches the one written into the page.</li>
+          <li>The library is loaded with <strong>subresource integrity</strong>: the browser itself refuses to execute it unless its SHA-384 digest matches the one written into the page.</li>
           <li>Its worker file is fetched, hashed in the page with the browser's own crypto, and compared against a second pinned digest. It only runs if it matches.</li>
-          <li>If either check cannot be performed &mdash; CDN blocked, hashing unavailable, digest mismatch &mdash; the PDF path <strong>refuses to run</strong> rather than executing unverified code over your return, and tells you what went wrong. The sample keeps working.</li>
+          <li>If either check cannot be performed (the CDN is blocked, hashing is unavailable or a digest does not match), the PDF path <strong>refuses to run</strong> rather than executing unverified code over your return, and tells you what went wrong. The sample keeps working.</li>
         </ul>
         <p>That code runs entirely on your machine and reads the PDF locally. The request that fetches it carries no information about your return; it asks for a fixed file at a fixed version, exactly as it would for any visitor.</p>
         <p>Like every other page on this site, the preview also loads its typefaces from Google Fonts. Fonts receive no data about the page's contents.</p>
@@ -72,7 +72,7 @@
         <h2>How to check any of this</h2>
         <p>You do not have to take it on trust:</p>
         <ul>
-          <li>Open your browser's developer tools, switch to the Network tab, and work through the whole review. You will see the fonts, and the pdf.js files only if you chose a PDF. Nothing else.</li>
+          <li>Open your browser's developer tools, switch to the Network tab, and work through the whole review. You will see the fonts and, only if you chose a PDF, the pdf.js files. There is nothing else.</li>
           <li>Save the page and open it with no internet connection at all. Everything except PDF reading still works.</li>
           <li>Read the source. It is a single hand-written HTML file with no build step and no minification, and the data handling is all in one place.</li>
         </ul>

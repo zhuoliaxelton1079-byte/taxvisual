@@ -240,25 +240,6 @@
   .head-controls .label{ font-size:12.5px; color: var(--ink-muted); }
   .head-controls .hint{ margin-left:auto; font-size:12.5px; color: var(--ink-muted); }
   @media (max-width: 900px){ .head-controls .hint{ margin-left:0; } }
-  /* Five buttons do not fit a phone. Scrolling beats clipping: clipped, the
-     two deepest levels — one of which is the default — become unreachable. */
-  .levels{
-    display:flex; border:1px solid var(--border); border-radius:8px;
-    overflow-x:auto; overflow-y:hidden; background: var(--panel); max-width:100%;
-    scrollbar-width:thin;
-  }
-  .levels button{
-    flex:0 0 auto;
-    height:34px; padding:0 13px; border:0; border-right:1px solid var(--rule);
-    font-family:inherit; font-size:12.5px; font-weight:500; cursor:pointer;
-    background: var(--panel); color: var(--ink-soft); white-space:nowrap;
-    transition: background 180ms ease, color 180ms ease;
-  }
-  .levels button:last-child{ border-right:0; }
-  .levels button:hover{ background: var(--accent-wash); }
-  .levels button.is-under{ background: var(--accent-tint); color: var(--accent-deep); }
-  .levels button.is-on{ background: var(--tool-accent); color: var(--on-accent); }
-  .levels button:focus-visible{ outline:2px solid var(--tool-accent); outline-offset:-2px; }
 
   /* ---- layout ---------------------------------------------------------- */
   .board-body{ display:grid; grid-template-columns: minmax(0,1fr) 400px; }
@@ -272,8 +253,8 @@
   .canvas{ position:relative; width:1040px; height:848px; }
 
   .col-head{
-    position:absolute; top:18px; width:168px;
-    font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+    position:absolute; top:14px; width:168px;
+    font-size:10.5px; line-height:1.3; letter-spacing:.08em; text-transform:uppercase;
     font-weight:600; color: var(--ink-muted);
   }
   .wires{ position:absolute; left:0; top:0; overflow:visible; pointer-events:none; }
@@ -324,11 +305,16 @@
     background: var(--limit-pill); color: var(--on-accent);
     font-size:9.5px; font-weight:600; letter-spacing:.06em;
   }
-  .node .flag-dot{
-    position:absolute; right:-7px; top:-7px; width:18px; height:18px; border-radius:9px;
-    background: var(--flag); color:#ffffff; font-size:10.5px; font-weight:600;
+  /* The badge is its own button, a sibling of the node (a button cannot hold
+     another button), placed over the node's top-right corner. */
+  .flag-btn{
+    position:absolute; z-index:2; width:22px; height:22px; padding:0; border-radius:11px;
+    border:2px solid var(--panel); background: var(--flag); color:#ffffff;
+    font-family:inherit; font-size:10.5px; font-weight:600; cursor:pointer;
     display:flex; align-items:center; justify-content:center;
   }
+  .flag-btn:hover{ transform:scale(1.12); }
+  .flag-btn:focus-visible{ outline:2px solid var(--tool-accent); outline-offset:1px; }
 
   /* ---- legend ---------------------------------------------------------- */
   .legend{
@@ -354,17 +340,6 @@
   @media (max-width: 1180px){
     .detail{ border-left:0; border-top:1px solid var(--rule); height:auto; }
   }
-  .tablist{ display:flex; gap:4px; padding:0 20px; border-bottom:1px solid var(--rule); flex-wrap:wrap; }
-  .tablist [role="tab"]{
-    height:46px; padding:0 10px; border:0; background:transparent;
-    font-family:inherit; font-size:13px; font-weight:600; cursor:pointer;
-    color: var(--ink-muted); border-bottom:2px solid transparent;
-  }
-  .tablist [role="tab"][aria-selected="true"]{ color: var(--tool-ink); border-bottom-color: var(--tool-accent); }
-  .tablist [role="tab"]:focus-visible{ outline:2px solid var(--tool-accent); outline-offset:-3px; }
-  .tablist .count{ font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:11px; font-style:normal; }
-  .tablist .count.flags{ color: var(--flag-ink); }
-  .tablist .count.ideas{ color: var(--tool-accent); }
 
   .panels{ flex-grow:1; overflow-y:auto; padding:20px 24px 28px; }
   @media (max-width: 1180px){ .panels{ overflow-y:visible; } }
@@ -469,6 +444,42 @@
   }
   .source-ref .m{ font-family:"IBM Plex Mono", ui-monospace, monospace; color: var(--tool-ink); }
 
+  /* The document pop-up is a fixed 94vh tall and the page image is scaled to
+     fit inside it, so the whole form shows at once, header to footer. */
+  .docdlg{ width:min(1000px, 96vw); height:94vh; max-height:94vh; padding:0; border:1px solid var(--border); border-radius:10px; background: var(--tool-surface); color: var(--tool-ink); }
+  .docdlg[open]{ display:flex; flex-direction:column; }
+  .docdlg::backdrop, .flagdlg::backdrop{ background: rgba(20,19,15,.62); }
+  .flagdlg{ width:min(560px, 94vw); max-height:88vh; padding:0; border:1px solid var(--border); border-radius:10px; background: var(--tool-surface); color: var(--tool-ink); }
+  .flagdlg[open]{ display:flex; flex-direction:column; }
+  .flag-body{ overflow:auto; padding:14px 16px 16px; display:flex; flex-direction:column; gap:12px; }
+  .flag-body .card .meta{ display:flex; gap:8px; align-items:center; font-size:11px; margin-bottom:6px; }
+  .flag-body .go{
+    align-self:flex-start; min-height:34px; padding:0 12px; border:1px solid var(--border); border-radius:6px;
+    background: var(--panel); color: var(--tool-ink); font:inherit; font-size:12.5px; cursor:pointer;
+  }
+  .flag-body .go:hover{ border-color: var(--tool-accent); }
+  .flag-body .go:focus-visible{ outline:2px solid var(--tool-accent); outline-offset:1px; }
+
+  .ideas-below{ max-width:1440px; margin:22px 0 0; }
+  .ideas-below h2{ margin:0 0 4px; font-family:"IBM Plex Serif", Georgia, serif; font-weight:600; font-size:20px; color: var(--tool-ink); }
+  .ideas-below .count{ font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:13px; font-style:normal; color: var(--tool-accent); }
+  .ideas-below .list-intro{ margin:0 0 12px; }
+  .idea-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:10px; }
+  .dlg-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-bottom:1px solid var(--rule); }
+  .dlg-head h2{ margin:0; font-size:16px; }
+  .dlg-head button, .dlg-tabs button{
+    min-height:32px; padding:0 12px; border:1px solid var(--border); border-radius:6px;
+    background: var(--panel); color: var(--tool-ink); font:inherit; font-size:12.5px; cursor:pointer;
+  }
+  .dlg-tabs button[aria-pressed="true"]{ border-color: var(--tool-accent); background: var(--accent-wash); }
+  .dlg-head button:focus-visible, .dlg-tabs button:focus-visible{ outline:2px solid var(--tool-accent); outline-offset:1px; }
+  .dlg-tabs{ display:flex; gap:6px; flex-wrap:wrap; padding:10px 16px 0; }
+  .dlg-tabs:empty{ display:none; }
+  .dlg-body{ padding:10px 16px 8px; flex:1 1 0; min-height:0; display:flex; justify-content:center; align-items:flex-start; overflow:hidden; }
+  .dlg-body img{ display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; background:#fff; border:1px solid var(--rule); }
+  .dlg-foot{ margin:0; padding:8px 16px 12px; font-size:12.5px; color: var(--ink-muted); }
+  .dlg-foot a{ color: var(--tool-accent); }
+
   .footnote{ max-width:1040px; margin:22px 0 0; font-size:12.5px; line-height:1.6; color: var(--ink-muted); }
   .footnote a{ color: var(--tool-accent); }
 
@@ -509,8 +520,8 @@
         Select any box to trace it in both directions.
       </p>
       <p class="standfirst">
-        The two amber boxes are the places where a limitation changed the number on the way through
-        &mdash; a capital loss capped at $3,000, a passive loss suspended in full. Those are the two
+        The two amber boxes are the places where a limitation changed the number on the way through:
+        a capital loss capped at $3,000 and a passive loss suspended in full. Those are the two
         facts a reviewer most wants to find, and on the filed return they are invisible: the form
         shows only what survived.
       </p>
@@ -522,14 +533,14 @@
         <div><dt>Tax year</dt><dd>2025 fictional sample</dd></div>
         <div><dt>Supported situations</dt><dd>A fixed married-filing-jointly example tracing source documents through schedules to Form 1040, including capital-loss and passive-loss limitations.</dd></div>
         <div><dt>Exclusions</dt><dd>Your own return or a new scenario. This page displays sample figures; it does not import documents or calculate an individual return.</dd></div>
-        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time> &mdash; checked against the model and its documentation; not a tax-law update.</dd></div>
+        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time>: checked against the model and its documentation; not a tax-law update.</dd></div>
       </dl>
     </section>
 
     <p class="sample-note">
       <strong>This is a sample return, not a service.</strong> Jordan &amp; Priya Ellis are fictional,
       and the figures are constructed so that every relationship on the map closes exactly. Nothing
-      here uploads, reads or stores a return &mdash; the page is static sample data. The preview
+      here uploads, reads or stores a return; the page is static sample data. The preview
       that does read your own figures is the <a href="../1040/index.html">1040 preview</a>, a tab on
       <a href="../../tools/index.html">Tools</a>.
     </p>
@@ -540,14 +551,12 @@
         <div class="head-top">
           <div>
             <div class="head-eyebrow">Return flow map &middot; Sample data</div>
-            <h2>Jordan &amp; Priya Ellis &mdash; 2025 Form 1040, MFJ</h2>
+            <h2>Jordan &amp; Priya Ellis: 2025 Form 1040, MFJ</h2>
           </div>
           <dl class="head-stats" id="headStats"></dl>
         </div>
         <div class="head-controls">
-          <span class="label" id="levelLabel">Expand to</span>
-          <div class="levels" id="levels" role="group" aria-labelledby="levelLabel"></div>
-          <span class="hint">Select any box to trace where it came from and where it lands.</span>
+          <span class="hint">Select any box to trace where it came from and where it lands. A red badge opens that box’s review flag.</span>
         </div>
       </div>
 
@@ -573,24 +582,41 @@
         <p class="sr-only" id="mapDesc" role="status" aria-live="polite"></p>
 
         <aside class="detail">
-          <div class="tablist" role="tablist" aria-label="Return flow map panels">
-            <button role="tab" type="button" id="tab-detail" aria-controls="panel-detail" aria-selected="true">Detail</button>
-            <button role="tab" type="button" id="tab-flags" aria-controls="panel-flags" aria-selected="false" tabindex="-1">Review flags <i class="count flags" id="flagCount"></i></button>
-            <button role="tab" type="button" id="tab-ideas" aria-controls="panel-ideas" aria-selected="false" tabindex="-1">Planning ideas <i class="count ideas" id="ideaCount"></i></button>
-          </div>
           <div class="panels">
-            <section class="panel" role="tabpanel" id="panel-detail" aria-labelledby="tab-detail" tabindex="0"></section>
-            <section class="panel" role="tabpanel" id="panel-flags" aria-labelledby="tab-flags" tabindex="0" hidden></section>
-            <section class="panel" role="tabpanel" id="panel-ideas" aria-labelledby="tab-ideas" tabindex="0" hidden></section>
+            <section class="panel" id="panel-detail" aria-label="Detail of the selected item" tabindex="-1"></section>
           </div>
         </aside>
 
       </div>
     </div>
 
+    <section class="ideas-below" aria-labelledby="ideasTitle">
+      <h2 id="ideasTitle">Planning ideas <i class="count" id="ideaCount"></i></h2>
+      <p class="list-intro">Starting points for the preparer to evaluate, not recommendations. Each is tied to the item that raised it; select one to trace that item on the map.</p>
+      <div class="idea-grid" id="ideaList"></div>
+    </section>
+
+    <dialog class="flagdlg" id="flagDlg" aria-labelledby="flagDlgTitle">
+      <div class="dlg-head">
+        <h2 id="flagDlgTitle"></h2>
+        <button type="button" id="flagDlgClose">Close</button>
+      </div>
+      <div class="flag-body" id="flagDlgBody"></div>
+    </dialog>
+
+    <dialog class="docdlg" id="docDlg" aria-labelledby="docDlgTitle">
+      <div class="dlg-head">
+        <h2 id="docDlgTitle"></h2>
+        <button type="button" id="docDlgClose">Close</button>
+      </div>
+      <div class="dlg-tabs" id="docDlgTabs" role="group" aria-label="Documents behind this item"></div>
+      <div class="dlg-body"><img id="docDlgImg" alt=""></div>
+      <p class="dlg-foot">Classroom replica with fictional data, not an IRS document. <a id="docDlgOpen" href="#" target="_blank" rel="noopener">Open in a new tab</a></p>
+    </dialog>
+
     <p class="footnote">
       The map demonstrates how a reviewed return would be presented, built on a fictional 2025 return.
-      Amounts, limitations and carryovers are computed the way the cited forms compute them &mdash; the
+      Amounts, limitations and carryovers are computed the way the cited forms compute them: the
       $3,000 capital loss limit, the $25,000 active-participation allowance phased out above $150,000
       of modified AGI, and the Form 8995 income limitation of 20% of taxable income before the QBI
       deduction less net capital gain. Read it as an illustration of those rules, not as advice on a
@@ -687,18 +713,18 @@ function flowNodes(){
     { id:'w2', col:0, row:0, kind:'src', title:'W-2 · Acme Corp', ref:'WP p.3', amt:'185,000',
       calc:[['Box 1 wages','185,000'],['Box 17 state income tax','11,200']],
       note:'Wages tie to Box 1. State withholding feeds the SALT worksheet.' },
-    { id:'int', col:0, row:1, kind:'src', title:'1099-INT · Chase', ref:'WP p.5', amt:'1,240',
+    { id:'int', col:0, row:1, kind:'src', title:'1099-INT · Lakeshore Bank', ref:'WP p.5', amt:'1,240',
       calc:[['Box 1 interest income','1,240']],
       note:'Only 1099-INT in the file this year.' },
-    { id:'div', col:0, row:2, kind:'src', title:'1099-DIV · Vanguard', ref:'WP p.6', amt:'6,300',
+    { id:'div', col:0, row:2, kind:'src', title:'1099-DIV · Northfield Funds', ref:'WP p.6', amt:'6,300',
       calc:[['1a Ordinary dividends','6,300'],['1b Qualified dividends','5,100']],
       note:'The qualified portion is taxed at capital-gain rates and is reported on Form 1040 line 3a.' },
-    { id:'b', col:0, row:3, kind:'src', title:'1099-B · Schwab', ref:'WP p.8–11', amt:'(14,300)',
+    { id:'b', col:0, row:3, kind:'src', title:'1099-B · Example Brokerage', ref:'WP p.8–11', amt:'(14,300)',
       calc:[['Short-term, basis reported','4,200'],['Long-term, basis reported','(18,500)'],['Net','(14,300)']],
       note:'All lots are basis-reported, so no adjustments are needed on Form 8949.' },
     { id:'k1h', col:0, row:4, kind:'src', title:'K-1 1120-S · Harbor Consulting', ref:'WP p.14', amt:'48,000',
       calc:[['Box 1 ordinary business income','48,000'],['Box 17V QBI information','Provided'],['Owner W-2 from Harbor','None in file']],
-      note:'Nonpassive — the taxpayer materially participates. Flows to Schedule E and Form 8995.' },
+      note:'Nonpassive: the taxpayer materially participates. Flows to Schedule E and Form 8995.' },
     { id:'k1r', col:0, row:5, kind:'src', title:'K-1 1065 · Riverbend Partners', ref:'WP p.18', amt:'(22,000)',
       calc:[['Box 2 net rental real estate','(22,000)'],['Activity type','Passive']],
       note:'A rental real estate loss routes through Form 8582 before it can reach Schedule E.' },
@@ -753,13 +779,13 @@ function flowNodes(){
       note:'One W-2 this year and last year.' },
     { id:'l2b', col:4, row:1, kind:'f1040', title:'Line 2b · Taxable interest', ref:'1040 p.1', amt:'1,240', py:'2,100',
       calc:[['Schedule B, Part I','1,240']],
-      note:'Down from 2024 — the Ally Bank interest is missing.' },
+      note:'Down from 2024 because the Cedar Example Savings interest is missing.' },
     { id:'l3b', col:4, row:2, kind:'f1040', title:'Line 3b · Ordinary dividends', ref:'1040 p.1', amt:'6,300', py:'5,800',
       calc:[['Schedule B, Part II','6,300'],['Line 3a qualified dividends','5,100']],
       note:'The qualified dividends drive the preferential-rate worksheet.' },
     { id:'l7', col:4, row:3, kind:'f1040', title:'Line 7a · Capital gain or (loss)', ref:'1040 p.1', amt:'(3,000)', py:'1,900',
       calc:[['Schedule D line 21','(3,000)']],
-      note:'The limited amount only — see Schedule D for the carryover.' },
+      note:'The limited amount only. See Schedule D for the carryover.' },
     { id:'l8', col:4, row:4, kind:'f1040', title:'Line 8 · Additional income', ref:'1040 p.1', amt:'48,000', py:'0',
       calc:[['Schedule 1 line 10','48,000']],
       note:'New this year: the Harbor Consulting K-1.' },
@@ -797,8 +823,8 @@ function flowFlags(){
       text:'Modified AGI is above the $150,000 phase-out ceiling. Track the suspended loss by activity, and ask whether Riverbend may be sold in 2026.' },
     { node:'k1h', sev:'Check', title:'S corporation with no owner W-2',
       text:'Harbor passes through 48,000 of ordinary income but no Harbor W-2 is in the file. Review reasonable-compensation exposure, and Form 7203 basis if distributions were taken.' },
-    { node:'int', sev:'Missing', title:'Prior-year payer missing: Ally Bank',
-      text:'The 2024 return reported 860 of interest from Ally Bank. No 2025 form is in the file — a closed account, or a missing document?' },
+    { node:'int', sev:'Missing', title:'Prior-year payer missing: Cedar Example Savings',
+      text:'The 2024 return reported 860 of interest from Cedar Example Savings. No 2025 form is in the file. Is it a closed account or a missing document?' },
     { node:'l15', sev:'Check', title:'Estimated tax / Form 2210',
       text:'The K-1 income is new versus 2024 and no estimated payments are recorded. Confirm that withholding meets a safe harbor.' }
   ];
@@ -830,8 +856,40 @@ function flowKindLabels(){
   };
 }
 
+/* The classroom replica behind each node: [file in ellis-docs/, title].
+   Made by the Pressbook "IRS form replica" scripts (fill_ellis_packet.py),
+   which re-derive every amount on the nodes above. */
+function flowDocs(){
+  var f1040 = [['f1040.png', 'Form 1040, lines 1a–15']];
+  return {
+    w2:    [['w2.png', 'Form W-2, Acme Corp']],
+    int:   [['1099int.png', 'Form 1099-INT, Lakeshore Example Bank']],
+    div:   [['1099div.png', 'Form 1099-DIV, Northfield Example Funds']],
+    b:     [['1099b-st.png', 'Form 1099-B, short-term'], ['1099b-lt.png', 'Form 1099-B, long-term']],
+    k1h:   [['k1-harbor.png', 'Schedule K-1 (1120-S), Harbor Consulting']],
+    k1r:   [['k1-riverbend.png', 'Schedule K-1 (1065), Riverbend Partners']],
+    m1098: [['1098.png', 'Form 1098, Bayside Example Mortgage']],
+    ptax:  [['property-tax.png', 'Real estate tax bill']],
+    char:  [['charity-1.png', 'Gift receipt 1 of 3'], ['charity-2.png', 'Gift receipt 2 of 3'], ['charity-3.png', 'Gift receipt 3 of 3']],
+    schb:  [['sch-b.png', 'Schedule B']],
+    f8949: [['f8949-p1.png', 'Form 8949, Part I (short-term)'], ['f8949-p2.png', 'Form 8949, Part II (long-term)']],
+    f8582: [['f8582.png', 'Form 8582']],
+    f8995: [['f8995.png', 'Form 8995']],
+    salt:  [['salt.png', 'SALT worksheet']],
+    schd:  [['sch-d.png', 'Schedule D']],
+    sche:  [['sch-e.png', 'Schedule E, Part II']],
+    scha:  [['sch-a.png', 'Schedule A']],
+    sch1:  [['sch-1.png', 'Schedule 1']],
+    l1a: f1040, l2b: f1040, l3b: f1040, l7: f1040, l8: f1040, l11: f1040, l12: f1040, l13: f1040, l15: f1040
+  };
+}
+
+/* Headers name the IRS form set, not this return's contents, so a column stays
+   correctly labeled whichever forms a scenario puts in it. Columns 1 and 2 are
+   two layers of the same thing, supporting forms and worksheets, one feeding
+   the other, so they share a label. No counts: they read as amounts. */
 function flowColumns(){
-  return ['Source documents', 'Forms & worksheets', 'Schedules', 'Schedules 1–3', 'Form 1040'];
+  return ['Source documents', '→ Supporting forms & worksheets', '→ Supporting forms & worksheets', '→ Collected on Schedules 1–3', '→ Reported on Form 1040'];
 }
 
 function flowLevels(){
@@ -897,7 +955,7 @@ function flowLayout(level){
   var cols = [];
   for (var c = minCol; c <= 4; c++){
     var count = nodes.filter(function(n){ return n.col === c; }).length;
-    cols.push({ col:c, x:colX(c), count:count, name:names[c], label:names[c] + ' · ' + count });
+    cols.push({ col:c, x:colX(c), count:count, name:names[c], label:names[c] });
   }
   return { level:level, minCol:minCol, width:CANVAS, height:848, nodeW:W, nodeH:H, nodes:placed, cols:cols };
 }
@@ -980,7 +1038,9 @@ function mapDescription(id, level){
    =========================================================================== */
 
 var SVG_NS = 'http://www.w3.org/2000/svg';
-var state = { sel: 'schd', tab: 'detail', level: 4, notes: {} };
+/* The map always shows every column, source documents included (level 4).
+   The model keeps its five disclosure levels; the view no longer offers them. */
+var state = { sel: 'schd', level: 4, notes: {} };
 
 function el(tag, cls, text){
   var e = document.createElement(tag);
@@ -991,11 +1051,10 @@ function el(tag, cls, text){
 
 function select(id){
   state.sel = id;
-  state.tab = 'detail';
   render();
   var btn = document.getElementById('node-' + id);
   if (btn) btn.focus();
-  else document.getElementById('tab-detail').focus();
+  else document.getElementById('panel-detail').focus();
 }
 
 /* ---- the header ---------------------------------------------------------- */
@@ -1008,24 +1067,6 @@ function renderHead(){
     wrap.appendChild(el('dd', s.cls, s.value));
     dl.appendChild(wrap);
   });
-
-  var box = document.getElementById('levels');
-  box.textContent = '';
-  flowLevels().forEach(function(label, i){
-    var b = el('button', i === state.level ? 'is-on' : (i < state.level ? 'is-under' : ''), label);
-    b.type = 'button';
-    b.setAttribute('aria-pressed', i === state.level ? 'true' : 'false');
-    b.addEventListener('click', function(){ state.level = i; render(); });
-    box.appendChild(b);
-  });
-
-  /* Where the group scrolls, keep the active level in view — on a phone the
-     default level sits off the right-hand end. Set scrollLeft directly rather
-     than scrollIntoView, which would drag the whole page on load. */
-  var active = box.children[state.level];
-  if (active && box.scrollWidth > box.clientWidth){
-    box.scrollLeft = Math.max(0, active.offsetLeft + active.offsetWidth - box.clientWidth);
-  }
 }
 
 /* ---- the canvas ---------------------------------------------------------- */
@@ -1041,7 +1082,7 @@ function renderCanvas(){
   lin.down.forEach(function(x){ downSet[x] = true; });
   var inLine = function(id){ return id === state.sel || upSet[id] || downSet[id]; };
 
-  Array.prototype.slice.call(canvas.querySelectorAll('.node, .col-head')).forEach(function(n){ n.remove(); });
+  Array.prototype.slice.call(canvas.querySelectorAll('.node, .col-head, .flag-btn')).forEach(function(n){ n.remove(); });
   wires.textContent = '';
   canvas.style.width = lay.width + 'px';
   canvas.style.height = lay.height + 'px';
@@ -1096,10 +1137,18 @@ function renderCanvas(){
     b.appendChild(el('div', 'title', n.title));
 
     if (n.kind === 'limit') b.appendChild(el('span', 'limit-pill', 'LIMIT'));
-    if (flags.length) b.appendChild(el('span', 'flag-dot', String(flags.length)));
-
     b.addEventListener('click', function(){ select(n.id); });
     canvas.appendChild(b);
+
+    if (flags.length){
+      var fb = el('button', 'flag-btn', String(flags.length));
+      fb.type = 'button';
+      fb.style.left = (p.x + lay.nodeW - 13) + 'px';
+      fb.style.top = (p.y - 9) + 'px';
+      fb.setAttribute('aria-label', 'Open the review flag' + (flags.length === 1 ? '' : 's') + ' on ' + n.title);
+      fb.addEventListener('click', function(){ openFlags(n.id, fb); });
+      canvas.appendChild(fb);
+    }
   });
 
   document.getElementById('mapDesc').textContent = mapDescription(state.sel, state.level);
@@ -1191,19 +1240,6 @@ function renderDetail(){
     p.appendChild(fl);
   }
 
-  if (d.ideas.length){
-    var id = section('Planning idea' + (d.ideas.length === 1 ? '' : 's'), 'idea');
-    var is = el('div', 'stack');
-    d.ideas.forEach(function(x){
-      var c = el('div', 'card idea');
-      c.appendChild(el('b', null, x.title));
-      c.appendChild(el('p', null, x.text));
-      is.appendChild(c);
-    });
-    id.appendChild(is);
-    p.appendChild(id);
-  }
-
   var nf = el('div', 'notefield');
   var lab = el('label', 'sub', 'Reviewer note');
   lab.setAttribute('for', 'revnote');
@@ -1217,43 +1253,88 @@ function renderDetail(){
   nf.appendChild(el('span', 'hint', 'Kept in this tab only. Nothing is sent anywhere, and a reload clears it.'));
   p.appendChild(nf);
 
-  /* The mockup put an "open the PDF" button here. There is no return PDF —
-     this is sample data — so the slot states the reference instead of
-     offering an action that cannot happen. */
+  /* The slot opens the classroom replica of the document behind this item:
+     fictional forms filled with the same figures, in ellis-docs/. */
+  var docs = flowDocs()[state.sel] || [];
+  if (docs.length){
+    var dw = section(docs.length === 1 ? 'Document' : 'Documents');
+    var db = el('div', 'jumps');
+    docs.forEach(function(doc, i){
+      var b = el('button', 'jump');
+      b.type = 'button';
+      b.appendChild(el('span', null, doc[1]));
+      b.appendChild(el('span', 'm', 'View'));
+      b.addEventListener('click', function(){ openDocs(docs, i); });
+      db.appendChild(b);
+    });
+    dw.appendChild(db);
+    p.appendChild(dw);
+  }
   var ref = el('div', 'source-ref');
-  ref.appendChild(el('span', null, 'Sample return — no document is attached'));
+  ref.appendChild(el('span', null, 'Sample return: classroom replicas, fictional data'));
   ref.appendChild(el('span', 'm', d.ref));
   p.appendChild(ref);
+}
+
+function openDocs(docs, i){
+  var dlg = document.getElementById('docDlg');
+  var tabs = document.getElementById('docDlgTabs');
+  function show(j){
+    var doc = docs[j];
+    document.getElementById('docDlgTitle').textContent = doc[1];
+    var im = document.getElementById('docDlgImg');
+    im.src = 'ellis-docs/' + doc[0];
+    im.alt = doc[1] + ' (classroom replica, fictional data)';
+    document.getElementById('docDlgOpen').href = 'ellis-docs/' + doc[0];
+    Array.prototype.forEach.call(tabs.children, function(t, k){ t.setAttribute('aria-pressed', k === j ? 'true' : 'false'); });
+    dlg.querySelector('.dlg-body').scrollTop = 0;
+  }
+  tabs.textContent = '';
+  if (docs.length > 1){
+    docs.forEach(function(doc, j){
+      var t = el('button', null, doc[1]);
+      t.type = 'button';
+      t.addEventListener('click', function(){ show(j); });
+      tabs.appendChild(t);
+    });
+  }
+  show(i);
+  if (!dlg.open) dlg.showModal();
+}
+
+/* A flag badge on the map opens its flags here. "Trace this item" closes the
+   pop-up and selects the box; closing it any other way returns focus to the badge. */
+function openFlags(id, opener){
+  var dlg = document.getElementById('flagDlg');
+  var n = flowGraph().byId[id];
+  var flags = flowFlags().filter(function(f){ return f.node === id; });
+  document.getElementById('flagDlgTitle').textContent = 'Review flag' + (flags.length === 1 ? '' : 's') + ': ' + n.title;
+  var body = document.getElementById('flagDlgBody');
+  body.textContent = '';
+  body.appendChild(el('p', 'list-intro', 'Rule checks run against this year’s flow and the 2024 return.'));
+  flags.forEach(function(f){
+    var c = el('div', 'card flag');
+    var meta = el('div', 'meta');
+    var warm = (f.sev === 'Carryover' || f.sev === 'Limitation');
+    meta.appendChild(el('span', 'sev ' + (warm ? 'warm' : 'hot'), f.sev));
+    c.appendChild(meta);
+    c.appendChild(el('b', null, f.title));
+    c.appendChild(el('p', null, f.text));
+    body.appendChild(c);
+  });
+  var go = el('button', 'go', 'Trace this item on the map');
+  go.type = 'button';
+  go.addEventListener('click', function(){ dlg.close(); select(id); });
+  body.appendChild(go);
+  dlg.onclose = function(){ if (opener && document.body.contains(opener) && state.sel !== id) opener.focus(); };
+  dlg.showModal();
 }
 
 function renderLists(){
   var byId = flowGraph().byId;
 
-  var fp = document.getElementById('panel-flags');
-  fp.textContent = '';
-  fp.appendChild(el('p', 'list-intro',
-    'Rule checks run against this year’s flow and the 2024 return. Select one to jump to the item.'));
-  var fs = el('div', 'stack');
-  flowFlags().forEach(function(f){
-    var b = el('button', 'row-btn');
-    b.type = 'button';
-    var meta = el('div', 'meta');
-    var warm = (f.sev === 'Carryover' || f.sev === 'Limitation');
-    meta.appendChild(el('span', 'sev ' + (warm ? 'warm' : 'hot'), f.sev));
-    meta.appendChild(el('span', 'where', byId[f.node].title));
-    b.appendChild(meta);
-    b.appendChild(el('div', 't', f.title));
-    b.appendChild(el('div', 'x', f.text));
-    b.addEventListener('click', function(){ select(f.node); });
-    fs.appendChild(b);
-  });
-  fp.appendChild(fs);
-
-  var ip = document.getElementById('panel-ideas');
-  ip.textContent = '';
-  ip.appendChild(el('p', 'list-intro',
-    'Starting points for the preparer to evaluate — not recommendations. Each is tied to the item that raised it.'));
-  var is = el('div', 'stack');
+  var is = document.getElementById('ideaList');
+  is.textContent = '';
   flowIdeas().forEach(function(p){
     var b = el('button', 'row-btn idea');
     b.type = 'button';
@@ -1262,54 +1343,26 @@ function renderLists(){
     b.appendChild(meta);
     b.appendChild(el('div', 't', p.title));
     b.appendChild(el('div', 'x', p.text));
-    b.addEventListener('click', function(){ select(p.node); });
+    /* The board sits above this list, so bring the traced item back into view. */
+    b.addEventListener('click', function(){
+      select(p.node);
+      document.querySelector('.board').scrollIntoView({ block: 'start' });
+    });
     is.appendChild(b);
   });
-  ip.appendChild(is);
 
-  document.getElementById('flagCount').textContent = String(flowFlags().length);
   document.getElementById('ideaCount').textContent = String(flowIdeas().length);
-}
-
-/* ---- tabs ---------------------------------------------------------------- */
-var TABS = ['detail', 'flags', 'ideas'];
-
-function renderTabs(){
-  TABS.forEach(function(id){
-    var on = id === state.tab;
-    var tab = document.getElementById('tab-' + id);
-    tab.setAttribute('aria-selected', on ? 'true' : 'false');
-    tab.tabIndex = on ? 0 : -1;
-    document.getElementById('panel-' + id).hidden = !on;
-  });
-}
-
-function wireTabs(){
-  TABS.forEach(function(id, i){
-    var tab = document.getElementById('tab-' + id);
-    tab.addEventListener('click', function(){ state.tab = id; renderTabs(); });
-    tab.addEventListener('keydown', function(ev){
-      var step = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 :
-                 ev.key === 'Home' ? -i : ev.key === 'End' ? TABS.length - 1 - i : 0;
-      if (!step && ev.key !== 'Home') return;
-      ev.preventDefault();
-      var next = (i + step + TABS.length) % TABS.length;
-      state.tab = TABS[next];
-      renderTabs();
-      document.getElementById('tab-' + TABS[next]).focus();
-    });
-  });
 }
 
 function render(){
   renderHead();
   renderCanvas();
   renderDetail();
-  renderTabs();
 }
 
 renderLists();
-wireTabs();
+document.getElementById('docDlgClose').addEventListener('click', function(){ document.getElementById('docDlg').close(); });
+document.getElementById('flagDlgClose').addEventListener('click', function(){ document.getElementById('flagDlg').close(); });
 render();
 })();
 </script>

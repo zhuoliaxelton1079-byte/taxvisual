@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unified Transfer Tax | TaxVisual</title>
+<meta name="description" content="Follow one taxpayer's gifts in two years and the estate at death up a single transfer tax rate schedule with a single lifetime credit, and see that the gift taxes and the estate tax add up to one tax on everything transferred.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+  /* ---------------------------------------------------------------------
+     Tool-scoped theme, matching the Social Security reference
+     implementation: blue for editable facts, purple for the calculated
+     answer, neutrals for context. The three transfers are an ordered
+     sequence on the curve: slate (first gifts), teal (second gifts) and
+     rose (the estate). In each tax column, tax paid earlier is hatched,
+     credit is grey, tax due now is purple and credit left over is a
+     dashed outline, so no state relies on colour alone.
+     --------------------------------------------------------------------- */
+  :root{
+    color-scheme: light;
+    --tool-surface:#fcfcfb; --page:#f9f9f7; --tool-ink:#0b0b0b; --ink-soft:#52514e; --ink-muted:#75736e;
+    --gridline:#e1e0d9; --baseline:#c3c2b7; --border:rgba(11,11,11,0.10);
+    --tool-accent:#2a78d6; --fact-ink:#1c579e; --answer:#6d28d9; --answer-wash:#f4f0ff;
+    --y1:#4a5568; --y2:#0f766e; --y3:#9d174d; --credit:#a8a69c; --excl:#d6d4cb; --warn:#9a5b00; --warn-wash:#fff6e6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      color-scheme: dark;
+      --tool-surface:#1a1a19; --page:#0d0d0d; --tool-ink:#ffffff; --ink-soft:#c3c2b7; --ink-muted:#898781;
+      --gridline:#2c2c2a; --baseline:#383835; --border:rgba(255,255,255,0.10);
+      --tool-accent:#3987e5; --fact-ink:#8bbcf3; --answer:#c4b5fd; --answer-wash:#252033;
+      --y1:#a7b1c2; --y2:#5eead4; --y3:#f9a8d4; --credit:#6b6a64; --excl:#45443f; --warn:#f0b357; --warn-wash:#2a2112;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --tool-surface:#1a1a19; --page:#0d0d0d; --tool-ink:#ffffff; --ink-soft:#c3c2b7; --ink-muted:#898781;
+    --gridline:#2c2c2a; --baseline:#383835; --border:rgba(255,255,255,0.10);
+    --tool-accent:#3987e5; --fact-ink:#8bbcf3; --answer:#c4b5fd; --answer-wash:#252033;
+    --y1:#a7b1c2; --y2:#5eead4; --y3:#f9a8d4; --credit:#6b6a64; --excl:#45443f; --warn:#f0b357; --warn-wash:#2a2112;
+  }
+
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); }
+  .app { background:var(--page); color:var(--tool-ink); font-family:var(--font-sans); padding:28px 16px 40px; }
+  .wrap { max-width:1200px; margin:0 auto; }
+  .masthead { display:flex; flex-direction:column; gap:8px; padding-bottom:16px; margin-bottom:20px; border-bottom:1px solid var(--border); }
+  .kicker { font:11px var(--font-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-muted); }
+  .app h1 { font:600 clamp(24px,3.4vw,32px)/1.2 var(--font-serif); margin:2px 0 0; text-wrap:balance; color:var(--tool-ink); }
+  .standfirst { font-size:15px; color:var(--ink-soft); margin:0; line-height:1.55; max-width:72ch; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  .panel { background:var(--tool-surface); border:1px solid var(--border); border-radius:10px; padding:24px; }
+
+  /* ---- facts ---- */
+  .fact-label, .answer-label { font:600 11px/1.5 var(--font-sans); letter-spacing:.045em; text-transform:uppercase; }
+  .fact-label { color:var(--fact-ink); }
+  .answer-label { color:var(--answer); }
+  .inline-choice { display:block; border-bottom:2px solid var(--tool-accent); background:color-mix(in srgb,var(--tool-accent) 7%,var(--tool-surface)); border-radius:4px; }
+  .inline-choice select { width:100%; min-height:34px; border:0; padding:4px 6px; font:500 13px var(--font-sans); color:var(--tool-ink); background:transparent; }
+  .inline-choice option { background:var(--tool-surface); color:var(--tool-ink); }
+  .inline-amount { display:flex; align-items:center; gap:4px; width:100%; padding:1px 8px; border-bottom:2px solid var(--tool-accent); border-radius:4px; background:color-mix(in srgb,var(--tool-accent) 7%,var(--tool-surface)); }
+  .inline-amount > span { font-size:14px; color:var(--ink-soft); }
+  .inline-number { width:100%; min-width:0; border:0; padding:6px 0; background:transparent; color:var(--tool-ink); font:500 13.5px var(--font-mono); text-align:right; }
+  .inline-choice:focus-within, .inline-amount:focus-within { outline:2px solid var(--tool-accent); outline-offset:2px; }
+  .inline-number:focus-visible, .inline-choice select:focus-visible { outline:none; }
+  .inline-amount.is-off { border-bottom-color:var(--baseline); background:transparent; opacity:.55; }
+  .scenario-line { margin:14px 0 22px; font-size:12.5px; color:var(--ink-muted); }
+  .link-btn { padding:0; border:0; background:none; font:inherit; color:var(--tool-accent); text-decoration:underline; cursor:pointer; }
+  .link-btn[aria-pressed="true"] { color:var(--ink-muted); text-decoration:none; cursor:default; }
+  .link-btn:focus-visible { outline:2px solid var(--tool-accent); outline-offset:2px; }
+  .tip { display:inline; padding:0; border:0; background:none; cursor:pointer; font:inherit; color:inherit; text-transform:inherit; letter-spacing:inherit;
+    text-decoration:underline dotted color-mix(in srgb,currentColor 60%,transparent); text-decoration-thickness:1.5px; text-underline-offset:3px; }
+  .tip:hover { color:var(--tool-accent); text-decoration-color:var(--tool-accent); }
+  .tip:focus-visible { outline:2px solid var(--tool-accent); outline-offset:2px; border-radius:2px; }
+
+  /* ---- the three transfers: one button each, then the selected one's facts ---- */
+  .events { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; margin:0 0 14px; }
+  .ev-btn { position:relative; min-width:0; padding:10px 12px 10px 16px; border:1px solid var(--gridline); border-radius:8px; background:transparent; text-align:left; cursor:pointer; font:inherit; color:var(--tool-ink); }
+  .ev-btn::before { content:''; position:absolute; left:0; top:8px; bottom:8px; width:4px; border-radius:2px; background:var(--ec); }
+  .ev-btn[data-ev="0"] { --ec:var(--y1); }
+  .ev-btn[data-ev="1"] { --ec:var(--y2); }
+  .ev-btn[data-ev="2"] { --ec:var(--y3); }
+  .ev-btn[aria-pressed="true"] { border-color:var(--answer); background:var(--answer-wash); }
+  .ev-btn:focus-visible { outline:2px solid var(--tool-accent); outline-offset:2px; }
+  .ev-step { display:block; font:600 11px var(--font-sans); letter-spacing:.05em; text-transform:uppercase; color:var(--ink-muted); }
+  .ev-name { display:block; margin-top:2px; font:600 15px var(--font-serif); }
+  .ev-sum { display:block; margin-top:4px; font:12px/1.45 var(--font-sans); color:var(--ink-soft); }
+  .ev-sum b { font:600 12px var(--font-mono); color:var(--tool-ink); }
+  .ev-sum b.tax { color:var(--answer); }
+  @media (max-width:640px){ .events { grid-template-columns:minmax(0,1fr); gap:6px; } }
+
+  .facts-panel { padding:4px 0 0; border-top:3px solid var(--ec); }
+  .facts-panel[data-ev="0"] { --ec:var(--y1); }
+  .facts-panel[data-ev="1"] { --ec:var(--y2); }
+  .facts-panel[data-ev="2"] { --ec:var(--y3); }
+  .facts-panel[hidden] { display:none; }
+  .fp-head { display:flex; flex-wrap:wrap; align-items:end; gap:8px 20px; padding:10px 0 4px; }
+  .fp-year { width:120px; }
+  .fp-year .fact-label, .fp-mar .fact-label { display:block; margin-bottom:4px; }
+  .fp-mar { width:150px; }
+  .fp-limits { flex:1 1 280px; margin:0; padding-bottom:6px; font-size:12.5px; color:var(--ink-soft); }
+  .fp-limits b { font:600 12.5px var(--font-mono); color:var(--tool-ink); }
+  .donees { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 32px; }
+  @media (max-width:720px){ .donees { grid-template-columns:minmax(0,1fr); } }
+  .donee { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; gap:4px 10px; align-items:center; padding:10px 0 8px; border-top:1px solid var(--gridline); }
+  .donee-name { grid-column:1 / 3; font-size:13px; font-weight:500; }
+  .donee-out { grid-column:3; grid-row:1 / 3; min-width:92px; text-align:right; font:600 13px var(--font-mono); font-variant-numeric:tabular-nums; color:var(--ec); }
+  .donee-out small { display:block; font:500 10.5px var(--font-sans); color:var(--ink-muted); }
+  .dbar { grid-column:1 / -1; display:flex; height:6px; border-radius:2px; overflow:hidden; background:color-mix(in srgb,var(--tool-ink) 4%,transparent); }
+  .dbar span { display:block; height:100%; min-width:0; }
+  .dbar span + span { box-shadow:inset 1.5px 0 0 var(--tool-surface); }
+  .dbar .ex { background:var(--excl); }
+  .dbar .de { background:repeating-linear-gradient(135deg,var(--credit) 0 2px,transparent 2px 4px); }
+  .dbar .tx { background:var(--ec); }
+  .fp-total { display:flex; justify-content:space-between; gap:12px; padding:10px 0 0; border-top:1px solid var(--baseline); font-size:13px; color:var(--ink-soft); }
+  .fp-total b { font:600 14px var(--font-mono); font-variant-numeric:tabular-nums; color:var(--ec); }
+
+  .groups { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:8px 32px; }
+  .group { min-width:0; }
+  .group h3 { margin:0; padding:10px 0 6px; border-bottom:1px solid var(--baseline); }
+  .frow { display:grid; grid-template-columns:minmax(0,1fr) minmax(118px,150px); gap:10px; align-items:center; padding:5px 0; border-bottom:1px solid var(--gridline); }
+  .frow label, .frow > span:first-child { font-size:13px; line-height:1.35; color:var(--tool-ink); }
+  .frow small { display:block; font-size:11px; color:var(--ink-muted); }
+  .frow.out > b { text-align:right; font:600 13.5px var(--font-mono); font-variant-numeric:tabular-nums; color:var(--tool-ink); padding-right:8px; }
+  .frow.out.is-total > b { color:var(--ec); }
+  .frow.out.carried > b { color:var(--ink-soft); }
+
+  /* ---- answer ---- */
+  .answer-band { display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 24px; align-items:end; padding:16px 18px; margin:22px 0 18px; border-radius:8px; background:var(--answer-wash); border-left:3px solid var(--answer); }
+  .answer-total { font:600 clamp(28px,4vw,36px)/1.05 var(--font-mono); color:var(--answer); font-variant-numeric:tabular-nums; }
+  .answer-sentence { margin:0; font:15px/1.5 var(--font-serif); color:var(--tool-ink); }
+  .answer-sentence .link-btn { font:13px var(--font-sans); }
+  @media (max-width:600px){ .answer-band { grid-template-columns:minmax(0,1fr); } }
+
+  /* ---- the staircase chart ---- */
+  .chart-wrap { position:relative; width:100%; }
+  .chart-wrap svg { display:block; width:100%; height:auto; overflow:visible; }
+  .ch-grid { stroke:var(--gridline); stroke-width:1; }
+  .ch-axis { stroke:var(--baseline); stroke-width:1; }
+  .ch-tick { font:11.5px var(--font-mono); fill:var(--ink-muted); }
+  .ch-title { font:600 11px var(--font-sans); letter-spacing:.04em; text-transform:uppercase; fill:var(--ink-muted); }
+  .ch-curve { fill:none; stroke:var(--baseline); stroke-width:2; }
+  .ch-layer { fill:none; stroke-width:5; stroke-linecap:butt; }
+  .ch-layer.l0 { stroke:var(--y1); } .ch-layer.l1 { stroke:var(--y2); } .ch-layer.l2 { stroke:var(--y3); }
+  .ch-layer-lab { font:600 12px var(--font-sans); }
+  .ch-layer-lab.l0 { fill:var(--y1); } .ch-layer-lab.l1 { fill:var(--y2); } .ch-layer-lab.l2 { fill:var(--y3); }
+  .ch-room { stroke:var(--ink-soft); stroke-width:1.5; stroke-dasharray:6 4; }
+  .ch-room-lab { font:12px var(--font-sans); fill:var(--ink-soft); }
+  .ch-cross { fill:var(--tool-surface); stroke:var(--ink-soft); stroke-width:2; }
+  .ch-drop { stroke:var(--ink-muted); stroke-width:1; stroke-dasharray:2 3; }
+  .ch-col { cursor:pointer; }
+  .ch-col.is-dim { opacity:.3; }
+  .ch-col .paid { fill:url(#hatchPaid); }
+  .ch-col .cred { fill:var(--credit); }
+  .ch-col .due { fill:var(--answer); }
+  .ch-col .left { fill:none; stroke:var(--ink-muted); stroke-width:1.2; stroke-dasharray:3 2; }
+  .ch-col .rise { stroke:var(--ink-muted); stroke-width:1; stroke-dasharray:2 3; }
+  .ch-due-lab { font:600 13px var(--font-mono); fill:var(--answer); }
+  .ch-due-lab.none { font:500 12px var(--font-sans); fill:var(--ink-muted); }
+  .ch-dot { stroke:var(--tool-surface); stroke-width:2; }
+
+  .key { display:flex; flex-wrap:wrap; gap:6px 18px; margin:12px 0 0; padding:0; list-style:none; font-size:12.5px; color:var(--ink-soft); }
+  .key li { display:flex; align-items:center; gap:6px; }
+  .key b { font:600 12.5px var(--font-mono); color:var(--tool-ink); font-variant-numeric:tabular-nums; }
+  .sw { width:14px; height:10px; border-radius:2px; display:inline-block; flex:none; }
+  .sw.line { height:0; border-top:2px dashed var(--ink-soft); border-radius:0; }
+
+  /* ---- one tax on everything ---- */
+  .unified { margin-top:26px; padding-top:20px; border-top:1px solid var(--gridline); }
+  .unified h3 { margin:0 0 4px; font:600 17px/1.35 var(--font-serif); }
+  .unified .lede { margin:0 0 10px; font-size:13px; line-height:1.55; color:var(--ink-soft); max-width:80ch; }
+  .u-bar { display:flex; height:30px; border-radius:4px; overflow:hidden; background:color-mix(in srgb,var(--tool-ink) 4%,transparent); }
+  .u-bar span { display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap; font:600 11px var(--font-mono); }
+  .u-bar span + span { box-shadow:inset 2px 0 0 var(--tool-surface); }
+  .u-bar .cred { background:var(--credit); color:var(--tool-ink); }
+  .u-bar .g0 { background:repeating-linear-gradient(135deg,var(--y1) 0 3px,color-mix(in srgb,var(--y1) 35%,var(--tool-surface)) 3px 6px); }
+  .u-bar .g1 { background:repeating-linear-gradient(135deg,var(--y2) 0 3px,color-mix(in srgb,var(--y2) 35%,var(--tool-surface)) 3px 6px); }
+  .u-bar .est { background:var(--answer); color:var(--tool-surface); }
+  .u-bar .left { background:transparent; outline:1.2px dashed var(--ink-muted); outline-offset:-2px; color:var(--ink-soft); }
+  .u-bar em { font-style:normal; padding:1px 5px; border-radius:3px; background:var(--tool-surface); color:var(--tool-ink); }
+  .u-list { display:flex; flex-wrap:wrap; gap:4px 22px; margin:10px 0 0; padding:0; list-style:none; font-size:12.5px; color:var(--ink-soft); }
+  .u-list li { display:flex; align-items:center; gap:6px; }
+  .u-list b { font:600 13px var(--font-mono); color:var(--tool-ink); }
+
+  /* ---- pop-up ---- */
+  .limit-pop { width:min(480px, calc(100vw - 32px)); max-height:calc(100vh - 48px); overflow:auto; margin:auto; padding:20px 22px; border:1px solid var(--border); border-radius:12px;
+    background:var(--tool-surface); color:var(--tool-ink); font-family:var(--font-sans); box-shadow:0 18px 48px rgba(0,0,0,.25); }
+  .limit-pop::backdrop { background:rgba(0,0,0,.28); }
+  .limit-pop.is-fallback { position:fixed; inset:0; z-index:50; }
+  .limit-pop[hidden] { display:none; }
+  .pop-head { display:flex; justify-content:space-between; align-items:start; gap:12px; }
+  .pop-head h4 { margin:0; font:600 17px/1.3 var(--font-serif); }
+  .pop-head .cite { display:block; margin-top:2px; font-size:11.5px; color:var(--ink-muted); }
+  .pop-close { flex:none; width:30px; height:30px; border:1px solid var(--border); border-radius:6px; background:transparent; color:var(--ink-soft); font-size:18px; line-height:1; cursor:pointer; }
+  .pop-close:focus-visible { outline:2px solid var(--tool-accent); outline-offset:2px; }
+  .pop-lede { margin:10px 0 0; font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .pop-table { width:100%; margin:12px 0 0; border-collapse:collapse; font-size:12.5px; }
+  .pop-table td { padding:5px 0; border-bottom:1px solid var(--gridline); vertical-align:top; color:var(--ink-soft); }
+  .pop-table td.ln { width:22px; font:500 11px var(--font-mono); color:var(--ink-muted); }
+  .pop-table td.num { padding-left:12px; text-align:right; white-space:nowrap; font-family:var(--font-mono); font-variant-numeric:tabular-nums; color:var(--tool-ink); }
+  .pop-table td .cite { display:block; font-size:10.5px; color:var(--ink-muted); }
+  .pop-table tr.total td { font-weight:600; color:var(--tool-ink); }
+  .pop-table tr.total td.num { color:var(--answer); }
+  .pop-why { margin:12px 0 0; padding:10px 12px; border-radius:6px; background:var(--answer-wash); font-size:12.5px; line-height:1.55; }
+
+  .notes { display:grid; gap:8px; margin:18px 0 0; padding:0; list-style:none; }
+  .notes:empty { display:none; }
+  .notes li { display:flex; gap:8px; padding:8px 12px; border-radius:6px; font-size:12.5px; line-height:1.5; background:var(--warn-wash); color:var(--tool-ink); }
+  .notes li::before { content:'\26A0'; flex:none; color:var(--warn); font-weight:600; }
+
+  .evidence { margin-top:24px; border-top:1px solid var(--gridline); }
+  .evidence details { border-bottom:1px solid var(--gridline); }
+  .evidence summary { cursor:pointer; padding:12px 0; font:600 13px var(--font-sans); color:var(--tool-ink); }
+  .evidence summary:focus-visible { outline:2px solid var(--tool-accent); outline-offset:2px; }
+  .evidence .body { padding:0 0 14px; font-size:13px; line-height:1.6; color:var(--ink-soft); }
+  .evidence .body p { margin:6px 0; }
+  .evidence a { color:var(--tool-accent); }
+  .scope-line { margin:14px 0 0; font-size:12px; line-height:1.5; color:var(--ink-muted); }
+  .table-wrap { overflow-x:auto; }
+  .analysis-table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  .analysis-table th, .analysis-table td { text-align:left; padding:5px 10px; border-bottom:1px solid var(--gridline); vertical-align:top; }
+  .analysis-table th { font:600 11px/1.4 var(--font-sans); letter-spacing:.04em; text-transform:uppercase; color:var(--ink-muted); }
+  .analysis-table th.num, .analysis-table td.num { text-align:right; font-family:var(--font-mono); font-variant-numeric:tabular-nums; color:var(--tool-ink); white-space:nowrap; }
+  .analysis-table td.ln { font-family:var(--font-mono); color:var(--ink-muted); white-space:nowrap; }
+  .analysis-table tr.is-total td { font-weight:600; }
+  .analysis-table tr.group td { padding-top:14px; font:600 11px var(--font-sans); letter-spacing:.04em; text-transform:uppercase; color:var(--fact-ink); border-bottom:0; }
+
+  @media (max-width:600px){ .panel { padding:14px; } }
+  @media (prefers-reduced-motion: reduce){ .app *{ transition:none !important; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand brand--wordmark" href="../../index.html" aria-label="TaxVisual home">
+        <img class="brand-logo" src="../../assets/img/taxvisual-logo-deep-teal.png" alt="TaxVisual" width="2172" height="724" decoding="async">
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="../../services/index.html">Services</a></li>
+          <li><a href="../../samples/index.html">Samples</a></li>
+          <li><a href="../../tools/index.html" aria-current="true">Tools</a></li>
+          <li><a href="../../resources/index.html">Resources</a></li>
+          <li><a href="../../about/index.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+<div class="app" id="main">
+  <div class="wrap">
+    <div class="masthead">
+      <div class="kicker">Gift and estate tax &middot; Explorable explanation</div>
+      <h1>Why Is It One Transfer Tax, Not Two?</h1>
+      <p class="standfirst">Gifts during life and the estate at death climb <button type="button" class="tip" data-pop="schedule" aria-haspopup="dialog">one rate schedule</button> on a <button type="button" class="tip" data-pop="cumulative" aria-haspopup="dialog">cumulative</button> total, against <button type="button" class="tip" data-pop="credit" aria-haspopup="dialog">one lifetime credit</button>. Each transfer pays only the tax its own slice adds above the credit line, so the gift taxes and the estate tax add up to one tax on everything given away.</p>
+    </div>
+
+    <section class="panel" aria-labelledby="facts-title">
+      <h2 class="sr-only" id="facts-title">Three transfers, the answer and the rate schedule</h2>
+      <div class="events" id="events"></div>
+      <div id="factsPanels"></div>
+      <p class="scenario-line">Start from: <button type="button" class="link-btn" data-scenario="workbook">the workbook&rsquo;s gifts in 2006 and 2016, death in 2026</button> &middot; <button type="button" class="link-btn" data-scenario="recent">the same gifts in 2018 and 2026</button></p>
+
+      <div class="answer-band" aria-live="off">
+        <div>
+          <div class="answer-label" id="answerLabel">Answer</div>
+          <div class="answer-total" id="answerTotal"></div>
+        </div>
+        <p class="answer-sentence"><span id="answerSentence"></span> <button type="button" class="link-btn" id="showCalc" aria-haspopup="dialog"></button></p>
+      </div>
+
+      <div class="chart-wrap" id="chartWrap">
+        <svg id="chart" role="img" aria-labelledby="chartDesc"></svg>
+        <p class="sr-only" id="chartDesc"></p>
+      </div>
+      <ul class="key" id="chartKey" aria-label="Key, for the selected transfer"></ul>
+
+      <section class="unified" aria-labelledby="u-title">
+        <h3 id="u-title"></h3>
+        <p class="lede" id="uLede"></p>
+        <div class="u-bar" id="uBar" role="img" aria-labelledby="uDesc"></div>
+        <p class="sr-only" id="uDesc"></p>
+        <ul class="u-list" id="uList"></ul>
+      </section>
+
+      <ul class="notes" id="notes" aria-label="Things to check"></ul>
+
+      <p class="scope-line">One U.S. citizen, two gift years and death, the unified rate schedule and one lifetime credit. Exclusion amounts by year from the workbook&rsquo;s table, 2006&ndash;2026. Educational only; not tax advice.</p>
+      <div class="evidence">
+        <details>
+          <summary>Form 709 and Form 706 calculations</summary>
+          <div class="body"><div class="table-wrap"><table class="analysis-table" id="calcTable"><thead></thead><tbody></tbody></table></div></div>
+        </details>
+        <details>
+          <summary>Exclusion amounts by year</summary>
+          <div class="body"><div class="table-wrap"><table class="analysis-table" id="amountTable"><thead><tr><th scope="col">Year</th><th scope="col" class="num">Annual exclusion</th><th scope="col" class="num">Gift exclusion</th><th scope="col" class="num">Estate exclusion</th></tr></thead><tbody></tbody></table></div></div>
+        </details>
+        <details>
+          <summary>Scope, sources and limitations</summary>
+          <div class="body">
+            <p><b>Supported:</b> one U.S. citizen; two gift years between 2006 and 2026 and a year of death no earlier than the second; up to four donees a year, each an individual, a U.S.-citizen spouse or a qualified charity, receiving outright present-interest gifts at fair market value; at death, property owned at date-of-death value, life insurance payable to the estate, a future interest in a trust valued with a §7520 factor, debts and expenses, and unlimited marital (married decedent) and charitable deductions. The taxable gifts and gift tax from the two gift years are carried into the estate computation automatically, as on Form 706, Part 2.</p>
+            <p><b>Simplifications, from the workbook:</b> the current §2001(c) rate schedule (18%&ndash;40%, in force since 2013) is applied to every year; before 2013 the top rate was higher (46% in 2006). Taxable gifts before the first gift year are taken as zero. The gift tax subtracted at death is the gift tax actually payable, which equals the date-of-death recomputation only because the schedule is held constant.</p>
+            <p><b>Not modelled:</b> gift splitting (§2513); future-interest gifts; a non-citizen spouse (§§2523(i), 2056(d)); the generation-skipping transfer tax; tuition and medical payments (§2503(e)); portability of a deceased spouse&rsquo;s unused exclusion (§2010(c)(4)); state gift and death taxes; the §2001(g)(2) anti-clawback rule; the 2010 election out of the estate tax; alternate and special-use valuation; gift tax paid within three years of death (§2035(b)); carryover basis on gifts (§1015) and stepped-up basis at death (§1014).</p>
+            <p><b>Source model:</b> the &ldquo;Gift Tax&rdquo; and &ldquo;Estate Tax&rdquo; tabs of the ACCTG 410 Individual Taxation workbook. The Gift Tax tab feeds the Estate Tax tab; both examples reproduce exactly.</p>
+            <p><b>Sources:</b> IRC §§2001(b), (c), 2010, 2031, 2033, 2042, 2053, 2055, 2056, 2502(a), 2503(b), 2505, 2512, 2522, 2523; Treas. Reg. §20.2031-7; <a href="https://www.irs.gov/instructions/i709" rel="noopener">Instructions for Form 709</a>; <a href="https://www.irs.gov/instructions/i706" rel="noopener">Instructions for Form 706</a> (Worksheet TG); Rev. Proc. 2024-40 (2025 amounts); Rev. Proc. 2025-32 and Pub. L. 119-21 (2026 amounts). The exclusion table is the workbook&rsquo;s; it was compared with the published amounts on October 31, 2026, not re-retrieved from the IRS.</p>
+            <p><b>Last scope review:</b> <time datetime="2026-10-31">October 31, 2026</time>. Check current law before relying on any figure.</p>
+          </div>
+        </details>
+      </div>
+      <p class="sr-only" id="liveResult" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</div>
+
+<div class="limit-pop" id="limitPop" popover hidden role="dialog" aria-labelledby="popTitle"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav aria-label="Footer">
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h2>Services</h2>
+            <ul>
+              <li><a href="../../services/index.html">Services overview</a></li>
+              <li><a href="../../services/walkthrough/index.html">Return walkthroughs</a></li>
+              <li><a href="../../services/planning/index.html">Planning packages</a></li>
+              <li><a href="../../services/training/index.html">Firm training &amp; custom tools</a></li>
+              <li><a href="../../services/index.html#preparers">Working with your preparer</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Samples</h2>
+            <ul>
+              <li><a href="../../samples/index.html">All samples</a></li>
+              <li><a href="../../samples/real-marginal-rate/index.html">Sample planning memo</a></li>
+              <li><a href="../../review/1040/index.html">Sample return walkthrough</a></li>
+              <li><a href="../../review/flow-map/index.html">Return flow map</a></li>
+              <li><a href="../../review/how-it-works/index.html">How the walkthrough works</a></li>
+              <li><a href="../../review/privacy/index.html">Privacy</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Tools</h2>
+            <ul>
+              <li><a href="../../tools/index.html">All tools</a></li>
+              <li><a href="../../tools/tax-bracket-ledger/index.html">Income Tax Ledger</a></li>
+              <li><a href="../../tools/comprehensive-tax-calculation/index.html">Comprehensive Tax Calculation</a></li>
+              <li><a href="../../tools/qbi-deduction/index.html">QBI Deduction</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Resources</h2>
+            <ul>
+              <li><a href="../../resources/index.html">Resources</a></li>
+              <li><a href="../../dashboard/index.html">IRS data dashboard</a></li>
+              <li><a href="../../methodology/index.html">Methodology</a></li>
+              <li><a href="../../sitemap/index.html">Site map</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>About</h2>
+            <ul>
+              <li><a href="../../about/index.html">About TaxVisual</a></li>
+              <li><a href="../../contact/index.html">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+      <div class="footer-base">
+        <p class="footer-note">TaxVisual builds return walkthroughs, explorable planning memos and client-ready visuals for tax and wealth professionals. We do not prepare returns. The public tools and samples are educational and are not tax advice.</p>
+        <p class="footer-note"><a href="../../contact/index.html">Start an enquiry</a></p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+(function(){
+  'use strict';
+  function $(id){ return document.getElementById(id); }
+
+  /* ==================================================================
+     MODEL — the "Gift Tax" and "Estate Tax" tabs of the workbook, chained
+     as the workbook chains them: two gift years (Form 709, Gift Tax rows
+     10–74), then death (Form 706, Estate Tax rows 29–66), all on one rate
+     schedule against one lifetime credit. Cell references in the comments.
+     ================================================================== */
+  /* §2001(c) unified rate schedule: [taxable amount over, marginal rate] (Gift Tax A86:B97). */
+  const RATE_SCHEDULE = [[0, 0.18], [10000, 0.20], [20000, 0.22], [40000, 0.24], [60000, 0.26], [80000, 0.28],
+    [100000, 0.30], [150000, 0.32], [250000, 0.34], [500000, 0.37], [750000, 0.39], [1000000, 0.40]];
+  /* Year: [gift tax exclusion, estate basic exclusion, annual exclusion per donee] (Gift Tax A101:D121). */
+  const AMOUNTS = {
+    2006:[1000000, 2000000, 12000], 2007:[1000000, 2000000, 12000], 2008:[1000000, 2000000, 12000],
+    2009:[1000000, 3500000, 13000], 2010:[1000000, 5000000, 13000], 2011:[5000000, 5000000, 13000],
+    2012:[5120000, 5120000, 13000], 2013:[5250000, 5250000, 14000], 2014:[5340000, 5340000, 14000],
+    2015:[5430000, 5430000, 14000], 2016:[5450000, 5450000, 14000], 2017:[5490000, 5490000, 14000],
+    2018:[11180000, 11180000, 15000], 2019:[11400000, 11400000, 15000], 2020:[11580000, 11580000, 15000],
+    2021:[11700000, 11700000, 15000], 2022:[12060000, 12060000, 16000], 2023:[12920000, 12920000, 17000],
+    2024:[13610000, 13610000, 18000], 2025:[13990000, 13990000, 19000], 2026:[15000000, 15000000, 19000]
+  };
+  const ASSETS = [
+    ['auto', 'Auto', '§2033'], ['effects', 'Personal effects', '§2033'], ['cash', 'Checking and savings', '§2033'],
+    ['investments', 'Investments', '§2033'], ['residence', 'Residence', '§2033; mortgage deducted below'],
+    ['insurance', 'Life insurance payable to the estate', '§2042'], ['realEstate', 'Real estate investments', '§2033']
+  ];
+  const DEDUCTIONS = [
+    ['mortgage', 'Mortgage on residence', '§2053'], ['otherDebts', 'Other debts', '§2053'], ['expenses', 'Funeral and administration expenses', '§2053'],
+    ['toSpouse', 'Bequest to a surviving spouse', '§2056, if married'], ['toCharity', 'Bequest to charity', '§2055']
+  ];
+  /* The workbook's facts: Gift Tax B9, A13:C16, B39, A43:C46; Estate Tax B6:B23. */
+  const WORKBOOK = {
+    gifts:{ years:[
+      { year:2006, donees:[
+        { label:'Child 1 — cash', fmv:2000000, type:'individual' },
+        { label:'Child 2 — publicly traded stock', fmv:1500000, type:'individual' },
+        { label:'Grandchild — cash', fmv:12000, type:'individual' },
+        { label:'Public charity — cash', fmv:100000, type:'charity' } ] },
+      { year:2016, donees:[
+        { label:'Child 1 — rental property', fmv:1000000, type:'individual' },
+        { label:'Child 2 — cash', fmv:1000000, type:'individual' },
+        { label:'Grandchild — cash', fmv:14000, type:'individual' },
+        { label:'Public charity — cash', fmv:0, type:'charity' } ] } ] },
+    estate:{ year:2026, married:false,
+      auto:20000, effects:75000, cash:250000, investments:2500000, residence:1400000, insurance:1000000, realEstate:10125000,
+      trust:800000, factor:0.14635, mortgage:0, otherDebts:0, expenses:0, toSpouse:0, toCharity:2500000 }
+  };
+
+  /* Tax on a taxable amount: tax on the lower amount + excess × marginal rate (Gift Tax B28). */
+  function unifiedTax(x){
+    let tax = 0;
+    for (let k = 0; k < RATE_SCHEDULE.length; k++){
+      const lo = RATE_SCHEDULE[k][0], hi = k + 1 < RATE_SCHEDULE.length ? RATE_SCHEDULE[k + 1][0] : Infinity;
+      if (x <= lo) break;
+      tax += (Math.min(x, hi) - lo) * RATE_SCHEDULE[k][1];
+    }
+    return tax;
+  }
+  /* The taxable amount whose tax is t: where a credit line meets the curve. */
+  function taxInverse(t){
+    let base = 0;
+    for (let k = 0; k < RATE_SCHEDULE.length; k++){
+      const lo = RATE_SCHEDULE[k][0], rate = RATE_SCHEDULE[k][1];
+      const hi = k + 1 < RATE_SCHEDULE.length ? RATE_SCHEDULE[k + 1][0] : Infinity;
+      const top = base + (hi - lo) * rate;
+      if (t <= top) return lo + (t - base) / rate;
+      base = top;
+    }
+    return Infinity;
+  }
+  function marginalRate(x){
+    let r = RATE_SCHEDULE[0][1];
+    RATE_SCHEDULE.forEach(function(b){ if (x > b[0]) r = b[1]; });
+    return r;
+  }
+  /* The curve is linear between bracket floors, so these knots draw it exactly. */
+  function curvePoints(xMax){
+    return RATE_SCHEDULE.map(function(b){ return b[0]; }).filter(function(x){ return x < xMax; }).concat([xMax])
+      .map(function(x){ return [x, unifiedTax(x)]; });
+  }
+
+  /* One gift year, Form 709 lines a–o (Gift Tax rows 22–36, 52–66). */
+  function giftYear(g, prior){
+    const A = AMOUNTS[g.year];
+    if (!A) throw new RangeError('No exclusion amounts for ' + g.year);
+    const annual = A[2], exclusion = A[0];
+    const donees = g.donees.map(function(d){
+      const excl = Math.min(d.fmv, annual);                       /* D13 */
+      const ded = d.type === 'individual' ? 0 : d.fmv - excl;     /* E13: spouse §2523, charity §2522 */
+      return { label:d.label, type:d.type, fmv:d.fmv, excl:excl, ded:ded, taxable:d.fmv - excl - ded };
+    });
+    const sum = function(k){ return donees.reduce(function(s, d){ return s + d[k]; }, 0); };
+    const y = { year:g.year, annual:annual, exclusion:exclusion, donees:donees };
+    y.a = sum('fmv'); y.b = sum('excl'); y.c = sum('ded');
+    y.d = y.a - y.b - y.c;                          /* taxable gifts this year */
+    y.e = prior.taxable;                            /* taxable gifts in earlier years */
+    y.f = y.d + y.e;
+    y.g = unifiedTax(y.f);
+    y.h = unifiedTax(y.e);
+    y.i = y.g - y.h;                                /* tentative tax on this year's gifts */
+    y.j = unifiedTax(exclusion);                    /* applicable credit for the year */
+    y.k = prior.creditUsed;
+    y.l = Math.max(0, y.j - y.k);                   /* credit available */
+    y.m = Math.max(0, y.i - y.l);                   /* gift tax payable */
+    y.used = Math.min(y.i, y.l);
+    y.n = y.used + y.k;                             /* cumulative credit used */
+    y.o = Math.max(0, y.l - y.i);                   /* credit left */
+    y.paidBefore = prior.paid;
+    y.room = y.h + y.l;                             /* the credit line */
+    y.reach = taxInverse(y.room);
+    return y;
+  }
+  function giftTax(f){
+    const years = [];
+    let prior = { taxable:0, creditUsed:0, paid:0 };
+    f.years.forEach(function(g){
+      const y = giftYear(g, prior);
+      years.push(y);
+      prior = { taxable:y.f, creditUsed:y.n, paid:prior.paid + y.m };
+    });
+    /* Summary carried to the Estate Tax tab (Gift Tax B74:C74). */
+    return { years:years, adjustedTaxableGifts:prior.taxable, giftTaxPayable:prior.paid, creditLeft:years[years.length - 1].o };
+  }
+
+  /* The estate at death, Form 706 Part 2 (Estate Tax rows 29–57). */
+  function estateTax(f){
+    const A = AMOUNTS[f.year];
+    if (!A) throw new RangeError('No exclusion amount for ' + f.year);
+    const e = { year:f.year };
+    e.trustInterest = f.trust * f.factor;                                   /* B36 */
+    e.gross = ASSETS.reduce(function(s, a){ return s + f[a[0]]; }, 0) + e.trustInterest;   /* B37 */
+    e.debts = f.mortgage + f.otherDebts + f.expenses;                       /* B38 */
+    e.adjusted = e.gross - e.debts;                                         /* B39 */
+    e.marital = f.married ? f.toSpouse : 0;                                 /* B40 */
+    e.charitable = f.toCharity;                                             /* B41 */
+    e.taxableEstate = Math.max(0, e.adjusted - e.marital - e.charitable);   /* B42 */
+    e.gifts = f.gifts;                                                      /* B50 */
+    e.base = e.taxableEstate + e.gifts;                                     /* B51 */
+    e.tentative = unifiedTax(e.base);                                       /* B52 */
+    e.giftTax = f.giftTax;                                                  /* B53 */
+    e.beforeCredit = e.tentative - e.giftTax;                               /* B54 */
+    e.exclusion = A[1];                                                     /* B55 */
+    e.credit = unifiedTax(e.exclusion);                                     /* B56 */
+    e.net = Math.max(0, e.beforeCredit - e.credit);                         /* B57 */
+    e.room = e.credit + e.giftTax;                                          /* the credit line */
+    e.reach = taxInverse(e.room);
+    e.unusedCredit = Math.max(0, e.room - e.tentative);
+    return e;
+  }
+
+  /* All three transfers on one schedule, and the lifetime totals (Estate Tax rows 61–66). */
+  function unifiedTransfer(s){
+    const gifts = giftTax(s.gifts);
+    const lastGift = gifts.years[gifts.years.length - 1].year;
+    if (s.estate.year < lastGift) throw new RangeError('Death before the last gift year');
+    const estate = estateTax(Object.assign({}, s.estate, { gifts:gifts.adjustedTaxableGifts, giftTax:gifts.giftTaxPayable }));
+    /* Each transfer is a slice of the same curve with the same column:
+       tax paid earlier, credit used, tax due now, credit left over. */
+    const events = gifts.years.map(function(y, i){
+      return { kind:'gift', i:i, year:y.year, x0:y.e, x1:y.f, slice:y.d, t0:y.h, t1:y.g, paidBefore:y.paidBefore, due:y.m, left:y.o, room:y.room, reach:y.reach };
+    });
+    events.push({ kind:'estate', i:events.length, year:estate.year, x0:estate.gifts, x1:estate.base, slice:estate.taxableEstate,
+      t0:unifiedTax(estate.gifts), t1:estate.tentative, paidBefore:estate.giftTax, due:estate.net, left:estate.unusedCredit, room:estate.room, reach:estate.reach });
+    const total = gifts.giftTaxPayable + estate.net;                        /* B64 */
+    const lifetime = {
+      base:estate.base, taxOnAll:estate.tentative, giftTaxes:gifts.years.map(function(y){ return y.m; }),
+      estateTax:estate.net, total:total,
+      creditUsed:estate.tentative - gifts.giftTaxPayable - estate.net,     /* the one credit, as finally used */
+      creditUnused:estate.unusedCredit,
+      avgRate:estate.base === 0 ? 0 : total / estate.base                  /* B66 */
+    };
+    return { gifts:gifts, estate:estate, events:events, lifetime:lifetime };
+  }
+
+  /* ============================ VIEW ============================ */
+  const usd0 = new Intl.NumberFormat('en-US', { style:'currency', currency:'USD', maximumFractionDigits:0 });
+  const num0 = new Intl.NumberFormat('en-US', { maximumFractionDigits:0 });
+  const num2 = new Intl.NumberFormat('en-US', { maximumFractionDigits:2 });
+  const num5 = new Intl.NumberFormat('en-US', { maximumFractionDigits:5 });
+  function money(v){ const r = Math.round(v); return r < 0 ? '−' + usd0.format(-r) : usd0.format(r); }
+  function short(v){ return num0.format(Math.round(v)); }
+  function compact(v){
+    if (Math.abs(v) < 0.5) return '$0';
+    if (Math.abs(v) >= 1e6) return '$' + num2.format(v / 1e6) + 'M';
+    return '$' + num0.format(v / 1e3) + 'k';
+  }
+  function pctText(r){ return num2.format(r * 100) + '%'; }
+  function parseAmount(s){ const v = parseFloat(String(s).replace(/[^0-9.]/g, '')); return isFinite(v) ? v : 0; }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+  let state = clone(WORKBOOK);
+  let sel = 0, lastR = null, lastAnnounce = '';
+  const YEARS = Object.keys(AMOUNTS).map(Number);
+  const TYPES = [['individual', 'Individual'], ['spouse', 'Spouse (U.S. citizen)'], ['charity', 'Charity']];
+  const STEPS = ['1 · Gifts', '2 · Gifts', '3 · Death'];
+
+  /* ---- the event buttons and every facts panel: built once so inputs keep focus ---- */
+  function buildFacts(){
+    $('events').innerHTML = STEPS.map(function(s, k){
+      return '<button type="button" class="ev-btn" data-ev="' + k + '" aria-pressed="false" aria-controls="fp' + k + '"><span class="ev-step">' + s + '</span><span class="ev-name" id="evn' + k + '"></span><span class="ev-sum" id="evs' + k + '"></span></button>';
+    }).join('');
+    let h = '';
+    state.gifts.years.forEach(function(g, i){
+      h += '<div class="facts-panel" id="fp' + i + '" data-ev="' + i + '" role="group" aria-label="' + (i ? 'Second' : 'First') + ' gift year">' +
+        '<div class="fp-head"><div class="fp-year"><label class="fact-label" for="yearSel' + i + '">Gift year</label><span class="inline-choice"><select id="yearSel' + i + '" data-yr="' + i + '"></select></span></div>' +
+        '<p class="fp-limits" id="lim' + i + '"></p></div><div class="donees">';
+      g.donees.forEach(function(d, j){
+        h += '<div class="donee"><div class="donee-name" id="dn' + i + j + '"></div>' +
+          '<span class="inline-amount"><span aria-hidden="true">$</span><input class="inline-number" data-i="' + i + '" data-j="' + j + '" type="text" inputmode="decimal" autocomplete="off" aria-labelledby="dn' + i + j + '"></span>' +
+          '<span class="inline-choice"><select data-i="' + i + '" data-j="' + j + '" aria-label="Donee type">' +
+          TYPES.map(function(t){ return '<option value="' + t[0] + '">' + t[1] + '</option>'; }).join('') + '</select></span>' +
+          '<div class="donee-out" id="do' + i + j + '"></div><div class="dbar" id="db' + i + j + '" aria-hidden="true"></div></div>';
+      });
+      h += '</div><div class="fp-total"><span>Taxable gifts this year</span><b id="tot' + i + '"></b></div></div>';
+    });
+    const row = function(a){ return '<div class="frow"><label for="in-' + a[0] + '">' + a[1] + '<small>' + a[2] + '</small></label><span class="inline-amount" id="w-' + a[0] + '"><span aria-hidden="true">$</span>' +
+      '<input class="inline-number" id="in-' + a[0] + '" data-key="' + a[0] + '" type="text" inputmode="decimal" autocomplete="off"></span></div>'; };
+    h += '<div class="facts-panel" id="fp2" data-ev="2" role="group" aria-label="The estate at death">' +
+      '<div class="fp-head"><div class="fp-year"><label class="fact-label" for="yearSel2">Year of death</label><span class="inline-choice"><select id="yearSel2" data-yr="2"></select></span></div>' +
+      '<div class="fp-mar"><label class="fact-label" for="maritalSel">Marital status</label><span class="inline-choice"><select id="maritalSel"><option value="no">Unmarried</option><option value="yes">Married</option></select></span></div>' +
+      '<p class="fp-limits" id="lim2"></p></div><div class="groups">' +
+      '<div class="group"><h3 class="fact-label"><button type="button" class="tip" data-pop="gross" aria-haspopup="dialog">Property</button> at date-of-death value</h3>' + ASSETS.map(row).join('') +
+      '<div class="frow"><label for="in-trust">Family trust assets<small>decedent holds a future interest</small></label><span class="inline-amount"><span aria-hidden="true">$</span><input class="inline-number" id="in-trust" data-key="trust" type="text" inputmode="decimal" autocomplete="off"></span></div>' +
+      '<div class="frow"><label for="in-factor"><button type="button" class="tip" data-pop="factor" aria-haspopup="dialog">§7520 factor</button> for that interest</label><span class="inline-amount"><input class="inline-number" id="in-factor" data-key="factor" data-dec type="text" inputmode="decimal" autocomplete="off"></span></div>' +
+      '<div class="frow out is-total"><span>Gross estate</span><b id="grossOut"></b></div></div>' +
+      '<div class="group"><h3 class="fact-label">Debts, expenses and bequests</h3>' + DEDUCTIONS.map(row).join('') +
+      '<div class="frow out is-total"><span>Taxable estate</span><b id="teOut"></b></div></div>' +
+      '<div class="group"><h3 class="fact-label">Carried from the gift years</h3>' +
+      '<div class="frow out carried"><span><button type="button" class="tip" data-pop="addback" aria-haspopup="dialog">Adjusted taxable gifts</button><small>added back, §2001(b)(1)(B)</small></span><b id="atgOut"></b></div>' +
+      '<div class="frow out carried"><span>Gift tax payable on them<small>subtracted, §2001(b)(2)</small></span><b id="gtpOut"></b></div>' +
+      '<div class="frow out is-total"><span>Cumulative tax base</span><b id="baseOut"></b></div></div>' +
+      '</div></div>';
+    $('factsPanels').innerHTML = h;
+  }
+  buildFacts();
+
+  /* Gift years run in order, and death comes no earlier than the last gift year. */
+  function fillYearOptions(){
+    const g = state.gifts.years, last = YEARS[YEARS.length - 1];
+    const opts = [
+      YEARS.filter(function(y){ return y < last; }),
+      YEARS.filter(function(y){ return y > g[0].year; }),
+      YEARS.filter(function(y){ return y >= g[1].year; })
+    ];
+    const cur = [g[0].year, g[1].year, state.estate.year];
+    opts.forEach(function(list, k){
+      const s = $('yearSel' + k);
+      s.innerHTML = list.map(function(y){ return '<option value="' + y + '">' + y + '</option>'; }).join('');
+      s.value = cur[k];
+    });
+  }
+
+  /* ---- the staircase: tax on cumulative transfers ---- */
+  function niceStep(span, n){
+    const raw = span / n, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
+    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+  }
+  function evLabel(ev){ return ev.kind === 'estate' ? 'estate' : ev.year + ' gifts'; }
+  function renderChart(r){
+    const svg = $('chart');
+    const W = Math.max(300, Math.round($('chartWrap').clientWidth));
+    const H = Math.round(Math.min(440, Math.max(290, W * 0.5)));
+    const narrow = W < 560;
+    const m = { l:narrow ? 50 : 62, r:narrow ? 96 : 132, t:20, b:44 };
+    const pw = W - m.l - m.r, ph = H - m.t - m.b;
+    const xEnd = Math.max(1, ...r.events.map(function(ev){ return Math.max(ev.x1, isFinite(ev.reach) ? ev.reach : 0); }));
+    const xStep = niceStep(xEnd * 1.06, narrow ? 3 : 5), xMax = Math.ceil(xEnd * 1.06 / xStep) * xStep;
+    const tEnd = unifiedTax(xMax), yStep = niceStep(tEnd, 4), yMax = Math.ceil(tEnd / yStep) * yStep;
+    const X = function(v){ return m.l + v / xMax * pw; }, Y = function(v){ return m.t + ph - v / yMax * ph; };
+    let s = '<defs><pattern id="hatchPaid" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)">' +
+      '<rect width="5" height="5" fill="var(--y1)" opacity=".35"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--y1)" stroke-width="2.5"/></pattern></defs>';
+    for (let v = 0; v <= yMax + 1e-6; v += yStep) s += '<line class="ch-grid" x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text class="ch-tick" x="' + (m.l - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + compact(v) + '</text>';
+    for (let v = 0; v <= xMax + 1e-6; v += xStep) s += '<text class="ch-tick" x="' + X(v) + '" y="' + (m.t + ph + 18) + '" text-anchor="middle">' + compact(v) + '</text>';
+    s += '<line class="ch-axis" x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + Y(0) + '" y2="' + Y(0) + '"/>';
+    s += '<text class="ch-title" x="' + (m.l + pw / 2) + '" y="' + (H - 4) + '" text-anchor="middle">Cumulative taxable transfers, life and death</text>';
+    s += '<text class="ch-title" x="' + m.l + '" y="' + (m.t - 8) + '">Tax on cumulative transfers</text>';
+    const path = function(pts){ return pts.map(function(p, k){ return (k ? 'L' : 'M') + X(p[0]).toFixed(2) + ' ' + Y(p[1]).toFixed(2); }).join(''); };
+    s += '<path class="ch-curve" d="' + path(curvePoints(xMax)) + '"/>';
+    /* the selected transfer's credit-line label claims its space first; a
+       slice label that would collide with it is left to the key */
+    const es = r.events[sel];
+    const colW = narrow ? 12 : 16;
+    const lineOn = isFinite(es.reach) && es.reach <= xMax;
+    /* The curve stays below the line left of where they meet and above it
+       to the right, so the label sits above the line on the left or below
+       it on the right; if neither has room, the key names the line. */
+    const roomFull = es.kind === 'estate' ? 'credit line at death' : es.year + ' credit line';
+    let roomLab = null;
+    if (lineOn){
+      const yr = Y(es.room), xMeet = X(es.reach), xCol = X(es.x1) - colW / 2;
+      const right = Math.max(xMeet, xCol);
+      [[roomFull, 'above'], [roomFull, 'below'], ['credit line', 'below'], ['credit line', 'above']].some(function(c){
+        const w = c[0].length * 6.6;
+        const box = c[1] === 'above' ? { x0:m.l + 6, x1:m.l + 6 + w, y0:yr - 19, y1:yr - 2, x:m.l + 6, y:yr - 6 }
+          : { x0:xMeet + 8, x1:xMeet + 8 + w, y0:yr + 3, y1:yr + 18, x:xMeet + 8, y:yr + 14 };
+        const fits = c[1] === 'above' ? box.x1 < xMeet - 6 : box.x1 < xCol - 4 && box.y1 <= Y(0) && xMeet + 8 < right;
+        if (fits){ box.text = c[0]; roomLab = box; }
+        return fits;
+      });
+    }
+    const roomBox = roomLab;
+    const hits = function(b){ return roomBox && b.x0 < roomBox.x1 && b.x1 > roomBox.x0 && b.y0 < roomBox.y1 && b.y1 > roomBox.y0; };
+    /* each transfer as a stretch of the one curve */
+    r.events.forEach(function(ev){
+      if (ev.x1 - ev.x0 <= 0) return;
+      const pts = curvePoints(ev.x1).filter(function(p){ return p[0] >= ev.x0; });
+      pts.unshift([ev.x0, ev.t0]);
+      s += '<path class="ch-layer l' + ev.i + '" d="' + path(pts) + '"/>';
+      if (!narrow && X(ev.x1) - X(ev.x0) > 64){
+        const mx = (ev.x0 + ev.x1) / 2, lx = X(mx) - 6, ly = Y(unifiedTax(mx)) - 10, text = evLabel(ev);
+        if (!hits({ x0:lx - text.length * 7, x1:lx, y0:ly - 13, y1:ly + 3 }))
+          s += '<text class="ch-layer-lab l' + ev.i + '" x="' + lx + '" y="' + ly + '" text-anchor="end">' + text + '</text>';
+      }
+    });
+    /* the selected transfer's credit line, and where it meets the curve */
+    if (lineOn){
+      const xr = Math.max(X(es.reach), X(es.x1) + colW / 2);
+      s += '<line class="ch-room" x1="' + m.l + '" x2="' + xr + '" y1="' + Y(es.room) + '" y2="' + Y(es.room) + '"/>';
+      if (roomLab) s += '<text class="ch-room-lab" x="' + roomLab.x + '" y="' + roomLab.y + '">' + roomLab.text + '</text>';
+      s += '<line class="ch-drop" x1="' + X(es.reach) + '" x2="' + X(es.reach) + '" y1="' + Y(es.room) + '" y2="' + Y(0) + '"/>';
+      s += '<circle class="ch-cross" cx="' + X(es.reach) + '" cy="' + Y(es.room) + '" r="4.5"/>';
+    }
+    /* a tax column at the end of each transfer: paid earlier, credit used, due now, credit left */
+    r.events.forEach(function(ev){
+      if (ev.x1 - ev.x0 <= 0 && ev.i !== sel) return;
+      const cx = X(ev.x1), x0 = cx - colW / 2, top = ev.t1, dueFrom = top - ev.due, credFrom = Math.min(ev.paidBefore, top);
+      const rect = function(cls, a, b){ return b - a > 0 ? '<rect class="' + cls + '" x="' + x0 + '" width="' + colW + '" y="' + Y(b) + '" height="' + Math.max(0, Y(a) - Y(b)) + '"/>' : ''; };
+      let c = '<g class="ch-col' + (ev.i === sel ? '' : ' is-dim') + '" data-ev="' + ev.i + '" aria-hidden="true">';
+      c += rect('paid', 0, credFrom) + rect('cred', credFrom, dueFrom) + rect('due', dueFrom, top);
+      if (ev.i === sel && ev.left > 0) c += rect('left', top, top + ev.left);
+      if (ev.i === sel && ev.x1 > ev.x0) c += '<line class="rise" x1="' + X(ev.x0) + '" x2="' + x0 + '" y1="' + Y(ev.t0) + '" y2="' + Y(ev.t0) + '"/>';
+      c += '<circle class="ch-dot" cx="' + cx + '" cy="' + Y(top) + '" r="5" fill="var(--y' + (ev.i + 1) + ')"/>';
+      if (ev.i === sel){
+        const lx = cx + colW / 2 + 6, ly = Math.max(m.t + 10, Y(ev.due > 0 ? (dueFrom + top) / 2 : top) + 4);
+        c += ev.due > 0 ? '<text class="ch-due-lab" x="' + lx + '" y="' + ly + '">' + money(ev.due) + ' due</text>'
+          : '<text class="ch-due-lab none" x="' + lx + '" y="' + ly + '">no tax due</text>';
+      }
+      s += c + '</g>';
+    });
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.innerHTML = s;
+  }
+
+  /* ---- the answer for the selected transfer ---- */
+  function giftAnswer(y){
+    if (y.d <= 0) return 'Every gift in ' + y.year + ' is covered by the annual exclusion or a deduction, so nothing is added to lifetime taxable transfers and no credit is used.';
+    const rateLo = marginalRate(y.e + 0.01), rateHi = marginalRate(y.f);
+    const rates = rateLo === rateHi ? 'all at ' + pctText(rateHi) : 'at ' + pctText(rateLo) + ' rising to ' + pctText(rateHi);
+    let s = y.year + '’s ' + money(y.d) + ' of taxable gifts add ' + money(y.i) + ' of tax, ' + rates + (y.e > 0 ? ', because they sit on top of ' + money(y.e) + ' of earlier gifts.' : '.');
+    if (y.m > 0) s += ' Only ' + money(y.l) + ' of credit is available (the tax on the ' + money(y.exclusion) + ' exclusion' + (y.k > 0 ? ', less ' + money(y.k) + ' used earlier' : '') + '), so ' + money(y.m) + ' is due.';
+    else s += ' The ' + money(y.l) + ' of credit available covers it' + (y.o > 0 ? ', leaving ' + money(y.o) + ' for later gifts or the estate.' : '.');
+    if (y.paidBefore > 0 && y.m === 0) s += ' Gift tax already paid used no credit, so the credit line sits at ' + money(y.reach) + ' of cumulative transfers.';
+    return s;
+  }
+  function estateAnswer(e){
+    const under = e.taxableEstate <= e.exclusion;
+    let s = 'The ' + money(e.taxableEstate) + ' taxable estate is ' + (under ? 'under' : 'over') + ' the ' + money(e.exclusion) + ' exclusion';
+    s += e.gifts > 0 ? ', but it is stacked on the ' + money(e.gifts) + ' of lifetime taxable gifts, so tax is figured on ' + money(e.base) + '.' : ', and there are no lifetime taxable gifts beneath it.';
+    const cover = e.giftTax > 0 ? 'The credit (' + money(e.credit) + ') and the ' + money(e.giftTax) + ' of gift tax already paid' : 'The credit (' + money(e.credit) + ', the tax on the exclusion)';
+    if (e.net > 0) s += ' ' + cover + ' cover the tax up to ' + money(e.reach) + ' of cumulative transfers; the last ' + money(e.base - e.reach) + ' is taxed at ' + pctText(marginalRate(e.base)) + '.';
+    else {
+      s += ' ' + cover + ' cover' + (e.giftTax > 0 ? '' : 's') + ' all ' + money(e.tentative) + ' of tax on it';
+      s += e.unusedCredit > 0.5 ? ', leaving ' + money(e.unusedCredit) + ' of credit unused' + (state.estate.married ? ', which a surviving spouse keeps only through a portability election this tool does not model.' : '.') : '.';
+    }
+    return s;
+  }
+
+  function keyFor(r){
+    const ev = r.events[sel];
+    const items = [['<span class="sw" style="background:var(--y' + (ev.i + 1) + ')"></span>', (ev.kind === 'estate' ? 'Taxable estate' : ev.year + ' taxable gifts') + ' <b>' + money(ev.slice) + '</b>'],
+      ['<span class="sw line"></span>', 'Credit line: covers transfers to <b>' + (isFinite(ev.reach) ? money(ev.reach) : '—') + '</b>']];
+    if (ev.paidBefore > 0) items.push(['<svg class="sw" viewBox="0 0 14 10" aria-hidden="true"><rect width="14" height="10" fill="url(#hatchPaid)"/></svg>', 'Gift tax paid earlier <b>' + money(ev.paidBefore) + '</b>']);
+    items.push(['<span class="sw" style="background:var(--credit)"></span>', 'Credit used to date <b>' + money(Math.max(0, ev.t1 - Math.min(ev.paidBefore, ev.t1) - ev.due)) + '</b>']);
+    items.push(['<span class="sw" style="background:var(--answer)"></span>', (ev.kind === 'estate' ? 'Estate tax' : 'Gift tax due ' + ev.year) + ' <b>' + money(ev.due) + '</b>']);
+    if (ev.left > 0.5) items.push(['<span class="sw" style="border:1.2px dashed var(--ink-muted)"></span>', 'Credit left <b>' + money(ev.left) + '</b>']);
+    return items.map(function(it){ return '<li>' + it[0] + '<span>' + it[1] + '</span></li>'; }).join('');
+  }
+
+  /* ---- one tax on everything: the lifetime bar ---- */
+  function renderUnified(r){
+    const L = r.lifetime, e = r.estate, gy = r.gifts.years;
+    $('u-title').textContent = 'One tax on ' + money(L.base) + ' of transfers: ' + money(L.taxOnAll);
+    $('uLede').textContent = 'Tax the whole lifetime of transfers at once and the schedule gives ' + money(L.taxOnAll) + '. The one credit absorbs part of it; the rest was paid in installments, as gift tax when each gift was made and estate tax at death. Gift tax already paid is subtracted at death, so nothing is taxed twice.';
+    const segs = [['cred', L.creditUsed, 'Credit used, ' + e.year + ' exclusion'], ['g0', L.giftTaxes[0], 'Gift tax ' + gy[0].year], ['g1', L.giftTaxes[1], 'Gift tax ' + gy[1].year], ['est', L.estateTax, 'Estate tax ' + e.year]];
+    const scale = Math.max(1, L.taxOnAll + L.creditUnused);
+    const drawn = segs.concat(L.creditUnused > 0.5 ? [['left', L.creditUnused, 'Credit unused']] : []).filter(function(sg){ return sg[1] > 0.5; });
+    $('uBar').innerHTML = drawn.map(function(sg){
+      const w = sg[1] / scale;
+      return '<span class="' + sg[0] + '" style="width:' + (w * 100) + '%">' + (w > 0.1 ? (sg[0] === 'est' || sg[0] === 'cred' ? compact(sg[1]) : '<em>' + compact(sg[1]) + '</em>') : '') + '</span>';
+    }).join('');
+    const sw = { cred:'background:var(--credit)', g0:'background:repeating-linear-gradient(135deg,var(--y1) 0 2px,transparent 2px 4px)', g1:'background:repeating-linear-gradient(135deg,var(--y2) 0 2px,transparent 2px 4px)', est:'background:var(--answer)', left:'border:1.2px dashed var(--ink-muted)' };
+    $('uList').innerHTML = segs.concat(L.creditUnused > 0.5 ? [['left', L.creditUnused, 'Credit unused']] : []).map(function(sg){
+      return '<li><span class="sw" style="' + sw[sg[0]] + '"></span>' + sg[2] + ' <b>' + money(sg[1]) + '</b></li>';
+    }).join('') + '<li>Transfer tax paid <b>' + money(L.total) + '</b>, an average of <b>' + pctText(L.avgRate) + '</b></li>';
+    $('uDesc').textContent = 'Tax on all ' + money(L.base) + ' of transfers is ' + money(L.taxOnAll) + ': credit used ' + money(L.creditUsed) + ', gift tax ' + gy[0].year + ' ' + money(L.giftTaxes[0]) + ', gift tax ' + gy[1].year + ' ' + money(L.giftTaxes[1]) + ', estate tax ' + money(L.estateTax) + '.';
+  }
+
+  /* ---- Form 709 and 706 lines ---- */
+  function giftRows(y){
+    return [['a', 'Total gifts (fair market value)', y.a, '§2512'], ['b', '− annual exclusions', -y.b, '§2503(b): ' + money(y.annual) + ' per donee'],
+      ['c', '− charitable and marital deductions', -y.c, '§§2522, 2523'], ['d', '= taxable gifts this year', y.d, '', 'total'],
+      ['e', '+ taxable gifts in earlier years', y.e, '§2502(a)'], ['f', '= total taxable gifts to date', y.f],
+      ['g', 'Tax on line f', y.g, '§2001(c) schedule'], ['h', '− tax on line e', -y.h, 'earlier gifts already reported'],
+      ['i', '= tentative tax on this year’s gifts', y.i, '', 'total'], ['j', 'Credit: tax on the year’s exclusion', y.j, '§2505: ' + money(y.exclusion)],
+      ['k', '− credit used in earlier years', -y.k], ['l', '= credit available', y.l],
+      ['m', 'Gift tax payable (i − l)', y.m, '', 'total'], ['n', 'Cumulative credit used', y.n], ['o', 'Credit left for later', y.o]];
+  }
+  function estateRows(e){
+    return [['', 'Gross estate', e.gross, '§§2031–2046, incl. trust interest ' + money(e.trustInterest)], ['', '− debts and expenses', -e.debts, '§2053'],
+      ['', '− marital deduction', -e.marital, '§2056'], ['', '− charitable deduction', -e.charitable, '§2055'],
+      ['a', '= taxable estate', e.taxableEstate, '', 'total'], ['b', '+ adjusted taxable gifts', e.gifts, '§2001(b)(1)(B)'],
+      ['c', '= cumulative tax base', e.base], ['d', 'Tax on line c', e.tentative, '§2001(c) schedule'],
+      ['e', '− gift tax payable on those gifts', -e.giftTax, '§2001(b)(2)'], ['f', '= tentative estate tax', e.beforeCredit],
+      ['g', 'Basic exclusion, ' + e.year, e.exclusion, '§2010(c)'], ['h', '− credit: tax on line g', -e.credit, '§2010(a)'],
+      ['i', '= net estate tax', e.net, 'not below zero', 'total']];
+  }
+  function calcPop(k){
+    if (k < 2){
+      const y = lastR.gifts.years[k];
+      return { title:'Gift tax for ' + y.year, cite:'Form 709, Part 2; Gift Tax tab ' + (k ? 'Step 4' : 'Step 2'),
+        lede:'Line g taxes every gift to date; line h takes back the tax on earlier gifts, so this year’s gifts are taxed at the rates the stack has already reached.',
+        rows:giftRows(y), why:y.m > 0 ? 'The tentative tax is more than the credit left, so the difference is paid now. Paid tax uses no credit.' : '' };
+    }
+    return { title:'Estate tax, death in ' + lastR.estate.year, cite:'Form 706, Part 2; Estate Tax tab Steps 2–3',
+      lede:'The gifts are back in the tax base, so the estate starts in the bracket they reached; the full credit is allowed because the gifts that used it are in the base too.',
+      rows:estateRows(lastR.estate), why:'' };
+  }
+  function renderTable(r){
+    $('calcTable').querySelector('thead').innerHTML = '<tr><th scope="col">Line</th><th scope="col">Item</th><th scope="col" class="num">' + r.gifts.years[0].year + '</th><th scope="col" class="num">' + r.gifts.years[1].year + '</th></tr>';
+    const g0 = giftRows(r.gifts.years[0]), g1 = giftRows(r.gifts.years[1]);
+    let h = '<tr class="group"><td colspan="4">Form 709, each gift year</td></tr>';
+    h += g0.map(function(row, k){ return '<tr' + (row[4] ? ' class="is-total"' : '') + '><td class="ln">' + row[0] + '</td><td>' + row[1] + '</td><td class="num">' + short(row[2]) + '</td><td class="num">' + short(g1[k][2]) + '</td></tr>'; }).join('');
+    h += '<tr class="group"><td colspan="4">Form 706, death in ' + r.estate.year + '</td></tr>';
+    h += estateRows(r.estate).map(function(row){ return '<tr' + (row[4] ? ' class="is-total"' : '') + '><td class="ln">' + row[0] + '</td><td>' + row[1] + '</td><td class="num" colspan="2">' + short(row[2]) + '</td></tr>'; }).join('');
+    $('calcTable').querySelector('tbody').innerHTML = h;
+  }
+  $('amountTable').querySelector('tbody').innerHTML = YEARS.map(function(y){
+    const A = AMOUNTS[y];
+    return '<tr><td>' + y + '</td><td class="num">' + short(A[2]) + '</td><td class="num">' + short(A[0]) + '</td><td class="num">' + short(A[1]) + '</td></tr>';
+  }).join('');
+
+  function notesFor(r){
+    const out = [];
+    if (r.gifts.years.some(function(y){ return y.year < 2013 && y.d > 0; }) || r.estate.year < 2013)
+      out.push('Years before 2013 are taxed here on the current 18%–40% schedule, as in the workbook. The schedule in force then had a higher top rate (46% in 2006), so the real tax was higher.');
+    if (r.estate.year === 2010) out.push('For 2010 deaths, executors could elect out of the estate tax and take modified carryover basis instead. Not modelled.');
+    r.gifts.years.forEach(function(y){
+      if (y.donees.some(function(d){ return d.type === 'individual' && /grandchild/i.test(d.label) && d.taxable > 0; }))
+        out.push(y.year + ': a taxable gift to a grandchild can also be subject to the generation-skipping transfer tax, which this tool does not model.');
+    });
+    const s = state.estate;
+    if (s.factor < 0 || s.factor > 1) out.push('A §7520 factor is a fraction between 0 and 1.');
+    if (!s.married && s.toSpouse > 0) out.push('A bequest to a spouse is deducted only if the decedent was married at death.');
+    if (r.estate.marital + r.estate.charitable > r.estate.adjusted + 0.5) out.push('The bequests exceed the adjusted gross estate; the taxable estate stops at zero.');
+    return out;
+  }
+
+  function render(commit){
+    let r;
+    try { r = unifiedTransfer(state); } catch (err){ return; }
+    lastR = r;
+    const gy = r.gifts.years, e = r.estate;
+    /* the event buttons */
+    r.events.forEach(function(ev, k){
+      $('evn' + k).textContent = ev.kind === 'estate' ? 'Death in ' + ev.year : 'Gifts in ' + ev.year;
+      $('evs' + k).innerHTML = (ev.kind === 'estate' ? 'Taxable estate' : 'Taxable gifts') + ' <b>' + short(ev.slice) + '</b> &middot; ' + (ev.kind === 'estate' ? 'estate' : 'gift') + ' tax <b class="tax">' + short(ev.due) + '</b>';
+    });
+    document.querySelectorAll('.ev-btn').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.dataset.ev === sel)); });
+    document.querySelectorAll('.facts-panel').forEach(function(p){ p.hidden = +p.dataset.ev !== sel; });
+    /* gift facts */
+    const maxFmv = Math.max(1, ...gy.map(function(y){ return Math.max(...y.donees.map(function(d){ return d.fmv; })); }));
+    gy.forEach(function(y, i){
+      $('lim' + i).innerHTML = '<button type="button" class="tip" data-pop="annual" aria-haspopup="dialog">Annual exclusion</button> <b>' + money(y.annual) + '</b> a donee &middot; gift <button type="button" class="tip" data-pop="credit" aria-haspopup="dialog">exclusion</button> <b>' + money(y.exclusion) + '</b> &middot; <button type="button" class="tip" data-pop="deduction" aria-haspopup="dialog">spouse and charity</button> gifts deducted';
+      y.donees.forEach(function(d, j){
+        $('dn' + i + j).textContent = d.label;
+        $('do' + i + j).innerHTML = short(d.taxable) + '<small>' + (d.taxable > 0 ? 'taxable' : (d.ded > 0 ? (d.type === 'spouse' ? 'marital deduction' : 'charitable deduction') : 'excluded')) + '</small>';
+        const w = function(v){ return (v / maxFmv * 100) + '%'; };
+        $('db' + i + j).innerHTML = '<span class="ex" style="width:' + w(d.excl) + '"></span><span class="de" style="width:' + w(d.ded) + '"></span><span class="tx" style="width:' + w(d.taxable) + '"></span>';
+      });
+      $('tot' + i).textContent = money(y.d);
+    });
+    /* estate facts */
+    $('lim2').innerHTML = '<button type="button" class="tip" data-pop="credit" aria-haspopup="dialog">Basic exclusion</button> <b>' + money(e.exclusion) + '</b> for ' + e.year + ', allowed in full against everything';
+    $('grossOut').textContent = money(e.gross); $('teOut').textContent = money(e.taxableEstate);
+    $('atgOut').textContent = money(e.gifts); $('gtpOut').textContent = money(e.giftTax); $('baseOut').textContent = money(e.base);
+    const off = !state.estate.married;
+    $('w-toSpouse').classList.toggle('is-off', off); $('in-toSpouse').disabled = off;
+    /* the answer */
+    const ev = r.events[sel];
+    $('answerLabel').textContent = ev.kind === 'estate' ? 'Answer · Estate tax, death in ' + ev.year : 'Answer · Gift tax for ' + ev.year;
+    $('answerTotal').textContent = money(ev.due);
+    $('answerSentence').textContent = ev.kind === 'estate' ? estateAnswer(e) : giftAnswer(gy[sel]);
+    $('showCalc').textContent = ev.kind === 'estate' ? 'Form 706 lines' : 'Form 709 lines';
+    renderChart(r);
+    $('chartKey').innerHTML = keyFor(r);
+    $('chartDesc').textContent = 'Tax on cumulative transfers under the unified rate schedule. ' + r.events.map(function(z){ return evLabel(z) + ' run from ' + money(z.x0) + ' to ' + money(z.x1) + ', tax ' + money(z.t0) + ' to ' + money(z.t1) + ', ' + money(z.due) + ' due.'; }).join(' ') +
+      ' The selected credit line is at ' + money(ev.room) + ' of tax, reached at ' + money(ev.reach) + ' of transfers.';
+    renderUnified(r);
+    renderTable(r);
+    $('notes').innerHTML = notesFor(r).map(function(n){ return '<li>' + n + '</li>'; }).join('');
+    document.querySelectorAll('[data-scenario]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(JSON.stringify(scenario(b.dataset.scenario)) === JSON.stringify(state)));
+    });
+    if (commit){
+      const msg = $('answerLabel').textContent + ': ' + money(ev.due) + '. ' + $('answerSentence').textContent + ' Lifetime transfer tax ' + money(r.lifetime.total) + '.';
+      if (msg !== lastAnnounce){ $('liveResult').textContent = msg; lastAnnounce = msg; }
+    }
+  }
+  function scenario(key){
+    const s = clone(WORKBOOK);
+    if (key === 'recent'){ s.gifts.years[0].year = 2018; s.gifts.years[1].year = 2026; }
+    return s;
+  }
+
+  /* ---- concept pop-ups ---- */
+  const INFO = {
+    schedule:function(){ return { title:'One rate schedule', cite:'§2001(c); §2502(a)(1)', lede:'The gift tax uses the estate tax rate schedule: 18% on the first $10,000 rising to 40% above $1,000,000. Since 1977 the two taxes have been one system, levied on transfers whether made during life or at death.', rows:[], why:'' }; },
+    cumulative:function(){ return { title:'Cumulative, life and death', cite:'§2502(a); §2001(b)', lede:'Each gift year is taxed on all taxable gifts to date, less the tax on earlier ones. At death the taxable estate is stacked on top of all post-1976 taxable gifts the same way, and the gift tax payable on them is subtracted. Every transfer starts where the last one left off on the schedule.', rows:[], why:'' }; },
+    credit:function(){ const ev = lastR.events[sel], e = lastR.estate, y = ev.kind === 'gift' ? lastR.gifts.years[sel] : null;
+      return { title:'One lifetime credit', cite:'§2505 (gifts); §2010 (estate)', lede:'The credit equals the tax the schedule would charge on the exclusion amount for the year. Gifts use it as they are made; what they use is no longer available for later gifts. At death the full basic exclusion is allowed, but the gifts that used it are back in the tax base, so the credit is not given twice.',
+        rows:y ? [['Gift exclusion, ' + y.year, y.exclusion], ['Credit = tax on it', y.j]] : [['Basic exclusion, ' + e.year, e.exclusion], ['Credit = tax on it', e.credit]],
+        why:'Gift tax actually paid uses no credit, so after a year with tax due the credit line sits higher on the curve than the exclusion alone.' }; },
+    annual:function(){ const y = lastR.gifts.years[Math.min(sel, 1)]; return { title:'Annual exclusion', cite:'§2503(b)', lede:'Each donee may receive this much in present-interest gifts each year without it counting as a taxable gift. It applies to every donee first, spouse and charity included, and resets each year. An excluded gift never enters the cumulative total, during life or at death.',
+      rows:[['Per donee, ' + y.year, y.annual]], why:'' }; },
+    deduction:function(){ return { title:'Marital and charitable deductions', cite:'§§2522, 2523 (gifts); §§2055, 2056 (estate)', lede:'Transfers to a U.S.-citizen spouse or a qualified charity are deducted in full, during life after the annual exclusion and at death as bequests. They use no credit.', rows:[], why:'' }; },
+    addback:function(){ return { title:'Lifetime gifts come back at death', cite:'§2001(b)(1)(B), (b)(2)', lede:'Taxable gifts made after 1976, after annual exclusions and deductions, are added to the taxable estate to set its bracket, and the gift tax payable on them is subtracted. The estate is taxed as the top slice of one cumulative stack.',
+      rows:[], why:'Lifetime giving still saves tax: annual exclusions, growth after the gift and gift tax paid more than three years before death stay out of the estate. The cost is basis: gifts carry over the donor’s basis (§1015); inherited property is stepped up (§1014).' }; },
+    gross:function(){ return { title:'The gross estate', cite:'§§2031–2046', lede:'Everything the decedent owned or controlled at death, at fair market value on the date of death: cash, securities, real estate, personal property, and life insurance payable to the estate or over which the decedent held incidents of ownership (§2042).', rows:[], why:'' }; },
+    factor:function(){ return { title:'Valuing a future interest', cite:'§7520; Treas. Reg. §20.2031-7', lede:'A remainder or other future interest in a trust is included at its actuarial value: trust value × the factor from the IRS tables at the §7520 rate for the month of death.',
+      rows:[['Trust assets', state.estate.trust], ['Included (× ' + num5.format(state.estate.factor) + ')', lastR.estate.trustInterest]], why:'' }; }
+  };
+
+  const pop = $('limitPop');
+  const nativePop = typeof pop.showPopover === 'function';
+  if (nativePop) pop.removeAttribute('hidden'); else { pop.removeAttribute('popover'); pop.classList.add('is-fallback'); }
+  let popTrigger = null;
+  function popHtml(p){
+    const rows = p.rows.map(function(row){
+      const lined = row.length > 2 && typeof row[2] === 'number';
+      const ln = lined ? row[0] : '', label = lined ? row[1] : row[0], val = lined ? row[2] : row[1], cite = lined ? row[3] : '', cls = lined ? row[4] : '';
+      const v = (Math.round(val) < 0 ? '&minus;' : '') + usd0.format(Math.abs(Math.round(val)));
+      return '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' + (lined ? '<td class="ln">' + ln + '</td>' : '') + '<td>' + label + (cite ? '<span class="cite">' + cite + '</span>' : '') + '</td><td class="num">' + v + '</td></tr>';
+    }).join('');
+    return '<div class="pop-head"><div><h4 id="popTitle">' + p.title + '</h4><span class="cite">' + p.cite + '</span></div>' +
+      '<button type="button" class="pop-close" aria-label="Close">&times;</button></div>' +
+      '<p class="pop-lede">' + p.lede + '</p>' + (rows ? '<table class="pop-table"><tbody>' + rows + '</tbody></table>' : '') +
+      (p.why ? '<p class="pop-why">' + p.why + '</p>' : '');
+  }
+  function openPop(p, trigger){
+    popTrigger = trigger;
+    pop.innerHTML = popHtml(p);
+    if (nativePop){ if (!pop.matches(':popover-open')) pop.showPopover(); } else pop.hidden = false;
+    pop.querySelector('.pop-close').focus();
+  }
+  function closePop(){ if (nativePop){ if (pop.matches(':popover-open')) pop.hidePopover(); } else { pop.hidden = true; if (popTrigger) popTrigger.focus(); } }
+  if (nativePop) pop.addEventListener('toggle', function(ev){ if (ev.newState === 'closed' && popTrigger && document.contains(popTrigger)) popTrigger.focus(); });
+  else document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && !pop.hidden) closePop(); });
+
+  document.addEventListener('click', function(ev){
+    if (ev.target.closest('.pop-close')){ closePop(); return; }
+    const tip = ev.target.closest('.tip');
+    if (tip && INFO[tip.dataset.pop]){ openPop(INFO[tip.dataset.pop](), tip); return; }
+    if (ev.target.closest('#showCalc')){ openPop(calcPop(sel), $('showCalc')); return; }
+    const eb = ev.target.closest('.ev-btn');
+    if (eb){ sel = +eb.dataset.ev; render(true); return; }
+    const col = ev.target.closest('.ch-col');
+    if (col){ sel = +col.dataset.ev; render(true); openPop(calcPop(sel), $('showCalc')); return; }
+    const sc = ev.target.closest('[data-scenario]');
+    if (sc){ state = scenario(sc.dataset.scenario); syncControls(); render(true); }
+  });
+
+  /* ---- inputs ---- */
+  function shownEstate(el){ const v = state.estate[el.dataset.key]; return el.hasAttribute('data-dec') ? num5.format(v) : num0.format(v); }
+  $('factsPanels').addEventListener('input', function(ev){
+    const el = ev.target;
+    if (!el.classList.contains('inline-number')) return;
+    const v = Math.max(0, parseAmount(el.value));
+    if (el.dataset.key) state.estate[el.dataset.key] = v;
+    else state.gifts.years[+el.dataset.i].donees[+el.dataset.j].fmv = v;
+    render(false);
+  });
+  $('factsPanels').addEventListener('change', function(ev){
+    const el = ev.target;
+    if (el.classList.contains('inline-number')){
+      el.value = el.dataset.key ? shownEstate(el) : num0.format(state.gifts.years[+el.dataset.i].donees[+el.dataset.j].fmv);
+    } else if (el.dataset.yr !== undefined){
+      const k = +el.dataset.yr, g = state.gifts.years;
+      if (k < 2) g[k].year = +el.value; else state.estate.year = +el.value;
+      if (g[1].year <= g[0].year) g[1].year = g[0].year + 1;
+      if (state.estate.year < g[1].year) state.estate.year = g[1].year;
+      fillYearOptions();
+    } else if (el.id === 'maritalSel'){ state.estate.married = el.value === 'yes'; }
+    else if (el.dataset.j !== undefined){ state.gifts.years[+el.dataset.i].donees[+el.dataset.j].type = el.value; }
+    render(true);
+  });
+
+  /* The state is the source of truth: write it into the controls, so a
+     browser that restores old form values on reload cannot disagree with it. */
+  function syncControls(){
+    fillYearOptions();
+    state.gifts.years.forEach(function(g, i){
+      g.donees.forEach(function(d, j){
+        document.querySelector('.inline-number[data-i="' + i + '"][data-j="' + j + '"]').value = num0.format(d.fmv);
+        document.querySelector('select[data-i="' + i + '"][data-j="' + j + '"]').value = d.type;
+      });
+    });
+    document.querySelectorAll('#fp2 .inline-number').forEach(function(el){ el.value = shownEstate(el); });
+    $('maritalSel').value = state.estate.married ? 'yes' : 'no';
+  }
+  syncControls();
+  render(false);
+  let rz = 0;
+  window.addEventListener('resize', function(){ cancelAnimationFrame(rz); rz = requestAnimationFrame(function(){ if (lastR) renderChart(lastR); }); });
+})();
+</script>
+</body>
+</html>

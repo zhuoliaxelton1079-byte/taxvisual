@@ -398,7 +398,7 @@
       <div class="limit-pop" id="limitPop" popover role="dialog" aria-modal="false" aria-labelledby="popTitle" hidden></div>
 
       <section class="phase-scene" aria-labelledby="phase-title">
-        <div class="scene-head"><h3 id="phase-title">The plan contributions lower MAGI, which decides the IRA</h3></div>
+        <div class="scene-head"><h3 id="phase-title">How plan contributions move the IRA phase-outs</h3></div>
         <p class="scene-lede">Pre-tax deferrals and the business contribution lower <button type="button" class="tip" data-pop="magi" aria-haspopup="dialog">modified AGI</button>, which decides how much of an IRA can be <button type="button" class="tip" data-pop="phase" aria-haspopup="dialog">deductible or Roth</button>.</p>
         <div class="chart-shell" id="phaseShell">
           <svg id="phaseChart" viewBox="0 0 800 250" role="img" aria-labelledby="phaseDesc"></svg>
@@ -418,7 +418,7 @@
         <details>
           <summary>Scope, sources and limitations</summary>
           <div class="body">
-            <p><b>Supported:</b> one person&rsquo;s maximum contributions for tax years 2025 (most recent) and 2026 (upcoming), all filing statuses: elective deferrals and the employer match in one employer&rsquo;s 401(k) or 403(b); a SEP IRA or solo 401(k) for a Schedule C business with no employees, including the 20% owner rate and the self-employment tax deduction; a governmental 457(b) at the same employer; and traditional (deductible and nondeductible) and Roth IRA contributions, with modified AGI worked out from the plan contributions; on a joint return, a spousal IRA under §219(c) and the spouse&rsquo;s pay, deferrals and coverage. A target contribution is allocated in a fixed best order. Includes the age 50+ and 60&ndash;63 catch-ups, the per-person §402(g) deferral limit across plans, a separate §415(c) limit for each unrelated employer, and the IRA phase-outs. Every elective deferral is assumed pre-tax, except that from 2026 a catch-up by someone whose wages exceed $150,000 is treated as Roth.</p>
+            <p><b>Supported:</b> one person&rsquo;s maximum contributions for tax years 2025 (most recent) and 2026 (upcoming), under any filing status. The plans are one employer&rsquo;s 401(k) or 403(b) with its match; a SEP IRA or solo 401(k) for a Schedule C business with no employees, using the 20% owner rate and the self-employment tax deduction; a governmental 457(b) at the same employer; and traditional (deductible and nondeductible) and Roth IRAs, with modified AGI worked out from the plan contributions. A joint return adds a spousal IRA under §219(c) and the spouse&rsquo;s pay, deferrals and coverage. The model applies the age 50+ and 60&ndash;63 catch-ups, the per-person §402(g) deferral limit across plans, a separate §415(c) limit for each unrelated employer, and the IRA phase-outs, and it allocates a target contribution in the fixed order shown under the buckets. Every elective deferral is assumed pre-tax, except that from 2026 a catch-up by someone whose wages exceed $150,000 is treated as Roth.</p>
             <p><b>Not modelled:</b> the spouse&rsquo;s own plan limits (only their deferrals&rsquo; effect on MAGI and coverage is); SIMPLE plans; the 403(b) 15-year and 457(b) final-three-years catch-ups; tax-exempt (non-governmental) 457(b) plans; after-tax and Roth deferral choices; employers the taxpayer controls; the $400 floor for self-employment tax and the 0.9% Additional Medicare Tax; reduction of IRA compensation by pre-tax deferrals; plan terms stricter than the law.</p>
             <p><b>Source model:</b> the &ldquo;Retirement Contribution Limits&rdquo; tab of the ACCTG 410 Individual Taxation workbook (2025). Two lines differ on purpose, and match the workbook whenever the full match fits under §415(c): the employer-plan deferral is the largest amount whose deferrals and match fit §415(c), and its catch-up is the part above the lower of the §402(g) limit or the §415(c) room.</p>
             <p><b>Sources:</b> IRC §§219(b), (c), (g), 401(a)(17), 401(c)(2), 402(g), 404(a)(3), 408A(c), 414(v), 415(c), 457(e)(15), 1401, 1402; Treas. Reg. §1.415(f)-1; IRS Notice 2024-80 (2025 limits); <a href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500" rel="noopener">IRS IR-2025-111 and Notice 2025-67</a> (2026 limits, retrieved October 18, 2026); SSA contribution and benefit base for 2025 and 2026; <a href="https://www.irs.gov/publications/p560" rel="noopener">Publication 560</a> (self-employed rate); <a href="https://www.irs.gov/publications/p590a" rel="noopener">Publication 590-A</a> for the phase-out rounding.</p>
@@ -883,7 +883,7 @@
       rows:[['§415(c) dollar limit', L.c415, '§415(c)(1)(A)'], ['100% of pay', r.wages, '§415(c)(1)(B)'], ['§415(c) limit: the lesser', e.limit415, '', 'total' + (e.room415 < 1 ? ' binds' : '')],
         ['Your deferrals (excl. catch-up)', e.deferral - e.catchup, 'capped by the §402(g) pool'], ['Employer match', e.match, 'capped by the plan formula'],
         ['Room left', e.room415, 'after-tax or employer money only', 'total'], ['+ catch-up on top of the limit', e.catchup, '§414(v)']],
-      why:e.room415 >= 1 ? 'Not full. The pre-tax dollars stop at the <b>deferral limit</b> and the match stops at the <b>plan formula</b>, so ' + money(e.room415) + ' of §415(c) room is left. Only after-tax contributions could fill it, if the plan allows them.'
+      why:e.room415 >= 1 ? 'Your deferrals stop at the <b>deferral limit</b> and the match stops at the <b>plan formula</b>, which leaves ' + money(e.room415) + ' of §415(c) room. Only after-tax contributions could fill it, if the plan allows them.'
         : '<b>§415(c) binds</b>: deferrals plus the match fill the whole limit.' };
     pops.g457 = { title:'457(b) limit ' + money(g.limit), cite:'§457(e)(15) and §414(v)',
       lede:'Governmental 457(b) deferrals are not among the elective deferrals in §402(g)(3), so they have their <b>own</b> limit that stacks on top of the deferral pool. A public employee can fill both.',
@@ -910,7 +910,7 @@
         ['Room left', r.limits.b415.left, '', 'total'], ['+ catch-up on top', b.catchIn, '§414(v)'],
         ['Maximum with a SEP IRA', b.sep, 'employer share only'], ['Maximum with a solo 401(k)', b.solo, 'employer share + deferral']],
       why:r.limits.b415.status === 'binding' ? '<b>§415(c) binds</b> for the business.'
-        : 'Not full: the <b>20% employer cap</b>' + (b.poolLeft < 1 ? ' and the <b>empty deferral pool</b>' : '') + ' stop it first. ' + (b.soloWins ? 'A solo 401(k) adds the deferral, so it beats a SEP.' : 'A SEP and a solo 401(k) give the same maximum.') };
+        : 'The <b>20% employer cap</b>' + (b.poolLeft < 1 ? ' and the <b>empty deferral pool</b>' : '') + ' stop the business plan before §415(c) does. ' + (b.soloWins ? 'A solo 401(k) adds the deferral, so it beats a SEP.' : 'A SEP and a solo 401(k) give the same maximum.') };
     pops.ira = { title:'IRA limit ' + money(a.limit), cite:'§219(b)(5), §408A(c)',
       lede:'One limit for traditional and Roth IRAs together, separate from every workplace plan. Modified AGI then decides how much may be Roth and how much of a traditional contribution is deductible.',
       rows:[['IRA limit', L.ira, '§219(b)(5)(A)'], ['+ age 50+ catch-up', a.limit - L.ira, '§219(b)(5)(B)'], ['Taxable compensation', a.comp, '§219(b)(1)'], ['IRA maximum', a.max, '', 'total'],
@@ -968,7 +968,7 @@
           ['Spousal IRA maximum', sv.max, '', 'total'], ['Joint modified AGI', r.magi, 'the same MAGI as yours'],
           ['Deductible (' + rangeText(sv.ranges.ded) + ')', sv.ded, sv.covered ? 'the spouse is covered' : a.active ? 'not covered, but you are: §219(g)(7)' : 'neither spouse covered'],
           ['Roth (' + rangeText(sv.ranges.roth) + ')', sv.roth, '§408A(c)(3)'], ['Nondeductible traditional (the rest)', sv.nondeductible, 'Form 8606']],
-        why:sv.fromOther > 0.5 ? 'This IRA rests on your pay: ' + money(sv.fromOther) + ' of it is the classic spousal IRA.' : 'The spouse&rsquo;s own pay covers this IRA.' };
+        why:sv.fromOther > 0.5 ? 'Your pay funds ' + money(sv.fromOther) + ' of this IRA under §219(c).' : 'The spouse&rsquo;s own pay covers this IRA.' };
       buckets.push({ lanes:'sira', group:'Spouse · step 7', title:'Spousal IRA', off:sv.max > 0 ? '' : 'No compensation',
         limit:{ key:'sira', amount:sv.limit, label:'Limit' }, cap:sv.limit,
         parts:[{ kind:'def', amount:x.sded, label:'deductible' }, { kind:'roth', amount:x.sroth, label:'Roth', dark:true }, { kind:'nd', amount:x.snd, label:'nondeduct.', dark:true },
@@ -1174,7 +1174,7 @@
         rows:[['Governmental 457(b) deferrals', 'own limit'], ['IRA contributions', 'own limit'], ['Employer match', 'employer money'], ['SEP or profit-sharing share', 'employer money']] }; },
     binding:function(){ const r = lastR;
       return { title:'What stops it', cite:'A limit binds when it is full',
-        lede:'There is no single cap across all plans. These are the limits that apply here; a binding one is the reason no more can go in.',
+        lede:'No single cap covers all plans. These are the limits that apply here, and a full one is why nothing more can go in.',
         rows:Object.keys(r.limits).filter(function(k){ return r.limits[k].status !== 'off'; }).map(function(k){ const x = r.limits[k];
           return [LIMIT_NAME[k].replace(/^the /, ''), money(x.used) + ' of ' + money(x.limit), x.status === 'binding' ? 'full' : money(x.left) + ' left', x.status === 'binding' ? 'binds' : ''];
         }) }; },

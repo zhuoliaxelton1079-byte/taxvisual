@@ -367,7 +367,7 @@
         <div><dt>Tax year</dt><dd>2025 fictional sample; PDF analysis uses your document</dd></div>
         <div><dt>Supported situations</dt><dd>A source-document tree for a fictional married-filing-jointly return, plus local analysis of a redacted PDF. The sample year does not validate the tax year or treatment in your PDF.</dd></div>
         <div><dt>Exclusions</dt><dd>A complete return calculation, verification of every imported figure, and confirmation that a filed return is correct.</dd></div>
-        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time> &mdash; checked against the model and its documentation; not a tax-law update.</dd></div>
+        <div><dt>Last scope review</dt><dd><time datetime="2026-10-17">October 17, 2026</time>: checked against the model and its documentation; not a tax-law update.</dd></div>
       </dl>
     </section>
 
@@ -375,8 +375,8 @@
       <h2 id="upTitle">Analyze your own return</h2>
       <p>Choose a <b>text-based PDF of a filed return</b>: Form 1040 and its schedules. The page recognises each line by its printed
       label (so a renumbered form still reads), builds the same tree for your return, shows your own pages as the documents, and
-      cross-checks the forms against each other. It was built and tested on a 2024 return; a layout it does not recognise is listed
-      as an unread page rather than guessed at.</p>
+      cross-checks the forms against each other. It is tested on the 2024 and 2025 Form 1040 layouts; a layout it does not recognise
+      is listed as an unread page rather than guessed at.</p>
       <details class="redact">
         <summary>Redact it first</summary>
         <p>The page needs only the labels and amounts. Before you choose the file, remove: names, Social Security numbers and ITINs,
@@ -798,6 +798,12 @@ function rdBoxFor(items, row, boxX, reach){
 function rdValue(items, row, boxX, spec){
   var reach = spec && spec.dy ? spec.dy : 30;
   var box = rdBoxFor(items, row, boxX, reach);
+  /* a "b" line printed on the same row as an "a" line (Form 1040 2a / 2b, 3a / 3b ...): its box is the right-hand one */
+  if (spec && spec.right){
+    var own = items.filter(function(i){ return i.x > 200 && RD_BOXNUM.test(i.s.trim()) && Math.abs(i.y - row.y) <= 3; })
+      .sort(function(a, b){ return b.x - a.x; });
+    if (own.length) box = own[0];
+  }
   var left = rdLeftNo(items, row);
   var no = box ? box.s.replace(/\s/g, '') : (left || null);
   var from = (box ? box.x : boxX) + 6, yRef = box ? box.y : row.y, tol = box ? 4.5 : 7;
@@ -833,11 +839,11 @@ var RD_FORMS = {
   f8995: { form: 'Form 8995', title: 'Form 8995' },
   f8960: { form: 'Form 8960', title: 'Form 8960' },
   f4562: { form: 'Form 4562', title: 'Form 4562' },
-  f8949: { form: 'Form 8949', title: 'Form 8949', unread: true },
-  schE:  { form: 'Sch. E',  title: 'Schedule E', unread: true },
+  f8949: { form: 'Form 8949', title: 'Form 8949' },
+  schE:  { form: 'Sch. E',  title: 'Schedule E' },
   sch3:  { form: 'Sch. 3',  title: 'Schedule 3', unread: true },
-  schB:  { form: 'Sch. B',  title: 'Schedule B', unread: true },
-  f8582: { form: 'Form 8582', title: 'Form 8582', unread: true },
+  schB:  { form: 'Sch. B',  title: 'Schedule B' },
+  f8582: { form: 'Form 8582', title: 'Form 8582' },
   f8959: { form: 'Form 8959', title: 'Form 8959', unread: true },
   w2:    { form: 'Form W-2', title: 'Form W-2', unread: true }
 };
@@ -873,16 +879,19 @@ function rdClassify(rows, height){
   var top = rows.filter(function(r){ return r.y < height * 0.34; }).map(function(r){ return r.text; }).join(' ').toLowerCase();
   var all = rows.map(function(r){ return r.text; }).join(' ').toLowerCase();
   if (/wisconsin|state of|department of revenue|franchise tax board/.test(all.slice(0, 400))) return null;
+  /* Form 1040 page 2 first, by its running head ("Form 1040 (2025) ... Page 2"; "20XX" on a classroom sample).
+     Its first lines name Schedule A ("itemized deductions (from Schedule A)"), so the title test below would
+     otherwise take it for Schedule A. */
+  if (/form 1040 \(\s*(?:\d{4}|20xx)\s*\)/.test(all.slice(0, 200)) && /page\s*2/.test(all.slice(0, 200))) return 'f1040p2';
   /* the running head of a later page: "Schedule 1 (Form 1040) 2024 ... Page 2" */
-  var head = top.slice(0, 220).match(/\b(schedule (?:1|2|3|a|b|c|d|e|se|8812)|form (?:4797|4562|8995|8960|8949|8582|8959)) \((?:form 1040|\d{4})[^)]*\)/);
+  var head = top.slice(0, 220).match(/\b(schedule (?:1|2|3|a|b|c|d|e|se|8812)|form (?:4797|4562|8995|8960|8949|8582|8959)) \(\s*(?:form 1040|\d{4}|20xx)[^)]*\)/);
   if (head && /page\s*[2-9]/.test(top.slice(0, 260)) && RD_HEADS[head[1]]) return RD_HEADS[head[1]];
   for (var i = 0; i < RD_TITLES.length; i++){
     var t = RD_TITLES[i], ok = t[1].test(top);
     for (var j = 2; j < t.length; j++) ok = ok && t[j].test(top + ' ' + (t[0] === 'f1040p1' ? all : ''));
     if (ok) return t[0];
   }
-  /* Form 1040 page 2 has no title, only the running head and its own section names */
-  if (/form 1040 \(\d{4}\)/.test(all.slice(0, 200)) && /page\s*2/.test(all.slice(0, 200)) && /(payments|refund|amount you owe)/.test(all)) return 'f1040p2';
+  /* Form 1040 page 2 without a readable running head: its own section names */
   if (/form 1040/.test(all.slice(0, 120)) && /(refund|amount you owe)/.test(all) && /sign\s*here/.test(all)) return 'f1040p2';
   return null;
 }
@@ -891,11 +900,11 @@ function rdClassify(rows, height){
 var RD_LINES = {
   f1040p1: [
     { k:'wages', rx:/add lines 1a through 1h/, label:'Wages, salaries, tips' },
-    { k:'interest', rx:/taxable interest/, label:'Taxable interest' },
-    { k:'dividends', rx:/ordinary dividends/, label:'Ordinary dividends' },
-    { k:'ira', rx:/ira distributions/, label:'IRA distributions (taxable)' },
-    { k:'pensions', rx:/pensions and annuities/, label:'Pensions and annuities (taxable)' },
-    { k:'socsec', rx:/social security benefits/, label:'Social security benefits (taxable)' },
+    { k:'interest', rx:/taxable interest/, label:'Taxable interest', right:true },
+    { k:'dividends', rx:/ordinary dividends/, label:'Ordinary dividends', right:true },
+    { k:'ira', rx:/ira distributions/, label:'IRA distributions (taxable)', right:true },
+    { k:'pensions', rx:/pensions and annuities/, label:'Pensions and annuities (taxable)', right:true },
+    { k:'socsec', rx:/social security benefits/, label:'Social security benefits (taxable)', right:true },
     { k:'capgain', rx:/capital gain or \(loss\)/, label:'Capital gain or (loss)' },
     { k:'sch1income', rx:/additional income from schedule 1/, label:'Additional income from Schedule 1' },
     { k:'totalincome', rx:/this is your total income/, label:'Total income' },
@@ -949,11 +958,35 @@ var RD_LINES = {
     { k:'net', rx:/net profit or \(loss\)\. subtract line 30 from line 29/, label:'Net profit or (loss)' }
   ],
   schD: [
+    /* lines 1b and 8b: the Form 8949 totals, column (h); the label wraps, and the amounts sit on its second row */
+    { k:'st8949', rx:/^with box a (?:or box g )?checked/, label:'Short-term totals from Form 8949, Box A', ln:'1b' },
+    { k:'lt8949', rx:/^with box d (?:or box j )?checked/, label:'Long-term totals from Form 8949, Box D', ln:'8b' },
     { k:'shortterm', rx:/net short-term capital gain or \(loss\)/, label:'Net short-term capital gain or (loss)' },
     { k:'form4797', rx:/gain from form 4797, part i/, label:'Gain from Form 4797, Part I' },
     { k:'carryover', rx:/long-term capital loss carryover/, label:'Long-term capital loss carryover', neg:true },
     { k:'longterm', rx:/net long-term capital gain or \(loss\)/, label:'Net long-term capital gain or (loss)' },
-    { k:'combined', rx:/combine lines 7 and 15/, label:'Net capital gain or (loss)' }
+    { k:'combined', rx:/combine lines 7 and 15/, label:'Net capital gain or (loss)' },
+    /* line 21: printed inside the form's own parentheses, so the amount is entered positive */
+    { k:'allowedloss', rx:/if line 16 is a loss, enter here and on form 1040/, label:'Capital loss allowed (after the annual limit)', neg:true }
+  ],
+  schB: [
+    { k:'interest', rx:/subtract line 3 from line 2\. enter the result here and on form 1040/, label:'Taxable interest' },
+    { k:'dividends', rx:/add the amounts on line 5\. enter the total here and on form 1040/, label:'Ordinary dividends' }
+  ],
+  schE: [
+    { k:'partnerships', rx:/total partnership and s corporation income or \(loss\)/, label:'Partnership and S corporation income or (loss)' },
+    { k:'total', rx:/total income or \(loss\)\. combine lines 26, 32/, label:'Total supplemental income or (loss)' }
+  ],
+  f8582: [
+    { k:'netloss', rx:/combine lines 1a, 1b, and 1c/, label:'Rental real estate with active participation, net' },
+    { k:'allowance', rx:/of line 4 or line 8/, label:'Special allowance for rental real estate' },
+    { k:'allowed', rx:/total losses allowed from all passive activities/, label:'Total passive losses allowed' }
+  ],
+  f8949: [
+    /* the line 2 totals, column (h): the amounts sit on the last row of the wrapped label, which names the
+       Schedule D line it goes to (line 3 on page 1, line 10 on page 2) */
+    { k:'shortterm', rx:/^checked\), or line 3 \(if box c/, label:'Short-term totals (Part I, line 2)', ln:'2 (Part I)' },
+    { k:'longterm', rx:/^checked\), or line 10 \(if box f/, label:'Long-term totals (Part II, line 2)', ln:'2 (Part II)' }
   ],
   schSE: [
     { k:'net', rx:/net profit or \(loss\) from schedule c, line 31/, label:'Net profit from Schedule C' },
@@ -990,7 +1023,7 @@ function rdReadForm(formKey, pages){
       for (var i = 0; i < pg.rows.length; i++){
         if (!spec.rx.test(pg.rows[i].text.toLowerCase())) continue;
         var v = rdValue(pg.items, pg.rows[i], pg.boxX, spec);
-        out[spec.k] = { k: spec.k, ln: v.no, label: spec.label, amt: v.amt, page: pg.n };
+        out[spec.k] = { k: spec.k, ln: v.no || spec.ln || null, label: spec.label, amt: v.amt, page: pg.n };
         break;
       }
       if (out[spec.k]) break;
@@ -1026,9 +1059,14 @@ function rdAnalyze(pages){
   });
   var yr = info.text.match(/form 1040 \((\d{4})\)/i) || info.text.match(/tax year[:\s]+(\d{4})/i) || info.text.match(/\b(20[12]\d)\b/);
   info.year = yr ? +yr[1] : null;
+  /* A Form 1040 line is looked for on both pages, its own page first: the 2025 form moved lines 11b-15
+     (deductions, QBI, taxable income) from page 1 to page 2, and a 2024 return still has them on page 1. */
+  var other = { f1040p1: 'f1040p2', f1040p2: 'f1040p1' };
   Object.keys(byForm).forEach(function(fk){
-    info.forms[fk] = { pages: byForm[fk].map(function(p){ return p.n; }), lines: RD_LINES[fk] ? rdReadForm(fk, byForm[fk]) : {} };
+    var pgs = other[fk] ? byForm[fk].concat(byForm[other[fk]] || []) : byForm[fk];
+    info.forms[fk] = { pages: byForm[fk].map(function(p){ return p.n; }), lines: RD_LINES[fk] ? rdReadForm(fk, pgs) : {} };
   });
+  if (byForm.f1040p2 && !byForm.f1040p1) info.forms.f1040p1 = { pages: [], lines: rdReadForm('f1040p1', byForm.f1040p2) };
   var p1 = byForm.f1040p1 && byForm.f1040p1[0];
   if (p1){
     info.filing = rdFilingStatus(p1);
@@ -1073,7 +1111,16 @@ function rdDependents(pg){
 
 /* parent -> the lines that feed it (a key is "<form>.<line>") */
 var RD_GRAPH = {
-  'f1040p1.capgain': ['schD.combined'],
+  'f1040p1.interest': ['schB.interest'],
+  'f1040p1.dividends': ['schB.dividends'],
+  'f1040p1.capgain': ['schD.allowedloss', 'schD.combined'],
+  'sch1.rental': ['schE.total'],
+  'schE.total': ['schE.partnerships'],
+  'schE.partnerships': ['f8582.allowed'],
+  'f8582.allowed': ['f8582.allowance', 'f8582.netloss'],
+  'schD.shortterm': ['schD.st8949'],
+  'schD.st8949': ['f8949.shortterm'],
+  'schD.lt8949': ['f8949.longterm'],
   'f1040p1.sch1income': ['sch1.additional'],
   'f1040p1.adjustments': ['sch1.adjtotal'],
   'f1040p1.deduction': ['schA.total'],
@@ -1091,7 +1138,7 @@ var RD_GRAPH = {
   'schC.net': ['schC.grossincome', 'schC.expenses'],
   'schC.expenses': ['f4562.total'],
   'schD.combined': ['schD.shortterm', 'schD.longterm'],
-  'schD.longterm': ['schD.form4797', 'schD.carryover'],
+  'schD.longterm': ['schD.lt8949', 'schD.form4797', 'schD.carryover'],
   'schD.form4797': ['f4797.ltcg'],
   'schSE.tax': ['schSE.net'],
   'schSE.net': ['schC.net'],
@@ -1104,7 +1151,9 @@ var RD_EQUAL = [
   ['f1040p1.sch1income', 'sch1.additional'], ['f1040p1.adjustments', 'sch1.adjtotal'], ['f1040p1.qbi', 'f8995.deduction'],
   ['f1040p1.capgain', 'schD.combined'], ['f1040p2.ctc', 'f8812.credit'], ['f1040p2.othertaxes', 'sch2.total'],
   ['sch1.business', 'schC.net'], ['sch1.othergains', 'f4797.toSch1'], ['sch1.setax', 'schSE.half'],
-  ['sch2.setax', 'schSE.tax'], ['sch2.niit', 'f8960.niit'], ['schSE.net', 'schC.net'], ['schD.form4797', 'f4797.ltcg']
+  ['sch2.setax', 'schSE.tax'], ['sch2.niit', 'f8960.niit'], ['schSE.net', 'schC.net'], ['schD.form4797', 'f4797.ltcg'],
+  ['f1040p1.interest', 'schB.interest'], ['f1040p1.dividends', 'schB.dividends'], ['sch1.rental', 'schE.total'],
+  ['schD.st8949', 'f8949.shortterm'], ['schD.lt8949', 'f8949.longterm'], ['f1040p1.deduction', 'schA.total']
 ];
 
 function rdKeyForm(key){ return key.split('.')[0]; }
@@ -1149,6 +1198,11 @@ function rdCrossChecks(info){
       return;
     }
     if (p === 'f1040p1.capgain' && rdVal(info, c) < 0){
+      if (rdHas(info, 'schD.allowedloss')){
+        add(rdLineName(info, p) + ' equals ' + rdLineName(info, 'schD.allowedloss') + ' (the loss after the annual limit)',
+            rdVal(info, p), rdVal(info, 'schD.allowedloss'), [p], ['schD.allowedloss']);
+        return;
+      }
       out.push({ name: name, status: 'skip', left: [p], right: [c], note: 'Schedule D shows a net loss, and Form 1040 carries at most the loss limit.' });
       return;
     }
@@ -1223,18 +1277,26 @@ function rdBuildReturn(info){
                     page: l.page, kids: kids.map(rowId) });
     kids.forEach(function(c){ addRow(c, grp); });
   }
+  /* each Form 1040 line goes under the page it was read from, whichever list it is specified in */
+  var face = {};
+  ['f1040p1', 'f1040p2'].forEach(function(fk){
+    var f = info.forms[fk];
+    if (f && f.pages.length) face[fk] = { id: fk === 'f1040p1' ? 'p1' : 'p2', title: RD_FORMS[fk].title, note: 'Read from page ' + f.pages[0] + ' of your PDF', rows: [] };
+  });
   ['f1040p1', 'f1040p2'].forEach(function(fk){
     var f = info.forms[fk];
     if (!f) return;
-    var pg = { id: fk === 'f1040p1' ? 'p1' : 'p2', title: RD_FORMS[fk].title, note: 'Read from page ' + f.pages[0] + ' of your PDF', rows: [] };
     (RD_LINES[fk] || []).forEach(function(spec){
       var key = fk + '.' + spec.k;
       if (!hasVal(key)) return;
       addRow(key, 'Form 1040');
-      pg.rows.push(rowId(key));
+      var l = f.lines[spec.k];
+      var onP2 = info.forms.f1040p2 && info.forms.f1040p2.pages.indexOf(l.page) >= 0;
+      var pg = face[onP2 ? 'f1040p2' : 'f1040p1'] || face[fk];
+      if (pg) pg.rows.push(rowId(key));
     });
-    def.pages.push(pg);
   });
+  ['f1040p1', 'f1040p2'].forEach(function(fk){ if (face[fk]) def.pages.push(face[fk]); });
   var readPages = {};
   def.rows.forEach(function(r){ readPages[r.page] = true; });
   var other = [];
