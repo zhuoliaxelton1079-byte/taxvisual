@@ -1,0 +1,183 @@
+/* ==========================================================================
+   UI layer — loaded LAST on every page, after the page's own <style> and
+   after tool-scope.css, so one file can bring every page, the 13 tools
+   included, onto the same interaction rules without editing each tool.
+
+   What lives here, and only this:
+     1. Accessibility floor   focus visibility, 24px targets, form fonts
+     2. Shared control shape  one corner radius, one pressed/hover feel
+     3. Microinteractions     smooth disclosure, "this just recalculated"
+
+   Values come from tokens.css. Tool pages define --tool-accent; every rule
+   falls back to the site --accent so it also works on plain pages.
+   Element-only selectors are deliberate: they lose to a tool's own class
+   rules, so a tool that styles a control on purpose keeps its styling.
+   ========================================================================== */
+
+/* ---- 1. Accessibility floor --------------------------------------------- */
+
+/* Form controls inherit the page's type instead of the browser's Arial. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Code samples use the site's monospace, not the browser's. */
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-mono);
+}
+
+/* A date field puts focus on its inner day/month/year parts, which
+   :focus-visible on the input does not reach in Chromium. */
+input[type="date"]:focus-within {
+  outline: 2px solid var(--tool-accent, var(--accent));
+  outline-offset: 1px;
+}
+
+/* Target size (WCAG 2.2, 2.5.8): standalone controls get at least 24px of
+   hit area. Inline text buttons (.tip, .limit-btn inside a sentence) are
+   exempt by the same rule and are left alone. */
+input[type="range"] {
+  min-height: 24px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--tool-accent, var(--accent));
+}
+
+summary {
+  min-height: 24px;
+}
+
+.link-btn,
+.mini-clear {
+  min-height: 24px;
+}
+
+.tool-link,
+.embed-note a,
+a.src {
+  display: inline-block;
+  min-height: 24px;
+  padding-block: var(--space-1);
+}
+
+.flag-btn {
+  min-width: 24px;
+  min-height: 24px;
+}
+
+/* Chart labels that open a note sit on the chart at fixed positions, so
+   they grow an invisible hit area instead of a bigger box. */
+.hot::before {
+  content: "";
+  position: absolute;
+  inset: -4px -2px;
+}
+
+/* White on the tool blue measured 4.42:1; a shade darker clears 4.5:1. */
+.lever-tag {
+  background: color-mix(in srgb, var(--tool-accent, var(--accent)) 80%, #000);
+}
+
+/* A nested list in the home-sale tool ran 10px past a 375px screen. */
+.tree li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---- 2. Shared control shape -------------------------------------------- */
+
+/* One corner for every boxed control, site and tools alike. Inline,
+   borderless controls (inline numbers, text links) keep none. */
+.btn,
+.book-nav-toggle,
+.wp-btn,
+.year-btn,
+.ev-btn,
+.gcell,
+.tbtn,
+.tog,
+.pick,
+.amount-step,
+.quick-step,
+.pi-eq-btn,
+.toolbar button,
+.presets button,
+.seg button,
+.actions button,
+.pin button,
+.quiet,
+.field input,
+.field select,
+.wp-num input {
+  border-radius: var(--radius-control);
+}
+
+/* Pressed feedback: a 1px settle, the same on every button-like control. */
+:is(.btn, .book-nav-toggle, .wp-btn, .year-btn, .ev-btn, .tbtn, .tog, .pick,
+    .amount-step, .quick-step, .pi-eq-btn, .toolbar button, .presets button,
+    .seg button, .actions button, .pin button, .quiet, .nav-card, .tool-card):active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+:is(.btn, .book-nav-toggle, .wp-btn, .year-btn, .ev-btn, .tbtn, .tog, .pick,
+    .amount-step, .quick-step, .pi-eq-btn, .toolbar button, .presets button,
+    .seg button, .actions button, .pin button, .quiet) {
+  transition: background-color var(--transition), border-color var(--transition),
+              color var(--transition), transform 80ms ease;
+}
+
+/* ---- 3. Microinteractions ----------------------------------------------- */
+
+/* Disclosure: <details> opens and closes with a short height transition
+   where the browser supports animating to auto (Chromium 131+); elsewhere
+   it snaps open exactly as before. */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height var(--transition), content-visibility var(--transition) allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+  }
+}
+
+/* "This just recalculated": assets/js/ui.js adds .is-updated to a result
+   figure whose text changed after the reader edited an input, and removes
+   it once the inputs settle. A tint, not motion. */
+.is-updated {
+  background-color: color-mix(in srgb, var(--tool-accent, var(--accent)) 14%, transparent);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tool-accent, var(--accent)) 14%, transparent);
+}
+
+.has-updates :is(.is-updated, .was-updated) {
+  transition: background-color 600ms ease, box-shadow 600ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  details::details-content,
+  .has-updates :is(.is-updated, .was-updated) { transition: none; }
+
+  :is(.btn, .book-nav-toggle, .wp-btn, .year-btn, .ev-btn, .tbtn, .tog, .pick,
+      .amount-step, .quick-step, .pi-eq-btn, .toolbar button, .presets button,
+      .seg button, .actions button, .pin button, .quiet, .nav-card, .tool-card):active { transform: none; }
+}
+
+@media print {
+  .is-updated { background: none; box-shadow: none; }
+}

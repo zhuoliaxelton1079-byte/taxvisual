@@ -108,7 +108,11 @@ Two things to know:
 
 1. `assets/partials/topbar.html` and `footer.html` are the source of truth.
    Change them **first**, then paste outward. They carry the `{{ROOT}}` depth
-   convention and the `aria-current` rule in their comments.
+   convention in their comments. The topbar partial ends with the mount for
+   the left table of contents; the table itself is data, in
+   `assets/js/nav-data.js`, so adding a page to the navigation is a one-file
+   change. `node tests/verify-links.mjs` fails on any page whose topbar has
+   drifted from the partial.
 2. If this starts to hurt — and it will, somewhere around 25 pages — the fix
    is a tiny generator script that stamps the chrome into every page, run by
    hand before committing. That is not the same as adopting a framework, and
@@ -126,7 +130,8 @@ When you give it real content, reverse all three in the same commit. See
 
 The full recipe is in [README.md](README.md). Short version: copy
 `tools/_starter/` to `tools/<your-slug>/`, add one entry to `window.TOOLS` in
-`assets/js/tools-data.js`, and add one `<url>` line to `sitemap.xml`.
+`assets/js/tools-data.js`, list it under its chapter in `assets/js/nav-data.js`,
+and add one `<url>` line to `sitemap.xml`.
 
 The `/sitemap/` page updates itself from the registry — do not hand-edit it.
 

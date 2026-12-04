@@ -86,21 +86,21 @@ exercised only by the sweep — which is how it caught the settlement box storin
 an absolute value while its inbound edges summed to a signed one. On screen,
 with the sample loaded, nothing ever looked wrong.
 
-`verify-links.mjs` asserts six classes of site-wide invariant:
+`verify-links.mjs` asserts seven classes of site-wide invariant:
 
 | Class | What it catches |
 |---|---|
 | links | any internal `href`/`src` that resolves to nothing on disk |
-| nav | a page whose primary nav is missing, or does not carry the same five tabs in the same order |
-| marker | a page marking two tabs at once, marking none when it sits in a section, marking the wrong tab, or using `aria-current="page"` where it needs `"true"` |
+| topbar | a page without the topbar and book-nav mount, or whose copy differs from `assets/partials/topbar.html` at that page's depth (`{{ROOT}}` filled in) |
+| book nav | a link in `assets/js/nav-data.js` with no page behind it, a live tool from `tools-data.js` missing from it, a `HIDDEN` page listed in it or linked from any visible page, or a `HIDDEN` page without `noindex` |
 | chrome | a page that stopped loading `tokens.css`, `base.css` or `components.css` |
-| sitemap | a `sitemap.xml` URL with no file behind it, or a `noindex` stub listed there in violation of rule 2 of the "to be built" convention |
-| backlog | a `noindex` stub missing from `/sitemap/`, or listed there without its `to be built` annotation — rule 3 |
+| sitemap | a `sitemap.xml` URL with no file behind it, or a `noindex` page listed there (stubs, rule 2 of the "to be built" convention, and hidden pages) |
+| backlog | a `noindex` stub missing from `/sitemap/`, or listed there without its `to be built` annotation — rule 3. `HIDDEN` pages are noindex but are not stubs |
+| redirects | a retired URL's stub that lands nowhere; only `EXTERNAL_REDIRECTS` may leave the site |
 
-The marker class is the one that needs the mapping written down: two tabs own a
-folder that is not named after them (`/review/` under Dashboard, `/training/`
-under Consulting), so `SECTION_OF` at the top of the file is the source of truth
-and has to change whenever the nav does.
+`HIDDEN` at the top of the file lists the professional-services pages kept at
+their URLs but taken out of navigation in December 2026; see "Hidden pages" in
+`docs/site-architecture.md`.
 
 Two more lists at the top of the file decide what counts as a page at all, and
 both exist because the harness walks the **filesystem**, not the git index — so
