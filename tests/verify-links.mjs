@@ -72,7 +72,8 @@ const EMBEDS = new Set([
   'tools/netting-gains-losses/flowchart/example.html',
   'tools/netting-gains-losses/flowchart/forms.html',
   'tools/depreciation-flowchart/flowchart/rule.html',
-  'tools/depreciation-flowchart/flowchart/example.html'
+  'tools/depreciation-flowchart/flowchart/example.html',
+  'tools/depreciation-flowchart/flowchart/forms.html'
 ]);
 
 function walk(dir, out = []) {
