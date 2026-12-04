@@ -300,26 +300,36 @@
   }
 </style>
 <link rel="stylesheet" href="../../assets/css/tool-scope.css">
+  <link rel="stylesheet" href="../../assets/css/ui.css">
+  <script defer src="../../assets/js/ui.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand brand--wordmark" href="../../index.html" aria-label="TaxVisual home">
-        <img class="brand-logo" src="../../assets/img/taxvisual-logo-deep-teal.png" alt="TaxVisual" width="2172" height="724" decoding="async">
-      </a>
+      <div class="topbar-start">
+        <button class="book-nav-toggle" type="button" aria-controls="book-nav" aria-expanded="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Contents
+        </button>
+        <a class="brand brand--wordmark" href="../../index.html" aria-label="TaxVisual home">
+          <img class="brand-logo brand-logo--light" src="../../assets/img/taxvisual-logo-deep-teal.png" alt="TaxVisual" width="2172" height="724" decoding="async">
+          <img class="brand-logo brand-logo--dark" src="../../assets/img/taxvisual-logo-dark.png" alt="TaxVisual" width="2172" height="724" decoding="async">
+        </a>
+        <span class="topbar-title">Interactive companion to <cite>Fundamentals of Federal Taxation</cite></span>
+      </div>
       <nav aria-label="Primary">
         <ul>
-          <li><a href="../../services/index.html">Services</a></li>
-          <li><a href="../../samples/index.html">Samples</a></li>
-          <li><a href="../../tools/index.html" aria-current="true">Tools</a></li>
-          <li><a href="../../resources/index.html">Resources</a></li>
-          <li><a href="../../about/index.html">About</a></li>
+          <li><a class="topbar-book" href="https://wisconsin.pressbooks.pub/taxation/" target="_blank" rel="noopener">Read the textbook</a></li>
         </ul>
       </nav>
     </div>
   </header>
+
+  <nav id="book-nav" class="book-nav" aria-label="Book contents" data-root="../../" hidden></nav>
+  <script src="../../assets/js/nav-data.js"></script>
+  <script src="../../assets/js/book-nav.js"></script>
 
   <div class="app" id="main">
   <div class="wrap">
@@ -999,59 +1009,8 @@
 
   <footer class="site-footer">
     <div class="container">
-      <nav aria-label="Footer">
-        <div class="footer-cols">
-          <div class="footer-col">
-            <h2>Services</h2>
-            <ul>
-              <li><a href="../../services/index.html">Services overview</a></li>
-              <li><a href="../../services/walkthrough/index.html">Return walkthroughs</a></li>
-              <li><a href="../../services/planning/index.html">Planning packages</a></li>
-              <li><a href="../../services/training/index.html">Firm training &amp; custom tools</a></li>
-              <li><a href="../../services/index.html#preparers">Working with your preparer</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h2>Samples</h2>
-            <ul>
-              <li><a href="../../samples/index.html">All samples</a></li>
-              <li><a href="../../samples/real-marginal-rate/index.html">Sample planning memo</a></li>
-              <li><a href="../../review/1040/index.html">Sample return walkthrough</a></li>
-              <li><a href="../../review/flow-map/index.html">Return flow map</a></li>
-              <li><a href="../../review/how-it-works/index.html">How the walkthrough works</a></li>
-              <li><a href="../../review/privacy/index.html">Privacy</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h2>Tools</h2>
-            <ul>
-              <li><a href="../../tools/index.html">All tools</a></li>
-              <li><a href="../../tools/tax-bracket-ledger/index.html">Income Tax Ledger</a></li>
-              <li><a href="../../tools/comprehensive-tax-calculation/index.html">Comprehensive Tax Calculation</a></li>
-              <li><a href="../../tools/qbi-deduction/index.html">QBI Deduction</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h2>Resources</h2>
-            <ul>
-              <li><a href="../../resources/index.html">Resources</a></li>
-              <li><a href="../../dashboard/index.html">IRS data dashboard</a></li>
-              <li><a href="../../methodology/index.html">Methodology</a></li>
-              <li><a href="../../sitemap/index.html">Site map</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h2>About</h2>
-            <ul>
-              <li><a href="../../about/index.html">About TaxVisual</a></li>
-              <li><a href="../../contact/index.html">Contact</a></li>
-            </ul>
-          </div>
-        </div>
-      </nav>
       <div class="footer-base">
-        <p class="footer-note">TaxVisual builds return walkthroughs, explorable planning memos and client-ready visuals for tax and wealth professionals. We do not prepare returns. The public tools and samples are educational and are not tax advice.</p>
-        <p class="footer-note"><a href="../../contact/index.html">Start an enquiry</a></p>
+        <p class="footer-note">The tools on TaxVisual accompany the open textbook <cite>Fundamentals of Federal Taxation</cite>, chapter by chapter. They are educational simulations and are not tax advice.</p>
       </div>
     </div>
   </footer>

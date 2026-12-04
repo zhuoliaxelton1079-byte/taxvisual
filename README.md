@@ -1,6 +1,6 @@
 # TaxVisual
 
-Tax visualization for tax and wealth professionals — return walkthroughs, explorable planning memos and the public models behind them — published at [taxvisual.com](https://taxvisual.com).
+Interactive tax models that accompany the open textbook [*Fundamentals of Federal Taxation*](https://wisconsin.pressbooks.pub/taxation/), chapter by chapter, for teaching individual and business taxation — published at [taxvisual.com](https://taxvisual.com). The left-hand table of contents mirrors the book's modules and chapters.
 
 A hand-authored static site — no build step, no framework, no npm. Every page is a plain HTML file; shared CSS/JS live under `/assets` and are pulled in with plain `<link>`/`<script src>` tags. See `docs/site-architecture.md` for the full folder layout and the tool-registry schema.
 
@@ -14,7 +14,7 @@ verification and implementation.
 This is the whole workflow — no other page needs hand-editing.
 
 1. Copy `tools/_starter/` to `tools/<your-slug>/`, and build your tool inside the marked sections of `tools/<your-slug>/index.html`.
-2. Add one entry to `window.TOOLS` in `assets/js/tools-data.js` (and a new `CATEGORIES` entry only if none of the existing ones fit).
+2. Add one entry to `window.TOOLS` in `assets/js/tools-data.js` (and a new `CATEGORIES` entry only if none of the existing ones fit), and one link under the chapter that teaches it in `assets/js/nav-data.js` (the left table of contents; list it under every chapter that teaches it).
 3. Add one `<url>` line to `sitemap.xml`. (The human-readable `/sitemap/` page needs no edit — it renders from the registry.)
 4. Preview locally — double-click `index.html` at every page you touched (homepage, `tools/index.html`, `sitemap/index.html`, your new tool page) and confirm it renders and every link resolves.
 5. Open a pull request — see [CONTRIBUTING.md](CONTRIBUTING.md). Nobody pushes directly to `main`:

@@ -1,6 +1,57 @@
 # Project status
 
-*Where TaxVisual stands, what is unfinished, and what to pick up next. Current as of 27 September 2026.*
+*Where TaxVisual stands, what is unfinished, and what to pick up next. Current as of 4 December 2026; sections below the first describe earlier states.*
+
+## December 2026: a companion to the textbook
+
+The site is now a supplemental learning site for teaching individual and
+business taxation alongside the open textbook *Fundamentals of Federal
+Taxation* (wisconsin.pressbooks.pub/taxation). Page content did not change;
+structure and navigation did:
+
+- **Left table of contents** like the textbook's, hidden until the topbar's
+  Contents button opens it as a drawer over the page: Individual Taxation (Modules
+  1–4), Business Taxation (Modules 5–7), Resources (which links the sample
+  return once, as "Whole-return practice"). It is the only navigation: the
+  footer is a single note and the homepage carries no link cards. All
+  30 chapters are listed with the book's numbers and titles, a link to the
+  chapter on Pressbooks (a book icon), and the tools that go with it. A
+  chapter with none yet is greyed, and each module shows its tool count. Data in `assets/js/nav-data.js`, rendered by
+  `assets/js/book-nav.js`; see "The left table of contents" in
+  `docs/site-architecture.md`.
+- **Topbar**: Contents button, wordmark, "Interactive companion to
+  Fundamentals of Federal Taxation", and "Read the textbook". The five tabs are
+  gone, and so are `TABS` and `SECTION_OF` in `tests/verify-links.mjs`.
+- **New homepage**: a course landing page: the hero ("See the logic. Run the
+  law.") with a QBI worked example, a stats strip counted from
+  `tools-data.js` and `nav-data.js`, "How to use this site" as three steps,
+  three ways to learn (one example link each), and a closing call to open
+  the contents. The October homepage moved verbatim to `/services/overview/`.
+- **Chapter breadcrumb** on every page a chapter lists (all the tools): a bar
+  under the topbar with the module, the chapter number and title, and "Read
+  chapter n.n" back to the textbook ("Also in chapter 6.2" for a cross-listed
+  tool). Rendered by `book-nav.js`; nothing in embed mode.
+- **Dark-theme logo**: `assets/img/taxvisual-logo-dark.png`, the same artwork
+  recoloured to the dark tokens (mark #4fb3a1, wordmark #f2f0ea). The topbar
+  carries both images and CSS shows one per theme, replacing the light
+  "paper" box the logo used to sit in on dark pages.
+- **`/tools/` in textbook order**: `renderToolGrid(..., { groupByBook: true })`
+  groups the cards by module and chapter from `BOOK_NAV`, each chapter with
+  its textbook link; planned tools close the page under "In development".
+- **Hidden pages**: `/services/*`, `/samples/*`, `/about/*` and `/contact/`
+  keep their URLs but are noindex, out of both sitemaps, and linked from no
+  visible page (`HIDDEN` in the harness). Five body links that pointed at
+  Contact or Samples now point at a visible page. `/learn/textbook/` now
+  redirects to the Pressbooks book.
+- **No tool URL moved.** The textbook's H5P activity embeds
+  `tools/gift-dual-basis/?embed=1`; with `?embed=1` the sidebar does not render,
+  and that embed measures the same as before.
+
+Open items: tools for the Business Taxation chapters (only Loss Limitation
+Order, cross-listed under 6.2, so far); `netting-gains-losses` and
+`depreciation-flowchart` have no `?embed=1` mode of their own (topbar and
+footer still show when framed), which matters only if the textbook starts
+framing them.
 
 ## October 2026: reorganised around services
 

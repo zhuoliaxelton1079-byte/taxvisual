@@ -1,33 +1,41 @@
 <!--
-  Reference copy only — never fetched at runtime. When the nav changes,
+  Reference copy only — never fetched at runtime. When the chrome changes,
   update this file, then copy the change into every page's own
-  <header class="topbar"> block.
+  <header class="topbar"> block and the book-nav mount after it.
 
   {{ROOT}} is the relative prefix for that page's depth: '' at the repo
   root, '../' one level deep, '../../' two levels deep.
 
-  Put aria-current="page" on the tab whose index you are on, and
-  aria-current="true" on the tab above any other page in its section.
+  The topbar carries no section tabs. Navigation is the left table of
+  contents: the <nav id="book-nav"> mount below, filled by book-nav.js from
+  assets/js/nav-data.js, which mirrors the textbook's modules and chapters.
+  The Contents button starts hidden and book-nav.js reveals it, so a page
+  without JavaScript shows no dead control. With ?embed=1 neither renders.
 
-  Three tabs own folders that are not named after them:
-     Samples   → /samples/, and /review/* (the sample return walkthrough)
-     Resources → /resources/, /dashboard/ and /learn/*
-  /consulting/, /training/*, /learn/, /learn/textbook/ and /community/ are
-  redirect stubs to their replacements and carry no chrome.
+  Pages that are hidden from navigation (services/*, samples/*, about/*,
+  contact/) keep this same chrome; they are simply not linked from it.
 -->
 <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand brand--wordmark" href="{{ROOT}}index.html" aria-label="TaxVisual home">
-        <img class="brand-logo" src="{{ROOT}}assets/img/taxvisual-logo-deep-teal.png" alt="TaxVisual" width="2172" height="724" decoding="async">
-      </a>
+      <div class="topbar-start">
+        <button class="book-nav-toggle" type="button" aria-controls="book-nav" aria-expanded="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Contents
+        </button>
+        <a class="brand brand--wordmark" href="{{ROOT}}index.html" aria-label="TaxVisual home">
+          <img class="brand-logo brand-logo--light" src="{{ROOT}}assets/img/taxvisual-logo-deep-teal.png" alt="TaxVisual" width="2172" height="724" decoding="async">
+          <img class="brand-logo brand-logo--dark" src="{{ROOT}}assets/img/taxvisual-logo-dark.png" alt="TaxVisual" width="2172" height="724" decoding="async">
+        </a>
+        <span class="topbar-title">Interactive companion to <cite>Fundamentals of Federal Taxation</cite></span>
+      </div>
       <nav aria-label="Primary">
         <ul>
-          <li><a href="{{ROOT}}services/index.html">Services</a></li>
-          <li><a href="{{ROOT}}samples/index.html">Samples</a></li>
-          <li><a href="{{ROOT}}tools/index.html">Tools</a></li>
-          <li><a href="{{ROOT}}resources/index.html">Resources</a></li>
-          <li><a href="{{ROOT}}about/index.html">About</a></li>
+          <li><a class="topbar-book" href="https://wisconsin.pressbooks.pub/taxation/" target="_blank" rel="noopener">Read the textbook</a></li>
         </ul>
       </nav>
     </div>
   </header>
+
+  <nav id="book-nav" class="book-nav" aria-label="Book contents" data-root="{{ROOT}}" hidden></nav>
+  <script src="{{ROOT}}assets/js/nav-data.js"></script>
+  <script src="{{ROOT}}assets/js/book-nav.js"></script>

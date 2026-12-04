@@ -10,14 +10,19 @@
     return key;
   }
 
-  function buildCard(tool, basePath) {
+  // tagText: the small label above the title (the category by default; the
+  // textbook chapter when the grid is grouped by chapter). '' leaves it out.
+  function buildCard(tool, basePath, tagText) {
     var card = document.createElement('article');
     card.className = 'tool-card reveal';
 
-    var tag = document.createElement('span');
-    tag.className = 'tool-tag';
-    tag.textContent = categoryLabel(tool.category);
-    card.appendChild(tag);
+    if (tagText === undefined) tagText = categoryLabel(tool.category);
+    if (tagText) {
+      var tag = document.createElement('span');
+      tag.className = 'tool-tag';
+      tag.textContent = tagText;
+      card.appendChild(tag);
+    }
 
     var h3 = document.createElement('h3');
     h3.textContent = tool.title;
@@ -61,7 +66,7 @@
     return card;
   }
 
-  function buildGrid(tools, basePath) {
+  function buildGrid(tools, basePath, tagText) {
     var grid = document.createElement('div');
     grid.className = 'tool-grid';
 
@@ -74,7 +79,7 @@
     }
 
     for (var i = 0; i < tools.length; i++) {
-      grid.appendChild(buildCard(tools[i], basePath));
+      grid.appendChild(buildCard(tools[i], basePath, tagText));
     }
     return grid;
   }
@@ -85,7 +90,87 @@
     });
   }
 
-  // options: { basePath, onlyFeatured, groupByCategory }
+  // Grouped the way the textbook is (window.BOOK_NAV, assets/js/nav-data.js):
+  // a heading per module, then each chapter that has tools, with its link
+  // back to the textbook. A tool two chapters teach appears under both.
+  // Tools no chapter lists yet (planned ones) close the page.
+  function renderByBook(mountEl, tools, basePath) {
+    var bySlugUrl = {};
+    for (var t = 0; t < tools.length; t++) if (tools[t].url) bySlugUrl[tools[t].url] = tools[t];
+    var placed = {};
+    var nav = window.BOOK_NAV || [];
+
+    for (var s = 0; s < nav.length; s++) {
+      var modules = nav[s].modules || [];
+      for (var m = 0; m < modules.length; m++) {
+        var mod = modules[m];
+        var chapters = mod.chapters.filter(function (c) { return c.links.length; });
+        if (!chapters.length) continue;
+
+        var section = document.createElement('section');
+        section.className = 'book-group';
+
+        var head = document.createElement('div');
+        head.className = 'section-head book-group-head reveal';
+        var kicker = document.createElement('p');
+        kicker.className = 'book-group-part';
+        kicker.textContent = nav[s].label;
+        head.appendChild(kicker);
+        var h2 = document.createElement('h2');
+        h2.textContent = mod.label;
+        head.appendChild(h2);
+        section.appendChild(head);
+
+        for (var c = 0; c < chapters.length; c++) {
+          var ch = chapters[c];
+          var inChapter = [];
+          for (var l = 0; l < ch.links.length; l++) {
+            var tool = bySlugUrl[ch.links[l].url];
+            if (tool) { inChapter.push(tool); placed[tool.url] = 1; }
+          }
+          if (!inChapter.length) continue;
+
+          var row = document.createElement('div');
+          row.className = 'book-group-chapter reveal';
+          var label = document.createElement('h3');
+          var num = document.createElement('span');
+          num.className = 'book-group-num';
+          num.textContent = ch.num;
+          label.appendChild(num);
+          label.appendChild(document.createTextNode(' ' + ch.title));
+          row.appendChild(label);
+          var read = document.createElement('a');
+          read.className = 'book-group-read';
+          read.href = ch.book;
+          read.target = '_blank';
+          read.rel = 'noopener';
+          read.textContent = 'Read the chapter';
+          read.setAttribute('aria-label', 'Read chapter ' + ch.num + ' in the textbook (opens in a new tab)');
+          row.appendChild(read);
+          section.appendChild(row);
+
+          section.appendChild(buildGrid(inChapter, basePath, 'Chapter ' + ch.num));
+        }
+        mountEl.appendChild(section);
+      }
+    }
+
+    var rest = tools.filter(function (t) { return !placed[t.url]; });
+    if (rest.length) {
+      var other = document.createElement('section');
+      other.className = 'book-group';
+      var oh = document.createElement('div');
+      oh.className = 'section-head book-group-head reveal';
+      var oh2 = document.createElement('h2');
+      oh2.textContent = 'In development';
+      oh.appendChild(oh2);
+      other.appendChild(oh);
+      other.appendChild(buildGrid(rest, basePath, ''));
+      mountEl.appendChild(other);
+    }
+  }
+
+  // options: { basePath, onlyFeatured, groupByCategory, groupByBook }
   function renderToolGrid(mountEl, options) {
     if (!mountEl) return;
     options = options || {};
@@ -97,6 +182,11 @@
     }
 
     mountEl.innerHTML = '';
+
+    if (options.groupByBook && window.BOOK_NAV) {
+      renderByBook(mountEl, tools, basePath);
+      return;
+    }
 
     if (!options.groupByCategory) {
       mountEl.appendChild(buildGrid(tools, basePath));

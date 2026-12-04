@@ -98,13 +98,9 @@ embedded from its own URL, and as that URL directly.
 | `review/how-it-works/index.html` | Real. The nine lines, the three questions, the limits. |
 | `review/privacy/index.html` | Real. Exact data handling, and how to verify it. |
 
-Review has no primary nav item of its own. Since 27 September 2026 it sits under
-the **Tools** tab, because the preview is a tab on that page and the other three
-pages explain it; it sat under Dashboard until the Dashboard became the IRS data
-report. The URLs under `/review/` were kept rather than moved, so a page here
-takes `aria-current="true"` on Tools even though its path does not say so — see
-"Two tabs whose folder is named something else" in
-`docs/site-architecture.md`. The chrome is hand-duplicated into every page;
+Since December 2026 the left table of contents (`assets/js/nav-data.js`) links
+`/review/` once, as **Whole-return practice** under Resources; the overview links
+on to the other four pages. The URLs under `/review/` did not move. The chrome is hand-duplicated into every page;
 `assets/partials/topbar.html` and `footer.html` are the source of truth for that
 markup.
 
@@ -112,9 +108,10 @@ markup.
 
 `/tools/` frames this page with `?embed=1`, which the page reads for itself and
 turns into `body.embed` — hiding `.topbar`, `.site-footer` and `.skip-link` so
-the host page's chrome is not drawn twice. The markup stays in the DOM:
-`verify-links.mjs` asserts every page carries the primary nav, and hiding is not
-removing. Visited without the query the page is exactly as it was. The framing
+the host page's chrome is not drawn twice. The left table of contents reads
+the same query and does not render at all. The markup stays in the DOM:
+`verify-links.mjs` asserts every page carries the partial's topbar, and hiding
+is not removing. Visited without the query the page is exactly as it was. The framing
 itself — lazy mount, auto-height, the `file://` fallback — belongs to the host
 and is documented under "Embedded artifacts" in `docs/site-architecture.md`.
 

@@ -44,7 +44,6 @@
 /* The deep-teal wordmark artwork, used in every page's topbar.
    Source: assets/img/taxvisual-logo-deep-teal.png. */
 .brand--wordmark {
-  --brand-artwork-paper: #fbfaf8;
   flex: none;
   gap: 0;
 }
@@ -55,18 +54,19 @@
   height: auto;
 }
 
-/* Preserve the selected teal and charcoal artwork in both themes. */
+/* Two artworks, one shown per theme. The dark one
+   (assets/img/taxvisual-logo-dark.png) is the same drawing recoloured to the
+   dark-theme tokens: mark --accent #4fb3a1, wordmark --ink #f2f0ea. Two
+   <img>s rather than <picture>, so data-theme="light"/"dark" overrides work. */
+.brand--wordmark .brand-logo--dark { display: none; }
+
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .brand--wordmark {
-    background: var(--brand-artwork-paper);
-    border-radius: var(--radius-sm);
-  }
+  :root:not([data-theme="light"]) .brand--wordmark .brand-logo--light { display: none; }
+  :root:not([data-theme="light"]) .brand--wordmark .brand-logo--dark { display: block; }
 }
 
-:root[data-theme="dark"] .brand--wordmark {
-  background: var(--brand-artwork-paper);
-  border-radius: var(--radius-sm);
-}
+:root[data-theme="dark"] .brand--wordmark .brand-logo--light { display: none; }
+:root[data-theme="dark"] .brand--wordmark .brand-logo--dark { display: block; }
 
 .topbar nav ul {
   display: flex;
@@ -96,6 +96,430 @@
   font-weight: var(--weight-medium);
   border-bottom: 2px solid var(--accent);
   padding-bottom: 2px;
+}
+
+/* The topbar's left group: Contents button, wordmark, site title. */
+.topbar-start {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.topbar-title {
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--rule);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 1.3;
+}
+
+.topbar-book::after {
+  content: " \2197";  /* north-east arrow: leaves the site */
+}
+
+/* The topbar spans the full width, like the textbook's, so the Contents
+   button sits at the left edge, right above the drawer it opens. */
+.has-book-nav .topbar .container {
+  width: auto;
+  margin-inline: var(--space-4);
+}
+
+/* ---- Book navigation (the left table of contents) ------------------------
+   Rendered by assets/js/book-nav.js from assets/js/nav-data.js. Hidden
+   until the topbar's Contents button opens it: a drawer fixed to the left
+   below the sticky topbar, over the page, so the page keeps its full width
+   and no page's own markup has to change. */
+
+.book-nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+
+/* An author display rule would otherwise beat the hidden attribute. */
+.book-nav-toggle[hidden],
+.book-nav[hidden] { display: none; }
+
+.book-nav-toggle:hover { border-color: var(--ink); }
+
+.book-nav-toggle svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+}
+
+.book-nav {
+  position: fixed;
+  left: 0;
+  top: var(--topbar-height, 73px);
+  bottom: 0;
+  z-index: 40;
+  width: min(85vw, var(--book-nav-width));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-5) var(--space-4) var(--space-7);
+  background: var(--surface);
+  border-right: 1px solid var(--rule);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform var(--transition), visibility 0s linear 180ms;
+}
+
+.book-nav-open .book-nav {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--transition);
+}
+
+.book-nav-toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.book-nav-book {
+  margin: 0 0 var(--space-5);
+  line-height: 1.35;
+}
+
+.book-nav-book-label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.book-nav-book a {
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.book-nav-book a:hover { color: var(--accent); }
+
+.book-nav-part + .book-nav-part {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.book-nav-part-label {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.book-nav-module > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline: calc(-1 * var(--space-2));
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+}
+
+.book-nav-module > summary::-webkit-details-marker { display: none; }
+
+/* A chevron that turns when the module opens. */
+.book-nav-module > summary::before {
+  content: "";
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: var(--space-1);
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform var(--transition);
+}
+
+.book-nav-module[open] > summary::before { transform: rotate(45deg) translate(-2px, -1px); }
+
+.book-nav-module > summary:hover { background: var(--paper); }
+.book-nav-module > summary:hover .book-nav-module-title { color: var(--accent); }
+
+.book-nav-module-label {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.book-nav-module-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.book-nav-module-title { font-weight: var(--weight-semibold); }
+
+/* How many tools the module has: a quiet count, not a call to action. */
+.book-nav-count {
+  flex: none;
+  min-width: 1.5rem;
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  text-align: center;
+}
+
+.book-nav-chapters {
+  margin: var(--space-1) 0 var(--space-3) var(--space-1);
+  padding: 0 0 0 var(--space-3);
+  border-left: 1px solid var(--rule);
+  list-style: none;
+}
+
+.book-nav-chapter + .book-nav-chapter { margin-top: var(--space-2); }
+
+.book-nav-chapter-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+  line-height: 1.35;
+}
+
+.book-nav-num {
+  flex: none;
+  min-width: 1.75rem;
+  font-family: var(--font-mono);
+  font-weight: var(--weight-regular);
+  color: var(--muted);
+}
+
+.book-nav-title { flex: 1; min-width: 0; }
+
+/* The way back to the chapter in the textbook: an open-book icon. */
+.book-nav-read {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-top: -2px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+}
+
+.book-nav-read svg { width: 1rem; height: 1rem; }
+
+.book-nav-read:hover,
+.book-nav-read:focus-visible {
+  background: var(--paper);
+  color: var(--accent);
+}
+
+/* A chapter with no tool yet: greyed, with its title read out as such. */
+.book-nav-chapter.is-coming .book-nav-chapter-head {
+  color: var(--muted);
+  font-weight: var(--weight-regular);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.book-nav-links {
+  margin: var(--space-1) 0 0 calc(1.75rem - var(--space-2));
+  padding: 0;
+  list-style: none;
+}
+
+.book-nav-links li + li { margin-top: var(--space-1); }
+
+.book-nav-links a {
+  display: block;
+  padding: var(--space-1) var(--space-2);
+  border-left: 2px solid transparent;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--ink);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.book-nav-links a:hover {
+  color: var(--accent);
+  background: var(--paper);
+}
+
+/* Current page: a rule and weight, not hue alone (matches the old topbar). */
+.book-nav-links a[aria-current="page"] {
+  border-left-color: var(--accent);
+  background: var(--paper);
+  font-weight: var(--weight-semibold);
+}
+
+.book-nav-backdrop { display: none; }
+
+.book-nav-open .book-nav-backdrop {
+  display: block;
+  position: fixed;
+  inset: var(--topbar-height, 73px) 0 0 0;
+  z-index: 39;
+  background: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+@media (max-width: 900px) {
+  .topbar-title { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-nav,
+  .book-nav-open .book-nav { transition: none; }
+}
+
+/* ---- Chapter breadcrumb (tool pages) -------------------------------------
+   Rendered by book-nav.js under the topbar on any page listed under a
+   chapter: Module · chapter number and title · Read chapter. */
+
+.chapter-bar {
+  border-bottom: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--accent) 5%, var(--paper));
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+}
+
+.chapter-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin-inline: var(--space-4);
+  padding-block: var(--space-2);
+}
+
+.chapter-bar-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapter-bar-module {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.chapter-bar-module::after {
+  content: "/";
+  margin-left: var(--space-2);
+  color: var(--rule);
+  font-weight: var(--weight-semibold);
+}
+
+.chapter-bar-chapter {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+}
+
+.chapter-bar-num {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-regular);
+  color: var(--accent);
+}
+
+.chapter-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.chapter-bar-also { color: var(--muted); }
+
+.chapter-bar-read {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--rule));
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.chapter-bar-read::after { content: "\2197"; }
+.chapter-bar-read svg { width: 1rem; height: 1rem; }
+
+.chapter-bar-read:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+@media (max-width: 600px) {
+  .chapter-bar-inner { padding-block: var(--space-2) var(--space-3); }
+}
+
+body.embed .chapter-bar { display: none; }
+
+@media print {
+  .chapter-bar { display: none; }
+}
+
+/* Embedded (?embed=1): book-nav.js renders nothing, but pages that add
+   body.embed themselves get the guarantee in CSS as well. */
+body.embed .book-nav,
+body.embed .book-nav-backdrop { display: none; }
+
+@media print {
+  .book-nav,
+  .book-nav-toggle,
+  .book-nav-backdrop { display: none; }
 }
 
 /* ---- Footer -------------------------------------------------------------- */
@@ -133,6 +557,14 @@
   margin-top: var(--space-7);
   padding-top: var(--space-5);
   border-top: 1px solid var(--rule);
+}
+
+/* A footer with no link columns: the note is the first thing in it, so it
+   needs neither the gap nor the second rule. */
+.footer-base:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .footer-note {
@@ -316,6 +748,79 @@
   color: var(--muted);
   font-size: var(--text-sm);
 }
+
+.tool-card {
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.tool-card:hover,
+.tool-card:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--rule));
+  box-shadow: var(--shadow-md);
+}
+
+.tool-link::after { content: " \2192"; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-card { transition: none; }
+}
+
+/* ---- Tools grouped by textbook chapter (render.js groupByBook) ---------- */
+
+.book-group + .book-group {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--rule);
+}
+
+.book-group-head {
+  display: block;
+  margin-bottom: var(--space-4);
+}
+
+.book-group-part {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.book-group-chapter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-5) 0 var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px dashed var(--rule);
+}
+
+.book-group-chapter h3 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+}
+
+.book-group-num {
+  margin-right: var(--space-1);
+  font-family: var(--font-mono);
+  font-weight: var(--weight-regular);
+  color: var(--accent);
+}
+
+.book-group-read {
+  display: inline-block;
+  min-height: 24px;
+  padding-block: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.book-group-read::after { content: " \2197"; }
 
 /* ---- Scroll reveal -------------------------------------------------------
    Scoped to .js so the content is visible when JavaScript fails, is
@@ -567,12 +1072,20 @@
    (single column / stacked chrome). Keep new queries on these two values. */
 
 @media (max-width: 600px) {
+  /* The topbar holds only Contents, the wordmark and the textbook link now,
+     so it stays one row; the wordmark shrinks to make room. */
   .topbar-inner {
-    flex-direction: column;
-    align-items: flex-start;
     gap: var(--space-2);
-    padding-block: var(--space-3);
+    padding-block: var(--space-2);
   }
+
+  .topbar-start { gap: var(--space-2); }
+
+  .brand--wordmark .brand-logo { width: 9rem; }
+
+  /* No room beside the wordmark; the textbook link heads the Contents
+     drawer instead. */
+  .has-book-nav .topbar nav { display: none; }
 
   .topbar nav ul {
     gap: var(--space-4);
@@ -734,3 +1247,6 @@
     gap: var(--space-1);
   }
 }
+
+/* The first module group sits under the catalog's lede, not against it. */
+.book-group:first-child { margin-top: var(--space-6); }

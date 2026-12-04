@@ -40,13 +40,15 @@ material: see `_source/` below.
                            base.css      reset, elements, container, print
                            components.css  topbar, footer, buttons, cards
                            home.css      homepage composition only
-    /js                    tools-data.js (the registry), render.js, reveal.js
+    /js                    tools-data.js (the registry), render.js, reveal.js,
+                           nav-data.js + book-nav.js (the left table of
+                           contents — see "The left table of contents")
     /img                   logo.svg       the lockup: mark + wordmark
                            logo-mark.svg  the symbol on its own
                            favicon.svg    the symbol on a filled tile
-    /partials              reference copies of the topbar/footer markup —
-                           not fetched at runtime, just a copy/paste source
-                           of truth for when the nav changes
+    /partials              reference copies of the topbar (+ book-nav
+                           mount) and footer markup — not fetched at runtime,
+                           just a copy/paste source of truth for the chrome
 
   /tools
     index.html              two tabs: "All tools" (the catalog, rendered from
@@ -81,18 +83,19 @@ material: see `_source/` below.
                             via EMBEDS, and robots.txt disallows it so it is
                             not indexed as an orphan beside /dashboard/.
 
-  /services                 the commercial hub — the Services tab
+  /services                 HIDDEN since December 2026 (see "Hidden pages")
     index.html              the three offers, who we work with, how an
                             engagement works, engagement terms
+    /overview               the October 2026 homepage, moved here verbatim
     /walkthrough            return walkthroughs (recorded, white-labelled)
     /planning               planning packages built from explorable memos
     /training               firm training and custom tools
 
-  /samples                  portfolio hub — the Samples tab: the sample
-                            walkthrough, the explorable memo in preparation,
-                            and the models behind the work
+  /samples                  HIDDEN: the portfolio hub and its sample memo
 
-  /review                   the sample return walkthrough — sits UNDER Samples
+  /review                   the sample return walkthrough — one link,
+                            "Whole-return practice", under Resources in the
+                            left table of contents
     index.html              overview of the sample and the pages below
     /1040                   the walkthrough itself. Also embedded as the "1040
                             preview" tab on /tools/, via ?embed=1, which hides
@@ -102,23 +105,24 @@ material: see `_source/` below.
     /how-it-works           what it reads and what it cannot
     /privacy                data handling for the public sample
 
-  /resources                reference hub — the Resources tab: dashboard,
-                            methodology, and links out for tax policy
-  /learn                    sits UNDER Resources
+  /resources                reference hub: dashboard, methodology, and links
+                            out for tax policy
+  /learn                    listed under Resources in the table of contents
     /guides                 concept guides — to be built
     /glossary               to be built
 
-  /about
-    /team                   to be built — names and credentials
+  /about                    HIDDEN
+    /team                   HIDDEN
   /methodology              sourcing/assumptions/update-cadence policy
-  /contact                  "Start an enquiry" — footer and every CTA
+  /contact                  HIDDEN — "Start an enquiry"
   /updates                  changelog — to be built
 
   Redirect stubs (retired URLs, kept so old links land; no chrome, noindex):
   /consulting/              → /services/
   /consulting/planning/     → /services/planning/
   /training/ and /training/{team,workshops,on-demand}/  → /services/training/
-  /learn/, /learn/textbook/ → /resources/
+  /learn/                  → /resources/
+  /learn/textbook/          → the Pressbooks book (off-site)
   /community/               → /contact/
   /sitemap                  human-readable index of every page
 
@@ -141,38 +145,44 @@ material: see `_source/` below.
 
 ## Site map
 
-Every page is a `<dir>/index.html`. That gives clean public URLs (`taxvisual.com/about/`) with no server configuration, while links stay written as `about/index.html` so double-click `file://` preview keeps working.
+Every page is a `<dir>/index.html`. That gives clean public URLs (`taxvisual.com/tools/`) with no server configuration, while links stay written as `tools/index.html` so double-click `file://` preview keeps working.
 
-The site is organised around a service model. Its audience is tax and wealth professionals — CPAs, enrolled agents, financial advisors — who might engage TaxVisual for return walkthroughs, planning packages built from explorable memos, or firm training. The public tools and samples are the proof of the work, not the product; tax policy is out of scope and is linked out from `/resources/`.
-
-There is no CTA button in the nav. Services is the commercial call to action, first in the tab order; `/contact/` ("Start an enquiry") is reachable from the footer and from the call to action at the end of every service page.
+Since December 2026 the site is a supplemental learning site: an interactive companion to the open textbook *Fundamentals of Federal Taxation* (<https://wisconsin.pressbooks.pub/taxation/>, 7 modules, 30 chapters), used alongside it to teach individual and business taxation. Navigation follows the book. The professional-services pages from the October 2026 reorganisation are still served at their URLs but are hidden: see "Hidden pages" below.
 
 ```
-NAV:  Services   Samples   Tools   Resources   About
+TOPBAR:  [Contents]  TaxVisual  Interactive companion to Fundamentals of Federal Taxation   Read the textbook ↗
+LEFT:    the book's table of contents (assets/js/nav-data.js), a drawer
+         opened by the Contents button
 
-/                          Home — pitch, services, the explorable memo, cases
-/services/                 Commercial hub
-/services/walkthrough/     Return walkthroughs
-/services/planning/        Planning packages
-/services/training/        Firm training & custom tools
-/samples/                  Portfolio hub
-/review/                   Sample walkthrough overview — under Samples
+  Start here            Home
+  Individual Taxation   Module 1–4 → chapters 1.1–4.4 → the tools for each chapter
+  Business Taxation     Module 5–7 → chapters 5.1–7.5 → the tools for each chapter
+  Resources             /tools/, Whole-return practice (/review/), /resources/,
+                        /dashboard/, /learn/*, /methodology/, /updates/, /sitemap/
+
+FOOTER:  one note, no links. The sidebar is the only navigation.
+
+/                          Home: what the site is, how to use it with the book
+/tools/                    Catalog + the "1040 preview" tab
+/tools/<slug>/             One folder per tool, listed under its chapter(s)
+/review/                   Sample return overview — "Whole-return practice" in
+                           Resources; links on to the four pages below
 /review/1040/              The sample walkthrough — also a Tools tab
 /review/flow-map/          The sample return as a flow map
 /review/how-it-works/      What it reads, what it cannot
 /review/privacy/           Data handling for the public sample
-/tools/                    Catalog + the "1040 preview" tab
-/tools/<slug>/             One folder per tool
 /resources/                Reference hub
-/dashboard/                The IRS SOI data report    — under Resources
+/dashboard/                The IRS SOI data report
 /learn/guides/             Concept guides            — to be built
 /learn/glossary/           Glossary                  — to be built
-/about/                    About the practice
-/about/team/               Names and credentials     — to be built
 /methodology/              Sourcing and update policy
-/contact/                  Start an enquiry
 /updates/                  Changelog                 — to be built
 /sitemap/                  Human-readable page index
+
+Hidden (served, noindex, linked from no visible page)
+/services/ and /services/{overview,walkthrough,planning,training}/
+/samples/ and /samples/real-marginal-rate/
+/about/, /about/team/, /contact/
 
 Not indexed
 /tools/_starter/           Template. Disallow-ed in robots.txt and noindex.
@@ -180,23 +190,40 @@ Not indexed
                            neither sitemap, and exempt from verify-links.mjs
                            via EMBEDS — see "Embedded artifacts" below.
 Redirect stubs             see the folder layout above. verify-links.mjs
-                           checks each lands on a real page (section 7).
+                           checks each lands on a real page (section 7);
+                           /learn/textbook/ is the one that leaves the site,
+                           for the Pressbooks book (EXTERNAL_REDIRECTS).
 ```
 
-### Tabs whose folders are named something else
+### The left table of contents
 
-| Tab | Its own folder | Also lives under it |
-|---|---|---|
-| Samples | `/samples/` | `/review/*` — the sample return walkthrough and its supporting pages |
-| Resources | `/resources/` | `/dashboard/`, `/learn/*` |
+The sidebar is the site's navigation. It is **data, not markup**:
 
-The live URLs were kept rather than moved, so a page's first path segment does not always name its section: pages under `/review/` take `aria-current="true"` on **Samples**, and `/dashboard/` and `/learn/*` take it on **Resources**. `SECTION_OF` in `tests/verify-links.mjs` is the source of truth for that mapping.
+- `assets/js/nav-data.js` holds `window.BOOK` (the textbook's title and URL) and `window.BOOK_NAV`: top-level groups → modules → chapters → links. Chapter numbers and titles are the textbook's, and each chapter carries its Pressbooks URL (`/taxation/chapter/<n-n>/`). A chapter with no links is greyed (and read out as "no tools yet"); each chapter has a book-icon link to its Pressbooks page, and each module summary shows how many tools it has. A tool two chapters teach is listed under both (Loss Limitation Order: 3.3 and 6.2).
+- `assets/js/book-nav.js` renders it into the mount every page carries straight after its topbar:
 
-When a URL does have to move, leave a redirect stub at the old path: an `index.html` with `<meta http-equiv="refresh">`, a `<link rel="canonical">` and `noindex`. GitHub Pages has no server-side redirects, so that is the only option.
+  ```html
+  <nav id="book-nav" class="book-nav" aria-label="Book contents" data-root="{{ROOT}}" hidden></nav>
+  <script src="{{ROOT}}assets/js/nav-data.js"></script>
+  <script src="{{ROOT}}assets/js/book-nav.js"></script>
+  ```
+
+  The scripts run synchronously in place, so the sidebar exists before the page paints. They mark the current page `aria-current="page"`, open the module(s) that hold it, and remember which modules a visitor opened (sessionStorage).
+- Layout is in `components.css`. The sidebar is **hidden until asked for, at every width**: the topbar's **Contents** button opens it as a drawer (`position: fixed`, `--book-nav-width` wide, below the sticky topbar) over the page, with a backdrop. The button again, Esc, the backdrop, or following a link closes it, and Esc returns focus to the button. Pages keep their full width, so no page's own markup had to change, including the tool pages that have no `<main>` wrapper. Below 600px the topbar's textbook link gives way to the wordmark; the drawer starts with the same link.
+- **Embedded (`?embed=1`) renders nothing.** The textbook's H5P activities frame tool pages this way (`tools/gift-dual-basis/?embed=1` today), and so does the 1040 tab on `/tools/`. CSS also hides the sidebar under `body.embed`.
+
+- **Chapter breadcrumb.** On a page that a chapter lists, `book-nav.js` also inserts `nav.chapter-bar` straight after the mount: module, chapter number and title, "Also in chapter n.n" when two chapters list the page, and a "Read chapter n.n" link to the textbook. Pages no chapter lists get none.
+- **`/tools/`** uses the same data: `TaxVisual.renderToolGrid(mount, { groupByBook: true })` (in `render.js`) groups the cards by module and chapter; tools no chapter lists close the page under "In development".
+
+There is no longer a per-section `aria-current` on the topbar, and no `SECTION_OF` map.
+
+### Hidden pages
+
+`HIDDEN` in `tests/verify-links.mjs` lists them. A hidden page keeps its URL and the shared chrome, carries `noindex`, is absent from `sitemap.xml` and `/sitemap/`, and no visible page links to it (the harness checks all four). Hidden pages may link to each other. `services/overview/` holds the October homepage verbatim, moved when the homepage became the course landing page. To bring a page back, take it out of `HIDDEN`, remove its `noindex`, list it in both sitemaps and add it to `nav-data.js`, in one commit.
 
 ### The "to be built" convention
 
-Eleven pages are scaffolding. Three rules keep a scaffolded page from quietly becoming a half-real one:
+Three pages are scaffolding (glossary, guides, updates). Three rules keep a scaffolded page from quietly becoming a half-real one:
 
 1. It carries `<meta name="robots" content="noindex">`
 2. It is **absent** from `sitemap.xml`
@@ -208,15 +235,15 @@ When a page gets real content, reverse all three in the same commit. Each stub u
 
 | Adding… | Files to edit |
 |---|---|
-| Any real page | its own `index.html`, plus one `<url>` in `sitemap.xml` and one line on `/sitemap/` |
+| Any real page | its own `index.html` (topbar + mount + footer copied from the partials at its depth), plus one `<url>` in `sitemap.xml`, one line on `/sitemap/`, and one link in `assets/js/nav-data.js` |
 | A stub | its own `index.html` (with `noindex`) and one annotated line on `/sitemap/` — **not** `sitemap.xml` |
-| A tool | the above, plus one entry in `assets/js/tools-data.js` |
-| A nav entry | the above, plus the `<nav>` block in **every** page and `assets/partials/topbar.html` |
+| A tool | the above, plus one entry in `assets/js/tools-data.js`; its `nav-data.js` link goes under the chapter(s) that teach it |
+| A chrome change | `assets/partials/topbar.html` or `footer.html` first, then the same block in **every** page |
 | An embedded artifact | its own file, plus its path in `EMBEDS` in `tests/verify-links.mjs` and a `Disallow` in `robots.txt` — and **nothing** in either sitemap |
 
-`/tools/` and the homepage spotlight need no edit when a tool is added — both render from the registry.
+`/tools/` needs no edit when a tool is added — it renders from the registry.
 
-Then run `node tests/verify-links.mjs`. It checks every row of that table mechanically: the links resolve, the nav is identical on all 31 pages with the right current-page marker, a real page is in `sitemap.xml`, and a stub is out of it but annotated on `/sitemap/`. A nav entry also means updating `SECTION_OF` in that harness.
+Then run `node tests/verify-links.mjs`. It checks every row of that table mechanically: the links resolve, every page carries the partial's topbar and mount at its depth, every `nav-data.js` link is a page and every live tool is in it, no visible page links to a hidden one, a real page is in `sitemap.xml`, and a stub is out of it but annotated on `/sitemap/`.
 
 ### Embedded artifacts
 
@@ -256,8 +283,10 @@ if (new URLSearchParams(location.search).get('embed') === '1') {
 ```
 
 `body.embed` then hides `.topbar`, `.site-footer` and `.skip-link` in that page's
-own stylesheet. The markup stays in the DOM on purpose: `verify-links.mjs`
-asserts every page carries the primary nav, and hiding is not removing.
+own stylesheet. The left table of contents needs no such rule: `book-nav.js`
+reads the same query and renders nothing. The markup stays in the DOM on
+purpose: `verify-links.mjs` asserts every page carries the partial's topbar,
+and hiding is not removing.
 
 Two framing details differ by host, and both are load-order bugs waiting to
 happen:
@@ -272,13 +301,28 @@ happen:
 
 ## The design system
 
-Every page loads the same three stylesheets in this order, then optionally its own:
+Every page loads the same three stylesheets in this order, then optionally its own, then the UI layer:
 
 ```html
 <link rel="stylesheet" href="{{ROOT}}assets/css/tokens.css">
 <link rel="stylesheet" href="{{ROOT}}assets/css/base.css">
 <link rel="stylesheet" href="{{ROOT}}assets/css/components.css">
 ```
+
+Then, **last in every `<head>`**, the UI layer:
+
+```html
+<link rel="stylesheet" href="{{ROOT}}assets/css/ui.css">
+<script defer src="{{ROOT}}assets/js/ui.js"></script>
+```
+
+`ui.css` comes after a page's own `<style>` and after `tool-scope.css`, so one file holds the rules every page and every tool must share without editing each tool:
+
+- **Accessibility floor**: form controls in the site's fonts, a visible focus ring on date fields, 24px minimum hit areas (sliders, checkboxes, summaries, standalone link buttons, chart hot-spots), `<code>` in Plex Mono. Inline text buttons inside a sentence are exempt, as WCAG 2.5.8 allows.
+- **One control shape**: every boxed button, select and input uses `--radius-control` (6px); buttons settle 1px when pressed.
+- **Microinteractions**: `<details>` open and close with a short height transition where the browser can animate to `auto`; `ui.js` tints a result figure (a number at 20px or larger) for about a second when it changes after the reader's own edit (`.is-updated`). No motion under `prefers-reduced-motion`.
+
+Its selectors are element-only or single-class on purpose, so a tool that styles a control deliberately keeps its own look. `verify-links.mjs` fails if any page lacks `ui.css` or `ui.js`, or loads a stylesheet after `ui.css`.
 
 **Two rules keep this coherent:**
 

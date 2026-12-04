@@ -10,22 +10,26 @@ import path from 'path';
    any one page will never show you.
 
    It exists because of the failure CONTRIBUTING names as the most likely
-   source of silent breakage: the nav and footer are hand-duplicated into
-   every page, so a nav change applied to 29 of 31 pages leaves two pages
-   pointing at a tab that no longer exists, and nothing complains. The same
-   goes for the "to be built" convention, whose three rules live in three
-   different files and drift apart quietly.
+   source of silent breakage: the topbar and footer are hand-duplicated into
+   every page, so a chrome change applied to 37 of 39 pages leaves two pages
+   behind, and nothing complains. The same goes for the "to be built"
+   convention, whose three rules live in three different files and drift
+   apart quietly, and for the left table of contents, whose data file names
+   pages by path.
 
    Seven classes of invariant:
 
      1. links      — every internal href/src resolves to a file on disk
-     2. nav        — every page carries the same five tabs, in order
-     3. marker     — at most one aria-current in the primary nav, and it is
-                     on a tab the page actually belongs under
+     2. topbar     — every page carries the partial's topbar, and the
+                     book-nav mount with the right data-root for its depth
+     3. book nav   — every url in assets/js/nav-data.js exists, every live
+                     tool in tools-data.js is listed there, and no page in
+                     HIDDEN is linked from it or from any visible page
      4. chrome     — every page loads the three shared stylesheets
      5. sitemap    — every URL in sitemap.xml exists, and no noindex page
                      is listed there (rule 2 of the convention)
-     6. backlog    — every noindex stub is listed on /sitemap/ (rule 3)
+     6. backlog    — every noindex stub is listed on /sitemap/ (rule 3);
+                     HIDDEN pages are noindex but are not stubs
      7. redirects  — every retired URL's stub lands on a real page
 
    Run from the repo root, no argument:
@@ -35,21 +39,20 @@ import path from 'path';
 
 const ROOT = process.argv[2] ? path.resolve(process.argv[2]) : process.cwd();
 
-/* The nav, as the partial defines it. Changing the nav means changing this
-   line too — which is the point: the diff makes the change reviewable. */
-const TABS = ['Services', 'Samples', 'Tools', 'Resources', 'About'];
+/* Pages kept at their URLs but taken out of navigation when the site became
+   a textbook companion: the professional-services pages. They are noindex,
+   absent from both sitemaps, and no visible page links to them; they may
+   link to each other. See docs/site-architecture.md, "Hidden pages". */
+const HIDDEN = new Set([
+  'services/index.html', 'services/overview/index.html',
+  'services/walkthrough/index.html', 'services/planning/index.html',
+  'services/training/index.html',
+  'samples/index.html', 'samples/real-marginal-rate/index.html',
+  'about/index.html', 'about/team/index.html', 'contact/index.html',
+]);
 
-/* Two tabs own folders that are not named after them: /review/* is the
-   sample return walkthrough, so it sits under Samples, and /dashboard/ and
-   /learn/* are reference material under Resources. See
-   docs/site-architecture.md. */
-const SECTION_OF = {
-  services: 'Services',
-  samples: 'Samples', review: 'Samples',
-  tools: 'Tools',
-  resources: 'Resources', dashboard: 'Resources', learn: 'Resources',
-  about: 'About',
-};
+/* Redirect stubs may point off-site only here. */
+const EXTERNAL_REDIRECTS = new Set(['https://wisconsin.pressbooks.pub/taxation/']);
 
 /* The template is deliberately outside the convention: noindex and
    robots-disallowed, but not part of the backlog on /sitemap/. */
@@ -60,7 +63,7 @@ const NOT_BACKLOG = new Set(['tools/_starter/index.html']);
    material and sample returns. The gitignore alone is not enough — this walker
    reads the filesystem, not the index. */
 const SKIP_DIRS = new Set([
-  '.git', 'node_modules', '_source',
+  '.git', '.claude', 'node_modules', '_source',
   'data analytics', 'sample tax return for testing',
 ]);
 
@@ -106,9 +109,14 @@ const ok = (cond, label, got, want) => {
     (want === undefined ? '' : String(got) + '  expected ' + String(want)));
 };
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const navOf = html => {
-  const m = html.match(/<nav aria-label="Primary">([\s\S]*?)<\/nav>/);
-  return m ? m[1] : null;
+const depthPrefix = p => '../'.repeat(p.split('/').length - 1);
+
+/* The partial's topbar + mount, from the opening tag (after its comment). */
+const partial = read('assets/partials/topbar.html');
+const TOPBAR = partial.slice(partial.indexOf('<header class="topbar">', partial.indexOf('-->'))).trimEnd();
+const topbarOf = html => {
+  const m = html.match(/<header class="topbar">[\s\S]*?book-nav\.js"><\/script>/);
+  return m ? m[0] : null;
 };
 
 console.log('Pages found: ' + pages.length + '\n');
@@ -130,58 +138,74 @@ for (const page of pages) {
 for (const b of broken) console.log('             ' + b);
 ok(broken.length === 0, checked + ' internal links resolve', broken.length + ' broken', 0);
 
-/* ---- 2. every page carries the same five tabs, in order ---------------- */
-console.log('\nPrimary nav:');
-const missingNav = [], wrongTabs = [];
+/* ---- 2. every page carries the partial's topbar and book-nav mount ---- */
+console.log('\nTopbar and book-nav mount:');
+const noTopbar = [], driftTopbar = [];
 for (const page of pages) {
-  const nav = navOf(read(page));
-  if (nav === null) { missingNav.push(page); continue; }
-  const labels = [...nav.matchAll(/<li><a [^>]*>([^<]+)<\/a><\/li>/g)].map(m => m[1]);
-  if (labels.join('|') !== TABS.join('|')) wrongTabs.push(page + '  [' + labels.join(', ') + ']');
+  const got = topbarOf(read(page));
+  if (got === null) { noTopbar.push(page); continue; }
+  if (got !== TOPBAR.split('{{ROOT}}').join(depthPrefix(page))) driftTopbar.push(page);
 }
-for (const p of missingNav) console.log('             no primary nav: ' + p);
-for (const p of wrongTabs) console.log('             ' + p);
-ok(missingNav.length === 0, 'every page has a primary nav', missingNav.length, 0);
-ok(wrongTabs.length === 0, 'all carry ' + TABS.join(' / '), wrongTabs.length + ' differ', 0);
+for (const p of noTopbar) console.log('             no topbar + mount: ' + p);
+for (const p of driftTopbar) console.log('             differs from assets/partials/topbar.html: ' + p);
+ok(noTopbar.length === 0, 'every page has the topbar and mount', noTopbar.length, 0);
+ok(driftTopbar.length === 0, 'all match the partial at their depth', driftTopbar.length + ' differ', 0);
 
-/* ---- 3. the current-page marker is present, singular, and correct ------ */
-console.log('\nCurrent-page marker:');
-const multi = [], misplaced = [], unmarked = [];
+/* ---- 3. the table of contents agrees with the disk and the registry ---- */
+console.log('\nBook navigation (assets/js/nav-data.js):');
+const win = {};
+new Function('window', read('assets/js/nav-data.js') + '\n' + read('assets/js/tools-data.js'))(win);
+const navUrls = [];
+for (const section of win.BOOK_NAV) {
+  for (const l of section.links || []) navUrls.push(l.url);
+  for (const mod of section.modules || [])
+    for (const ch of mod.chapters) for (const l of ch.links) navUrls.push(l.url);
+}
+const navMissing = navUrls.filter(u => !pages.includes(u));
+const liveTools = win.TOOLS.filter(t => t.status === 'live' && t.url).map(t => t.url);
+const toolUnlisted = liveTools.filter(u => !navUrls.includes(u));
+const navHidden = navUrls.filter(u => HIDDEN.has(u));
+for (const u of navMissing) console.log('             not a page: ' + u);
+for (const u of toolUnlisted) console.log('             live tool missing from the contents: ' + u);
+for (const u of navHidden) console.log('             hidden page in the contents: ' + u);
+ok(navMissing.length === 0, navUrls.length + ' contents links are pages', navMissing.length + ' missing', 0);
+ok(toolUnlisted.length === 0, liveTools.length + ' live tools are in the contents', toolUnlisted.length + ' missing', 0);
+ok(navHidden.length === 0, 'no hidden page is in the contents', navHidden.length, 0);
+
+const leaks = [];
 for (const page of pages) {
-  const nav = navOf(read(page));
-  if (nav === null) continue;
-  const marks = [...nav.matchAll(/aria-current="(page|true)">([^<]+)</g)];
-  if (marks.length > 1) { multi.push(page); continue; }
-
-  const seg = page.split('/')[0];
-  const expected = page.split('/').length === 1 ? null : SECTION_OF[seg] || null;
-  if (expected === null) continue;              // methodology/, contact/, sitemap/, …
-
-  if (marks.length === 0) { unmarked.push(page + '  (expected ' + expected + ')'); continue; }
-
-  const [, kind, label] = marks[0];
-  /* A page is its section's index only when it sits at <tab>/index.html.
-     review/index.html is not: it lives under Dashboard, so it takes "true"
-     like every other page in that folder. */
-  const isSectionIndex = page === seg + '/index.html' && seg === expected.toLowerCase();
-  if (label !== expected) misplaced.push(page + '  marked ' + label + ', expected ' + expected);
-  else if (isSectionIndex && kind !== 'page') misplaced.push(page + '  is its section index, so needs aria-current="page"');
-  else if (!isSectionIndex && kind !== 'true') misplaced.push(page + '  is inside a section, so needs aria-current="true"');
+  if (HIDDEN.has(page)) continue;
+  for (const m of read(page).matchAll(/href="([^"#?]+)/g)) {
+    if (/^(https?:|mailto:|data:|\/\/)/.test(m[1])) continue;
+    const target = path.relative(ROOT, path.resolve(path.dirname(path.join(ROOT, page)), m[1])).split(path.sep).join('/');
+    if (HIDDEN.has(target)) leaks.push(page + '  ->  ' + m[1]);
+  }
 }
-for (const p of multi) console.log('             more than one marker: ' + p);
-for (const p of unmarked) console.log('             ' + p);
-for (const p of misplaced) console.log('             ' + p);
-ok(multi.length === 0, 'no page marks two tabs at once', multi.length, 0);
-ok(unmarked.length === 0, 'every sectioned page marks its tab', unmarked.length, 0);
-ok(misplaced.length === 0, 'every marker names the right tab and kind', misplaced.length, 0);
+for (const l of leaks) console.log('             ' + l);
+ok(leaks.length === 0, 'no visible page links to a hidden page', leaks.length, 0);
+const notNoindex = [...HIDDEN].filter(p => !/name="robots" content="noindex"/.test(read(p)));
+for (const p of notNoindex) console.log('             hidden but indexable: ' + p);
+ok(notNoindex.length === 0, HIDDEN.size + ' hidden pages carry noindex', notNoindex.length, 0);
 
 /* ---- 4. the three shared stylesheets ----------------------------------- */
 console.log('\nShared chrome:');
-for (const sheet of ['tokens', 'base', 'components']) {
+for (const sheet of ['tokens', 'base', 'components', 'ui']) {
   const missing = pages.filter(p => !read(p).includes('css/' + sheet + '.css'));
   for (const p of missing) console.log('             ' + sheet + '.css missing: ' + p);
   ok(missing.length === 0, 'every page loads ' + sheet + '.css', pages.length - missing.length, pages.length);
 }
+/* ui.css overrides the tools' own styles by coming last, so it must stay last:
+   nothing styling the page may follow it. */
+const notLast = pages.filter(p => {
+  const html = read(p);
+  const i = html.indexOf('css/ui.css');
+  return i >= 0 && /<link[^>]+stylesheet|<style/.test(html.slice(i));
+});
+for (const p of notLast) console.log('             a stylesheet loads after ui.css: ' + p);
+ok(notLast.length === 0, 'ui.css is the last stylesheet on every page', notLast.length, 0);
+const noUiJs = pages.filter(p => !read(p).includes('js/ui.js'));
+for (const p of noUiJs) console.log('             ui.js missing: ' + p);
+ok(noUiJs.length === 0, 'every page loads ui.js', pages.length - noUiJs.length, pages.length);
 
 /* ---- 5. sitemap.xml agrees with what is on disk and what is noindex ---- */
 console.log('\nsitemap.xml:');
@@ -209,7 +233,7 @@ for (const li of humanMain.matchAll(/<li>([\s\S]*?)<\/li>/g)) {
   const href = (li[1].match(/href="([^"#]+)"/) || [])[1];
   if (href) listed.set(href.replace(/^(\.\.\/)+/, ''), /to be built/.test(li[1]));
 }
-const backlog = [...noindex].filter(p => !NOT_BACKLOG.has(p));
+const backlog = [...noindex].filter(p => !NOT_BACKLOG.has(p) && !HIDDEN.has(p));
 const unlisted = backlog.filter(p => !listed.has(p));
 const unannotated = backlog.filter(p => listed.get(p) === false);
 for (const p of unlisted) console.log('             not listed on /sitemap/: ' + p);
@@ -222,6 +246,7 @@ console.log('\nRedirect stubs:');
 const badTarget = [], listedRedirect = [];
 for (const r of redirects) {
   const m = read(r).match(/http-equiv="refresh" content="0; url=([^"]+)"/);
+  if (m && EXTERNAL_REDIRECTS.has(m[1])) continue;
   const target = m && path.relative(ROOT, path.resolve(path.dirname(path.join(ROOT, r)), m[1])).split(path.sep).join('/');
   if (!target || !pages.includes(target)) badTarget.push(r + '  ->  ' + (m ? m[1] : '(no url)'));
   if (locs.map(pageFor).includes(r)) listedRedirect.push(r);

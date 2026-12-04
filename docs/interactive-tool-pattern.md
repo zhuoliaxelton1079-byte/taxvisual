@@ -268,7 +268,8 @@ check the current source before relying on them.
 1. `tools/<slug>/index.html` — copy `tools/_starter/`, keep the shared chrome
    byte-identical.
 2. Append one entry to `window.TOOLS` in `assets/js/tools-data.js` — **at the end
-   of the array**, per CONTRIBUTING.
+   of the array**, per CONTRIBUTING — and list the tool under the chapter(s)
+   that teach it in `assets/js/nav-data.js`.
 3. Append one `<url>` to `sitemap.xml`, before `</urlset>`.
 4. `docs/tools/<slug>.md` — model, check figures, layout, design notes, known
    limitations.
