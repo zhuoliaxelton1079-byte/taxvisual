@@ -270,5 +270,22 @@ window.TOOLS = [
       { label: 'Format', value: 'Animated flowchart + worked example + forms map' },
       { label: 'Not modelled', value: 'Later years, recapture, §168(n), §174A' }
     ]
+  },
+  {
+    slug: 'dependents-filing-status',
+    taxYear: '2025 - qualifying-relative income limit',
+    title: 'Dependents and Filing Status',
+    description: 'Run one person through the dependency tests in the order the law applies them: the general tests, qualifying child and the tie-breakers, then qualifying relative. Then see which filing status your answers unlock. Includes a worked example of a student claimed by a parent or a grandparent.',
+    category: 'rule-flowcharts',
+    status: 'live',
+    url: 'tools/dependents-filing-status/index.html',
+    order: 17,
+    featured: false,
+    facts: [
+      { label: 'Authority', value: 'IRC §§2, 152, 7703' },
+      { label: 'Jurisdiction', value: 'US federal' },
+      { label: 'Format', value: 'Animated flowchart + worked example' },
+      { label: 'Not modelled', value: '§152(e) release, credit-specific rules' }
+    ]
   }
 ];

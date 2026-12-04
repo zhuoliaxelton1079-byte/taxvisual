@@ -56,7 +56,9 @@ window.BOOK = {
           label: 'Module 2: Overview of Individual Taxation',
           chapters: [
             ch('2.1', 'Overview of Individual Tax Formula'),
-            ch('2.2', 'Filing Requirements, Filing Status and Dependents'),
+            ch('2.2', 'Filing Requirements, Filing Status and Dependents', [
+              tool('Dependents and Filing Status', 'dependents-filing-status')
+            ]),
             ch('2.3', 'Gross Income', [
               tool('Social Security Benefit Inclusion', 'social-security-inclusion'),
               tool('The Tax Benefit Rule', 'tax-benefit-rule'),
