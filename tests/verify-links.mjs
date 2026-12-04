@@ -70,7 +70,9 @@ const EMBEDS = new Set([
   'dashboard/irs-soi/index.html',
   'tools/netting-gains-losses/flowchart/rule.html',     // Archify flowchart, generated in Pressbook
   'tools/netting-gains-losses/flowchart/example.html',
-  'tools/netting-gains-losses/flowchart/forms.html'
+  'tools/netting-gains-losses/flowchart/forms.html',
+  'tools/depreciation-flowchart/flowchart/rule.html',
+  'tools/depreciation-flowchart/flowchart/example.html'
 ]);
 
 function walk(dir, out = []) {

@@ -3,5 +3,6 @@ Allow: /
 Disallow: /tools/_starter/
 Disallow: /dashboard/irs-soi/
 Disallow: /tools/netting-gains-losses/flowchart/
+Disallow: /tools/depreciation-flowchart/flowchart/
 
 Sitemap: https://taxvisual.com/sitemap.xml

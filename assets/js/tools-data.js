@@ -253,5 +253,22 @@ window.TOOLS = [
       { label: 'Format', value: 'Animated flowchart + worked example + forms map' },
       { label: 'Not modelled', value: '§291, §1239, §453(i), §1411' }
     ]
+  },
+  {
+    slug: 'depreciation-flowchart',
+    taxYear: '2025 - section 179 limits, bonus rates, auto caps',
+    title: 'Depreciating an Asset: Section 179, Bonus and MACRS',
+    description: 'Follow one asset through yes/no decisions: basis, listed property and the 50% test, the section 179 election, the special depreciation allowance, GDS or ADS, and the mid-month, half-year or mid-quarter convention. Includes a worked example on the 2025 Form 4562.',
+    category: 'rule-flowcharts',
+    status: 'live',
+    url: 'tools/depreciation-flowchart/index.html',
+    order: 16,
+    featured: false,
+    facts: [
+      { label: 'Authority', value: 'IRC §§167, 168, 179, 280F; P.L. 119-21' },
+      { label: 'Jurisdiction', value: 'US federal' },
+      { label: 'Format', value: 'Animated flowchart + worked example' },
+      { label: 'Not modelled', value: 'Later years, recapture, §168(n), §174A' }
+    ]
   }
 ];
