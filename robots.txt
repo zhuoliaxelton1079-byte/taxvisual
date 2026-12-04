@@ -4,5 +4,6 @@ Disallow: /tools/_starter/
 Disallow: /dashboard/irs-soi/
 Disallow: /tools/netting-gains-losses/flowchart/
 Disallow: /tools/depreciation-flowchart/flowchart/
+Disallow: /tools/dependents-filing-status/flowchart/
 
 Sitemap: https://taxvisual.com/sitemap.xml
