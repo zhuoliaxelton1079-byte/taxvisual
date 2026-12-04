@@ -241,7 +241,7 @@ window.TOOLS = [
     slug: 'netting-gains-losses',
     taxYear: 'Structural rule - only the statutory $3,000 loss limit',
     title: 'Netting Gains and Losses: Section 1231 and Capital',
-    description: 'Follow each property sale through yes/no decisions, from recapture and Section 1231 netting to the 28%, 25% and 0/15/20% rate groups, the loss limit and the carryforward loop. Includes a three-year worked example.',
+    description: 'Follow each property sale through yes/no decisions, from recapture and Section 1231 netting to the 28%, 25% and 0/15/20% rate groups, the loss limit and the carryforward loop. Includes a three-year worked example and a map of where each number lands on the 2025 forms.',
     category: 'rule-flowcharts',
     status: 'live',
     url: 'tools/netting-gains-losses/index.html',
@@ -250,7 +250,7 @@ window.TOOLS = [
     facts: [
       { label: 'Authority', value: 'IRC §§1(h), 1211(b), 1212(b), 1231, 1245, 1250; Notice 97-59' },
       { label: 'Jurisdiction', value: 'US federal' },
-      { label: 'Format', value: 'Animated flowchart + worked example' },
+      { label: 'Format', value: 'Animated flowchart + worked example + forms map' },
       { label: 'Not modelled', value: '§291, §1239, §453(i), §1411' }
     ]
   }

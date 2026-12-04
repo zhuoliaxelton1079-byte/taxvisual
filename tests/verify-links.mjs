@@ -69,7 +69,8 @@ const SKIP_DIRS = new Set([
 const EMBEDS = new Set([
   'dashboard/irs-soi/index.html',
   'tools/netting-gains-losses/flowchart/rule.html',     // Archify flowchart, generated in Pressbook
-  'tools/netting-gains-losses/flowchart/example.html'
+  'tools/netting-gains-losses/flowchart/example.html',
+  'tools/netting-gains-losses/flowchart/forms.html'
 ]);
 
 function walk(dir, out = []) {
