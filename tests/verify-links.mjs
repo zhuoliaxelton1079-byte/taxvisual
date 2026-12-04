@@ -66,7 +66,11 @@ const SKIP_DIRS = new Set([
 
 /* Generated, self-contained, and served only inside an iframe: it carries no
    site chrome by design, and its own build script validates it. */
-const EMBEDS = new Set(['dashboard/irs-soi/index.html']);
+const EMBEDS = new Set([
+  'dashboard/irs-soi/index.html',
+  'tools/netting-gains-losses/flowchart/rule.html',     // Archify flowchart, generated in Pressbook
+  'tools/netting-gains-losses/flowchart/example.html'
+]);
 
 function walk(dir, out = []) {
   for (const name of fs.readdirSync(dir)) {

@@ -7,6 +7,7 @@ window.CATEGORIES = [
   { key: 'pass-through-entities', label: 'Pass-Through Entities' },
   { key: 'trusts-estates', label: 'Trusts & Estates' },
   { key: 'payroll-state-local', label: 'Payroll & State/Local' },
+  { key: 'rule-flowcharts', label: 'Rule Flowcharts' },
   { key: 'general', label: 'General' }
 ];
 
@@ -234,6 +235,23 @@ window.TOOLS = [
       { label: 'Jurisdiction', value: 'US federal' },
       { label: 'Model', value: 'Structural; no annual figures' },
       { label: 'Not modelled', value: '§1015(d) gift-tax increase' }
+    ]
+  },
+  {
+    slug: 'netting-gains-losses',
+    taxYear: 'Structural rule - only the statutory $3,000 loss limit',
+    title: 'Netting Gains and Losses: Section 1231 and Capital',
+    description: 'Follow each property sale through yes/no decisions, from recapture and Section 1231 netting to the 28%, 25% and 0/15/20% rate groups, the loss limit and the carryforward loop. Includes a three-year worked example.',
+    category: 'rule-flowcharts',
+    status: 'live',
+    url: 'tools/netting-gains-losses/index.html',
+    order: 15,
+    featured: false,
+    facts: [
+      { label: 'Authority', value: 'IRC §§1(h), 1211(b), 1212(b), 1231, 1245, 1250; Notice 97-59' },
+      { label: 'Jurisdiction', value: 'US federal' },
+      { label: 'Format', value: 'Animated flowchart + worked example' },
+      { label: 'Not modelled', value: '§291, §1239, §453(i), §1411' }
     ]
   }
 ];
