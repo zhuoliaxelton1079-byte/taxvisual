@@ -181,7 +181,7 @@
       <p class="scope">Scope: the basis of property received as a gift and later sold, under IRC § 1015(a). Not modelled: the gift-tax increase in § 1015(d), depreciation or other basis adjustments after the gift, and property received from a decedent. Amounts are example values; no annual figure is used. Last scope review: December 2026.</p>
     </header>
 
-    <noscript><p class="noscript">This tool needs JavaScript. The rule it shows: when property's value on the gift date is below the donor's basis, the donee uses the donor's basis to measure a gain and the value on the gift date to measure a loss. A sale between the two gives neither.</p></noscript>
+    <noscript><p class="noscript">This tool needs JavaScript. The rule it shows: the donee takes over the donor's basis. If the property was worth less than that on the gift date and the donee sells at a loss, the loss is measured from the gift-date value. A sale between the two values gives neither a gain nor a loss.</p></noscript>
 
     <section class="workspace locked" id="workspace" aria-labelledby="ws-title">
       <h2 id="ws-title" class="sr-only">Gift basis model</h2>
@@ -251,6 +251,12 @@
 
     <details>
       <summary>How the model works</summary>
+      <p>To apply the rule:</p>
+      <ol>
+        <li>Start with the donor’s basis. If the sale gives a gain, or no gain or loss, that’s the answer.</li>
+        <li>If it gives a loss and the property was worth at least the donor’s basis on the gift date, report that loss.</li>
+        <li>If the property was worth less on the gift date, measure the loss again from that value. Report any loss that remains. If none remains, there is neither a gain nor a loss.</li>
+      </ol>
       <table>
         <thead><tr><th>Value on the gift date</th><th>Basis for gain</th><th>Basis for loss</th><th>A sale at price S gives</th></tr></thead>
         <tbody>
@@ -397,7 +403,7 @@
     var V = EMBED ? {
       donor: 'your aunt', Donor: 'Your aunt', donorPos: 'her', donorSubj: 'she',
       donee: 'you', Donee: 'You', doneePos: 'your', DoneePos: 'Your', report: 'report',
-      standfirst: 'A gift that has lost value has two bases. Drag the markers to see which one applies when you sell.',
+      standfirst: 'You take over your aunt’s basis, with one exception: if the shares were worth less than that on the gift date and you sell at a loss, you measure the loss from the gift-date value.',
       scenario: 'Your aunt bought shares for $50,000. When she gives them to you, they are worth $30,000. You sell them later.',
       predictQ: 'If you sell for $40,000, what do you report?',
       labelD: 'What your aunt paid (her adjusted basis)', labelS: 'Your sale price',
@@ -408,7 +414,7 @@
     } : {
       donor: 'the donor', Donor: 'The donor', donorPos: 'the donor’s', donorSubj: 'the donor',
       donee: 'the donee', Donee: 'The donee', doneePos: 'the donee’s', DoneePos: 'The donee’s', report: 'reports',
-      standfirst: 'When property is worth less than the donor’s basis on the day it is given, the donee has two bases: one for measuring a gain and one for measuring a loss. Drag the markers to see which applies to a sale.',
+      standfirst: 'The donee takes over the donor’s basis, with one exception. If the property was worth less than that basis on the gift date and the donee sells at a loss, the loss is measured from the gift-date value. Drag the markers to see which basis applies.',
       scenario: 'A donor bought shares for $50,000 and gives them away when they are worth $30,000. The donee sells them later.',
       predictQ: 'If the donee sells for $40,000, what does the donee report?',
       labelD: 'Donor’s adjusted basis', labelS: 'Donee’s sale price',
@@ -446,14 +452,19 @@
       var r = saleResult(s.D, s.F, s.S);
       out.value = r.kind === 'none' ? 'Neither gain nor loss' : money(r.amount) + ' ' + r.kind;
       if (b.dual) {
-        if (r.kind === 'none') {
-          out.text = 'Gain basis ' + money(b.gainBasis) + '. Loss basis ' + money(b.lossBasis) + '. A sale at ' + money(s.S) +
-            ' is between them, so ' + V.donee + ' ' + V.report + ' neither a gain nor a loss.';
-        } else if (r.kind === 'gain') {
-          out.text = 'A sale at ' + money(s.S) + ' is above the gain basis of ' + money(b.gainBasis) + '. ' + V.Donee + ' ' + V.report + ' a ' + money(r.amount) + ' gain.';
+        /* Worded as the default-then-exception check: measure from the donor's
+           basis first, and re-measure from the gift-date value only for a loss. */
+        if (r.kind === 'gain') {
+          out.text = 'Measured from ' + money(s.D) + ', what ' + V.donor + ' paid, a sale at ' + money(s.S) + ' is a ' + money(r.amount) +
+            ' gain. A gain is always measured from that basis.';
+        } else if (s.S === s.D) {
+          out.text = 'A sale at ' + money(s.S) + ' equals what ' + V.donor + ' paid, so ' + V.donee + ' ' + V.report + ' neither a gain nor a loss.';
         } else {
-          out.text = 'A sale at ' + money(s.S) + ' is below the loss basis of ' + money(b.lossBasis) + '. ' + V.Donee + ' ' + V.report + ' a ' + money(r.amount) +
-            ' loss, not ' + money(s.D - s.S) + '. The other ' + money(lostLoss(s.D, s.F)) + ' dropped while ' + V.donor + ' owned the shares.';
+          var firstLoss = 'Measured from ' + money(s.D) + ', a sale at ' + money(s.S) + ' is a ' + money(s.D - s.S) + ' loss. The shares were worth only ' +
+            money(s.F) + ' on the gift date, so the loss is measured from ' + money(s.F) + ' instead';
+          out.text = r.kind === 'none'
+            ? firstLoss + ', and there is none. ' + V.Donee + ' ' + V.report + ' neither a gain nor a loss.'
+            : firstLoss + ': ' + money(r.amount) + '. The other ' + money(lostLoss(s.D, s.F)) + ' dropped while ' + V.donor + ' owned the shares.';
         }
         out.drop = 'Drop while ' + V.donor + ' owned the shares: ' + money(lostLoss(s.D, s.F)) + '. Once ' +
           (EMBED ? 'she gives' : 'the donor gives') + ' the shares away, nobody can deduct it.';
