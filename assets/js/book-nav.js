@@ -165,7 +165,10 @@
   for (var s = 0; s < window.BOOK_NAV.length; s++) {
     var section = window.BOOK_NAV[s];
     var group = el('div', 'book-nav-part');
-    group.appendChild(el('h2', 'book-nav-part-label', section.label));
+    // A links-only section marked collapse: true is one collapsible row,
+    // like a module, whose summary stands in for the section heading.
+    var collapse = section.collapse && section.links && section.links.length;
+    if (!collapse) group.appendChild(el('h2', 'book-nav-part-label', section.label));
 
     var modules = section.modules || [];
     for (var m = 0; m < modules.length; m++) {
@@ -196,7 +199,22 @@
       group.appendChild(details);
     }
 
-    if (section.links && section.links.length) group.appendChild(linkList(section.links));
+    if (collapse) {
+      var box = el('details', 'book-nav-module');
+      box.setAttribute('data-key', section.label);
+      var head = el('summary');
+      var headLabel = el('span', 'book-nav-module-label');
+      headLabel.appendChild(el('span', 'book-nav-module-title', section.label));
+      head.appendChild(headLabel);
+      box.appendChild(head);
+      var mark = current.length;
+      box.appendChild(linkList(section.links));
+      if (current.length > mark || openModules[section.label]) box.open = true;
+      moduleDetails.push(box);
+      group.appendChild(box);
+    } else if (section.links && section.links.length) {
+      group.appendChild(linkList(section.links));
+    }
     frag.appendChild(group);
   }
 

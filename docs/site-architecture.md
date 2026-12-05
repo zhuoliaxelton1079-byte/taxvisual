@@ -157,7 +157,8 @@ LEFT:    the book's table of contents (assets/js/nav-data.js), a drawer
   Start here            Home
   Individual Taxation   Module 1–4 → chapters 1.1–4.4 → the tools for each chapter
   Business Taxation     Module 5–7 → chapters 5.1–7.5 → the tools for each chapter
-  Additional Resources  Whole-return practice (/review/), then outside sites
+  Additional Resources  one collapsible row, like a module (collapse: true in
+                        nav-data.js): Whole-return practice (/review/), then outside sites
                         in a new tab: IRS Statistics of Income, CBO, Tax Policy
                         Center, Tax Foundation, Penn Wharton Budget Model,
                         PolicyEngine

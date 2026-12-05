@@ -190,8 +190,10 @@ window.BOOK = {
     {
       // The site's own practice page, then outside sources in the order a
       // student of the textbook is most likely to need them. An https url
-      // opens in a new tab (book-nav.js).
+      // opens in a new tab (book-nav.js). collapse: one collapsible row,
+      // closed by default, like a module.
       label: 'Additional Resources',
+      collapse: true,
       links: [
         { title: 'Whole-return practice', url: 'review/index.html' },
         { title: 'IRS Statistics of Income', url: 'https://www.irs.gov/statistics' },
