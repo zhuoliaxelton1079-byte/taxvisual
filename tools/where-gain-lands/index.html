@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Does the Gain Land? | TaxVisual</title>
+<meta name="description" content="Drag the sale price, the adjusted basis and the cost of a depreciated business asset to see the gain split into layers: a loss below adjusted basis, Section 1245 recapture or unrecaptured Section 1250 gain up to cost, and Section 1231 gain above it.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+  /* Theme: the site's tool palette, plus the shared fact (blue) and answer
+     (purple) roles from docs/explorable-design.md. Zone colours: loss (red),
+     ordinary recapture (amber), the 25% layer (hatched), Section 1231 (blue). */
+  :root{
+    color-scheme: light;
+    --tool-surface:#fcfcfb; --page:#f9f9f7; --tool-ink:#0b0b0b;
+    --ink-soft:#52514e; --ink-muted:#6b6964; --gridline:#e1e0d9; --baseline:#8f8e86;
+    --border:rgba(11,11,11,0.12); --tool-accent:#2771c9; --fact-ink:#1c579e;
+    --answer:#6d28d9; --answer-wash:#f4f0ff;
+    --zone-gain:#d8e8f8; --zone-loss:#f6dfd4; --zone-ord:#f7e6bf; --zone-25:#ece6f7; --zone-mid:#9a978e; --zone-ink:#2b2a27;
+    --warn:#8a5a0b; --warn-bg:#fbf0dc;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      color-scheme: dark;
+      --tool-surface:#1a1a19; --page:#0d0d0d; --tool-ink:#ffffff;
+      --ink-soft:#c3c2b7; --ink-muted:#a3a19a; --gridline:#2c2c2a; --baseline:#6d6c66;
+      --border:rgba(255,255,255,0.14); --tool-accent:#3987e5; --fact-ink:#8bbcf3;
+      --answer:#c4b5fd; --answer-wash:#252033;
+      --zone-gain:#1d3550; --zone-loss:#47291f; --zone-ord:#45360f; --zone-25:#2e2742; --zone-mid:#8f8c84; --zone-ink:#ecebe6;
+      --warn:#e8b864; --warn-bg:#33270f;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --tool-surface:#1a1a19; --page:#0d0d0d; --tool-ink:#ffffff;
+    --ink-soft:#c3c2b7; --ink-muted:#a3a19a; --gridline:#2c2c2a; --baseline:#6d6c66;
+    --border:rgba(255,255,255,0.14); --tool-accent:#3987e5; --fact-ink:#8bbcf3;
+    --answer:#c4b5fd; --answer-wash:#252033;
+    --zone-gain:#1d3550; --zone-loss:#47291f; --zone-ord:#45360f; --zone-25:#2e2742; --zone-mid:#8f8c84; --zone-ink:#ecebe6;
+    --warn:#e8b864; --warn-bg:#33270f;
+  }
+
+  * { box-sizing:border-box; }
+  body{ margin:0; background:var(--page); }
+  .app{ background:var(--page); color:var(--tool-ink); font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; padding:28px 16px 40px; }
+  .wrap{ max-width:900px; margin:0 auto; }
+  .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+  /* Embedded mode (?embed=1): hide the site chrome; the markup stays in the
+     DOM because verify-links.mjs asserts every page carries the primary nav. */
+  body.embed .topbar, body.embed .site-footer, body.embed .skip-link{ display:none; }
+  body.embed .app{ padding-top:12px; }
+  .fullscreen{ display:none; font-size:13px; margin:0 0 10px; text-align:right; }
+  body.embed .fullscreen{ display:block; }
+  /* H5P's Iframe Embedder sets scrolling="no", so the embedded page must not
+     grow after load: the reference disclosures live on the full-screen page. */
+  body.embed details{ display:none; }
+  .fullscreen a{ color:var(--fact-ink); }
+
+  .masthead{ display:flex; flex-direction:column; gap:8px; padding-bottom:18px; margin-bottom:20px; border-bottom:1px solid var(--border); }
+  .kicker{ font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; color:var(--ink-muted); }
+  .app h1{ font-family:"IBM Plex Serif",Georgia,serif; font-weight:600; font-size:clamp(24px,3.4vw,32px); margin:2px 0 0; color:var(--tool-ink); }
+  .standfirst{ font-family:"IBM Plex Serif",Georgia,serif; font-size:16px; color:var(--ink-soft); margin:0; line-height:1.55; max-width:68ch; }
+  .scope{ font-size:13px; color:var(--ink-muted); margin:0; line-height:1.5; max-width:72ch; }
+
+  .workspace{ background:var(--tool-surface); border:1px solid var(--border); border-radius:10px; padding:20px; margin-bottom:20px; }
+  .workspace h2{ font-family:"IBM Plex Serif",Georgia,serif; font-size:18px; font-weight:600; margin:0 0 8px; }
+  .step{ padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid var(--border); }
+  .step p{ margin:0 0 10px; line-height:1.55; font-size:15px; }
+  .seg{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+  .seg button, .plain{ font:inherit; font-size:14px; min-height:40px; padding:8px 14px; background:transparent; color:var(--ink-soft); border:1px solid var(--border); border-radius:6px; cursor:pointer; }
+  /* #1c579e, not the lighter accent: white on #2a78d6 is under 4.5:1. */
+  .seg button[aria-pressed="true"]{ background:#1c579e; color:#fff; border-color:#1c579e; }
+  .switches{ display:flex; flex-wrap:wrap; gap:4px 18px; }
+  @media (max-width:420px){
+    .app{ padding:16px 8px 28px; }
+    .workspace{ padding:14px 10px; }
+    .fact{ grid-template-columns:minmax(0,1fr) 104px; }
+  }
+  .seg button:hover, .plain:hover{ border-color:var(--tool-accent); color:var(--tool-ink); }
+  .seg button[aria-pressed="true"]:hover{ color:#fff; }
+  .plain.link{ border:none; min-height:0; padding:4px 0; text-decoration:underline; color:var(--fact-ink); }
+  button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible{ outline:2px solid var(--tool-accent); outline-offset:2px; }
+  .feedback{ font-size:14px; line-height:1.5; padding:10px 12px; border-radius:6px; background:var(--answer-wash); border-left:3px solid var(--answer); }
+  .feedback:empty{ display:none; }
+
+  .facts{ display:grid; gap:12px; margin:0 0 6px; }
+  .fact{ display:grid; grid-template-columns:minmax(0,1fr) 128px; gap:4px 12px; align-items:center; }
+  .fact label{ grid-column:1 / -1; font-size:13px; color:var(--fact-ink); font-weight:600; }
+  .fact .tag{ font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; font-weight:500; color:var(--ink-muted); margin-right:6px; }
+  .fact input[type="range"]{ width:100%; margin:0; accent-color:var(--tool-accent); min-height:32px; }
+  .fact input[type="number"]{ width:100%; font:500 15px "IBM Plex Mono",ui-monospace,monospace; color:var(--tool-ink); background:var(--page); border:1px solid var(--border); border-radius:6px; padding:7px 9px; }
+  /* Until the prediction is made the model stays closed: the answer and the
+     chart would otherwise give the prediction away. */
+  .locked #model{ display:none; }
+  .locked-note{ display:none; font-size:14px; color:var(--ink-muted); margin:0; }
+  .locked .locked-note{ display:block; }
+
+  #chart{ margin:10px 0 0; touch-action:none; min-height:250px; }
+  #chart svg{ display:block; overflow:visible; }
+  .z-gain{ fill:var(--zone-gain); }
+  .z-loss{ fill:var(--zone-loss); }
+  .z-ord{ fill:var(--zone-ord); }
+  .z-25{ fill:var(--zone-25); }
+  .hatch-line{ stroke:var(--zone-mid); stroke-width:1; opacity:.55; }
+  .z-label{ font-family:"IBM Plex Sans",sans-serif; font-size:12.5px; font-weight:600; fill:var(--zone-ink); }
+  /* A halo in the surface colour keeps labels readable where a line crosses them. */
+  .z-label, .h-label, .bracket-label{ paint-order:stroke; stroke:var(--tool-surface); stroke-width:4px; stroke-linejoin:round; }
+  /* Labels draw above the lines but never take the pointer from a handle. */
+  .z-label, .h-label, .bracket-label, .tick, .grid, .axis, .h-guide, .bracket, .gain-bar, .loss-bar, .hatch-line{ pointer-events:none; }
+  .axis{ stroke:var(--baseline); stroke-width:1; }
+  .tick{ font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:11px; fill:var(--ink-muted); }
+  .grid{ stroke:var(--gridline); stroke-width:1; }
+  .handle{ fill:var(--tool-accent); stroke:var(--tool-surface); stroke-width:2; cursor:grab; }
+  .handle-hit{ fill:transparent; cursor:grab; }
+  .h-label{ font-family:"IBM Plex Sans",sans-serif; font-size:12px; font-weight:600; fill:var(--fact-ink); }
+  .h-guide{ stroke:var(--tool-accent); stroke-width:1; stroke-dasharray:3 3; }
+  .sale-line{ stroke:var(--answer); stroke-width:2.5; }
+  .sale-ring{ fill:none; stroke:var(--answer); stroke-width:2.5; }
+  /* The realized gain (or loss) as a bar on the axis, from adjusted basis to the sale. */
+  .gain-bar{ fill:var(--answer); opacity:.85; }
+  .loss-bar{ fill:none; stroke:var(--answer); stroke-width:2; stroke-dasharray:4 3; }
+  .bracket{ fill:none; stroke:var(--tool-ink); stroke-width:1.5; }
+  .bracket-label{ font-family:"IBM Plex Sans",sans-serif; font-size:12px; font-weight:600; fill:var(--tool-ink); }
+
+  .answer{ background:var(--answer-wash); border-left:3px solid var(--answer); border-radius:6px; padding:14px 16px; margin:14px 0 0; }
+  .answer-label{ font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; color:var(--answer); font-weight:600; }
+  .answer-value{ font-size:clamp(20px,3.6vw,28px); font-weight:600; color:var(--answer); margin:2px 0 6px; font-variant-numeric:tabular-nums; }
+  .answer p{ margin:0 0 6px; font-size:15px; line-height:1.5; }
+  .answer .note{ color:var(--ink-soft); font-size:14px; }
+  .answer .note:empty{ display:none; }
+  .toolbar{ display:flex; justify-content:flex-end; margin-top:10px; }
+
+  .try ol{ margin:0; padding-left:22px; }
+  .try li{ margin:0 0 8px; line-height:1.5; font-size:15px; }
+  .try li.done::marker{ color:var(--answer); }
+  .try li .done-tag{ font-size:13px; font-weight:600; color:var(--answer); margin-left:6px; }
+  .insight{ font-family:"IBM Plex Serif",Georgia,serif; font-size:17px; line-height:1.5; margin:14px 0 0; padding:12px 14px; border-left:3px solid var(--answer); background:var(--answer-wash); border-radius:6px; }
+
+  details{ border-top:1px solid var(--border); padding:12px 0; }
+  details summary{ cursor:pointer; font-weight:600; font-size:14px; }
+  details p, details li{ font-size:14px; line-height:1.55; color:var(--ink-soft); max-width:72ch; }
+  details table{ border-collapse:collapse; font-size:13.5px; margin:8px 0; }
+  details th, details td{ border:1px solid var(--border); padding:6px 8px; text-align:left; vertical-align:top; }
+  details a{ color:var(--fact-ink); }
+  .noscript{ padding:12px; background:var(--warn-bg); color:var(--warn); border-radius:6px; }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
+</style>
+  <link rel="stylesheet" href="../../assets/css/ui.css">
+  <script defer src="../../assets/js/ui.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-start">
+        <button class="book-nav-toggle" type="button" aria-controls="book-nav" aria-expanded="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Contents
+        </button>
+        <a class="brand brand--wordmark" href="../../index.html" aria-label="TaxVisual home">
+          <img class="brand-logo brand-logo--light" src="../../assets/img/taxvisual-logo-deep-teal-648.png" alt="TaxVisual" width="648" height="216" decoding="async">
+          <img class="brand-logo brand-logo--dark" src="../../assets/img/taxvisual-logo-dark-648.png" alt="TaxVisual" width="648" height="216" loading="lazy" decoding="async">
+        </a>
+        <span class="topbar-title">Interactive companion to <cite>Fundamentals of Federal Taxation</cite></span>
+      </div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a class="topbar-book" href="https://wisconsin.pressbooks.pub/taxation/" target="_blank" rel="noopener">Read the textbook</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <nav id="book-nav" class="book-nav" aria-label="Book contents" data-root="../../" hidden></nav>
+  <script src="../../assets/js/nav-data.js"></script>
+  <script src="../../assets/js/book-nav.js"></script>
+
+  <!-- Tool markup starts here. -->
+
+  <main id="main" class="app">
+  <div class="wrap">
+    <p class="fullscreen"><a href="./" target="_blank" rel="noopener">Open full screen</a></p>
+
+    <header class="masthead">
+      <span class="kicker">Property transactions · IRC §§ 1231, 1245, 1250</span>
+      <h1>Where Does the Gain Land?</h1>
+      <p class="standfirst">When a business sells an asset it has depreciated, the gain splits into layers. Gain that only gives back depreciation is taxed differently from gain above what the asset cost. Drag the sale price, the adjusted basis and the cost to see where each dollar lands.</p>
+      <p class="scope">Scope: gain or loss on selling depreciable business property, either § 1245 property (equipment) or § 1250 property (a building depreciated straight-line), owned by an individual. Not modelled: corporations (no 25% rate; § 291), § 1239 sales to related parties, installment sales, accelerated depreciation on real property placed in service before 1987, bonus or § 179 expensing on real property and land improvements, land, and the § 1231 netting and five-year lookback that follow the sale. Amounts are example values; no annual figure is used. Last scope review: December 2026.</p>
+    </header>
+
+    <noscript><p class="noscript">This tool needs JavaScript. The rule it shows: a sale below adjusted basis is a loss. Gain from adjusted basis up to the original cost gives back depreciation: § 1245 property recaptures it as ordinary income, and only gain above cost is § 1231 gain. On a building all the gain is § 1231 gain, and the part up to cost is unrecaptured § 1250 gain, taxed at no more than 25%. Property held one year or less gives ordinary gain or loss.</p></noscript>
+
+    <section class="workspace locked" id="workspace" aria-labelledby="ws-title">
+      <h2 id="ws-title" class="sr-only">Gain layers model</h2>
+
+      <div class="step" id="predict">
+        <h2>First, predict</h2>
+        <p>A business bought a machine for $100,000 and has taken $60,000 of depreciation on it, so its adjusted basis is $40,000. It has owned the machine for three years.</p>
+        <p>As the sale price rises, at what price does the first dollar of § 1231 gain appear?</p>
+        <div class="seg" role="group" aria-label="Your prediction">
+          <button type="button" data-predict="basis" aria-pressed="false">$40,000, the adjusted basis</button>
+          <button type="button" data-predict="mid" aria-pressed="false">$70,000, halfway up</button>
+          <button type="button" data-predict="cost" aria-pressed="false">$100,000, the cost</button>
+        </div>
+        <p class="feedback" id="predict-fb" role="status"></p>
+        <button type="button" class="plain link" id="skip">Skip the question</button>
+      </div>
+
+      <p class="locked-note">The model opens once you answer.</p>
+      <div id="model">
+      <div class="switches">
+        <div class="seg" role="group" aria-label="Kind of property">
+          <button type="button" data-kind="1245" aria-pressed="true" disabled>Machine (§ 1245)</button>
+          <button type="button" data-kind="1250" aria-pressed="false" disabled>Building (§ 1250)</button>
+        </div>
+        <div class="seg" role="group" aria-label="How long the business held it">
+          <button type="button" data-term="long" aria-pressed="true" disabled>Held more than 1 year</button>
+          <button type="button" data-term="short" aria-pressed="false" disabled>1 year or less</button>
+        </div>
+      </div>
+
+      <div class="facts">
+        <div class="fact" data-fact="C">
+          <label for="in-C-range"><span class="tag">Fact</span>Cost</label>
+          <input type="range" id="in-C-range" disabled>
+          <input type="number" id="in-C-num" disabled>
+        </div>
+        <div class="fact" data-fact="Dep">
+          <label for="in-Dep-range"><span class="tag">Fact</span>Depreciation taken</label>
+          <input type="range" id="in-Dep-range" disabled>
+          <input type="number" id="in-Dep-num" disabled>
+        </div>
+        <div class="fact" data-fact="R">
+          <label for="in-R-range"><span class="tag">Fact</span>Amount realized (sale price less selling costs)</label>
+          <input type="range" id="in-R-range" disabled>
+          <input type="number" id="in-R-num" disabled>
+        </div>
+      </div>
+
+      <div id="chart" aria-hidden="true"></div>
+      <p class="sr-only" id="diagram-desc"></p>
+
+      <div class="answer" id="answer">
+        <span class="answer-label">Answer</span>
+        <p class="answer-value" id="ans-value"></p>
+        <p id="ans-text"></p>
+        <p class="note" id="ans-note"></p>
+      </div>
+      <p class="sr-only" aria-live="polite" id="announce"></p>
+      <div class="toolbar"><button type="button" class="plain" id="reset">Reset the example</button></div>
+      </div>
+    </section>
+
+    <section class="workspace try" aria-labelledby="try-title">
+      <h2 id="try-title">Try this</h2>
+      <ol>
+        <li id="try-1">With the machine, drag the sale price up until § 1231 gain first appears. Where does it start?</li>
+        <li id="try-2">With the sale price above cost, drag the adjusted basis. Which layer changes size, and which stays the same?</li>
+        <li id="try-3">Switch to the building. What is the middle layer called now?</li>
+        <li id="try-4">Switch to "1 year or less." What happens to the layers?</li>
+      </ol>
+      <p class="insight" id="insight" hidden>The middle layer can never be wider than the depreciation taken. On equipment, gain that gives back depreciation is ordinary income, and only gain above cost is § 1231 gain. On a straight-line building, that same layer stays § 1231 gain but is taxed at no more than 25%. Either way, § 1231 needs a holding period of more than one year.</p>
+    </section>
+
+    <details>
+      <summary>How the model works</summary>
+      <p>Adjusted basis is the cost less the depreciation taken. The sale is then read against two marks on the price line, the adjusted basis and the cost:</p>
+      <table>
+        <thead><tr><th>Sale price</th><th>Held more than 1 year</th><th>Held 1 year or less</th></tr></thead>
+        <tbody>
+          <tr><td>Below adjusted basis</td><td>§ 1231 loss</td><td>Ordinary loss</td></tr>
+          <tr><td>From adjusted basis up to cost</td><td>Equipment: § 1245 recapture, ordinary income.<br>Building: unrecaptured § 1250 gain, a § 1231 gain taxed at no more than 25%.</td><td>Ordinary income</td></tr>
+          <tr><td>Above cost</td><td>§ 1231 gain</td><td>Ordinary income</td></tr>
+        </tbody>
+      </table>
+      <p>The middle layer can never be wider than the depreciation taken, because it runs from adjusted basis up to cost. Selling for more than cost doesn't add recapture.</p>
+      <p>Residential rental and nonresidential buildings placed in service after 1986 must be depreciated straight-line (IRC § 168(b)(3)), and § 1250 recaptures as ordinary income only depreciation beyond straight-line, so a building held more than a year has no § 1250 ordinary recapture. Its depreciation comes back as unrecaptured § 1250 gain instead. That gain stays inside § 1231. If the year's § 1231 gains beat its § 1231 losses, and no net § 1231 losses from the past five years have to be recaptured first (IRC § 1231(c)), the net gain is treated as long-term capital gain. For an individual, the unrecaptured part is then taxed at no more than 25% (IRC § 1(h)(6)).</p>
+      <p>Depreciable property held one year or less isn't § 1231 property, and it isn't a capital asset either (IRC § 1221(a)(2)), so the whole gain or loss is ordinary. For a building, § 1250 also recaptures all of the depreciation as ordinary income when it is held one year or less (IRC § 1250(b)(1)).</p>
+      <p>What happens next, the netting of § 1231 gains and losses for the year and the five-year lookback, is in <a href="../netting-gains-losses/index.html" target="_blank" rel="noopener">Netting Gains and Losses</a>.</p>
+    </details>
+    <details>
+      <summary>Sources</summary>
+      <ul>
+        <li><a href="https://www.law.cornell.edu/uscode/text/26/1001">IRC § 1001</a>, realized gain or loss: amount realized less adjusted basis.</li>
+        <li><a href="https://www.law.cornell.edu/uscode/text/26/1016">IRC § 1016(a)(2)</a>, basis reduced by depreciation.</li>
+        <li><a href="https://www.law.cornell.edu/uscode/text/26/168">IRC § 168(b)(3)</a>, straight-line depreciation for residential rental and nonresidential real property.</li>
+        <li><a href="https://www.law.cornell.edu/uscode/text/26/1221">IRC § 1221(a)(2)</a> and <a href="https://www.law.cornell.edu/uscode/text/26/1222">§ 1222</a>, depreciable business property is not a capital asset; the more-than-one-year holding period.</li>
+        <li><a href="https://www.law.cornell.edu/uscode/text/26/1245">IRC § 1245</a>, ordinary income on dispositions of depreciable personal property, limited to the depreciation taken.</li>
+        <li><a href="https://www.law.cornell.edu/uscode/text/26/1250">IRC § 1250</a>, recapture of additional depreciation on real property.</li>
+        <li><a href="https://www.law.cornell.edu/uscode/text/26/1">IRC § 1(h)(1)(E) and (h)(6)</a>, the 25% maximum rate on unrecaptured § 1250 gain.</li>
+        <li><a href="https://www.law.cornell.edu/uscode/text/26/1231">IRC § 1231</a>, property used in a trade or business and held more than one year; (c) is the five-year lookback.</li>
+      </ul>
+      <p>Links retrieved December 2026. Check the current text before relying on it.</p>
+    </details>
+  </div>
+  </main>
+
+  <!-- Tool markup ends here. -->
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-base">
+        <p class="footer-note">The tools on TaxVisual accompany the open textbook <cite>Fundamentals of Federal Taxation</cite>, chapter by chapter. They are educational simulations and are not tax advice.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tool-specific script starts here. -->
+  <script>
+  /* ---- Model: IRC §§ 1001, 1231, 1245, 1250 and 1(h)(6). Pure functions;
+     tests/verify-where-gain-lands.mjs extracts them from this file by name.
+     Every amount on the page, every zone in the chart and every sentence
+     comes from these two. ------------------------------------------------ */
+
+  /* Cost less the depreciation taken (§ 1016(a)(2)). */
+  function adjustedBasis(cost, depreciation) {
+    return cost - depreciation;
+  }
+
+  /* The sale split into layers that do not overlap and add up to the realized
+     gain (or the loss):
+       loss              sale below adjusted basis; § 1231 if held more than a
+                         year, ordinary otherwise
+       ordinary          § 1245 recapture (equipment, held more than a year), or
+                         the whole gain when held a year or less
+       unrecaptured1250  building held more than a year: gain up to cost, a
+                         § 1231 gain taxed at no more than 25% (§ 1(h)(6))
+       section1231       gain above cost, held more than a year
+     The middle layer runs from adjusted basis to cost, so it is capped at the
+     depreciation taken. Buildings are assumed straight-line (placed in service
+     after 1986), so § 1250 itself recaptures nothing when held over a year. */
+  function gainLayers(cost, depreciation, realized, kind, heldOverYear) {
+    var basis = adjustedBasis(cost, depreciation);
+    var out = { adjustedBasis: basis, gain: 0, loss: 0, lossCharacter: null,
+                ordinary: 0, unrecaptured1250: 0, section1231: 0 };
+    if (realized < basis) {
+      out.loss = basis - realized;
+      out.lossCharacter = heldOverYear ? 'section1231' : 'ordinary';
+      return out;
+    }
+    var gain = realized - basis;
+    var givesBack = Math.min(gain, depreciation);   /* adjusted basis up to cost */
+    var aboveCost = gain - givesBack;               /* = max(0, realized - cost) */
+    out.gain = gain;
+    if (!heldOverYear) {
+      out.ordinary = gain;
+    } else if (kind === '1250') {
+      out.unrecaptured1250 = givesBack;
+      out.section1231 = aboveCost;
+    } else {
+      out.ordinary = givesBack;
+      out.section1231 = aboveCost;
+    }
+    return out;
+  }
+
+  /* ---- Page ---------------------------------------------------------------- */
+  (function () {
+    var EMBED = new URLSearchParams(location.search).get('embed') === '1';
+    if (EMBED) document.body.classList.add('embed');
+
+    /* One scale per kind of property: a machine and a building differ by an
+       order of magnitude, so each has its own example, ranges and step. */
+    var SCALES = {
+      '1245': { noun: 'machine', C: 100000, Dep: 60000, R: 70000,
+                cLim: [10000, 150000], max: 200000, step: 1000, ticks: 25000, labelEvery: 50000 },
+      '1250': { noun: 'building', C: 400000, Dep: 100000, R: 340000,
+                cLim: [50000, 600000], max: 800000, step: 5000, ticks: 100000, labelEvery: 200000 }
+    };
+    var START = { kind: '1245', longTerm: true, C: 100000, Dep: 60000, R: 70000, locked: true };
+    var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+    var NAMES = { C: 'Cost', Dep: 'Depreciation taken', R: 'Sale price' };
+
+    function limits(s) {
+      var sc = SCALES[s.kind];
+      return { C: sc.cLim, Dep: [0, s.C], R: [0, sc.max] };
+    }
+    function clean(s) {
+      var sc = SCALES[s.kind];
+      var fit = function (v, lo, hi) { v = Math.round((+v || 0) / sc.step) * sc.step; return Math.min(hi, Math.max(lo, v)); };
+      s.C = fit(s.C, sc.cLim[0], sc.cLim[1]);
+      s.Dep = fit(s.Dep, 0, s.C);
+      s.R = fit(s.R, 0, sc.max);
+      return s;
+    }
+
+    var PREDICT_FB = {
+      basis: 'Not quite. Gain starts at $40,000, but the first $60,000 of it only gives back depreciation, and § 1245 recaptures that as ordinary income. Drag the sale price and watch the layers.',
+      mid: 'Not quite. At $70,000 the whole $30,000 gain is still recapture, because the machine has $60,000 of depreciation to give back. Drag the sale price and watch where the recapture layer ends.',
+      cost: 'Right. Recapture covers gain from the $40,000 adjusted basis up to the $100,000 cost, which is exactly the $60,000 of depreciation. On a machine, only gain above cost is § 1231 gain. Drag the markers to see it.'
+    };
+
+    /* Readout for a state: the answer, the rule that applies, and a note. */
+    function describe(s) {
+      var L = gainLayers(s.C, s.Dep, s.R, s.kind, s.longTerm);
+      var noun = SCALES[s.kind].noun;
+      var out = { value: '', text: '', note: '' };
+      var basisLine = 'The ' + noun + '’s adjusted basis is ' + money(L.adjustedBasis) + ': ' + money(s.C) + ' cost less ' + money(s.Dep) + ' of depreciation. ';
+
+      if (L.loss > 0) {
+        out.value = money(L.loss) + (L.lossCharacter === 'section1231' ? ' § 1231 loss' : ' ordinary loss');
+        out.text = basisLine + 'A sale at ' + money(s.R) + ' is ' + money(L.loss) + ' below it, so there is no recapture. ' +
+          (s.longTerm ? 'A loss on business property held more than a year is a § 1231 loss.'
+                      : 'The ' + noun + ' was held a year or less, so the loss is ordinary.');
+        if (s.longTerm) out.note = '§ 1231 gains and losses for the year are netted next. A net § 1231 loss is ordinary.';
+        return out;
+      }
+      if (L.gain === 0) {
+        out.value = 'No gain or loss';
+        out.text = basisLine + 'A sale at exactly that amount gives neither a gain nor a loss.';
+        return out;
+      }
+
+      out.text = basisLine + 'A sale at ' + money(s.R) + ' gives a ' + money(L.gain) + ' gain. ';
+      if (!s.longTerm) {
+        out.value = money(L.gain) + ' ordinary income';
+        out.text += 'The ' + noun + ' was held a year or less, so it isn’t § 1231 property, and as depreciable business property it isn’t a capital asset either. The whole gain is ordinary income.';
+        if (s.kind === '1250' && s.Dep > 0) out.note = 'Section 1250 also recaptures all of the depreciation as ordinary income when a building is held a year or less.';
+        return out;
+      }
+
+      var RATE25 = 'taxed at no more than 25% for an individual owner, if the year’s § 1231 netting, after the five-year lookback, comes out a gain';
+      if (s.Dep === 0) {
+        out.value = money(L.section1231) + ' § 1231 gain';
+        out.text += 'No depreciation was taken, so there is nothing to recapture. The whole gain is § 1231 gain.';
+        out.note = '§ 1231 gains and losses for the year are netted next, after a five-year lookback for earlier § 1231 losses.';
+        return out;
+      }
+
+      var parts = [];
+      if (s.kind === '1245') {
+        if (L.ordinary) parts.push(money(L.ordinary) + ' ordinary');
+        if (L.section1231) parts.push(money(L.section1231) + ' § 1231 gain');
+        out.value = parts.join(' + ');
+        out.text += L.section1231
+          ? 'Section 1245 recaptures the first ' + money(L.ordinary) + ', the depreciation taken, as ordinary income. The ' + money(L.section1231) + ' above the ' + money(s.C) + ' cost is § 1231 gain.'
+          : 'That is no more than the ' + money(s.Dep) + ' of depreciation taken, so § 1245 recaptures all of it as ordinary income.';
+        if (L.section1231) out.note = 'Recapture stops at ' + money(s.Dep) + ', the depreciation taken, however high the price goes.';
+        else if (L.gain < s.Dep) out.note = 'Recapture would keep growing up to ' + money(s.Dep) + ' at a sale price of ' + money(s.C) + '.';
+      } else {
+        if (L.unrecaptured1250) parts.push(money(L.unrecaptured1250) + ' unrecaptured § 1250');
+        if (L.section1231) parts.push(money(L.section1231) + ' other § 1231 gain');
+        out.value = parts.join(' + ');
+        out.text += L.section1231
+          ? 'All of it is § 1231 gain. The first ' + money(L.unrecaptured1250) + ', the depreciation taken, is unrecaptured § 1250 gain, ' + RATE25 + '. The ' + money(L.section1231) + ' above the ' + money(s.C) + ' cost is the rest of the § 1231 gain.'
+          : 'It is § 1231 gain, and because it is no more than the ' + money(s.Dep) + ' of depreciation taken, all of it is unrecaptured § 1250 gain, ' + RATE25 + '.';
+        out.note = 'No ordinary recapture: the building was depreciated straight-line, and § 1250 recaptures only depreciation beyond straight-line.';
+      }
+      return out;
+    }
+
+    function diagramText(s) {
+      var sc = SCALES[s.kind];
+      var b = adjustedBasis(s.C, s.Dep);
+      var mid = !s.longTerm ? 'ordinary income' : s.kind === '1245' ? '§ 1245 recapture, ordinary income' : 'unrecaptured § 1250 gain, part of § 1231 gain with a 25% maximum rate';
+      var top = !s.longTerm ? 'ordinary income' : s.kind === '1250' ? 'other § 1231 gain' : '§ 1231 gain';
+      return 'Price line from $0 to ' + money(sc.max) + '. Loss zone below the adjusted basis, ' + money(b) + '. ' +
+        'From ' + money(b) + ' to the cost, ' + money(s.C) + ': ' + mid + '. Above ' + money(s.C) + ': ' + top + '. ' +
+        'Sale price marker at ' + money(s.R) + '.';
+    }
+
+    /* ---- State, listeners, and the bridge the chart bundle uses ------------ */
+    var state = Object.assign({}, START);
+    var listeners = [];
+    var tried = { 1: false, 2: false, 3: false, 4: false };
+    var depAtAboveCost = null;  /* try 2: depreciation when the sale first went above cost */
+    var $ = function (id) { return document.getElementById(id); };
+
+    function setInputs(s) {
+      var lim = limits(s), step = SCALES[s.kind].step;
+      ['C', 'Dep', 'R'].forEach(function (k) {
+        [$('in-' + k + '-range'), $('in-' + k + '-num')].forEach(function (el) {
+          el.min = lim[k][0]; el.max = lim[k][1]; el.step = step; el.value = s[k];
+        });
+        $('in-' + k + '-range').setAttribute('aria-valuetext', NAMES[k] + ', ' + money(s[k]));
+      });
+    }
+
+    function paint(s, announce) {
+      var d = describe(s);
+      $('ans-value').textContent = d.value;
+      $('ans-text').textContent = d.text;
+      $('ans-note').textContent = d.note;
+      $('diagram-desc').textContent = diagramText(s);
+      setInputs(s);
+      if (announce) $('announce').textContent = d.value + '. ' + d.text;
+    }
+
+    function commit(next, opts) {
+      state = clean(Object.assign({}, state, next));
+      paint(state, !(opts && opts.quiet));
+      trackTries();
+      listeners.forEach(function (fn) { fn(state); });
+    }
+
+    window.GainModel = {
+      get: function () { return state; },
+      scale: function (kind) { return SCALES[kind]; },
+      adjustedBasis: adjustedBasis, gainLayers: gainLayers,
+      money: money,
+      preview: function (s) {   /* during a drag: snapped display, no announcement */
+        paint(clean(Object.assign({}, state, s)), false);
+      },
+      commit: function (s) { commit(s); },
+      subscribe: function (fn) { listeners.push(fn); return function () { listeners = listeners.filter(function (f) { return f !== fn; }); }; }
+    };
+
+    /* ---- Try-this tracking: the insight appears once all four are done ----- */
+    function trackTries() {
+      if (state.locked) return;
+      var L = gainLayers(state.C, state.Dep, state.R, state.kind, state.longTerm);
+      if (state.longTerm && L.section1231 > 0) tried[1] = true;
+      if (state.longTerm && state.R > state.C) {
+        if (depAtAboveCost === null) depAtAboveCost = state.kind + ':' + state.Dep;
+        else if (depAtAboveCost !== state.kind + ':' + state.Dep) tried[2] = true;
+      } else {
+        depAtAboveCost = null;
+      }
+      if (state.kind === '1250') tried[3] = true;
+      if (!state.longTerm) tried[4] = true;
+      [1, 2, 3, 4].forEach(function (i) {
+        var li = $('try-' + i);
+        if (tried[i] && !li.classList.contains('done')) {
+          li.classList.add('done');
+          var tag = document.createElement('span');
+          tag.className = 'done-tag'; tag.textContent = 'Done';
+          li.appendChild(tag);
+        }
+      });
+      if (tried[1] && tried[2] && tried[3] && tried[4]) $('insight').hidden = false;
+    }
+
+    /* ---- Wiring --------------------------------------------------------------- */
+    ['C', 'Dep', 'R'].forEach(function (k) { $('in-' + k + '-num').setAttribute('aria-label', NAMES[k] + ', exact amount'); });
+    if (EMBED) $('skip').hidden = true;
+
+    function unlock() {
+      if (!state.locked) return;
+      $('workspace').classList.remove('locked');
+      document.querySelectorAll('.facts input, [data-kind], [data-term]').forEach(function (el) { el.disabled = false; });
+      commit({ locked: false }, { quiet: true });
+    }
+    document.querySelectorAll('[data-predict]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('[data-predict]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        $('predict-fb').textContent = PREDICT_FB[btn.getAttribute('data-predict')];
+        unlock();
+      });
+    });
+    $('skip').addEventListener('click', function () { $('skip').hidden = true; unlock(); });
+
+    function pressed(attr, value) {
+      document.querySelectorAll('[' + attr + ']').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute(attr) === value)); });
+    }
+    document.querySelectorAll('[data-kind]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var kind = btn.getAttribute('data-kind');
+        if (kind === state.kind) return;
+        pressed('data-kind', kind);
+        var sc = SCALES[kind];
+        commit({ kind: kind, C: sc.C, Dep: sc.Dep, R: sc.R });
+      });
+    });
+    document.querySelectorAll('[data-term]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var term = btn.getAttribute('data-term');
+        pressed('data-term', term);
+        commit({ longTerm: term === 'long' });
+      });
+    });
+
+    ['C', 'Dep', 'R'].forEach(function (k) {
+      var range = $('in-' + k + '-range'), num = $('in-' + k + '-num');
+      range.addEventListener('input', function () {
+        var o = {}; o[k] = +range.value;
+        state = clean(Object.assign({}, state, o));
+        paint(state, false);
+        listeners.forEach(function (fn) { fn(state); });
+      });
+      range.addEventListener('change', function () { var o = {}; o[k] = +range.value; commit(o); });
+      range.addEventListener('keydown', function (e) {
+        /* Page Up/Down move ten steps of the scale's tick; browsers differ. */
+        if (e.key !== 'PageUp' && e.key !== 'PageDown') return;
+        e.preventDefault();
+        var big = SCALES[state.kind].ticks / 2.5;
+        var o = {}; o[k] = state[k] + (e.key === 'PageUp' ? big : -big); commit(o);
+      });
+      num.addEventListener('change', function () { var o = {}; o[k] = +num.value; commit(o); });
+    });
+
+    $('reset').addEventListener('click', function () {
+      pressed('data-kind', START.kind); pressed('data-term', 'long');
+      commit({ kind: START.kind, longTerm: true, C: START.C, Dep: START.Dep, R: START.R });
+    });
+
+    paint(state, false);
+  })();
+  </script>
+  <!-- Chart: prebuilt from Dragology + React. Source and build:
+       Pressbook repo, 3_Develop/1_Foundation/concept_models/where-gain-lands/. Do not edit by hand. -->
+  <script src="where-gain-lands.js" defer></script>
+  <!-- Tool-specific script ends here. -->
+</body>
+</html>

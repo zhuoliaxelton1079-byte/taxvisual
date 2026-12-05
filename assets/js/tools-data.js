@@ -238,6 +238,74 @@ window.TOOLS = [
     ]
   },
   {
+    slug: 'distribution-waterfall',
+    taxYear: 'Structural rule - no annual figures',
+    title: 'Dividend, Return of Capital, or Gain?',
+    description: 'Drag the distribution, the corporation\'s E&P and the shareholder\'s stock basis to see a corporate distribution fill three layers in order: dividend up to E&P, return of capital up to basis, then capital gain. Covers the four current and accumulated E&P cases and the corporation\'s gain on distributed property.',
+    category: 'corporate-tax',
+    status: 'live',
+    url: 'tools/distribution-waterfall/index.html',
+    order: 48,
+    featured: false,
+    facts: [
+      { label: 'Authority', value: 'IRC §§301, 311, 316; Treas. Reg. §1.316-2' },
+      { label: 'Jurisdiction', value: 'US federal' },
+      { label: 'Model', value: 'Structural; no annual figures' },
+      { label: 'Not modelled', value: 'Several distributions in a year, redemptions, stock distributions' }
+    ]
+  },
+  {
+    slug: 'deferral-crossover',
+    taxYear: '2025 single brackets (Rev. Proc. 2024-40)',
+    title: 'Defer or Not? Two-Year Crossover',
+    description: 'Drag this year\'s income, next year\'s income and the amount deferred, and watch the deferred dollars leave the top of one year\'s brackets and land on top of the other\'s. Deferral saves tax only while next year\'s bracket is lower.',
+    category: 'individual-income-tax',
+    status: 'live',
+    url: 'tools/deferral-crossover/index.html',
+    order: 47,
+    featured: false,
+    facts: [
+      { label: 'Authority', value: 'IRC §1(j); Rev. Proc. 2024-40 §3.01' },
+      { label: 'Jurisdiction', value: 'US federal' },
+      { label: 'Years', value: '2025 single brackets, both years' },
+      { label: 'Not modelled', value: 'Time value of money, inflation indexing, other filing statuses' }
+    ]
+  },
+  {
+    slug: 'mid-quarter-convention',
+    taxYear: 'Structural rule - fixed MACRS table rates only',
+    title: 'The Mid-Quarter Test',
+    description: 'Drag the equipment a business places in service each quarter and watch the 40% line on the fourth quarter. Once the fourth quarter passes 40% of the year, every asset switches from the half-year to the mid-quarter convention, which can lower or raise first-year depreciation.',
+    category: 'property-transactions',
+    status: 'live',
+    url: 'tools/mid-quarter-convention/index.html',
+    order: 46,
+    featured: false,
+    facts: [
+      { label: 'Authority', value: 'IRC §168(d)(3); Treas. Reg. §1.168(d)-1; Pub. 946 Tables A-1 to A-5' },
+      { label: 'Jurisdiction', value: 'US federal' },
+      { label: 'Model', value: '5- and 7-year property, 200% declining balance' },
+      { label: 'Not modelled', value: '§179, bonus depreciation, short tax years' }
+    ]
+  },
+  {
+    slug: 'where-gain-lands',
+    taxYear: 'Structural rule - no annual figures',
+    title: 'Where Does the Gain Land?',
+    description: 'Drag the sale price, adjusted basis and cost of a depreciated business asset to see the gain split into layers: a loss below adjusted basis, Section 1245 recapture or unrecaptured Section 1250 gain up to cost, and Section 1231 gain above it.',
+    category: 'property-transactions',
+    status: 'live',
+    url: 'tools/where-gain-lands/index.html',
+    order: 45,
+    featured: false,
+    facts: [
+      { label: 'Authority', value: 'IRC §§1001, 1231, 1245, 1250, 1(h)(6)' },
+      { label: 'Jurisdiction', value: 'US federal' },
+      { label: 'Model', value: 'Structural; no annual figures' },
+      { label: 'Not modelled', value: '§291, §1239, installment sales' }
+    ]
+  },
+  {
     slug: 'netting-gains-losses',
     taxYear: 'Structural rule - only the statutory $3,000 loss limit',
     title: 'Netting Gains and Losses: Section 1231 and Capital',

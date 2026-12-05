@@ -56,7 +56,8 @@ window.BOOK = {
               tool('From Notice to Court: The Audit Path', 'audit-path')
             ]),
             ch('1.4', 'Tax Planning Framework', [
-              tool('Will This Tax Strategy Survive?', 'tax-planning-levers')
+              tool('Will This Tax Strategy Survive?', 'tax-planning-levers'),
+              tool('Defer or Not? Two-Year Crossover', 'deferral-crossover')
             ])
           ]
         },
@@ -112,9 +113,12 @@ window.BOOK = {
           chapters: [
             ch('4.1', 'Property Acquisition and Cost Recovery', [
               tool('Depreciating an Asset: Section 179, Bonus and MACRS', 'depreciation-flowchart'),
-              tool('When a Gift Has Lost Value', 'gift-dual-basis')
+              tool('When a Gift Has Lost Value', 'gift-dual-basis'),
+              tool('The Mid-Quarter Test', 'mid-quarter-convention')
             ]),
-            ch('4.2', 'Property Disposition Overview'),
+            ch('4.2', 'Property Disposition Overview', [
+              tool('Where Does the Gain Land?', 'where-gain-lands')
+            ]),
             ch('4.3', 'Nontaxable Disposition and Related Party Transactions', [
               tool('Home-Sale Exclusion', 'section-121-exclusion'),
               tool('Imputed Interest: Loan or Sale?', 'imputed-interest')
@@ -139,7 +143,8 @@ window.BOOK = {
               tool('Book Income to Taxable Income', 'book-income-to-taxable-income')
             ]),
             ch('5.3', 'Corporate Distribution to Shareholders', [
-              tool('Corporate Distributions: Which Rule?', 'corporate-distributions-router')
+              tool('Corporate Distributions: Which Rule?', 'corporate-distributions-router'),
+              tool('Dividend, Return of Capital, or Gain?', 'distribution-waterfall')
             ]),
             ch('5.4', 'Corporation Liquidation and Reorganization', [
               tool('Liquidation: Section 331, 332 or 336?', 'liquidation-331-332-336')
