@@ -33,11 +33,11 @@
     --page:           #f9f9f7;
     --tool-ink:       #0b0b0b;
     --ink-soft:       #52514e;
-    --ink-muted:      #75736e;  /* 4.6:1 on the light surface */
+    --ink-muted:      #73716c;  /* 4.6:1 on the light surface */
     --gridline:       #e1e0d9;
     --baseline:       #c3c2b7;
     --border:         rgba(11,11,11,0.10);
-    --tool-accent:    #2a78d6;
+    --tool-accent:    #2771c9;
     --fill-strong:    #2a78d6;
     --fill-neutral:   #8a8a8a;
     --area-taxable:   #86b6ef;
@@ -93,7 +93,7 @@
   }
   .kicker{
     font-family:"IBM Plex Mono", ui-monospace, monospace;
-    font-size:11px; letter-spacing:.12em; text-transform:uppercase; color: var(--ink-muted);
+    font-size:13px; color: var(--ink-muted);
   }
   .app h1{
     font-family:"IBM Plex Serif", Georgia, serif;
@@ -111,11 +111,11 @@
   }
   @media (max-width:860px){ .rail{ position:static; } }
   .rail h2{
-    font-size:11px; text-transform:uppercase; letter-spacing:.08em;
+    font-size:13px;
     color: var(--ink-muted); margin:0 0 14px; font-weight:600;
   }
   .field{ margin-bottom:17px; }
-  .field label{ display:block; font-size:12px; color: var(--ink-soft); margin-bottom:2px; }
+  .field label{ display:block; font-size:13px; color: var(--ink-soft); margin-bottom:2px; }
   .field .amount{
     font-family:"IBM Plex Mono", ui-monospace, monospace;
     font-size:21px; font-weight:500; color: var(--tool-ink);
@@ -128,13 +128,13 @@
     display:grid; gap:16px;
   }
   .stat .label{
-    font-size:11px; text-transform:uppercase; letter-spacing:.07em;
+    font-size:13px;
     color: var(--ink-muted); margin-bottom:2px;
   }
   .stat .value{ font-size:26px; font-weight:600; line-height:1.1; font-variant-numeric: proportional-nums; }
   .stat .value.accent{ color: var(--tool-accent); }
   .stat .value.small{ font-size:17px; font-weight:500; }
-  .stat .sub{ font-size:11.5px; color: var(--ink-muted); margin-top:3px; line-height:1.4; }
+  .stat .sub{ font-size:13px; color: var(--ink-muted); margin-top:3px; line-height:1.4; }
 
   .panel{
     background: var(--tool-surface); border:1px solid var(--border);
@@ -150,10 +150,10 @@
   .chart-scroll:focus-visible{ outline:2px solid var(--tool-accent); outline-offset:2px; }
   .chart-shell{ min-width:600px; }
   .chart-shell svg{ width:100%; height:auto; display:block; overflow:visible; }
-  .axis-text{ font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:10.5px; fill: var(--ink-muted); }
+  .axis-text{ font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:11px; fill: var(--ink-muted); }
   .axis-text.emph{ fill: var(--tool-ink); font-weight:500; }
   .band-text{ font-family:"IBM Plex Sans", sans-serif; font-size:11.5px; font-weight:600; fill: var(--ink-soft); }
-  .anno-text{ font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:10px; fill: var(--ink-muted); }
+  .anno-text{ font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:11px; fill: var(--ink-muted); }
   .anno-text.bind{ fill: var(--tool-ink); }
   .band-inline{
     font-family:"IBM Plex Sans", sans-serif; font-size:11px; font-weight:600;
@@ -166,7 +166,7 @@
 
   .split{ margin-top:26px; padding-top:20px; border-top:1px solid var(--gridline); }
   .split h4{
-    font-size:11px; text-transform:uppercase; letter-spacing:.07em;
+    font-size:13px;
     color: var(--ink-muted); margin:0 0 10px; font-weight:600;
   }
   .ptw{ display:flex; gap:2px; height:30px; }
@@ -176,10 +176,10 @@
   .ptw-scale{
     display:flex; justify-content:space-between;
     font-family:"IBM Plex Mono", ui-monospace, monospace;
-    font-size:10.5px; color: var(--ink-muted); margin-top:5px;
+    font-size:11px; color: var(--ink-muted); margin-top:5px;
   }
   .legend{ display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:14px; }
-  .legend-item{ display:flex; align-items:flex-start; gap:7px; font-size:12px; color: var(--ink-soft); max-width:30ch; }
+  .legend-item{ display:flex; align-items:flex-start; gap:7px; font-size:13px; color: var(--ink-soft); max-width:30ch; }
   .legend-swatch{ width:11px; height:11px; border-radius:3px; flex:none; margin-top:3px; }
   .legend-item b{
     display:block; color: var(--tool-ink); font-weight:600;
@@ -203,7 +203,7 @@
   details.sources > summary:hover{ background: color-mix(in srgb, var(--tool-accent) 6%, transparent); }
   details.sources > summary:focus-visible{ outline:2px solid var(--tool-accent); outline-offset:-2px; }
   .summary-hint{
-    font-family:"IBM Plex Sans", sans-serif; font-size:12.5px; font-weight:400; color: var(--ink-muted);
+    font-family:"IBM Plex Sans", sans-serif; font-size:13px; font-weight:400; color: var(--ink-muted);
   }
   .sources-body{ padding:0 20px 20px; }
   .sources-body p{ font-size:13px; color: var(--ink-soft); line-height:1.6; max-width:70ch; margin:0 0 15px; }
@@ -224,8 +224,7 @@
   .statute .lv-n{ font-family:"IBM Plex Mono", ui-monospace, monospace; font-weight:500; color: var(--tool-ink); }
   .statute .lv-h{ font-weight:600; color: var(--tool-ink); }
   .statute-head{
-    font-family:"IBM Plex Sans", sans-serif; font-size:11px; font-weight:600;
-    text-transform:uppercase; letter-spacing:.07em; color: var(--ink-muted);
+    font-family:"IBM Plex Sans", sans-serif; font-size:13px; font-weight:600; color: var(--ink-muted);
     margin:22px 0 10px; padding-top:16px; border-top:1px solid var(--gridline);
   }
   .statute-head:first-child{ margin-top:0; padding-top:0; border-top:none; }
@@ -236,13 +235,13 @@
   }
   .note b{ color: var(--tool-ink); font-weight:600; }
 
-  .footnote{ font-size:12px; color: var(--ink-muted); line-height:1.55; max-width:74ch; margin:14px 0 0; }
+  .footnote{ font-size:13px; color: var(--ink-muted); line-height:1.55; max-width:74ch; margin:14px 0 0; }
 
   .tooltip{
     position:fixed; z-index:50; pointer-events:none;
     transform: translate(-50%, calc(-100% - 12px));
     background: var(--tool-ink); color: var(--page);
-    border-radius:6px; padding:7px 10px; font-size:12px; line-height:1.45;
+    border-radius:6px; padding:7px 10px; font-size:13px; line-height:1.45;
     opacity:0; transition: opacity 120ms ease; white-space:nowrap;
     font-family:"IBM Plex Mono", ui-monospace, monospace;
   }

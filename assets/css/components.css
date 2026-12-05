@@ -625,13 +625,12 @@ body.embed .book-nav-backdrop { display: none; }
 
 /* ---- Eyebrow / chips ----------------------------------------------------- */
 
+/* A label, not a shout: 13px, sentence case, untracked. */
 .eyebrow {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
   font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -642,10 +641,9 @@ body.embed .book-nav-backdrop { display: none; }
   padding: 2px var(--space-2);
   border: 1px solid var(--rule);
   border-radius: var(--radius-full);
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
   color: var(--muted);
 }
 
@@ -847,8 +845,13 @@ body.embed .book-nav-backdrop { display: none; }
   border-bottom: 1px solid var(--rule);
 }
 
+/* Restated here because .page-header p (below) outranks .eyebrow. */
 .page-header .eyebrow {
-  margin-bottom: var(--space-3);
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--leading-snug);
+  color: var(--muted);
 }
 
 .page-header h1 {
@@ -861,7 +864,7 @@ body.embed .book-nav-backdrop { display: none; }
   font-family: var(--font-serif);
   font-size: var(--text-md);
   line-height: var(--leading-snug);
-  color: var(--muted);
+  color: var(--ink);  /* the lede is read, so it is ink; .scope-line stays muted */
 }
 
 .page-body {

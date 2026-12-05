@@ -76,6 +76,33 @@ a.src {
   min-height: 24px;
 }
 
+/* On a phone, standalone links and buttons get the full 44px a thumb needs.
+   Inline links inside a sentence keep their line height. */
+@media (max-width: 600px) {
+  .chapter-bar-read,
+  .embed-note a,
+  .wp-btn,
+  .tablist [role="tab"],
+  .presets button,
+  .toolbar button,
+  .actions button,
+  .quiet {
+    min-height: 44px;
+  }
+
+  .embed-note a {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* An embedded flowchart shows when focus is inside it. No selector can see
+   focus cross into a frame, so assets/js/ui.js adds .has-focus. */
+iframe.has-focus {
+  outline: 2px solid var(--tool-accent, var(--accent));
+  outline-offset: 2px;
+}
+
 /* Chart labels that open a note sit on the chart at fixed positions, so
    they grow an invisible hit area instead of a bigger box. */
 .hot::before {
