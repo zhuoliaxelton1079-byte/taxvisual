@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>From Notice to Court: The Audit Path | TaxVisual</title>
-<meta name="description" content="Follows an IRS examination from selection through the 30-day letter, Appeals, the 90-day notice of deficiency and the Tax Court, plus the pay-first refund route when a deadline is missed. Click-open text covers the accuracy-related, fraud and delinquency penalties and the reasonable-cause and disclosure defenses.">
+<meta name="description" content="Follows an IRS examination from selection through the 30-day letter, Appeals, the 90-day notice of deficiency and the Tax Court, plus the pay-first refund route when a deadline is missed. Click-open text covers the accuracy-related, fraud and delinquency penalties and the reasonable-cause and disclosure defenses. The calculator works out those penalties on one individual return and shows which defense removes which penalty.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +92,73 @@
   }
   @media (max-width: 900px){ .embed-frame{ height: 2200px; } }
   @media (max-width: 600px){ .embed-frame{ height: 1800px; } }
+
+  /* ----------------------------------------------------------------------
+     Calculator tab: penalties on one individual return. Every figure comes
+     from assets/js/penalty-calc.js (PenaltyCalc.compute); this page only
+     collects inputs and lays out the result.
+     ---------------------------------------------------------------------- */
+  .calc{ max-width: 72rem; min-width: 0; }
+  .calc p{ max-width: var(--measure); }
+  .calc-predict{
+    margin: var(--space-4) 0 var(--space-5);
+    padding: var(--space-4) var(--space-5);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    max-width: var(--measure);
+  }
+  .calc-predict p{ margin: 0 0 var(--space-3); }
+  .calc button, .calc select{
+    font: inherit; font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit; cursor: pointer;
+  }
+  .calc button:hover{ border-color: var(--accent); }
+  .calc button:focus-visible, .calc select:focus-visible, .calc input:focus-visible{
+    outline: 2px solid var(--accent); outline-offset: 1px;
+  }
+  .calc-bar{ display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-5); }
+  .calc-bar label{ display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; font-size: var(--text-sm); max-width: 100%; }
+  .calc select{ max-width: 100%; }
+  .calc fieldset{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin: 0 0 var(--space-5); min-width: 0;
+  }
+  .calc legend{ font-weight: var(--weight-semibold); padding: 0 var(--space-2); }
+  .calc-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--space-3) var(--space-5); }
+  .calc-grid label{ display: grid; gap: var(--space-1); font-size: var(--text-sm); align-content: start; }
+  .calc-grid .hint{ color: var(--muted); font-size: var(--text-xs, 0.8rem); }
+  .calc input[type="text"]{
+    font-family: var(--font-mono); font-size: var(--text-sm);
+    padding: var(--space-2); width: 100%; box-sizing: border-box; text-align: right;
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit;
+  }
+  .calc-grid select{ width: 100%; }
+  .calc-grid label.check{ display: flex; gap: var(--space-2); align-items: baseline; }
+  .calc-grid label.check[aria-disabled="true"]{ color: var(--muted); }
+  .calc-scroll{ position: relative; overflow-x: auto; max-width: 100%; margin-bottom: var(--space-5); }
+  .calc table{ border-collapse: collapse; font-size: var(--text-sm); min-width: 20rem; width: 100%; max-width: 44rem; }
+  .calc th, .calc td{ padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  .calc thead th{ text-align: right; white-space: nowrap; }
+  .calc thead th:first-child, .calc tbody th{ text-align: left; font-weight: normal; }
+  .calc td{ text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+  .calc tr.sub th{ padding-left: var(--space-5); color: var(--muted); }
+  .calc tr.key th, .calc tr.key td{ font-weight: var(--weight-semibold); }
+  .calc tr.flagrow td.nz{ color: var(--accent); font-weight: var(--weight-semibold); }
+  .calc td.txt{ font-family: var(--font-sans); white-space: normal; }
+  .calc-msgs{ list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+  .calc-msgs li{ padding: var(--space-2) var(--space-3); border-left: 3px solid #b3261e; margin-bottom: var(--space-2); }
+  .calc-summary{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin-bottom: var(--space-5);
+  }
+  .calc-summary:empty{ display: none; }
+  .calc-summary ul{ margin: var(--space-2) 0 0; padding-left: var(--space-5); }
+  .calc-scope{ color: var(--muted); font-size: var(--text-sm); }
+  .calc-h{ font-size: var(--text-lg); margin: var(--space-6) 0 var(--space-2); }
 </style>
   <link rel="stylesheet" href="../../assets/css/ui.css">
   <script defer src="../../assets/js/ui.js"></script>
@@ -128,8 +195,8 @@
     <div class="container page-header">
       <p class="eyebrow"><a href="../index.html">Tools</a> &middot; Rule Flowcharts</p>
       <h1>From Notice to Court: The Audit Path</h1>
-      <p>An IRS audit follows a set path, and the taxpayer's answer, or silence, picks the next step at each fork. The chart shows where the two deadline letters lead: the 30-day letter to Appeals, and the 90-day letter to the Tax Court. It also shows what is left when both are missed.</p>
-      <p class="scope-line">Scope: audit selection, examination types, taxpayer rights, the 30-day letter, Appeals, the notice of deficiency, the Tax Court and refund suits, with the penalties and defenses that arise along the way. Not modelled: criminal investigations, collection due process, offers in compromise, partnership and large-business audits, and penalty arithmetic. The only annual figure is the failure-to-file minimum, $525 for returns due in 2026. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
+      <p>An IRS audit follows a set path, and the taxpayer's answer, or silence, picks the next step at each fork. The chart shows where the two deadline letters lead: the 30-day letter to Appeals, and the 90-day letter to the Tax Court. It also shows what is left when both are missed. Open the calculator to price the penalties on a return and see which defense removes which one.</p>
+      <p class="scope-line">Scope: audit selection, examination types, taxpayer rights, the 30-day letter, Appeals, the notice of deficiency, the Tax Court and refund suits, with the penalties and defenses that arise along the way. The calculator adds the arithmetic for the accuracy-related, fraud, failure-to-file and failure-to-pay penalties on an individual return. Not modelled: criminal investigations, collection due process, offers in compromise, partnership and large-business audits, and interest. The only annual figure is the failure-to-file minimum: $525 for returns due in 2026 and $535 for returns due in 2027. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
     </div>
 
     <div class="container page-body">
@@ -139,6 +206,8 @@
                 aria-controls="panel-rule" aria-selected="true">The rule</button>
         <button role="tab" type="button" id="tab-example"
                 aria-controls="panel-example" aria-selected="false" tabindex="-1">Worked example</button>
+        <button role="tab" type="button" id="tab-calculator"
+                aria-controls="panel-calculator" aria-selected="false" tabindex="-1">Calculator</button>
       </div>
 
       <section class="panel" role="tabpanel" id="panel-rule" aria-labelledby="tab-rule" tabindex="0">
@@ -157,6 +226,113 @@
         </p>
         <iframe class="embed-frame" data-src="flowchart/example.html"
                 title="Flowchart worked example: Omar&#x27;s audit"></iframe>
+      </section>
+
+      <section class="panel" role="tabpanel" id="panel-calculator" aria-labelledby="tab-calculator" tabindex="0" hidden>
+        <div class="calc">
+          <p>Enter what the return showed, what the tax should have been, and when it was filed and paid. The calculator tests for a substantial understatement, prices each penalty, and shows which defense removes which one. Change any amount and the results update.</p>
+
+          <div class="calc-predict">
+            <p><strong>Predict first.</strong> The correct tax is $100,000. The return showed $92,000 and claimed no § 199A deduction, so the tax is understated by $8,000. That is more than $5,000. Is it a substantial understatement, and does the 20% penalty apply?</p>
+            <button type="button" id="calcPredict">Load this case and check</button>
+          </div>
+
+          <div class="calc-bar">
+            <label for="calcExample">Start from an example
+              <select id="calcExample">
+                <option value="">Choose…</option>
+                <option value="base">$7,000 understated on $40,000 of tax</option>
+                <option value="disclosed">The same case, disclosed on Form 8275</option>
+                <option value="qbi">$8,000 understated on $100,000, with the § 199A deduction</option>
+                <option value="discNeg">Disclosed, but the records were not kept</option>
+                <option value="late3">$10,000 balance, filed and paid 3 months late</option>
+                <option value="late8">The same balance, 8 months late</option>
+                <option value="minimum">$1,000 balance, 3 months late: the minimum</option>
+                <option value="fraud">$20,000 underpayment, all fraud</option>
+                <option value="mixed">Understated, negligent, and filed late</option>
+                <option value="rc">The same return with reasonable cause</option>
+              </select>
+            </label>
+            <button type="button" id="calcClear">Clear all</button>
+          </div>
+
+          <fieldset>
+            <legend>The return</legend>
+            <div class="calc-grid">
+              <label>Correct tax <span class="hint">the tax the return should have shown</span><input type="text" inputmode="numeric" data-k="correctTax"></label>
+              <label>Tax shown on the return <span class="hint">no more than the correct tax</span><input type="text" inputmode="numeric" data-k="taxShown"></label>
+              <label>Paid by the due date <span class="hint">withholding, estimates and credits</span><input type="text" inputmode="numeric" data-k="paidByDueDate"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Filing and paying</legend>
+            <div class="calc-grid">
+              <label>Months late filing <span class="hint">a part of a month counts as a month</span><input type="text" inputmode="numeric" data-k="monthsLateFiling"></label>
+              <label class="check" id="calcOver60Wrap"><input type="checkbox" id="calcOver60"> <span>Filed more than 60 days late <span class="hint">you choose only when the return is 2 months late</span></span></label>
+              <label>Months the balance stayed unpaid <span class="hint">after the due date; then paid in full</span><input type="text" inputmode="numeric" data-k="monthsLatePaying"></label>
+              <label for="calcYear">Return due in
+                <select id="calcYear">
+                  <option value="2026">2026 (2025 returns)</option>
+                  <option value="2027">2027 (2026 returns)</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Conduct and defenses</legend>
+            <div class="calc-grid">
+              <label for="calcNeg">Conduct
+                <select id="calcNeg">
+                  <option value="no">Records kept and items substantiated</option>
+                  <option value="yes">Records not kept or items not substantiated</option>
+                </select>
+              </label>
+              <label>Part of the underpayment due to fraud <span class="hint">the part the taxpayer cannot prove was not fraud (§ 6663(b))</span><input type="text" inputmode="numeric" data-k="fraudPortion"></label>
+              <label for="calcSupport">Support for the position
+                <select id="calcSupport">
+                  <option value="none">None</option>
+                  <option value="disclosed">Disclosed on Form 8275, with a reasonable basis</option>
+                  <option value="authority">Substantial authority</option>
+                </select>
+              </label>
+              <label class="check"><input type="checkbox" id="calcRC"> <span>Reasonable cause and good faith for the understatement <span class="hint">§ 6664(c)(1)</span></span></label>
+              <label class="check"><input type="checkbox" id="calcRCLate"> <span>Reasonable cause for filing or paying late <span class="hint">§ 6651(a)</span></span></label>
+              <label class="check"><input type="checkbox" id="calc199A"> <span>Claimed the § 199A (qualified business income) deduction <span class="hint">the test uses 5%, not 10% (§ 6662(d)(1)(C))</span></span></label>
+            </div>
+          </fieldset>
+
+          <ul class="calc-msgs" id="calcMsgs" role="alert"></ul>
+
+          <div class="calc-summary" id="calcSummary" aria-live="polite"></div>
+
+          <h2 class="calc-h">Accuracy-related and fraud penalties</h2>
+          <div class="calc-scroll">
+            <table id="calcAcc">
+              <thead><tr><th scope="col">Step</th><th scope="col">Amount</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <h2 class="calc-h">Failure to file and failure to pay</h2>
+          <div class="calc-scroll">
+            <table id="calcLate">
+              <thead><tr><th scope="col">Step</th><th scope="col">Amount</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <h2 class="calc-h">All penalties</h2>
+          <div class="calc-scroll">
+            <table id="calcTotal">
+              <thead><tr><th scope="col">Penalty</th><th scope="col">Before defenses</th><th scope="col">After defenses</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <p class="calc-scope">An individual income tax return only; corporations have a different understatement test. The calculator treats the whole non-fraud underpayment as coming from one position, so disclosure or substantial authority covers all of it. Disclosure and substantial authority lower the understatement used in the test. Disclosure does not protect a position without a reasonable basis, or a taxpayer who did not keep records or substantiate items. A taxpayer who claims the § 199A deduction is tested at 5% of the correct tax instead of 10%. Reasonable cause is decided separately for each penalty. For the understatement it removes the accuracy-related penalty, and it cannot exist alongside fraud. For lateness it removes the failure-to-file and failure-to-pay penalties, including the 60-day minimum. The failure-to-file penalty runs on the tax due less payments made by the due date. The failure-to-pay penalty runs on the tax shown less those payments. The two overlap for at most five months, because failure to file stops growing at 25%. Not modelled: interest, extensions, partial payments after the due date, the penalty for not paying a later deficiency, the 0.25% rate during an installment agreement and the 1% rate after a levy notice, fraudulent failure to file, the 40% valuation penalty, other accuracy-related grounds, and tax shelters. The minimum uses the year the return is due: $525 for 2026 (Rev. Proc. 2024-40) and $535 for 2027 (Rev. Proc. 2025-32).</p>
+        </div>
       </section>
 
     </div>
@@ -178,7 +354,7 @@
      attribute). Each panel hosts a whole generated page in an iframe.
      ========================================================================== */
   (function(){
-    var TABS = ["rule", "example"];
+    var TABS = ["rule", "example", "calculator"];
     var state = { tab: "rule" };
 
     /* Each chart waits in data-src until its tab is first opened, so nobody
@@ -263,6 +439,227 @@
 
     wireTabs();
     renderTabs();
+  })();
+  </script>
+  <script src="../../assets/js/penalty-calc.js"></script>
+  <script>
+  /* ==========================================================================
+     Calculator tab. Collects the inputs, calls PenaltyCalc.compute and lays
+     out its result. No tax arithmetic happens here: every figure on screen is
+     a field of the engine result, which tests/verify-audit-path.mjs checks.
+     ========================================================================== */
+  (function(){
+    var PC = window.PenaltyCalc;
+    var usd0 = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+    var usd2 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function money(v){
+      var a = Math.abs(v), whole = Math.abs(a - Math.round(a)) < 0.005;
+      return (v < -0.005 ? "−$" : "$") + (whole ? usd0.format(Math.round(a)) : usd2.format(a));
+    }
+    function cell(v){ return Math.abs(v) < 0.005 ? "—" : money(v); }
+    function parse(s){
+      var t = String(s == null ? "" : s).replace(/[^0-9.\-]/g, "");
+      return t === "" ? 0 : +t;
+    }
+    function show(v){ return v ? usd0.format(v) : ""; }
+
+    var EXAMPLES = {
+      predict:  { correctTax: 100000, taxShown: 92000 },
+      base:     { correctTax: 40000, taxShown: 33000 },
+      disclosed:{ correctTax: 40000, taxShown: 33000, support: "disclosed" },
+      qbi:      { correctTax: 100000, taxShown: 92000, claimed199A: true },
+      discNeg:  { correctTax: 40000, taxShown: 33000, support: "disclosed", negligent: true },
+      late3:    { correctTax: 10000, taxShown: 10000, monthsLateFiling: 3, monthsLatePaying: 3 },
+      late8:    { correctTax: 10000, taxShown: 10000, monthsLateFiling: 8, monthsLatePaying: 8 },
+      minimum:  { correctTax: 1000, taxShown: 1000, monthsLateFiling: 3, monthsLatePaying: 3 },
+      fraud:    { correctTax: 50000, taxShown: 30000, fraudPortion: 20000 },
+      mixed:    { correctTax: 40000, taxShown: 33000, paidByDueDate: 30000, monthsLateFiling: 3, monthsLatePaying: 3, negligent: true },
+      rc:       { correctTax: 40000, taxShown: 33000, paidByDueDate: 30000, monthsLateFiling: 3, monthsLatePaying: 3, negligent: true, reasonableCause: true, reasonableCauseLate: true }
+    };
+
+    function blank(){
+      return { correctTax: 0, taxShown: 0, paidByDueDate: 0, monthsLateFiling: 0, monthsLatePaying: 0,
+               fraudPortion: 0, over60Days: false, negligent: false, support: "none",
+               reasonableCause: false, reasonableCauseLate: false, claimed199A: false, filingYear: 2026 };
+    }
+    var state = blank();
+
+    var $ = function(id){ return document.getElementById(id); };
+    var inputs = Array.prototype.slice.call(document.querySelectorAll("#panel-calculator [data-k]"));
+
+    /* The 60-day box is a real choice only at 2 months; otherwise the month
+       count settles it and the box shows the engine's default.            */
+    function syncOver60(){
+      var m = state.monthsLateFiling, free = m === 2;
+      var box = $("calcOver60");
+      box.disabled = !free;
+      $("calcOver60Wrap").setAttribute("aria-disabled", free ? "false" : "true");
+      box.checked = free ? !!state.over60Days : m >= 3;
+    }
+
+    function drawInputs(){
+      inputs.forEach(function(el){ el.value = show(state[el.getAttribute("data-k")]); });
+      $("calcYear").value = String(state.filingYear);
+      $("calcNeg").value = state.negligent ? "yes" : "no";
+      $("calcSupport").value = state.support;
+      $("calcRC").checked = !!state.reasonableCause;
+      $("calcRCLate").checked = !!state.reasonableCauseLate;
+      $("calc199A").checked = !!state.claimed199A;
+      syncOver60();
+    }
+
+    inputs.forEach(function(el){
+      var k = el.getAttribute("data-k");
+      el.addEventListener("input", function(){ state[k] = parse(el.value); if (k === "monthsLateFiling") syncOver60(); compute(); });
+      el.addEventListener("blur", function(){ el.value = show(state[k]); });
+    });
+    $("calcOver60").addEventListener("change", function(e){ state.over60Days = e.target.checked; compute(); });
+    $("calcYear").addEventListener("change", function(e){ state.filingYear = +e.target.value; compute(); });
+    $("calcNeg").addEventListener("change", function(e){ state.negligent = e.target.value === "yes"; compute(); });
+    $("calcSupport").addEventListener("change", function(e){ state.support = e.target.value; compute(); });
+    $("calcRC").addEventListener("change", function(e){ state.reasonableCause = e.target.checked; compute(); });
+    $("calcRCLate").addEventListener("change", function(e){ state.reasonableCauseLate = e.target.checked; compute(); });
+    $("calc199A").addEventListener("change", function(e){ state.claimed199A = e.target.checked; compute(); });
+    $("calcClear").addEventListener("click", function(){ state = blank(); $("calcExample").value = ""; drawInputs(); compute(); });
+    $("calcExample").addEventListener("change", function(e){ if (e.target.value) load(e.target.value); });
+    $("calcPredict").addEventListener("click", function(){
+      load("predict"); $("calcExample").value = "";
+      $("calcSummary").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    function load(name){
+      var keepYear = state.filingYear;
+      state = blank();
+      var ex = EXAMPLES[name];
+      Object.keys(ex).forEach(function(k){ state[k] = ex[k]; });
+      state.filingYear = keepYear;
+      drawInputs(); compute();
+    }
+
+    /* --- output -------------------------------------------------------- */
+    /* row: [class, label, value]; a string value is shown as text. */
+    function rows(id, list){
+      var body = $(id).tBodies[0]; body.innerHTML = "";
+      list.forEach(function(row){
+        if (!row) return;
+        var tr = document.createElement("tr"); tr.className = row[0];
+        var th = document.createElement("th"); th.scope = "row"; th.textContent = row[1]; tr.appendChild(th);
+        row.slice(2).forEach(function(v){
+          var td = document.createElement("td");
+          if (typeof v === "string") { td.textContent = v; td.className = "txt"; }
+          else { td.textContent = cell(v); if (Math.abs(v) >= 0.005) td.className = "nz"; }
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+
+    function months(n){ return n === 1 ? "1 month" : n + " months"; }
+    function pctText(x){ return Math.round(x * 100) + "%"; }
+
+    function layout(r){
+      var a = r.accuracy, f = r.ftf, p = r.ftp, su = r.su;
+      rows("calcAcc", [
+        ["", "Underpayment: correct tax − tax shown", r.underpayment],
+        r.fraudPortion > 0 ? ["sub", "− Part due to fraud", r.fraudPortion] : null,
+        r.fraudPortion > 0 ? ["", "Non-fraud part", r.nonFraud] : null,
+        ["sub", pctText(su.pct) + " of the correct tax (" + (su.pct < 0.1 ? "§ 6662(d)(1)(C), § 199A claimed" : "§ 6662(d)(1)(A)") + ")", su.tenPct],
+        ["sub", "Floor for individuals", su.floor],
+        ["", "Threshold: the greater of the two", su.threshold],
+        su.supportReduction > 0 ? ["sub", "− Understatement from a disclosed or supported position (§ 6662(d)(2)(B))", su.supportReduction] : null,
+        ["", "Understatement tested", su.reducedUnderstatement],
+        ["flagrow", "Exceeds the threshold?", su.substantial ? "Yes: substantial" : "No"],
+        ["", "Underpayment subject to the 20% penalty", a.base],
+        ["sub", "Grounds", a.grounds.length ? a.grounds.join(" and ") : "none"],
+        ["", "20% accuracy-related penalty (§ 6662(a))", a.beforeDefense],
+        a.shielded ? ["sub", "− Removed by reasonable cause (§ 6664(c))", a.beforeDefense] : null,
+        ["key", "Accuracy-related penalty", a.penalty],
+        ["key", "75% civil fraud penalty on the fraud part (§ 6663(a))", r.fraud.penalty]
+      ]);
+      rows("calcLate", [
+        ["", "Tax due less payments by the due date (§ 6651(b)(1))", f.base],
+        ["sub", "Months late filing, counted up to 5", months(f.monthsCounted)],
+        ["", "5% a month, up to 25% (§ 6651(a)(1))", f.gross],
+        ["sub", "− Failure-to-pay penalty for the " + months(f.overlapMonths) + " both apply (§ 6651(c)(1))", f.offset],
+        ["", "Failure to file after the offset", f.afterOffset],
+        f.over60Days ? ["sub", "60-day minimum: the lesser of " + money(f.minimumAmount) + " or the tax due (" + f.minimumCite + ")", f.minimum] : null,
+        f.minimumRaised ? ["flagrow", "Raised to the minimum?", "Yes"] : null,
+        f.shielded ? ["sub", "− Removed by reasonable cause (§ 6651(a))", f.beforeDefense] : null,
+        ["key", "Failure-to-file penalty", f.penalty],
+        ["", "Tax shown less payments by the due date (§ 6651(b)(2))", p.base],
+        ["sub", "Months unpaid, counted up to 50", months(p.monthsCounted)],
+        ["", "0.5% a month, up to 25% (§ 6651(a)(2))", p.beforeDefense],
+        p.shielded ? ["sub", "− Removed by reasonable cause (§ 6651(a))", p.beforeDefense] : null,
+        ["key", "Failure-to-pay penalty", p.penalty],
+        ["key", "Failure to file and failure to pay together", r.combinedDelinquency]
+      ]);
+      rows("calcTotal", [
+        ["", "Accuracy-related (§ 6662)", a.beforeDefense, a.penalty],
+        ["", "Civil fraud (§ 6663)", r.fraud.penalty, r.fraud.penalty],
+        ["", "Failure to file (§ 6651(a)(1))", f.beforeDefense, f.penalty],
+        ["", "Failure to pay (§ 6651(a)(2))", p.beforeDefense, p.penalty],
+        ["key", "Total", r.totalBeforeDefense, r.total]
+      ]);
+    }
+
+    function summary(r){
+      var su = r.su, a = r.accuracy, f = r.ftf, items = [];
+      var tested = su.supportReduction > 0
+        ? "After the reduction for the supported position, the understatement tested is " + money(su.reducedUnderstatement) + "."
+        : "The understatement is " + money(su.reducedUnderstatement) + ".";
+      items.push(tested + " The threshold is the greater of " + pctText(su.pct) + " of the correct tax (" + money(su.tenPct) + ") or " +
+        money(su.floor) + ", which is " + money(su.threshold) + ". " +
+        (su.substantial ? "It exceeds the threshold, so it is a substantial understatement."
+                        : "It does not exceed the threshold, so it is not a substantial understatement."));
+      if (a.beforeDefense > 0)
+        items.push("Accuracy-related penalty: 20% of " + money(a.base) + " = " + money(a.beforeDefense) + ", for " + a.grounds.join(" and ") + "." +
+          (a.shielded ? " Reasonable cause and good faith remove it." : ""));
+      else if (r.underpayment > 0)
+        items.push("No accuracy-related penalty" + (r.nonFraud > 0 ? "." : ": the whole underpayment is fraud, and the 20% penalty never stacks on the fraud part."));
+      if (r.fraud.penalty > 0) items.push("Civil fraud penalty: 75% of " + money(r.fraud.base) + " = " + money(r.fraud.penalty) + ".");
+      if (f.beforeDefense > 0 || r.ftp.beforeDefense > 0) {
+        var s = "Failure to file " + money(f.beforeDefense) + " and failure to pay " + money(r.ftp.beforeDefense) + ".";
+        if (f.offset > 0) s += " The failure-to-file penalty is " + money(f.offset) + " lower because the two overlap for " + months(f.overlapMonths) + ".";
+        if (f.minimumRaised) s += " The 60-day minimum raises failure to file to " + money(f.minimum) + ".";
+        if (f.shielded || r.ftp.shielded) s += " Reasonable cause for lateness removes both.";
+        items.push(s);
+      }
+      items.push("Total penalties: " + money(r.total) + "." + (r.saved > 0 ? " Defenses remove " + money(r.saved) + "." : ""));
+      fill($("calcSummary"), "Result", items);
+    }
+
+    function fill(box, title, items){
+      box.innerHTML = "";
+      var p = document.createElement("p"); p.style.margin = "0";
+      var b = document.createElement("strong"); b.textContent = title;
+      p.appendChild(b); box.appendChild(p);
+      var ul = document.createElement("ul");
+      items.forEach(function(s){ var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+      box.appendChild(ul);
+    }
+
+    function clearOut(){
+      $("calcSummary").innerHTML = "";
+      ["calcAcc", "calcLate", "calcTotal"].forEach(function(id){ $(id).tBodies[0].innerHTML = ""; });
+    }
+
+    function compute(){
+      var msgs = $("calcMsgs"); msgs.innerHTML = "";
+      var input = {};
+      Object.keys(state).forEach(function(k){ input[k] = state[k]; });
+      if (state.monthsLateFiling !== 2) delete input.over60Days;   /* engine default */
+      var res;
+      try { res = PC.compute(input); }
+      catch (e) {
+        (e.problems || [e.message]).forEach(function(m){ var li = document.createElement("li"); li.textContent = m; msgs.appendChild(li); });
+        clearOut();
+        return;
+      }
+      summary(res);
+      layout(res);
+    }
+
+    drawInputs(); compute();
   })();
   </script>
 </body>

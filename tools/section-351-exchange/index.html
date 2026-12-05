@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Section 351: Does It Qualify? | TaxVisual</title>
-<meta name="description" content="A flowchart that runs a transfer of property to a new corporation through the § 351 tests in order: property for stock, 80% control, liabilities under § 357, boot, then the transferor&#x27;s stock basis and the corporation&#x27;s carryover basis. A worked example with three founders shows recognized and deferred gain.">
+<meta name="description" content="A flowchart that runs a transfer of property to a new corporation through the § 351 tests in order: property for stock, 80% control, liabilities under § 357, boot, then the transferor&#x27;s stock basis and the corporation&#x27;s carryover basis. A worked example with three founders shows recognized and deferred gain. The calculator runs the control test for up to four people and works out each one&#x27;s realized, recognized and deferred gain, stock basis and the corporation&#x27;s basis.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +92,66 @@
   }
   @media (max-width: 900px){ .embed-frame{ height: 2200px; } }
   @media (max-width: 600px){ .embed-frame{ height: 1800px; } }
+
+  /* ----------------------------------------------------------------------
+     Calculator tab: a § 351 exchange for up to four people. Every figure
+     comes from assets/js/section-351.js (Section351.exchange); this page only
+     collects inputs and lays out the result.
+     ---------------------------------------------------------------------- */
+  .calc{ max-width: 72rem; min-width: 0; }
+  .calc p{ max-width: var(--measure); }
+  .calc-predict{
+    margin: var(--space-4) 0 var(--space-5);
+    padding: var(--space-4) var(--space-5);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    max-width: var(--measure);
+  }
+  .calc-predict p{ margin: 0 0 var(--space-3); }
+  .calc button, .calc select{
+    font: inherit; font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit; cursor: pointer;
+  }
+  .calc button:hover{ border-color: var(--accent); }
+  .calc button:focus-visible, .calc select:focus-visible, .calc input:focus-visible{
+    outline: 2px solid var(--accent); outline-offset: 1px;
+  }
+  .calc-bar{ display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-5); }
+  .calc-bar label{ display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; font-size: var(--text-sm); max-width: 100%; }
+  .calc select{ max-width: 100%; }
+  .calc input[type="text"]{
+    font-family: var(--font-mono); font-size: var(--text-sm);
+    padding: var(--space-2); width: 100%; box-sizing: border-box; text-align: right;
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit;
+  }
+  .calc input[type="checkbox"]{ width: 1.1rem; height: 1.1rem; }
+  .calc-scroll{ position: relative; max-width: 100%; overflow-x: auto; margin-bottom: var(--space-5); }
+  .calc table{ border-collapse: collapse; font-size: var(--text-sm); min-width: 34rem; width: 100%; }
+  .calc th, .calc td{ padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  .calc thead th{ text-align: right; white-space: nowrap; }
+  .calc thead th:first-child, .calc tbody th{ text-align: left; font-weight: normal; }
+  .calc td{ text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+  .calc td.txt{ font-family: var(--font-sans); white-space: normal; }
+  .calc #calcIn td{ min-width: 7.5rem; }
+  .calc tr.sect th{ font-weight: var(--weight-semibold); padding-top: var(--space-4); border-bottom: 2px solid var(--rule); }
+  .calc tr.sub th{ padding-left: var(--space-5); color: var(--muted); }
+  .calc tr.key th, .calc tr.key td{ font-weight: var(--weight-semibold); }
+  .calc tr.flagrow td.nz{ color: var(--accent); font-weight: var(--weight-semibold); }
+  .calc .th-year{ display: inline-flex; gap: var(--space-2); align-items: center; }
+  .calc .th-year button{ padding: 0 var(--space-2); line-height: 1.4; }
+  .calc-msgs{ list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+  .calc-msgs li{ padding: var(--space-2) var(--space-3); border-left: 3px solid #b3261e; margin-bottom: var(--space-2); }
+  .calc-summary{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin-bottom: var(--space-5);
+  }
+  .calc-summary ul{ margin: var(--space-2) 0 0; padding-left: var(--space-5); }
+  .calc-scope{ color: var(--muted); font-size: var(--text-sm); }
+  .calc-h{ font-size: var(--text-lg); margin: var(--space-6) 0 var(--space-2); }
 </style>
   <link rel="stylesheet" href="../../assets/css/ui.css">
   <script defer src="../../assets/js/ui.js"></script>
@@ -128,8 +188,8 @@
     <div class="container page-header">
       <p class="eyebrow"><a href="../index.html">Tools</a> &middot; Rule Flowcharts</p>
       <h1>Section 351: Does It Qualify?</h1>
-      <p>When founders move property into a new corporation for its stock, § 351 can defer their gain or loss. The chart runs the tests in the order the law applies them: two entry tests, then the transferor's gain, then the basis on both sides. Click any box to read its rule, or play the story.</p>
-      <p class="scope-line">Scope: the entry tests, boot, liabilities, and the basis and holding period on both sides. Not modelled: investment-company transfers (§ 351(e)), nonqualified preferred stock detail (§ 351(g)), contributions not for stock, shareholder loans and imputed interest, the arithmetic. No annual figures are used. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
+      <p>When founders move property into a new corporation for its stock, § 351 can defer their gain or loss. The chart runs the tests in the order the law applies them: two entry tests, then the transferor's gain, then the basis on both sides. Click any box to read its rule, or play the story, or open the calculator to put numbers on a formation with up to four people.</p>
+      <p class="scope-line">Scope: the entry tests, boot, liabilities, and the basis and holding period on both sides. Not modelled: investment-company transfers (§ 351(e)), nonqualified preferred stock detail (§ 351(g)), contributions not for stock, shareholder loans and imputed interest. The calculator adds the arithmetic for one property per person; its own limits are listed under it. No annual figures are used. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
     </div>
 
     <div class="container page-body">
@@ -139,6 +199,8 @@
                 aria-controls="panel-rule" aria-selected="true">The rule</button>
         <button role="tab" type="button" id="tab-example"
                 aria-controls="panel-example" aria-selected="false" tabindex="-1">Worked example</button>
+        <button role="tab" type="button" id="tab-calculator"
+                aria-controls="panel-calculator" aria-selected="false" tabindex="-1">Calculator</button>
       </div>
 
       <section class="panel" role="tabpanel" id="panel-rule" aria-labelledby="tab-rule" tabindex="0">
@@ -157,6 +219,66 @@
         </p>
         <iframe class="embed-frame" data-src="flowchart/example.html"
                 title="Flowchart worked example: Three founders form a corporation"></iframe>
+      </section>
+
+      <section class="panel" role="tabpanel" id="panel-calculator" aria-labelledby="tab-calculator" tabindex="0" hidden>
+        <div class="calc">
+          <p>Enter what each person puts into the new corporation and what each one gets back. The calculator runs the 80% control test, then works out each person's realized, recognized and deferred gain, the basis of their stock and the corporation's basis in what it received. Change any amount and the results update.</p>
+
+          <div class="calc-predict">
+            <p><strong>Predict first.</strong> A, B and C each put in land with a basis of $20,000, worth $50,000, for $50,000 of voting stock. D puts in no property and gets $50,000 of stock for designing the product. D is not a transferor of property. Do A, B and C still defer their gains?</p>
+            <button type="button" id="calcPredict">Load this case and check</button>
+          </div>
+
+          <div class="calc-bar">
+            <label for="calcExample">Start from an example
+              <select id="calcExample">
+                <option value="">Choose…</option>
+                <option value="harbor">Harbor Tools: the worked example</option>
+                <option value="harbor75">Harbor Tools, but Carla gets $40,000 of stock</option>
+                <option value="boot">Chapter 5.1: basis $50, value $100, $10 of cash</option>
+                <option value="alex">Alex: stock and cash (chapter check)</option>
+                <option value="liability">Chapter 5.1: a $30 liability on $100 of basis</option>
+                <option value="avoid">The same kind of liability, assumed to avoid tax</option>
+                <option value="loss">Chapter 5.1: built-in loss property</option>
+                <option value="classes">A second class of stock held by a service founder</option>
+              </select>
+            </label>
+            <button type="button" id="calcClear">Clear all</button>
+          </div>
+
+          <h2 class="calc-h">What each person puts in and gets back</h2>
+          <p class="calc-scope">Enter all property other than cash as one item. Stock is entered at its value; every share of a class is worth the same, so value stands for shares and votes. "Stock received for services" is the part of the stock received that pays for work. The corporation is new, so all its stock is issued here.</p>
+          <div class="calc-scroll">
+            <table id="calcIn">
+              <thead><tr><th scope="col">Item</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p><button type="button" id="calcAdd">Add a person</button></p>
+
+          <ul class="calc-msgs" id="calcMsgs" role="alert"></ul>
+
+          <div class="calc-summary" id="calcSummary" aria-live="polite"></div>
+
+          <h2 class="calc-h">The control test (§ 368(c))</h2>
+          <div class="calc-scroll">
+            <table id="calcControl">
+              <thead><tr><th scope="col">Class</th><th scope="col">Held by the transferors of property</th><th scope="col">All stock issued</th><th scope="col">Share</th><th scope="col">At least 80%?</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <h2 class="calc-h">Each person's result</h2>
+          <div class="calc-scroll">
+            <table id="calcOut">
+              <thead><tr><th scope="col">Step</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <p class="calc-scope">The control group is everyone who puts in property, cash included, and all of their stock counts, even stock received for services. A person who gives only services is not in the group, but their shares are still part of the total. A person whose property is small next to the stock they get for services, and who puts it in mainly to qualify the others, is left out of the group too (Reg. § 1.351-1(a)(1)(ii)); tick the box to decide that, since the regulation sets no fixed amount. That person's own exchange is then treated as taxable. Gain recognized is any excess of liabilities over basis (§ 357(c)), plus the lesser of the remaining realized gain and the boot. A loss is never recognized in a qualifying exchange. If control fails, every exchange is taxable: gain and loss are recognized, and the stock and the property take their value as basis. A loss is disallowed when the person owns more than 50% of the stock by value (§ 267(a)(1), (b)(2)); only direct ownership is counted. Not modelled: the character of the gain (capital, § 1231 or depreciation recapture), several assets from one person, investment companies, nonqualified preferred stock, stock already outstanding, the § 357(c)(3) exception for liabilities that would be deductible, family and entity attribution under § 267 and the § 267(d) relief on a later sale, imported losses (§ 362(e)(1)), the corporation's deduction for stock issued for services, and holding periods. No figure depends on the tax year. Example amounts are made up.</p>
+        </div>
       </section>
 
     </div>
@@ -178,7 +300,7 @@
      attribute). Each panel hosts a whole generated page in an iframe.
      ========================================================================== */
   (function(){
-    var TABS = ["rule", "example"];
+    var TABS = ["rule", "example", "calculator"];
     var state = { tab: "rule" };
 
     /* Each chart waits in data-src until its tab is first opened, so nobody
@@ -263,6 +385,270 @@
 
     wireTabs();
     renderTabs();
+  })();
+  </script>
+  <script src="../../assets/js/section-351.js"></script>
+  <script>
+  /* ==========================================================================
+     Calculator tab. Collects the inputs, calls Section351.exchange and lays
+     out its result. No tax arithmetic happens here: every figure on screen is
+     a field of the engine result, which tests/verify-section-351-exchange.mjs
+     checks.
+     ========================================================================== */
+  (function(){
+    var S = window.Section351;
+    var MAX = S.MAX_PEOPLE;
+    var usd = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+    function money(v){ return (v < -0.5 ? "−$" : "$") + usd.format(Math.abs(Math.round(v))); }
+    function cell(v){ return v == null || Math.abs(v) < 0.5 ? "—" : money(v); }
+    function pct(v){ return (v * 100).toFixed(1) + "%"; }
+    function parse(s){
+      var t = String(s == null ? "" : s).replace(/[^0-9.]/g, "");
+      return t === "" ? 0 : +t;
+    }
+    function show(v){ return v ? usd.format(v) : ""; }
+    function nameOf(p, i){ return p.name || "Person " + String.fromCharCode(65 + i); }
+
+    var IN_ROWS = [
+      ["cash", "Cash put in"],
+      ["propBasis", "Other property put in: adjusted basis"],
+      ["propFMV", "Other property put in: value"],
+      ["stockVoting", "Voting stock received: value"],
+      ["stockNonvoting", "Nonvoting stock received: value"],
+      ["services", "Of that stock, received for services"],
+      ["bootCash", "Cash received (boot)"],
+      ["bootOther", "Other property received: value (boot)"],
+      ["liabilities", "Liabilities the corporation assumes"],
+      ["taxAvoidance", "Liabilities assumed to avoid tax (§ 357(b))", "check"],
+      ["smallValue", "Property is a token, put in to qualify the others", "check"],
+      ["elect362", "Transferor and corporation elect to cut stock basis instead of property basis (§ 362(e)(2)(C))", "check"]
+    ];
+
+    var land = function(){ return { propBasis: 20000, propFMV: 50000, stockVoting: 50000 }; };
+    var EXAMPLES = {
+      predict: [Object.assign({ name: "A" }, land()), Object.assign({ name: "B" }, land()), Object.assign({ name: "C" }, land()),
+                { name: "D", stockVoting: 50000, services: 50000 }],
+      harbor: [{ name: "Ana", propBasis: 50000, propFMV: 100000, stockVoting: 90000, bootCash: 10000 },
+               { name: "Ben", propBasis: 20000, propFMV: 80000, stockVoting: 30000, liabilities: 50000 },
+               { name: "Carla", stockVoting: 20000, services: 20000 }],
+      harbor75: [{ name: "Ana", propBasis: 50000, propFMV: 100000, stockVoting: 90000, bootCash: 10000 },
+                 { name: "Ben", propBasis: 20000, propFMV: 80000, stockVoting: 30000, liabilities: 50000 },
+                 { name: "Carla", stockVoting: 40000, services: 40000 }],
+      boot: [{ propBasis: 50, propFMV: 100, stockVoting: 90, bootCash: 10 }],
+      alex: [{ name: "Alex", propBasis: 30000, propFMV: 80000, stockVoting: 75000, bootCash: 5000 }],
+      liability: [{ propBasis: 100, propFMV: 100, stockVoting: 70, liabilities: 30 }],
+      avoid: [{ propBasis: 50000, propFMV: 100000, stockVoting: 70000, liabilities: 30000, taxAvoidance: true }],
+      loss: [{ propBasis: 120, propFMV: 100, stockVoting: 100 }],
+      classes: [{ name: "Dana", propBasis: 40000, propFMV: 100000, stockVoting: 100000 },
+                { name: "Eli", stockNonvoting: 30000, services: 30000 }]
+    };
+
+    function blank(){ return [{}, {}]; }
+    var state = blank();
+    var $ = function(id){ return document.getElementById(id); };
+
+    /* --- inputs -------------------------------------------------------- */
+    function drawIn(){
+      var head = $("calcIn").tHead.rows[0];
+      while (head.cells.length > 1) head.deleteCell(1);
+      state.forEach(function(p, i){
+        var th = document.createElement("th"); th.scope = "col";
+        var wrap = document.createElement("span"); wrap.className = "th-year";
+        wrap.appendChild(document.createTextNode(nameOf(p, i)));
+        if (state.length > 1) {
+          var b = document.createElement("button"); b.type = "button";
+          b.textContent = "×"; b.setAttribute("aria-label", "Remove " + nameOf(p, i));
+          b.addEventListener("click", function(){ state.splice(i, 1); drawIn(); compute(); });
+          wrap.appendChild(b);
+        }
+        th.appendChild(wrap); head.appendChild(th);
+      });
+      var body = $("calcIn").tBodies[0]; body.innerHTML = "";
+      IN_ROWS.forEach(function(row){
+        var tr = document.createElement("tr");
+        var th = document.createElement("th"); th.scope = "row"; th.textContent = row[1]; tr.appendChild(th);
+        state.forEach(function(p, i){
+          var td = document.createElement("td"), el = document.createElement("input");
+          if (row[2] === "check") {
+            el.type = "checkbox"; el.checked = !!p[row[0]];
+            el.addEventListener("change", function(){ p[row[0]] = el.checked; compute(); });
+          } else {
+            el.type = "text"; el.inputMode = "numeric"; el.value = show(p[row[0]]);
+            el.addEventListener("input", function(){ p[row[0]] = parse(el.value); compute(); });
+            el.addEventListener("blur", function(){ el.value = show(p[row[0]]); });
+          }
+          el.setAttribute("aria-label", nameOf(p, i) + ": " + row[1]);
+          td.appendChild(el); tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      $("calcAdd").disabled = state.length >= MAX;
+    }
+
+    $("calcAdd").addEventListener("click", function(){
+      if (state.length < MAX) { state.push({}); drawIn(); compute(); }
+    });
+    $("calcClear").addEventListener("click", function(){ state = blank(); $("calcExample").value = ""; drawIn(); compute(); });
+    $("calcExample").addEventListener("change", function(e){ if (e.target.value) load(e.target.value); });
+    $("calcPredict").addEventListener("click", function(){
+      load("predict"); $("calcExample").value = "";
+      $("calcSummary").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    function load(name){ state = JSON.parse(JSON.stringify(EXAMPLES[name])); drawIn(); compute(); }
+
+    /* --- output -------------------------------------------------------- */
+    function status(r, res){
+      if (!r.transfersProperty) return "Services only: not a transferor";
+      if (r.qualifies) return "Qualifies under § 351";
+      if (!r.counted) return "Taxable: outside the control group";
+      return "Taxable: control fails (§ 1001)";
+    }
+
+    function outRows(res){
+      var anyLossRec = res.people.some(function(r){ return r.lossRecognized > 0.5; });
+      var any267 = res.people.some(function(r){ return r.lossDisallowed > 0.5; });
+      var anyElect = res.people.some(function(r){ return r.election; });
+      var anyStep = res.people.some(function(r){ return r.stepDown > 0.5 && !r.election; });
+      var R = [
+        ["txt", "The exchange", function(r){ return status(r, res); }],
+        ["sect", "Gain or loss realized"],
+        ["", "Basis of everything put in, cash included", function(r){ return r.basisGiven; }],
+        ["sub", "Stock received for property: value", function(r){ return r.stock.forProperty; }],
+        ["sub", "+ Cash and other property received", function(r){ return r.bootReceived; }],
+        ["sub", "+ Liabilities assumed", function(r){ return r.liabilities; }],
+        ["", "Amount realized (§ 1001(b))", function(r){ return r.amountRealized; }],
+        ["key", "Realized gain (− loss)", function(r){ return r.realized; }],
+        ["sect", "Taxed now and deferred"],
+        ["sub", "Boot (cash, other property, § 357(b) liabilities)", function(r){ return r.boot.total; }],
+        ["flagrow sub", "Gain from liabilities over basis (§ 357(c))", function(r){ return r.gain357c; }],
+        ["flagrow sub", "Gain up to the boot (§ 351(b))", function(r){ return r.gain351b; }],
+        ["key", "Gain recognized", function(r){ return r.recognized; }]
+      ];
+      if (anyLossRec) R.push(["key", "Loss recognized (taxable exchange)", function(r){ return r.lossRecognized; }]);
+      if (any267) R.push(["flagrow sub", "Loss disallowed: owner of more than 50% (§ 267(a)(1))", function(r){ return r.lossDisallowed; }]);
+      R = R.concat([
+        ["sub", "Gain deferred", function(r){ return r.deferredGain; }],
+        ["sub", "Loss deferred", function(r){ return r.deferredLoss; }],
+        ["flagrow", "Ordinary income for services (§ 83(a))", function(r){ return r.serviceIncome; }],
+        ["sect", "Stock basis (§ 358; value if the exchange is taxable)"],
+        ["", "Basis of everything put in", function(r){ return r.basisGiven; }],
+        ["sub", "+ Gain recognized", function(r){ return r.recognized; }]
+      ]);
+      if (anyLossRec) R.push(["sub", "− Loss recognized", function(r){ return r.lossRecognized; }]);
+      if (any267) R.push(["sub", "− Loss disallowed (§ 267)", function(r){ return r.lossDisallowed; }]);
+      R = R.concat([
+        ["sub", "− Cash and other property received", function(r){ return r.bootReceived; }],
+        ["sub", "− Liabilities assumed (§ 358(d))", function(r){ return r.liabilities; }]
+      ]);
+      if (anyElect) R.push(["sub", "− Built-in loss moved to the stock (§ 362(e)(2)(C))", function(r){ return r.election ? r.stepDown : 0; }]);
+      R = R.concat([
+        ["", "Basis of stock received for property", function(r){ return r.basisPropertyStock; }],
+        ["sub", "Check: stock value − deferred gain + deferred loss" + (anyElect ? ", before the election" : ""), function(r){ return r.method2; }],
+        ["sub", "+ Stock received for services: basis is its value", function(r){ return r.basisServicesStock; }],
+        ["key", "Total stock basis", function(r){ return r.stockBasis; }],
+        ["sub", "Other property received: basis is its value (§ 358(a)(2))", function(r){ return r.bootPropertyBasis; }],
+        ["sect", "The corporation's basis (§ 362(a); no gain to it under § 1032)"],
+        ["sub", "Cash received", function(r){ return r.corpBasisCash; }]
+      ]);
+      if (anyStep) R.push(["flagrow sub", "Built-in loss stepped down (§ 362(e)(2))", function(r){ return r.election ? 0 : r.stepDown; }]);
+      R.push(["key", "Other property: corporation's basis", function(r){ return r.corpBasisProperty; }]);
+      return R;
+    }
+
+    function table(id, cols, rows){
+      var head = $(id).tHead.rows[0];
+      while (head.cells.length > 1) head.deleteCell(1);
+      cols.forEach(function(c){ var th = document.createElement("th"); th.scope = "col"; th.textContent = c.name; head.appendChild(th); });
+      var body = $(id).tBodies[0]; body.innerHTML = "";
+      rows.forEach(function(row){
+        var tr = document.createElement("tr"); tr.className = row[0];
+        var th = document.createElement("th"); th.scope = row[0] === "sect" ? "colgroup" : "row"; th.textContent = row[1];
+        tr.appendChild(th);
+        if (row[0] === "sect") { th.colSpan = cols.length + 1; body.appendChild(tr); return; }
+        cols.forEach(function(c){
+          var v = row[2](c), td = document.createElement("td");
+          if (row[0] === "txt") { td.className = "txt"; td.textContent = v; }
+          else { td.textContent = cell(v); if (v != null && Math.abs(v) >= 0.5) td.className = "nz"; }
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+
+    function controlTable(c){
+      var body = $("calcControl").tBodies[0]; body.innerHTML = "";
+      var rows = [["Voting stock", c.groupVoting, c.totalVoting, c.pctVoting, c.votingOK]];
+      if (c.hasNonvoting) rows.push(["Nonvoting stock", c.groupNonvoting, c.totalNonvoting, c.pctNonvoting, c.nonvotingOK]);
+      rows.forEach(function(r){
+        var tr = document.createElement("tr");
+        var th = document.createElement("th"); th.scope = "row"; th.textContent = r[0]; tr.appendChild(th);
+        [money(r[1]), money(r[2]), pct(r[3]), r[4] ? "Yes" : "No"].forEach(function(t){
+          var td = document.createElement("td"); td.textContent = t; tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+
+    function summary(res){
+      var c = res.control, items = [];
+      var held = pct(c.pctVoting) + " of the voting stock" + (c.hasNonvoting ? " and " + pct(c.pctNonvoting) + " of the nonvoting stock" : "");
+      items.push(c.passes
+        ? "Control passes: the transferors of property hold " + held + "."
+        : "Control fails: the transferors of property hold " + held + ". Section 368(c) needs at least 80% of the voting stock and of each other class. Every property exchange is taxable.");
+      res.people.forEach(function(r){
+        var s = r.name + ": ";
+        var parts = [];
+        if (r.transfersProperty) {
+          if (r.recognized > 0.5) parts.push("recognizes " + money(r.recognized) + " of gain");
+          if (r.lossRecognized > 0.5) parts.push("recognizes a " + money(r.lossRecognized) + " loss");
+          if (r.lossDisallowed > 0.5) parts.push("cannot deduct a " + money(r.lossDisallowed) + " loss");
+          if (r.deferredGain > 0.5) parts.push("defers " + money(r.deferredGain) + " of gain");
+          if (r.deferredLoss > 0.5) parts.push("defers a " + money(r.deferredLoss) + " loss");
+          if (!parts.length) parts.push("no gain or loss");
+        }
+        if (r.serviceIncome > 0.5) parts.push(money(r.serviceIncome) + " of ordinary income for services");
+        s += parts.join(", ") + "; stock basis " + money(r.stockBasis) + ".";
+        if (r.deferredGain > 0.5) s += " The deferred gain stays in the stock: its value of " + money(r.stock.forProperty) + " is that much more than its basis.";
+        items.push(s);
+        if (r.lossDisallowed > 0.5) items.push(r.name + " owns " + pct(r.ownership) + " of the stock by value, more than 50%, so the loss on the sale to the corporation is disallowed under § 267(a)(1) and (b)(2). It is not recognized.");
+        r.notes.forEach(function(n){ items.push(n); });
+      });
+      fill($("calcSummary"), "Result", items);
+    }
+
+    function fill(box, title, items){
+      box.innerHTML = "";
+      var p = document.createElement("p"); p.style.margin = "0";
+      var b = document.createElement("strong"); b.textContent = title;
+      p.appendChild(b); box.appendChild(p);
+      var ul = document.createElement("ul");
+      items.forEach(function(s){ var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+      box.appendChild(ul);
+    }
+
+    function compute(){
+      var msgs = $("calcMsgs"); msgs.innerHTML = "";
+      var empty = state.every(function(p){ return S.FIELDS.every(function(k){ return !p[k]; }); });
+      var res;
+      if (empty) {
+        $("calcSummary").innerHTML = "";
+        ["calcControl", "calcOut"].forEach(function(id){ $(id).tBodies[0].innerHTML = ""; });
+        return;
+      }
+      try {
+        res = S.exchange({ people: state });
+      } catch (e) {
+        (e.problems || [e.message]).forEach(function(m){ var li = document.createElement("li"); li.textContent = m; msgs.appendChild(li); });
+        $("calcSummary").innerHTML = "";
+        ["calcControl", "calcOut"].forEach(function(id){ $(id).tBodies[0].innerHTML = ""; });
+        return;
+      }
+      summary(res);
+      controlTable(res.control);
+      table("calcOut", res.people, outRows(res));
+    }
+
+    drawIn(); compute();
   })();
   </script>
 </body>

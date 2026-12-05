@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When Is Equity Compensation Taxed? | TaxVisual</title>
-<meta name="description" content="Trace restricted stock (with or without a § 83(b) election), restricted stock units, nonqualified options and SARs, incentive stock options and § 423 purchase plans from grant to sale: when ordinary income arises, when the AMT applies, and what basis and holding period the shares carry. A forms tab follows the numbers onto the 2025 forms.">
+<meta name="description" content="Trace restricted stock (with or without a § 83(b) election), restricted stock units, nonqualified options and SARs, incentive stock options and § 423 purchase plans from grant to sale: when ordinary income arises, when the AMT applies, and what basis and holding period the shares carry. A forms tab follows the numbers onto the 2025 forms. The calculator sets restricted stock with and without a § 83(b) election side by side: ordinary income, basis, holding period, the later sale or a forfeiture, the filing deadline and the break-even vest value.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +92,75 @@
   }
   @media (max-width: 900px){ .embed-frame{ height: 2200px; } }
   @media (max-width: 600px){ .embed-frame{ height: 1800px; } }
+
+  /* ----------------------------------------------------------------------
+     Calculator tab: restricted stock with and without § 83(b). Every figure
+     comes from assets/js/equity-comp.js (EquityComp.restrictedStock); this
+     page only collects inputs and lays out the result.
+     ---------------------------------------------------------------------- */
+  .calc{ max-width: 72rem; min-width: 0; }
+  .calc p{ max-width: var(--measure); }
+  .calc-predict{
+    margin: var(--space-4) 0 var(--space-5);
+    padding: var(--space-4) var(--space-5);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    max-width: var(--measure);
+  }
+  .calc-predict p{ margin: 0 0 var(--space-3); }
+  .calc button, .calc select{
+    font: inherit; font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit; cursor: pointer;
+  }
+  .calc button:hover{ border-color: var(--accent); }
+  .calc button:focus-visible, .calc select:focus-visible, .calc input:focus-visible{
+    outline: 2px solid var(--accent); outline-offset: 1px;
+  }
+  .calc-bar{ display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-5); }
+  .calc-bar label{ display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; font-size: var(--text-sm); max-width: 100%; }
+  .calc select{ max-width: 100%; }
+  .calc fieldset{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin: 0 0 var(--space-5);
+    min-width: 0;
+  }
+  .calc legend{ font-weight: var(--weight-semibold); padding: 0 var(--space-2); }
+  .calc-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--space-3) var(--space-5); }
+  .calc-grid label{ display: grid; gap: var(--space-1); font-size: var(--text-sm); }
+  .calc-grid .hint{ color: var(--muted); font-size: var(--text-xs, 0.8rem); }
+  .calc-grid [hidden]{ display: none; }
+  .calc input[type="text"], .calc input[type="date"]{
+    font-family: var(--font-mono); font-size: var(--text-sm);
+    padding: var(--space-2); width: 100%; box-sizing: border-box; text-align: right;
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit; min-width: 0;
+  }
+  .calc input[type="date"]{ text-align: left; color-scheme: light dark; }
+  .calc-choices{ display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 0 0 var(--space-4); font-size: var(--text-sm); }
+  .calc-choices label{ display: flex; gap: var(--space-2); align-items: baseline; }
+  .calc-scroll{ position: relative; max-width: 100%; overflow-x: auto; margin-bottom: var(--space-5); }
+  .calc table{ border-collapse: collapse; font-size: var(--text-sm); min-width: 28rem; width: 100%; }
+  .calc th, .calc td{ padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  .calc thead th{ text-align: right; white-space: nowrap; }
+  .calc thead th:first-child, .calc tbody th{ text-align: left; font-weight: normal; }
+  .calc td{ text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+  .calc tr.sect th{ font-weight: var(--weight-semibold); padding-top: var(--space-4); border-bottom: 2px solid var(--rule); }
+  .calc tr.sub th{ padding-left: var(--space-5); color: var(--muted); }
+  .calc tr.key th, .calc tr.key td{ font-weight: var(--weight-semibold); }
+  .calc td.applies, .calc th.applies{ color: var(--accent); }
+  .calc-msgs{ list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+  .calc-msgs li{ padding: var(--space-2) var(--space-3); border-left: 3px solid #b3261e; margin-bottom: var(--space-2); }
+  .calc-summary{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin-bottom: var(--space-5);
+  }
+  .calc-summary ul{ margin: var(--space-2) 0 0; padding-left: var(--space-5); }
+  .calc-scope{ color: var(--muted); font-size: var(--text-sm); }
+  .calc-h{ font-size: var(--text-lg); margin: var(--space-6) 0 var(--space-2); }
+  .calc input.pct{ max-width: 6rem; }
 </style>
   <link rel="stylesheet" href="../../assets/css/ui.css">
   <script defer src="../../assets/js/ui.js"></script>
@@ -128,8 +197,8 @@
     <div class="container page-header">
       <p class="eyebrow"><a href="../index.html">Tools</a> &middot; Rule Flowcharts</p>
       <h1>When Is Equity Compensation Taxed?</h1>
-      <p>Each kind of equity award is taxed at a different moment: grant, vesting, delivery, exercise or sale. This chart runs each award down its own lane to show when the first dollar is taxed, how much is ordinary income, and when the capital gain clock starts.</p>
-      <p class="scope-line">Scope: restricted stock with and without § 83(b), RSUs, nonqualified options and SARs, incentive stock options (AMT at exercise; qualifying and disqualifying sales with the § 422(c)(2) cap) and § 423 ESPPs (qualifying lesser-of rule; disqualifying purchase spread), plus where each amount lands on the 2025 forms. Not modelled: § 83(i), § 409A, the ISO $100,000 and three-month rules, the employer's deduction, fringe benefits, state taxes and NIIT. The only annual figure is the 2025 AMT exemption ($88,100 single) on the forms tab; the worked example uses stipulated rates. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
+      <p>Each kind of equity award is taxed at a different moment: grant, vesting, delivery, exercise or sale. This chart runs each award down its own lane to show when the first dollar is taxed, how much is ordinary income, and when the capital gain clock starts. The calculator puts restricted stock with and without a § 83(b) election side by side, so you can test when the election pays off.</p>
+      <p class="scope-line">Scope: restricted stock with and without § 83(b), RSUs, nonqualified options and SARs, incentive stock options (AMT at exercise; qualifying and disqualifying sales with the § 422(c)(2) cap) and § 423 ESPPs (qualifying lesser-of rule; disqualifying purchase spread), plus where each amount lands on the 2025 forms. Not modelled: § 83(i), § 409A, the ISO $100,000 and three-month rules, the employer's deduction, fringe benefits, state taxes and NIIT. The only annual figure is the 2025 AMT exemption ($88,100 single) on the forms tab; the worked example and the calculator use stipulated rates. The calculator covers restricted stock only: both § 83(b) paths, a later sale or a forfeiture, the 30-day deadline and the break-even vest value. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
     </div>
 
     <div class="container page-body">
@@ -141,6 +210,8 @@
                 aria-controls="panel-example" aria-selected="false" tabindex="-1">Worked example</button>
         <button role="tab" type="button" id="tab-forms"
                 aria-controls="panel-forms" aria-selected="false" tabindex="-1">Forms flow</button>
+        <button role="tab" type="button" id="tab-calculator"
+                aria-controls="panel-calculator" aria-selected="false" tabindex="-1">Calculator</button>
       </div>
 
       <section class="panel" role="tabpanel" id="panel-rule" aria-labelledby="tab-rule" tabindex="0">
@@ -170,6 +241,92 @@
                 title="Flowchart forms flow: equity compensation on the 2025 forms"></iframe>
       </section>
 
+      <section class="panel" role="tabpanel" id="panel-calculator" aria-labelledby="tab-calculator" tabindex="0" hidden>
+        <div class="calc">
+          <p>Enter a restricted stock award. The calculator works it twice, without and with a § 83(b) election, and sets the two paths side by side: ordinary income, basis, when the holding period starts, and what happens at the sale or a forfeiture. Stipulated rates turn the income into tax so you can see the trade-off. Change any amount and the results update.</p>
+
+          <div class="calc-predict">
+            <p><strong>Predict first.</strong> Sam pays $1 a share for 1,000 restricted shares worth $4 a share and files a § 83(b) election, so Sam reports $3,000 of income at grant. Fourteen months later Sam leaves before the shares vest and forfeits them, getting nothing back. What can Sam deduct: the $3,000 of income, the $4,000 value, the $1,000 paid, or nothing?</p>
+            <button type="button" id="calcPredict">Load this case and check</button>
+          </div>
+
+          <div class="calc-bar">
+            <label for="calcExample">Start from an example
+              <select id="calcExample">
+                <option value="">Choose…</option>
+                <option value="jordan">Jordan: the worked example</option>
+                <option value="flat">The price never moves</option>
+                <option value="falls">The price falls before vesting</option>
+                <option value="fallsGains">The price falls, with other gains to absorb the loss</option>
+                <option value="paidFull">Jordan paid the full grant value</option>
+                <option value="quick">Sold on the first anniversary of vesting</option>
+                <option value="forfeit">Jordan elects, then forfeits</option>
+                <option value="late">The election is filed on day 31</option>
+                <option value="weekend">Day 30 falls on a Saturday</option>
+              </select>
+            </label>
+            <button type="button" id="calcClear">Clear all</button>
+          </div>
+
+          <fieldset>
+            <legend>The award</legend>
+            <div class="calc-grid">
+              <label>Number of shares<input type="text" inputmode="numeric" id="inShares"></label>
+              <label>Amount paid per share <span class="hint">often zero</span><input type="text" inputmode="decimal" id="inPaid"></label>
+              <label>Value per share at grant <span class="hint">ignoring the restrictions that will lapse</span><input type="text" inputmode="decimal" id="inGrantValue"></label>
+              <label>Grant (transfer) date<input type="date" id="inGrantDate"></label>
+              <label>Date the election was filed <span class="hint">optional; a postmark date counts (§ 7502)</span><input type="date" id="inElectionDate"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>What happens next</legend>
+            <div class="calc-choices" role="radiogroup" aria-label="What happens next">
+              <label><input type="radio" name="outcome" value="sale" checked> The shares vest and are sold</label>
+              <label><input type="radio" name="outcome" value="forfeit"> The shares are forfeited before vesting</label>
+            </div>
+            <div class="calc-grid">
+              <label data-when="sale">Value per share at vesting<input type="text" inputmode="decimal" id="inVestValue"></label>
+              <label data-when="sale">Vesting date<input type="date" id="inVestDate"></label>
+              <label data-when="sale">Sale price per share<input type="text" inputmode="decimal" id="inSalePrice"></label>
+              <label data-when="sale">Sale date<input type="date" id="inSaleDate"></label>
+              <label data-when="forfeit" hidden>Forfeiture date<input type="date" id="inForfeitDate"></label>
+              <label data-when="forfeit" hidden>Amount received back, in total <span class="hint">if the employer repays what was paid</span><input type="text" inputmode="decimal" id="inRefund"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Stipulated rates</legend>
+            <div class="calc-grid">
+              <label>Ordinary income rate (%) <span class="hint">also used for short-term gain</span><input type="text" inputmode="decimal" class="pct" id="inOrdRate"></label>
+              <label>Long-term capital gain rate (%)<input type="text" inputmode="decimal" class="pct" id="inLtRate"></label>
+            </div>
+            <p class="calc-scope">Other capital gains this year, for valuing a capital loss:</p>
+            <div class="calc-choices" role="radiogroup" aria-label="Other capital gains this year">
+              <label><input type="radio" name="otherGains" value="none" checked> None: up to $3,000 of loss offsets ordinary income</label>
+              <label><input type="radio" name="otherGains" value="enough"> Enough to absorb the loss</label>
+            </div>
+          </fieldset>
+
+          <ul class="calc-msgs" id="calcMsgs" role="alert"></ul>
+
+          <div class="calc-summary" id="calcSummary" aria-live="polite"></div>
+
+          <h2 class="calc-h">The two paths side by side</h2>
+          <div class="calc-scroll">
+            <table id="calcOut">
+              <thead><tr><th scope="col">Step</th><th scope="col" id="colNone">Without the election</th><th scope="col" id="colElect">With the election</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <h2 class="calc-h">The 30-day deadline</h2>
+          <div class="calc-summary" id="calcDeadline"></div>
+
+          <p class="calc-scope">The election must be filed within 30 days after the shares are transferred (§ 83(b)(2)); it may be filed before. If day 30 is a Saturday, Sunday or District of Columbia legal holiday, the next business day is on time (§ 7503); a Saturday holiday counts on the Friday before and a Sunday holiday on the Monday after. A late election is void. Ordinary income on either path is the value minus the amount paid, never below zero (§ 83(a), (b)(1)). Basis is the amount paid plus the income taxed (Reg. § 1.83-4(b)), and the holding period starts just after vesting, or just after the grant with the election (§ 83(f); Reg. § 1.83-4(a)); a sale is long-term after more than one year (§ 1222(3)), and a holding period that starts on the last day of a month ends on the last day of that month a year later (Rev. Rul. 66-7). If elected shares are forfeited, the income already taxed is not deductible; the only loss is the amount paid less any amount received back, and it is a capital loss (§ 83(b)(1); Reg. § 1.83-2(a)). Without the election that difference is an ordinary loss under Reg. § 1.83-1(b)(2), but likely a miscellaneous itemized deduction disallowed by § 67(g), so the calculator shows it and gives it no tax value. Tax uses your stipulated rates, not the brackets. With no other capital gains, up to $3,000 of a net capital loss offsets ordinary income at the ordinary rate (§ 1211(b)(1)), assuming no other capital losses; the rest carries forward (§ 1212(b)) and is not valued here. With enough other gains, the loss saves tax at the rate of its kind. The break-even vest value always assumes the loss offsets gains of the same kind. Not modelled: options, RSUs and ESPP shares (see the chart), § 83(i), shares that vest in tranches, dividends on unvested shares, the $1,500 loss limit for married filing separately, payroll taxes, NIIT, AMT, state taxes, statewide and presidentially declared holidays, and the time value of paying tax earlier.</p>
+        </div>
+      </section>
+
     </div>
   </main>
 
@@ -189,7 +346,7 @@
      attribute). Each panel hosts a whole generated page in an iframe.
      ========================================================================== */
   (function(){
-    var TABS = ["rule", "example", "forms"];
+    var TABS = ["rule", "example", "forms", "calculator"];
     var state = { tab: "rule" };
 
     /* Each chart waits in data-src until its tab is first opened, so nobody
@@ -274,6 +431,251 @@
 
     wireTabs();
     renderTabs();
+  })();
+  </script>
+  <script src="../../assets/js/equity-comp.js"></script>
+  <script>
+  /* ==========================================================================
+     Calculator tab. Collects the inputs, calls EquityComp.restrictedStock and
+     lays out its result. No tax arithmetic happens here: every figure on
+     screen is a field of the engine result, which
+     tests/verify-equity-compensation-timing.mjs checks.
+     ========================================================================== */
+  (function(){
+    var EC = window.EquityComp;
+    var usd = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+    var usd2 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function money(v){ return (v < -0.5 ? "−$" : "$") + usd.format(Math.abs(Math.round(v))); }
+    function money2(v){ return (v < -0.005 ? "−$" : "$") + usd2.format(Math.abs(v)); }
+    function cell(v){ return Math.abs(v) < 0.5 ? "—" : money(v); }
+    function parse(s){
+      /* Keep a minus sign so the engine can reject a negative amount. */
+      var t = String(s == null ? "" : s).replace(/[^0-9.\-]/g, "");
+      if (t === "") return 0;
+      return isNaN(+t) ? t : +t;
+    }
+    function show(v){ return v === "" || v == null ? "" : String(v); }
+    function longDate(s){
+      if (!s) return "";
+      var p = s.split("-");
+      return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).toLocaleDateString("en-US",
+        { timeZone: "UTC", year: "numeric", month: "long", day: "numeric", weekday: "short" });
+    }
+
+    var BASE = { shares: 1000, paidPerShare: 0, grantValue: 3, vestValue: 21, salePrice: 52,
+      grantDate: "2023-03-01", electionDate: "2023-03-20", vestDate: "2025-03-03", saleDate: "2026-09-03",
+      outcome: "sale", forfeitDate: "", refund: 0, ordinaryRate: 35, longTermRate: 15, otherGains: "none" };
+    function ex(over){ var o = JSON.parse(JSON.stringify(BASE)); for (var k in over) o[k] = over[k]; return o; }
+    var EXAMPLES = {
+      predict: ex({ paidPerShare: 1, grantValue: 4, grantDate: "2025-03-03", electionDate: "2025-03-20",
+                    outcome: "forfeit", forfeitDate: "2026-05-01", vestDate: "", saleDate: "" }),
+      jordan: ex({}),
+      flat: ex({ grantValue: 10, vestValue: 10, salePrice: 10 }),
+      falls: ex({ vestValue: 2, salePrice: 2 }),
+      fallsGains: ex({ vestValue: 2, salePrice: 2, otherGains: "enough" }),
+      paidFull: ex({ paidPerShare: 3 }),
+      quick: ex({ saleDate: "2026-03-03" }),
+      forfeit: ex({ outcome: "forfeit", forfeitDate: "2024-06-01" }),
+      late: ex({ grantDate: "2025-03-03", electionDate: "2025-04-03", vestDate: "2027-03-03", saleDate: "2028-09-05" }),
+      weekend: ex({ grantDate: "2025-05-01", electionDate: "2025-06-02", vestDate: "2027-05-03", saleDate: "2028-11-06" })
+    };
+    function blank(){
+      return { shares: "", paidPerShare: "", grantValue: "", vestValue: "", salePrice: "",
+        grantDate: "", electionDate: "", vestDate: "", saleDate: "", outcome: "sale",
+        forfeitDate: "", refund: "", ordinaryRate: 35, longTermRate: 15, otherGains: "none" };
+    }
+    var state = ex({});
+
+    var $ = function(id){ return document.getElementById(id); };
+    var NUM = { inShares: "shares", inPaid: "paidPerShare", inGrantValue: "grantValue", inVestValue: "vestValue",
+                inSalePrice: "salePrice", inRefund: "refund", inOrdRate: "ordinaryRate", inLtRate: "longTermRate" };
+    var DATE = { inGrantDate: "grantDate", inElectionDate: "electionDate", inVestDate: "vestDate",
+                 inSaleDate: "saleDate", inForfeitDate: "forfeitDate" };
+    var radios = Array.prototype.slice.call(document.querySelectorAll('input[name="outcome"]'));
+    var gainRadios = Array.prototype.slice.call(document.querySelectorAll('input[name="otherGains"]'));
+
+    Object.keys(NUM).forEach(function(id){
+      var el = $(id), k = NUM[id];
+      el.addEventListener("input", function(){ state[k] = el.value.trim() === "" ? "" : parse(el.value); compute(); });
+      el.addEventListener("blur", function(){ el.value = show(state[k]); });
+    });
+    Object.keys(DATE).forEach(function(id){
+      var el = $(id), k = DATE[id];
+      el.addEventListener("change", function(){ state[k] = el.value; compute(); });
+      el.addEventListener("input", function(){ state[k] = el.value; compute(); });
+    });
+    radios.forEach(function(r){
+      r.addEventListener("change", function(){ if (r.checked) { state.outcome = r.value; showOutcome(); compute(); } });
+    });
+    gainRadios.forEach(function(r){
+      r.addEventListener("change", function(){ if (r.checked) { state.otherGains = r.value; compute(); } });
+    });
+
+    function showOutcome(){
+      Array.prototype.forEach.call(document.querySelectorAll("[data-when]"), function(el){
+        el.hidden = el.getAttribute("data-when") !== state.outcome;
+      });
+    }
+    function drawAll(){
+      Object.keys(NUM).forEach(function(id){ $(id).value = show(state[NUM[id]]); });
+      Object.keys(DATE).forEach(function(id){ $(id).value = state[DATE[id]] || ""; });
+      radios.forEach(function(r){ r.checked = r.value === state.outcome; });
+      gainRadios.forEach(function(r){ r.checked = r.value === (state.otherGains || "none"); });
+      showOutcome();
+    }
+    function load(name){ state = JSON.parse(JSON.stringify(EXAMPLES[name])); drawAll(); compute(); }
+
+    $("calcExample").addEventListener("change", function(e){ if (e.target.value) load(e.target.value); });
+    $("calcClear").addEventListener("click", function(){ state = blank(); $("calcExample").value = ""; drawAll(); compute(); });
+    $("calcPredict").addEventListener("click", function(){
+      load("predict"); $("calcExample").value = "";
+      $("calcSummary").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    /* --- output -------------------------------------------------------- */
+    function fill(box, title, items){
+      box.innerHTML = "";
+      var p = document.createElement("p"); p.style.margin = "0";
+      var b = document.createElement("strong"); b.textContent = title;
+      p.appendChild(b); box.appendChild(p);
+      var ul = document.createElement("ul");
+      items.forEach(function(s){ var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+      box.appendChild(ul);
+    }
+
+    function term(isLong){ return isLong ? "long-term" : "short-term"; }
+
+    function rows(res){
+      var sale = res.outcome === "sale";
+      var R = [
+        ["sect", "At grant"],
+        ["", "Ordinary income (§ 83(b)(1))", function(p){ return cell(p.atGrant); }]
+      ];
+      if (sale) R = R.concat([
+        ["sect", "At vesting"],
+        ["", "Ordinary income (§ 83(a))", function(p){ return cell(p.atVest); }]
+      ]);
+      R = R.concat([
+        ["sect", "Basis and holding period"],
+        ["", "Basis: amount paid + income taxed", function(p){ return cell(p.basis); }],
+        ["sub", "Per share", function(p){ return money2(p.basisPerShare); }],
+        ["", "Holding period starts after", function(p){ return p.holdingStart || "no shares held"; }]
+      ]);
+      if (sale) R = R.concat([
+        ["sect", "Sale"],
+        ["", "Proceeds", function(p){ return cell(p.sale.proceeds); }],
+        ["sub", "− Basis", function(p){ return cell(p.basis); }],
+        ["key", "Capital gain or loss", function(p){ return cell(p.sale.gain); }],
+        ["sub", "Term", function(p){ return term(p.sale.longTerm); }]
+      ]);
+      else R = R.concat([
+        ["sect", "Forfeiture"],
+        ["", "Amount paid less amount received back", function(p){ return cell(p.forfeit.loss); }],
+        ["sub", "Kind of loss", function(p){ return p.forfeit.loss < 0.5 ? "none" :
+          p.forfeit.character === "ordinary" ? "ordinary, likely disallowed" : "capital, " + term(p.forfeit.longTerm); }],
+        ["sub", "Ordinary loss disallowed (§ 67(g))", function(p){ return cell(p.forfeit.disallowed || 0); }],
+        ["sub", "Income taxed at grant that is lost", function(p){ return cell(p.forfeit.incomeNotDeductible); }]
+      ]);
+      R = R.concat([
+        ["sect", "Totals"],
+        ["", "Ordinary income", function(p){ return cell(p.totals.ordinary); }],
+        ["", "Short-term capital gain or loss", function(p){ return cell(p.totals.shortTerm); }],
+        ["", "Long-term capital gain or loss", function(p){ return cell(p.totals.longTerm); }],
+        ["sect", "Tax at the stipulated rates"],
+        ["sub", "On ordinary income", function(p){ return cell(p.totals.tax.ordinary); }],
+        ["sub", "On short-term gain or loss", function(p){ return cell(p.totals.tax.shortTerm); }],
+        ["sub", "On long-term gain or loss", function(p){ return cell(p.totals.tax.longTerm); }],
+        ["sub", "Capital loss used this year", function(p){ return cell(p.totals.tax.lossAllowed); }],
+        ["sub", "Capital loss carried forward (not valued)", function(p){ return cell(p.totals.tax.lossCarried); }],
+        ["key", "Total tax", function(p){ return cell(p.totals.tax.total); }]
+      ]);
+      return R;
+    }
+
+    function table(res){
+      var cols = [res.paths.none, res.paths.elect];
+      var on = res.applies === "none" ? 0 : res.applies === "elect" ? 1 : -1;
+      $("colNone").textContent = "Without the election" + (on === 0 ? " (applies)" : "");
+      $("colElect").textContent = "With the election" + (on === 1 ? " (applies)" : "");
+      $("colNone").className = on === 0 ? "applies" : "";
+      $("colElect").className = on === 1 ? "applies" : "";
+      var body = $("calcOut").tBodies[0]; body.innerHTML = "";
+      rows(res).forEach(function(row){
+        var tr = document.createElement("tr"); tr.className = row[0];
+        var th = document.createElement("th"); th.scope = row[0] === "sect" ? "colgroup" : "row"; th.textContent = row[1];
+        tr.appendChild(th);
+        if (row[0] === "sect") { th.colSpan = 3; body.appendChild(tr); return; }
+        cols.forEach(function(p, i){
+          var td = document.createElement("td"); td.textContent = row[2](p);
+          if (i === on) td.className = "applies";
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+
+    function summary(res){
+      var A = res.paths.none, B = res.paths.elect, items = [];
+      function line(name, p){
+        var s = name + ": " + money(p.totals.ordinary) + " of ordinary income";
+        if (Math.abs(p.totals.capital) >= 0.5) s += " and " + money(p.totals.capital) + " of capital gain or loss";
+        return s + ". Tax at the stipulated rates: " + money(p.totals.tax.total) + ".";
+      }
+      items.push(line("Without the election", A));
+      items.push(line("With the election", B));
+      var d = res.difference.tax;
+      if (Math.abs(d) < 0.5) items.push("The two paths cost the same total tax.");
+      else items.push("The election " + (d > 0 ? "saves " : "costs ") + money(Math.abs(d)) + (d > 0 ? " of tax." : " more tax."));
+      if (res.outcome === "sale") {
+        if (res.difference.ordinary >= 0.5)
+          items.push("It moves " + money(res.difference.ordinary) + " of growth from ordinary income to capital gain, taxed " + (B.sale.longTerm ? "at the long-term rate." : "at the ordinary rate anyway, because the sale is short-term."));
+        if (res.breakEven.vestValue === null) items.push(res.breakEven.reason);
+        else items.push("Break-even value at vesting: " + money2(res.breakEven.vestValue) + " a share. " + res.breakEven.reason + " This ignores that the election's tax is paid earlier.");
+      } else {
+        items.push("With the election, the " + money(B.forfeit.incomeNotDeductible) + " taxed at grant is not deductible. The only loss is the amount paid less any amount received back: " +
+          (B.forfeit.loss >= 0.5 ? money(B.forfeit.loss) + ", a capital loss (§ 83(b)(1); Reg. § 1.83-2(a))." : "none here."));
+        if (A.forfeit.disallowed >= 0.5)
+          items.push("Without the election, the " + money(A.forfeit.disallowed) + " paid and not returned is an ordinary loss under Reg. § 1.83-1(b)(2), but likely a miscellaneous itemized deduction disallowed by § 67(g), so it saves no tax.");
+      }
+      [["Without the election", A], ["With the election", B]].forEach(function(q){
+        var t = q[1].totals.tax;
+        if (t.lossCarried >= 0.5)
+          items.push(q[0] + ", " + money(t.lossAllowed) + " of the capital loss offsets ordinary income this year (§ 1211(b)(1)) and " + money(t.lossCarried) + " carries forward; the carryforward is not valued here.");
+      });
+      if (res.applies === "none") items.push("The election was filed late, so it is void and the column without the election applies.");
+      else if (res.applies === "elect") items.push("The election was filed on time, so the column with the election applies.");
+      fill($("calcSummary"), res.outcome === "sale" ? "Election or not" : "Forfeited before vesting", items);
+    }
+
+    function deadline(res){
+      var e = res.election, items = [];
+      items.push("Day 30 after the grant: " + longDate(e.day30) + ".");
+      if (e.extended) items.push(e.reasons.map(function(r){ var p = r.split(" is "); return longDate(p[0]) + " is " + p.slice(1).join(" is "); }).join("; ") + ". So the last day to file is " + longDate(e.deadline) + " (§ 7503).");
+      else items.push("That is a business day, so it is the last day to file.");
+      if (e.filed) items.push("Filed " + longDate(e.filed) + ", " + (e.daysAfter < 0 ? Math.abs(e.daysAfter) + " days before the grant" : "day " + e.daysAfter) + ": " + (e.timely ? "on time." : "late, so the election is void."));
+      else items.push("No filing date entered, so the table shows both paths without saying which applies.");
+      fill($("calcDeadline"), "Last day to file: " + longDate(e.deadline), items);
+    }
+
+    function clearOut(){
+      $("calcSummary").innerHTML = ""; $("calcDeadline").innerHTML = "";
+      $("calcOut").tBodies[0].innerHTML = "";
+    }
+
+    function compute(){
+      var msgs = $("calcMsgs"); msgs.innerHTML = "";
+      var res;
+      try {
+        res = EC.restrictedStock(state);
+      } catch (e) {
+        (e.problems || [e.message]).forEach(function(m){ var li = document.createElement("li"); li.textContent = m; msgs.appendChild(li); });
+        clearOut();
+        return;
+      }
+      summary(res); table(res); deadline(res);
+    }
+
+    drawAll(); compute();
   })();
   </script>
 </body>

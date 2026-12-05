@@ -23,7 +23,9 @@ The engine has no dependencies. It sets `window.BasisLedger` in the browser and
 | Profile | Call | Used by | Status |
 |---|---|---|---|
 | S corporation, one shareholder | `BasisLedger.sCorp(input)` | `tools/s-corp-basis-distributions/` (Calculator tab) | live |
-| Partnership, outside basis | to come | chapters 6.3 and 6.4 | not built |
+| Partnership, formation and outside basis | `BasisLedger.partnership(input)` | `tools/partnership-formation-basis/` (Calculator tab) | live |
+| Organizational and start-up costs | `BasisLedger.startupCosts(cost, months)` | the same tab | live |
+| Partner exit: distributions and sale | `BasisLedger.partnerExit(input)` | `tools/partner-exit-distribution/` (Calculator tab) | live |
 
 ### `sCorp(input)`
 
@@ -54,3 +56,61 @@ never making a distribution taxable (Examples 4 and 5), the nondeductible-expens
 with and without the election, the AAA net negative adjustment, and input checks.
 Every multi-year case must also reconcile: what goes into each layer of basis equals
 what comes out.
+
+### `partnership(input)`
+
+Input:
+
+```js
+{
+  partners: [ { cash, propBasis, propFMV, liability,              // two or more partners at formation
+                liabilityType: 'recourse' | 'nonrecourse',
+                services,                                       // value of a capital interest for services
+                profit, loss } ],                               // percentages; each set adds to 100
+  otherDebt: { recourse, nonrecourse },                         // debt the partnership itself takes on at formation
+  follow: 0,                                                    // index of the partner the yearly ledger follows
+  years: [ { income, taxExempt, contributions, liabUp,
+             distributions, liabDown, nondeductible, losses } ] // the followed partner's share
+}
+```
+
+The result has `formation` (each partner's relief, debt shares by tier, net § 752 change,
+§ 731 gain and outside basis, plus inside and outside totals), `years` and `totals`. The
+debt-sharing rules, the yearly order and what is not modelled are in the comment above
+`partnership()` in `basis-ledger.js`. The tool follows the law where chapter 6.3 states
+it wrongly (SI-M6-01, SI-M6-02 in the Pressbook source-issue register).
+
+Recourse debt follows the constructive liquidation (Reg. § 1.752-2(b)) for a general
+partnership in which every partner must restore a deficit, with pro rata cut-back under
+§ 1.752-2(a)(2). The harness covers the chapter's A and B land case, the Maria worked example from both
+partners' sides, the SI-M6-02 example, nonrecourse debt over basis, the same debt as
+recourse (gain), capital and profits interests for services, partnership borrowing at
+formation, recourse debt when capital is and is not in proportion to loss shares,
+a profits-interest partner with recourse debt, distributions before losses, gain from cash and from a drop in debt share,
+§ 704(d) suspension and later release, and the chapter's §§ 709 and 195 example
+($200 and $67 a year). Every case must reconcile, and at formation the outside bases
+must equal inside basis plus any gain and service income.
+
+### `partnerExit(input)`
+
+Input:
+
+```js
+{
+  mode: 'current' | 'liquidating' | 'sale',
+  basis,                                            // outside basis just before
+  cash, liabRelief,                                 // distributions
+  properties: [ { label, kind: 'receivable' | 'inventory' | 'securities' | 'other', insideBasis, fmv } ],
+  price, liabShare, hotFMV, hotBasis, shareInside   // sale
+}
+```
+
+The money test, the § 732(c) allocation, marketable securities (money for the gain test
+only, then property with the § 731(c)(4) increase), the sale split and the § 743(b)
+figure are described above `partnerExit()` in `basis-ledger.js`. The tool follows the law
+where chapter 6.4 states it wrongly (SI-M6-07, SI-M6-08; waived 2026-12-05 for the tools).
+The harness covers the chapter's D, B and C cases, the Carlos example, the SI-M6-07
+example, securities in a current and a liquidating distribution, both halves of the
+§ 732(c)(3) decrease and the § 732(c)(2) increase, losses in a cash-only and a
+cash-and-inventory liquidation, cash over basis in a liquidation, and the chapter's sale
+and § 743(b) figures.

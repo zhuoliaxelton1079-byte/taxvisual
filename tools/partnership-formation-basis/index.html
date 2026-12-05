@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Happens When Something Goes Into a Partnership? | TaxVisual</title>
-<meta name="description" content="A flowchart for what happens when cash, property or services go into a new partnership. It tests the § 721 exception and the disguised-sale rule, nets the § 752 liabilities and sets outside and inside basis. A separate path covers capital and profits interests received for services.">
+<meta name="description" content="A flowchart for what happens when cash, property or services go into a new partnership. It tests the § 721 exception and the disguised-sale rule, nets the § 752 liabilities and sets outside and inside basis. A separate path covers capital and profits interests received for services. The calculator sets each partner&#39;s outside basis at formation and carries one partner&#39;s basis through up to five years.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +92,79 @@
   }
   @media (max-width: 900px){ .embed-frame{ height: 2200px; } }
   @media (max-width: 600px){ .embed-frame{ height: 1800px; } }
+
+  /* ----------------------------------------------------------------------
+     Calculator tab: a year-by-year basis ledger. Every figure comes from
+     assets/js/basis-ledger.js (BasisLedger.partnership); this page only collects
+     inputs and lays out the result.
+     ---------------------------------------------------------------------- */
+  .calc{ max-width: 72rem; }
+  .calc p{ max-width: var(--measure); }
+  .calc-predict{
+    margin: var(--space-4) 0 var(--space-5);
+    padding: var(--space-4) var(--space-5);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    max-width: var(--measure);
+  }
+  .calc-predict p{ margin: 0 0 var(--space-3); }
+  .calc button, .calc select{
+    font: inherit; font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit; cursor: pointer;
+  }
+  .calc button:hover{ border-color: var(--accent); }
+  .calc button:focus-visible, .calc select:focus-visible, .calc input:focus-visible{
+    outline: 2px solid var(--accent); outline-offset: 1px;
+  }
+  .calc-bar{ display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-5); }
+  .calc-bar label{ display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; font-size: var(--text-sm); max-width: 100%; }
+  .calc select{ max-width: 100%; }
+  .calc{ min-width: 0; }
+  .calc-scroll{ max-width: 100%; }
+  .calc fieldset{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin: 0 0 var(--space-5);
+  }
+  .calc legend{ font-weight: var(--weight-semibold); padding: 0 var(--space-2); }
+  .calc-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--space-3) var(--space-5); }
+  .calc-grid label{ display: grid; gap: var(--space-1); font-size: var(--text-sm); }
+  .calc-grid .hint{ color: var(--muted); font-size: var(--text-xs, 0.8rem); }
+  .calc input[type="text"]{
+    font-family: var(--font-mono); font-size: var(--text-sm);
+    padding: var(--space-2); width: 100%; box-sizing: border-box; text-align: right;
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit;
+  }
+  .calc-choices{ display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-top: var(--space-4); font-size: var(--text-sm); }
+  .calc-choices label{ display: flex; gap: var(--space-2); align-items: baseline; }
+  .calc-scroll{ overflow-x: auto; margin-bottom: var(--space-5); }
+  .calc table{ border-collapse: collapse; font-size: var(--text-sm); min-width: 34rem; width: 100%; }
+  .calc th, .calc td{ padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  .calc thead th{ text-align: right; white-space: nowrap; }
+  .calc thead th:first-child, .calc tbody th{ text-align: left; font-weight: normal; }
+  .calc td{ text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+  .calc #calcIn td{ min-width: 7.5rem; }
+  .calc tr.sect th{ font-weight: var(--weight-semibold); padding-top: var(--space-4); border-bottom: 2px solid var(--rule); }
+  .calc tr.sub th{ padding-left: var(--space-5); color: var(--muted); }
+  .calc tr.key th, .calc tr.key td{ font-weight: var(--weight-semibold); }
+  .calc tr.flagrow td.nz{ color: var(--accent); font-weight: var(--weight-semibold); }
+  .calc .th-year{ display: inline-flex; gap: var(--space-2); align-items: center; }
+  .calc .th-year button{ padding: 0 var(--space-2); line-height: 1.4; }
+  .calc-msgs{ list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+  .calc-msgs li{ padding: var(--space-2) var(--space-3); border-left: 3px solid #b3261e; margin-bottom: var(--space-2); }
+  .calc-summary{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin-bottom: var(--space-5);
+  }
+  .calc-summary ul{ margin: var(--space-2) 0 0; padding-left: var(--space-5); }
+  .calc-scope{ color: var(--muted); font-size: var(--text-sm); }
+  .calc-h{ font-size: var(--text-lg); margin: var(--space-6) 0 var(--space-2); }
+  .calc select.cell-select{ width: 100%; }
+  .calc input.pct{ max-width: 6rem; }
+  .calc-note{ font-size: var(--text-sm); margin: 0 0 var(--space-5); }
 </style>
   <link rel="stylesheet" href="../../assets/css/ui.css">
   <script defer src="../../assets/js/ui.js"></script>
@@ -128,8 +201,8 @@
     <div class="container page-header">
       <p class="eyebrow"><a href="../index.html">Tools</a> &middot; Rule Flowcharts</p>
       <h1>What Happens When Something Goes Into a Partnership?</h1>
-      <p>A partner who puts property or services into a partnership gets an interest in return. Each decision box asks one yes/no question, such as whether the partnership is an investment company or whether cash came back within two years. Watch the steps, then click any box to read its rule.</p>
-      <p class="scope-line">Scope: formation of a partnership by contribution of cash, property or services, through outside and inside basis. Not modelled: basis tracking after formation, the formation elections, the § 704(c) allocation methods, foreign partners and § 1061. The chart has no annual figures. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
+      <p>A partner who puts property or services into a partnership gets an interest in return. Each decision box asks one yes/no question, such as whether the partnership is an investment company or whether cash came back within two years. Watch the steps, then click any box to read its rule, or open the calculator to work out each partner&#39;s outside basis and follow it through later years.</p>
+      <p class="scope-line">Scope: formation of a partnership by contribution of cash, property or services, through outside and inside basis. The calculator adds the sharing of partnership debt, the yearly basis adjustments, the § 704(d) loss limit and the organizational and start-up cost deduction. Not modelled: the formation elections other than §§ 709 and 195, the § 704(c) allocation methods, foreign partners and § 1061. The chart has no annual figures; the calculator uses the fixed $5,000 and $50,000 amounts in §§ 709 and 195. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
     </div>
 
     <div class="container page-body">
@@ -139,6 +212,8 @@
                 aria-controls="panel-rule" aria-selected="true">The rule</button>
         <button role="tab" type="button" id="tab-example"
                 aria-controls="panel-example" aria-selected="false" tabindex="-1">Worked example</button>
+        <button role="tab" type="button" id="tab-calculator"
+                aria-controls="panel-calculator" aria-selected="false" tabindex="-1">Calculator</button>
       </div>
 
       <section class="panel" role="tabpanel" id="panel-rule" aria-labelledby="tab-rule" tabindex="0">
@@ -157,6 +232,111 @@
         </p>
         <iframe class="embed-frame" data-src="flowchart/example.html"
                 title="Flowchart worked example: Maria contributes land"></iframe>
+      </section>
+
+      <section class="panel" role="tabpanel" id="panel-calculator" aria-labelledby="tab-calculator" tabindex="0" hidden>
+        <div class="calc">
+          <p>Enter what each partner puts in. The calculator shares the partnership's debt among the partners, nets each partner's debt changes, and gives each partner's outside basis and any gain. Then it follows one partner's basis through up to five years. Change any amount and the results update.</p>
+
+          <div class="calc-predict">
+            <p><strong>Predict first.</strong> Partner A contributes land with an adjusted basis of $10,000, worth $50,000, subject to a $30,000 nonrecourse mortgage. Partner B contributes $20,000 cash. They share profits and losses equally. The mortgage is $20,000 more than A's basis in the land. Does A recognize gain, and what is A's outside basis?</p>
+            <button type="button" id="calcPredict">Load this case and check</button>
+          </div>
+
+          <div class="calc-bar">
+            <label for="calcExample">Start from an example
+              <select id="calcExample">
+                <option value="">Choose…</option>
+                <option value="maria">Maria and Ben: the worked example</option>
+                <option value="chapter">Chapter 6.3: A contributes land, B contributes cash</option>
+                <option value="recourse">Debt over basis, recourse: gain</option>
+                <option value="nonrecourse">The same debt, nonrecourse: no gain</option>
+                <option value="services">A partner who contributes services</option>
+                <option value="borrow">The partnership borrows when it is formed</option>
+                <option value="unequal">Recourse debt when capital is not in line with loss shares</option>
+                <option value="losses">Two years: a loss suspended, then allowed</option>
+              </select>
+            </label>
+            <button type="button" id="calcClear">Clear all</button>
+          </div>
+
+          <h2 class="calc-h">What each partner contributes</h2>
+          <p class="calc-scope">Enter each partner's contribution at formation. If property comes with a liability, the partnership is taken to assume it or take the property subject to it. For a profits interest received for services, enter only the partner's shares: it has no value and no basis when received.</p>
+          <div class="calc-scroll">
+            <table id="calcPartners">
+              <thead><tr><th scope="col">Item</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p><button type="button" id="calcAddPartner">Add a partner</button></p>
+
+          <fieldset>
+            <legend>Debt the partnership takes on itself at formation</legend>
+            <div class="calc-grid">
+              <label>Recourse <span class="hint">shared by who would pay it if the partnership failed</span><input type="text" inputmode="numeric" data-other="recourse"></label>
+              <label>Nonrecourse <span class="hint">shared by profit share</span><input type="text" inputmode="numeric" data-other="nonrecourse"></label>
+            </div>
+          </fieldset>
+
+          <ul class="calc-msgs" id="calcMsgs" role="alert"></ul>
+
+          <div class="calc-summary" id="calcFormSummary" aria-live="polite"></div>
+
+          <h2 class="calc-h">Outside basis at formation</h2>
+          <div class="calc-scroll">
+            <table id="calcForm">
+              <thead><tr><th scope="col">Step</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <h2 class="calc-h">Later years</h2>
+          <div class="calc-bar">
+            <label for="calcFollow">Follow
+              <select id="calcFollow"></select>
+            </label>
+          </div>
+          <p class="calc-scope">Enter the followed partner's share of each item. A distribution, including a decrease in the partner's share of partnership debt, is treated as made at the end of the year, after the year's income. Charitable contributions and foreign taxes count as losses for the basis limit; enter them with losses.</p>
+          <div class="calc-scroll">
+            <table id="calcIn">
+              <thead><tr><th scope="col">Item</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p><button type="button" id="calcAddYear">Add a year</button></p>
+
+          <div class="calc-summary" id="calcSummary" aria-live="polite"></div>
+
+          <h2 class="calc-h">The ledger</h2>
+          <div class="calc-scroll">
+            <table id="calcOut">
+              <thead><tr><th scope="col">Step</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <h2 class="calc-h">Organizational and start-up costs</h2>
+          <p class="calc-scope">Each category is figured separately. The partnership deducts up to $5,000 in its first year, less any amount by which the category's costs exceed $50,000, and amortizes the rest over 180 months from the month business begins. It is treated as choosing this unless it elects to capitalize the costs instead.</p>
+          <fieldset>
+            <legend>The partnership's costs</legend>
+            <div class="calc-grid">
+              <label>Organizational costs <span class="hint">forming the partnership: the agreement, filing fees</span><input type="text" inputmode="numeric" data-cost="org"></label>
+              <label>Start-up costs <span class="hint">before business begins: market research, training</span><input type="text" inputmode="numeric" data-cost="startup"></label>
+              <label>Syndication costs <span class="hint">selling interests: broker fees, offering materials</span><input type="text" inputmode="numeric" data-cost="synd"></label>
+              <label>Months of business in the first tax year <span class="hint">1 to 12</span><input type="text" inputmode="numeric" id="calcMonths"></label>
+            </div>
+          </fieldset>
+          <ul class="calc-msgs" id="costMsgs" role="alert"></ul>
+          <div class="calc-scroll">
+            <table id="calcCosts">
+              <thead><tr><th scope="col">Step</th><th scope="col">Organizational</th><th scope="col">Start-up</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="calc-note" id="costSynd"></p>
+
+          <p class="calc-scope">Recourse debt goes to the partners who would have to pay it if the partnership failed. The calculator runs the regulations' test for a general partnership with no guarantees in which every partner must make up a negative capital account: every asset becomes worthless (property securing nonrecourse debt goes to the lender instead), the loss is shared by loss share, and each partner's negative capital account is the amount they would pay. When capital accounts are in proportion to loss shares, that is the same as sharing recourse debt by loss share; when they are not, it is not. A limited partner, a guarantee or a different agreement changes the result. For nonrecourse debt on contributed property, the contributor first takes the part of the debt above the property's basis, and the rest is shared by profit share, one of the methods the regulations allow. The gain a partner recognizes and a service partner's income do not add to the partnership's basis in its assets, so with either one the outside bases add up to more than the inside basis. Not modelled: disguised sales, contributions to an investment partnership, property distributions (chapter 6.4), guarantees and other special debt allocations, debt larger than the property's value, property worth less than its basis, and the partnership's deduction for a service partner's interest. A loss deductible by basis still has to pass the at-risk, passive activity and excess business loss limits; the Loss Limitation Order tool covers those.</p>
+        </div>
       </section>
 
     </div>
@@ -178,7 +358,7 @@
      attribute). Each panel hosts a whole generated page in an iframe.
      ========================================================================== */
   (function(){
-    var TABS = ["rule", "example"];
+    var TABS = ["rule", "example", "calculator"];
     var state = { tab: "rule" };
 
     /* Each chart waits in data-src until its tab is first opened, so nobody
@@ -263,6 +443,382 @@
 
     wireTabs();
     renderTabs();
+  })();
+  </script>
+  <script src="../../assets/js/basis-ledger.js"></script>
+  <script>
+  /* ==========================================================================
+     Calculator tab. Collects the inputs, calls BasisLedger.partnership and
+     BasisLedger.startupCosts and lays out their results. No tax arithmetic
+     happens here: every figure on screen is a field of an engine result,
+     which tests/verify-basis-ledger.mjs checks.
+     ========================================================================== */
+  (function(){
+    var BL = window.BasisLedger;
+    var MAX_YEARS = 5, MAX_PARTNERS = 4;
+    var usd = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+    function money(v){ return (v < -0.5 ? "−$" : "$") + usd.format(Math.abs(Math.round(v))); }
+    function cell(v){ return Math.abs(v) < 0.5 ? "—" : money(v); }
+    function parse(s){
+      var t = String(s == null ? "" : s).replace(/[^0-9.]/g, "");
+      return t === "" ? 0 : +t;
+    }
+    function show(v){ return v ? usd.format(v) : ""; }
+    function showPct(v){ return v || v === 0 ? String(+(+v).toFixed(4)) : ""; }
+    function letter(i){ return "Partner " + String.fromCharCode(65 + i); }
+
+    var P_ROWS = [
+      ["cash", "Cash contributed"],
+      ["propBasis", "Property contributed: adjusted basis"],
+      ["propFMV", "Property contributed: fair market value"],
+      ["liability", "Liability on that property"],
+      ["liabilityType", "The liability is", "type"],
+      ["services", "Capital interest received for services: value"],
+      ["profit", "Profit share (%)", "pct"],
+      ["loss", "Loss share (%)", "pct"]
+    ];
+    var Y_ROWS = [
+      ["income", "Income items (ordinary and separately stated)"],
+      ["taxExempt", "Tax-exempt income"],
+      ["contributions", "Contributions"],
+      ["liabUp", "Increase in share of partnership debt"],
+      ["distributions", "Cash distributions"],
+      ["liabDown", "Decrease in share of partnership debt"],
+      ["nondeductible", "Nondeductible expenses (fines, penalties)"],
+      ["losses", "Losses and deductions"]
+    ];
+
+    var half = function(o){ o.profit = 50; o.loss = 50; return o; };
+    var EXAMPLES = {
+      predict: { partners: [half({ propBasis: 10000, propFMV: 50000, liability: 30000, liabilityType: "nonrecourse" }), half({ cash: 20000 })] },
+      maria: { partners: [half({ propBasis: 60000, propFMV: 150000, liability: 40000, liabilityType: "nonrecourse" }), half({ cash: 110000 })] },
+      chapter: { partners: [half({ propBasis: 60000, propFMV: 100000 }), half({ cash: 100000 })] },
+      recourse: { partners: [half({ propBasis: 10000, propFMV: 100000, liability: 60000, liabilityType: "recourse" }), half({ cash: 40000 })] },
+      nonrecourse: { partners: [half({ propBasis: 10000, propFMV: 100000, liability: 60000, liabilityType: "nonrecourse" }), half({ cash: 40000 })] },
+      services: { partners: [{ cash: 50000, profit: 40, loss: 40 }, { cash: 30000, profit: 40, loss: 40 }, { services: 20000, profit: 20, loss: 20 }], follow: 2 },
+      borrow: { partners: [half({ cash: 10000 }), half({ cash: 10000 })], otherDebt: { recourse: 30000 } },
+      unequal: { partners: [{ cash: 10000, profit: 75, loss: 25 }, { cash: 10000, profit: 25, loss: 75 }], otherDebt: { recourse: 8000, nonrecourse: 4000 } },
+      losses: { partners: [half({ cash: 10000 }), half({ cash: 10000 })],
+                years: [{ income: 5000, distributions: 12000, losses: 6000 }, { income: 8000 }] }
+    };
+
+    function blank(){
+      return { partners: [half({ liabilityType: "nonrecourse" }), half({ liabilityType: "nonrecourse" })],
+               otherDebt: {}, follow: 0, years: [{}], costs: {}, months: 12 };
+    }
+    var state = blank();
+
+    var $ = function(id){ return document.getElementById(id); };
+    var otherInputs = Array.prototype.slice.call(document.querySelectorAll("[data-other]"));
+    var costInputs = Array.prototype.slice.call(document.querySelectorAll("[data-cost]"));
+
+    function columnHead(table, names, removable, onRemove){
+      var head = table.tHead.rows[0];
+      while (head.cells.length > 1) head.deleteCell(1);
+      names.forEach(function(name, i){
+        var th = document.createElement("th"); th.scope = "col";
+        var wrap = document.createElement("span"); wrap.className = "th-year";
+        wrap.appendChild(document.createTextNode(name));
+        if (removable) {
+          var b = document.createElement("button"); b.type = "button";
+          b.textContent = "×"; b.setAttribute("aria-label", "Remove " + name);
+          b.addEventListener("click", function(){ onRemove(i); });
+          wrap.appendChild(b);
+        }
+        th.appendChild(wrap); head.appendChild(th);
+      });
+    }
+
+    /* --- inputs -------------------------------------------------------- */
+    function drawPartners(){
+      columnHead($("calcPartners"), state.partners.map(function(_, i){ return letter(i); }),
+        state.partners.length > 2, function(i){
+          state.partners.splice(i, 1);
+          if (state.follow >= state.partners.length) state.follow = 0;
+          drawAll(); compute();
+        });
+      var body = $("calcPartners").tBodies[0]; body.innerHTML = "";
+      P_ROWS.forEach(function(row){
+        var tr = document.createElement("tr");
+        var th = document.createElement("th"); th.scope = "row"; th.textContent = row[1]; tr.appendChild(th);
+        state.partners.forEach(function(p, i){
+          var td = document.createElement("td"), el;
+          var label = letter(i) + ": " + row[1];
+          if (row[2] === "type") {
+            el = document.createElement("select"); el.className = "cell-select";
+            [["nonrecourse", "nonrecourse"], ["recourse", "recourse"]].forEach(function(o){
+              var opt = document.createElement("option"); opt.value = o[0]; opt.textContent = o[1]; el.appendChild(opt);
+            });
+            el.value = p.liabilityType || "nonrecourse";
+            el.addEventListener("change", function(){ p.liabilityType = el.value; compute(); });
+          } else {
+            el = document.createElement("input"); el.type = "text";
+            el.inputMode = row[2] === "pct" ? "decimal" : "numeric";
+            if (row[2] === "pct") el.className = "pct";
+            var fmt = row[2] === "pct" ? showPct : show;
+            el.value = fmt(p[row[0]]);
+            el.addEventListener("input", function(){ p[row[0]] = parse(el.value); compute(); });
+            el.addEventListener("blur", function(){ el.value = fmt(p[row[0]]); });
+          }
+          el.setAttribute("aria-label", label);
+          td.appendChild(el); tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      $("calcAddPartner").disabled = state.partners.length >= MAX_PARTNERS;
+
+      var sel = $("calcFollow"); sel.innerHTML = "";
+      state.partners.forEach(function(_, i){
+        var opt = document.createElement("option"); opt.value = i; opt.textContent = letter(i); sel.appendChild(opt);
+      });
+      sel.value = state.follow;
+    }
+
+    function drawYears(){
+      columnHead($("calcIn"), state.years.map(function(_, i){ return "Year " + (i + 1); }),
+        state.years.length > 1, function(i){ state.years.splice(i, 1); drawYears(); compute(); });
+      var body = $("calcIn").tBodies[0]; body.innerHTML = "";
+      Y_ROWS.forEach(function(row){
+        var tr = document.createElement("tr");
+        var th = document.createElement("th"); th.scope = "row"; th.textContent = row[1]; tr.appendChild(th);
+        state.years.forEach(function(y, i){
+          var td = document.createElement("td");
+          var inp = document.createElement("input");
+          inp.type = "text"; inp.inputMode = "numeric";
+          inp.setAttribute("aria-label", "Year " + (i + 1) + ": " + row[1]);
+          inp.value = show(y[row[0]] || 0);
+          inp.addEventListener("input", function(){ y[row[0]] = parse(inp.value); compute(); });
+          inp.addEventListener("blur", function(){ inp.value = show(y[row[0]] || 0); });
+          td.appendChild(inp); tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      $("calcAddYear").disabled = state.years.length >= MAX_YEARS;
+    }
+
+    function drawAll(){
+      drawPartners(); drawYears();
+      otherInputs.forEach(function(el){ el.value = show(state.otherDebt[el.getAttribute("data-other")] || 0); });
+      costInputs.forEach(function(el){ el.value = show(state.costs[el.getAttribute("data-cost")] || 0); });
+      $("calcMonths").value = state.months;
+    }
+
+    otherInputs.forEach(function(el){
+      var k = el.getAttribute("data-other");
+      el.addEventListener("input", function(){ state.otherDebt[k] = parse(el.value); compute(); });
+      el.addEventListener("blur", function(){ el.value = show(state.otherDebt[k] || 0); });
+    });
+    costInputs.forEach(function(el){
+      var k = el.getAttribute("data-cost");
+      el.addEventListener("input", function(){ state.costs[k] = parse(el.value); computeCosts(); });
+      el.addEventListener("blur", function(){ el.value = show(state.costs[k] || 0); });
+    });
+    $("calcMonths").addEventListener("input", function(e){
+      var t = e.target.value.trim(); state.months = t === "" ? "" : +t.replace(/[^0-9.]/g, "") ; computeCosts();
+    });
+    $("calcFollow").addEventListener("change", function(e){ state.follow = +e.target.value; compute(); });
+    $("calcAddPartner").addEventListener("click", function(){
+      if (state.partners.length < MAX_PARTNERS) { state.partners.push({ liabilityType: "nonrecourse" }); drawPartners(); compute(); }
+    });
+    $("calcAddYear").addEventListener("click", function(){
+      if (state.years.length < MAX_YEARS) { state.years.push({}); drawYears(); compute(); }
+    });
+    $("calcClear").addEventListener("click", function(){ state = blank(); $("calcExample").value = ""; drawAll(); compute(); computeCosts(); });
+    $("calcExample").addEventListener("change", function(e){ if (e.target.value) load(e.target.value); });
+    $("calcPredict").addEventListener("click", function(){
+      load("predict"); $("calcExample").value = "";
+      $("calcFormSummary").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    function load(name){
+      var ex = JSON.parse(JSON.stringify(EXAMPLES[name]));
+      var keepCosts = state.costs, keepMonths = state.months;
+      state = blank();
+      state.partners = ex.partners.map(function(p){ if (!p.liabilityType) p.liabilityType = "nonrecourse"; return p; });
+      state.otherDebt = ex.otherDebt || {};
+      state.follow = ex.follow || 0;
+      state.years = ex.years || [{}];
+      state.costs = keepCosts; state.months = keepMonths;
+      drawAll(); compute();
+    }
+
+    /* --- output -------------------------------------------------------- */
+    function table(id, cols, rows){
+      var head = $(id).tHead.rows[0];
+      while (head.cells.length > 1) head.deleteCell(1);
+      cols.forEach(function(c){ var th = document.createElement("th"); th.scope = "col"; th.textContent = c.label; head.appendChild(th); });
+      var body = $(id).tBodies[0]; body.innerHTML = "";
+      rows.forEach(function(row){
+        var tr = document.createElement("tr"); tr.className = row[0];
+        var th = document.createElement("th"); th.scope = row[0] === "sect" ? "colgroup" : "row"; th.textContent = row[1];
+        tr.appendChild(th);
+        if (row[0] === "sect") { th.colSpan = cols.length + 1; body.appendChild(tr); return; }
+        cols.forEach(function(c){
+          var v = row[2](c), td = document.createElement("td");
+          td.textContent = cell(v);
+          if (Math.abs(v) >= 0.5) td.className = "nz";
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+
+    function formRows(f){
+      var anyServices = f.partners.some(function(r){ return r.services > 0; });
+      var anyProp = f.partners.some(function(r){ return r.propBasis > 0 || r.propFMV > 0; });
+      var R = [
+        ["", "Cash", function(r){ return r.cash; }],
+        ["sub", "+ Basis of property contributed (§ 722)", function(r){ return r.propBasis; }]
+      ];
+      if (anyServices) R.push(["sub", "+ Capital interest for services (taxed as ordinary income)", function(r){ return r.services; }]);
+      R = R.concat([
+        ["", "Basis before the debt", function(r){ return r.before; }],
+        ["sect", "Partnership debt (§ 752)"],
+        ["sub", "− Own liability the partnership takes on", function(r){ return r.relief; }],
+        ["sub", "+ Share of recourse debt (who would pay it)", function(r){ return r.share.recourse; }],
+        ["sub", "+ Share of nonrecourse debt: debt over the property's basis", function(r){ return r.share.tier2; }],
+        ["sub", "+ Share of nonrecourse debt: by profit share", function(r){ return r.share.tier3; }],
+        ["", "Net: + treated as cash put in, − as cash received", function(r){ return r.net; }],
+        ["sect", "Result"],
+        ["flagrow sub", "Cash received over basis: gain (§ 731(a)(1))", function(r){ return r.gain; }],
+        ["key", "Outside basis", function(r){ return r.outside; }],
+        ["sub", "Capital account (book value put in, less debt)", function(r){ return r.capital; }]
+      ]);
+      if (anyProp) R = R.concat([
+        ["sub", "Partnership's basis in the property (§ 723)", function(r){ return r.insideProp; }],
+        ["sub", "Built-in gain kept in the property (§ 704(c))", function(r){ return r.builtInGain; }]
+      ]);
+      return R;
+    }
+
+    function formSummary(f){
+      var box = $("calcFormSummary"), items = [];
+      f.partners.forEach(function(r, i){
+        var s = letter(i) + ": outside basis " + money(r.outside);
+        if (r.gain > 0.5) s += ", and " + money(r.gain) + " of gain because the debt relief exceeds basis";
+        else if (r.relief > 0.5) s += ", with no gain";
+        if (r.serviceIncome > 0.5) s += "; " + money(r.serviceIncome) + " of ordinary income for services. The partnership deducts or capitalizes the same amount; this calculator does not show that deduction, which would lower the other partners' bases";
+        items.push(s + ".");
+      });
+      var t = f.totals, diff = t.outside - t.inside;
+      var line = "The partnership's assets have an inside basis of " + money(t.inside) + "; the outside bases add to " + money(t.outside) + ".";
+      if (Math.abs(diff) >= 0.5) {
+        var why = [];
+        if (t.gain > 0.5) why.push(money(t.gain) + " of gain recognized at formation");
+        if (t.serviceIncome > 0.5) why.push(money(t.serviceIncome) + " of service income");
+        line += " The difference is the " + why.join(" and the ") + ", which does not change the partnership's basis in its assets.";
+      }
+      items.push(line);
+      fill(box, "At formation", items);
+    }
+
+    function ledgerRows(res){
+      var anyND = res.years.some(function(r){ return r.nd.total > 0; });
+      var R = [
+        ["sect", "Outside basis"],
+        ["", "Opening outside basis", function(r){ return r.open.basis; }],
+        ["sub", "+ Income items, including tax-exempt", function(r){ return r.input.income + r.input.taxExempt; }],
+        ["sub", "+ Contributions", function(r){ return r.input.contributions; }],
+        ["sub", "+ Increase in share of debt", function(r){ return r.input.liabUp; }],
+        ["", "Basis before distributions", function(r){ return r.beforeDist; }],
+        ["sub", "− Cash and debt relief, up to basis", function(r){ return r.dist.taxFree; }],
+        ["sub", "− Nondeductible expenses", function(r){ return r.nd.applied; }],
+        ["sub", "− Losses allowed", function(r){ return r.loss.allowed; }],
+        ["key", "Closing outside basis", function(r){ return r.close.basis; }],
+        ["sect", "Distributions"],
+        ["", "Cash distributed", function(r){ return r.dist.cash; }],
+        ["sub", "+ Decrease in share of debt", function(r){ return r.dist.liab; }],
+        ["flagrow sub", "Over basis: gain (§ 731(a)(1))", function(r){ return r.dist.gain; }],
+        ["sect", "Losses and deductions"],
+        ["", "This year's loss", function(r){ return r.loss.current; }],
+        ["sub", "+ Suspended loss carried in", function(r){ return r.loss.carriedIn; }],
+        ["key", "Deductible as far as basis goes", function(r){ return r.loss.allowed; }],
+        ["flagrow sub", "Suspended to next year (§ 704(d))", function(r){ return r.loss.suspended; }]
+      ];
+      if (anyND) R.push(["sub", "Nondeductible expenses over basis", function(r){ return r.nd.over; }]);
+      return R;
+    }
+
+    function ledgerSummary(res){
+      var t = res.totals, n = res.years.length, items = [];
+      var anyLoss = res.years.some(function(r){ return r.loss.total > 0; });
+      if (anyLoss) items.push(money(t.lossAllowed) + " of loss is deductible as far as basis goes" +
+        (t.suspendedEnd > 0.5 ? ", and " + money(t.suspendedEnd) + " is still suspended at the end." : "."));
+      if (t.distGain > 0.5) items.push("Distributions over basis produced " + money(t.distGain) + " of gain.");
+      items.push(letter(res.follow) + "'s outside basis at the end: " + money(t.basisEnd) + ".");
+      fill($("calcSummary"), n === 1 ? "Year 1" : "Over " + n + " years", items);
+    }
+
+    function fill(box, title, items){
+      box.innerHTML = "";
+      var p = document.createElement("p"); p.style.margin = "0";
+      var b = document.createElement("strong"); b.textContent = title;
+      p.appendChild(b); box.appendChild(p);
+      var ul = document.createElement("ul");
+      items.forEach(function(s){ var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+      box.appendChild(ul);
+    }
+
+    function clearOut(){
+      ["calcFormSummary", "calcSummary"].forEach(function(id){ $(id).innerHTML = ""; });
+      ["calcForm", "calcOut"].forEach(function(id){ $(id).tBodies[0].innerHTML = ""; });
+    }
+
+    function compute(){
+      var msgs = $("calcMsgs"); msgs.innerHTML = "";
+      var res;
+      try {
+        res = BL.partnership({ partners: state.partners, otherDebt: state.otherDebt,
+                               follow: state.follow, years: state.years });
+      } catch (e) {
+        (e.problems || [e.message]).forEach(function(m){ var li = document.createElement("li"); li.textContent = m; msgs.appendChild(li); });
+        clearOut();
+        return;
+      }
+      var f = res.formation;
+      formSummary(f);
+      table("calcForm", f.partners.map(function(r, i){ r.label = letter(i); return r; }), formRows(f));
+      ledgerSummary(res);
+      table("calcOut", res.years, ledgerRows(res));
+    }
+
+    function computeCosts(){
+      var msgs = $("costMsgs"); msgs.innerHTML = "";
+      var org, su;
+      try {
+        org = BL.startupCosts(state.costs.org, state.months);
+        su = BL.startupCosts(state.costs.startup, state.months);
+      } catch (e) {
+        (e.problems || [e.message]).forEach(function(m){ var li = document.createElement("li"); li.textContent = m; msgs.appendChild(li); });
+        $("calcCosts").tBodies[0].innerHTML = "";
+        return;
+      }
+      var cols = [org, su];
+      var rows = [
+        ["", "Costs", function(c){ return c.cost; }],
+        ["sub", "Deducted in the first year", function(c){ return c.deductNow; }],
+        ["sub", "Amortized over 180 months", function(c){ return c.amortizable; }],
+        ["sub", "Amortization in a full year", function(c){ return c.perYear; }],
+        ["sub", "Amortization in the first year", function(c){ return c.firstYearAmort; }],
+        ["key", "First-year deduction", function(c){ return c.firstYearTotal; }]
+      ];
+      var body = $("calcCosts").tBodies[0]; body.innerHTML = "";
+      rows.forEach(function(row){
+        var tr = document.createElement("tr"); tr.className = row[0];
+        var th = document.createElement("th"); th.scope = "row"; th.textContent = row[1]; tr.appendChild(th);
+        cols.forEach(function(c){
+          var v = row[2](c), td = document.createElement("td");
+          td.textContent = cell(v); if (Math.abs(v) >= 0.5) td.className = "nz"; tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      var synd = state.costs.synd || 0;
+      $("costSynd").textContent = synd > 0.5
+        ? "The " + money(synd) + " of syndication costs is neither deducted nor amortized (§ 709(a)), and no loss is allowed for it when the partnership ends."
+        : "";
+    }
+
+    drawAll(); compute(); computeCosts();
   })();
   </script>
 </body>

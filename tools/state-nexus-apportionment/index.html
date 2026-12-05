@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Business and a State Income Tax | TaxVisual</title>
-<meta name="description" content="Run a business through one state&#x27;s rules in order: nexus (physical presence, then economic nexus), P.L. 86-272, sourcing each sale (goods, throwback, services by market or cost of performance), the apportionment formula, the tax and any credit for another state&#x27;s tax. The worked example shows one sale that two states each count in full.">
+<meta name="description" content="Run a business through one state&#x27;s rules in order: nexus (physical presence, then economic nexus), P.L. 86-272, sourcing each sale (goods, throwback, services by market or cost of performance), the apportionment formula, the tax and any credit for another state&#x27;s tax. The worked example shows one sale that two states each count in full. The calculator applies two made-up states&#x27; formulas, sourcing and throwback rules to one business and flags when their shares add to more or less than 100 percent.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +92,71 @@
   }
   @media (max-width: 900px){ .embed-frame{ height: 2200px; } }
   @media (max-width: 600px){ .embed-frame{ height: 1800px; } }
+
+  /* ----------------------------------------------------------------------
+     Calculator tab: two made-up states apportion one business's income.
+     Every figure comes from assets/js/two-states.js (TwoStates.apportion);
+     this page only collects inputs and lays out the result.
+     ---------------------------------------------------------------------- */
+  .calc{ max-width: 72rem; min-width: 0; }
+  .calc p{ max-width: var(--measure); }
+  .calc-predict{
+    margin: var(--space-4) 0 var(--space-5);
+    padding: var(--space-4) var(--space-5);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    max-width: var(--measure);
+  }
+  .calc-predict p{ margin: 0 0 var(--space-3); }
+  .calc button, .calc select{
+    font: inherit; font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit; cursor: pointer;
+  }
+  .calc select option{ color: initial; }
+  .calc button:hover{ border-color: var(--accent); }
+  .calc button:focus-visible, .calc select:focus-visible, .calc input:focus-visible{
+    outline: 2px solid var(--accent); outline-offset: 1px;
+  }
+  .calc-bar{ display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-5); }
+  .calc-bar label{ display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; font-size: var(--text-sm); max-width: 100%; }
+  .calc select{ max-width: 100%; }
+  .calc-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--space-3) var(--space-5); margin-bottom: var(--space-5); }
+  .calc-grid label{ display: grid; gap: var(--space-1); font-size: var(--text-sm); }
+  .calc-grid .hint{ color: var(--muted); font-size: var(--text-xs, 0.8rem); }
+  .calc input[type="text"]{
+    font-family: var(--font-mono); font-size: var(--text-sm);
+    padding: var(--space-2); width: 100%; box-sizing: border-box; text-align: right;
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit;
+  }
+  .calc-check{ display: flex; gap: var(--space-2); align-items: baseline; font-size: var(--text-sm); margin: 0 0 var(--space-5); }
+  .calc-scroll{ position: relative; overflow-x: auto; max-width: 100%; margin-bottom: var(--space-5); }
+  .calc table{ border-collapse: collapse; font-size: var(--text-sm); min-width: 34rem; width: 100%; }
+  .calc th, .calc td{ padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  .calc thead th{ text-align: right; white-space: nowrap; }
+  .calc thead th:first-child, .calc tbody th{ text-align: left; font-weight: normal; }
+  .calc td{ text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+  .calc td.txt{ font-family: var(--font-sans); white-space: normal; min-width: 9rem; }
+  .calc td.ctl{ min-width: 8rem; }
+  .calc td.ctl select{ width: 100%; }
+  .calc td.ctl input[type="checkbox"]{ width: 1.1rem; height: 1.1rem; }
+  .calc tr.sect th{ font-weight: var(--weight-semibold); padding-top: var(--space-4); border-bottom: 2px solid var(--rule); }
+  .calc tr.sub th{ padding-left: var(--space-5); color: var(--muted); }
+  .calc tr.key th, .calc tr.key td{ font-weight: var(--weight-semibold); }
+  .calc td.nz{ color: var(--accent); font-weight: var(--weight-semibold); }
+  .calc-msgs{ list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+  .calc-msgs li{ padding: var(--space-2) var(--space-3); border-left: 3px solid #b3261e; margin-bottom: var(--space-2); }
+  .calc-summary{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin-bottom: var(--space-5);
+  }
+  .calc-summary ul{ margin: var(--space-2) 0 0; padding-left: var(--space-5); }
+  .calc-summary.flag{ border-left: 4px solid var(--accent); }
+  .calc-scope{ color: var(--muted); font-size: var(--text-sm); }
+  .calc-h{ font-size: var(--text-lg); margin: var(--space-6) 0 var(--space-2); }
 </style>
   <link rel="stylesheet" href="../../assets/css/ui.css">
   <script defer src="../../assets/js/ui.js"></script>
@@ -128,8 +193,8 @@
     <div class="container page-header">
       <p class="eyebrow"><a href="../index.html">Tools</a> &middot; Rule Flowcharts</p>
       <h1>A Business and a State Income Tax</h1>
-      <p>A business that sells across state lines asks the same questions about each state: can the state tax it, does federal law protect it, and what share of its income belongs to that state. Each box asks one yes/no question, and you can click any box to read its rule. States write their own rules, so the answers can differ from state to state.</p>
-      <p class="scope-line">Scope: state net income tax for a business with sales in more than one state, in the order nexus, P.L. 86-272, sourcing, apportionment, tax and credit. Not modelled: elective pass-through entity taxes and the federal limit on the state tax deduction, nonresident withholding and composite returns, combined reporting, local and gross receipts taxes, and any real state's rates or thresholds. There is no annual figure. Example amounts, states and rates are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
+      <p>A business that sells across state lines asks the same questions about each state: can the state tax it, does federal law protect it, and what share of its income belongs to that state. Each box asks one yes/no question, and you can click any box to read its rule. States write their own rules, so the answers can differ from state to state. Open the calculator to put two states side by side and see whether their shares add to 100 percent.</p>
+      <p class="scope-line">Scope: state net income tax for a business with sales in more than one state, in the order nexus, P.L. 86-272, sourcing, apportionment, tax and credit. The calculator covers nexus, P.L. 86-272, sourcing, throwback and the three common formulas for two made-up states, and leaves out rates and credits. Not modelled: elective pass-through entity taxes and the federal limit on the state tax deduction, nonresident withholding and composite returns, combined reporting, local and gross receipts taxes, and any real state's rates or thresholds. There is no annual figure. Example amounts, states and rates are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
     </div>
 
     <div class="container page-body">
@@ -139,6 +204,8 @@
                 aria-controls="panel-rule" aria-selected="true">The rule</button>
         <button role="tab" type="button" id="tab-example"
                 aria-controls="panel-example" aria-selected="false" tabindex="-1">Worked example</button>
+        <button role="tab" type="button" id="tab-calculator"
+                aria-controls="panel-calculator" aria-selected="false" tabindex="-1">Calculator</button>
       </div>
 
       <section class="panel" role="tabpanel" id="panel-rule" aria-labelledby="tab-rule" tabindex="0">
@@ -157,6 +224,89 @@
         </p>
         <iframe class="embed-frame" data-src="flowchart/example.html"
                 title="Flowchart worked example: One sale, two states"></iframe>
+      </section>
+
+      <section class="panel" role="tabpanel" id="panel-calculator" aria-labelledby="tab-calculator" tabindex="0" hidden>
+        <div class="calc">
+          <p>Two made-up states, State A and State B, each apply their own rules to the same business. Enter where the business has property, payroll and sales, and pick each state's rules. The calculator gives each state's apportionment percentage and the share of income it taxes, and adds the shares up. Change anything and the results update.</p>
+
+          <div class="calc-predict">
+            <p><strong>Predict first.</strong> A consulting firm has its office and staff in State A. It does one $1,000,000 job, all of the work in State A, for a customer in State B. State A sources services by cost of performance: where the work is done. State B sources them by market: where the customer gets the benefit. The firm's sales into State B meet State B's economic nexus test, and P.L. 86-272 does not cover services. Both states use a single sales factor. What percentage of the income does each state tax, and what do the two add to?</p>
+            <button type="button" id="calcPredict">Load this case and check</button>
+          </div>
+
+          <div class="calc-bar">
+            <label for="calcExample">Start from an example
+              <select id="calcExample">
+                <option value="">Choose…</option>
+                <option value="predict">Services sourced both ways: 200%</option>
+                <option value="swapped">The same job, rules swapped: 0%</option>
+                <option value="single">Single sales factor: 30%</option>
+                <option value="three">Equally weighted three factors: 40%</option>
+                <option value="double">Double-weighted sales: 37.5%</option>
+                <option value="throwOff">Goods into a state that cannot tax: no throwback</option>
+                <option value="throwOn">The same goods with throwback</option>
+                <option value="remote">Economic nexus in State B, but only goods shipped in</option>
+                <option value="solicit">A salesperson who only solicits orders</option>
+                <option value="services">The same salesperson, plus services in State B</option>
+              </select>
+            </label>
+            <button type="button" id="calcClear">Clear all</button>
+          </div>
+
+          <div class="calc-grid">
+            <label>Apportionable business income <span class="hint">the income the states divide</span><input type="text" inputmode="numeric" id="calcIncome"></label>
+          </div>
+
+          <h2 class="calc-h">Where the business has property and payroll</h2>
+          <div class="calc-scroll">
+            <table id="calcWhere">
+              <thead><tr><th scope="col">Item</th><th scope="col">State A</th><th scope="col">State B</th><th scope="col">Everywhere else</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <h2 class="calc-h">Sales</h2>
+          <p class="calc-scope">Enter each sale on its own line. For goods, say where they ship from and where they are delivered. For services, say where the work is done and where the customer gets the benefit.</p>
+          <div class="calc-scroll">
+            <table id="calcSales">
+              <thead><tr><th scope="col">Sale</th><th scope="col">Kind</th><th scope="col">Amount</th><th scope="col">Ships from, or work done in</th><th scope="col">Delivered to, or customer in</th><th scope="col"><span class="visually-hidden">Remove</span></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p><button type="button" id="calcAddSale">Add a sale</button></p>
+
+          <h2 class="calc-h">Each state's rules</h2>
+          <div class="calc-scroll">
+            <table id="calcRules">
+              <thead><tr><th scope="col">Rule</th><th scope="col">State A</th><th scope="col">State B</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <label class="calc-check"><input type="checkbox" id="calcElsewhere"> The business can be taxed everywhere else (it has nexus there and P.L. 86-272 does not protect it)</label>
+
+          <ul class="calc-msgs" id="calcMsgs" role="alert"></ul>
+
+          <div class="calc-summary" id="calcSummary" aria-live="polite"></div>
+
+          <h2 class="calc-h">Each state's share</h2>
+          <div class="calc-scroll">
+            <table id="calcOut">
+              <thead><tr><th scope="col">Step</th><th scope="col">State A</th><th scope="col">State B</th><th scope="col">Everywhere else</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <h2 class="calc-h">Where each sale lands</h2>
+          <div class="calc-scroll">
+            <table id="calcLines">
+              <thead><tr><th scope="col">Sale</th><th scope="col">State A</th><th scope="col">State B</th><th scope="col">Everywhere else</th><th scope="col">Taxed by</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <p class="calc-scope">How it works. A state has nexus if the business has property or payroll there, does work there or ships goods from there, or if you say it meets the state's economic nexus test. P.L. 86-272 (15 U.S.C. § 381) still applies when nexus comes from economic presence. It bars a net income tax when the business's only activity in the state is asking for orders for tangible goods, with the orders approved and the goods shipped from outside the state. The calculator applies it whenever every contact with the state is a sale of goods shipped in from outside. The law allows property used only to solicit orders, but the calculator treats any property in the state as ending the protection. Shipping goods from the state also ends it. P.L. 86-272 protects only sales of tangible goods. It does not cover services, intangibles or taxes other than net income taxes, so doing or selling services in the state takes the business outside it. Salespeople who only solicit orders do not end the protection. Salespeople who do more, such as collecting, repairing or approving orders, do (Wisconsin v. Wrigley, 505 U.S. 214 (1992)). Goods are sourced to the state where they are delivered (UDITPA § 16). A state with throwback (many states have none) pulls goods shipped from it back into its own sales when the business cannot be taxed where they are delivered. Services go where the work is done (cost of performance, UDITPA § 17) or where the customer gets the benefit (market). The formulas are sales only; property, payroll and sales equally weighted (original UDITPA § 9); or the same with sales counted twice (the Multistate Tax Commission's 2014 amended § 9). Property is valued at original cost, and rented property at 8 times the annual rent (UDITPA §§ 11 and 12). When the business has no property or no payroll anywhere, most states leave that factor out, and so does the calculator. "Everywhere else" stands for all other states, with one checkbox for all of them. It is assumed to use a single sales factor, so its property and payroll are ignored. Goods are sourced where they are delivered and services by market, with no throwback. Not modelled: throwout, a state with no income tax, combined reporting, nonbusiness income, special industry formulas, hybrid sourcing rules, intangibles, gross receipts and franchise taxes, credits for tax paid to another state, tax rates, pass-through entity tax elections, the finer limits of "solicitation", and § 381(b), under which a corporation incorporated in the taxing state or a resident individual gets no protection. The states and amounts are made up, and there is no annual figure.</p>
+        </div>
       </section>
 
     </div>
@@ -178,7 +328,7 @@
      attribute). Each panel hosts a whole generated page in an iframe.
      ========================================================================== */
   (function(){
-    var TABS = ["rule", "example"];
+    var TABS = ["rule", "example", "calculator"];
     var state = { tab: "rule" };
 
     /* Each chart waits in data-src until its tab is first opened, so nobody
@@ -263,6 +413,313 @@
 
     wireTabs();
     renderTabs();
+  })();
+  </script>
+  <script src="../../assets/js/two-states.js"></script>
+  <script>
+  /* ==========================================================================
+     Calculator tab. Collects the inputs, calls TwoStates.apportion and lays
+     out its result. No tax arithmetic happens here: every figure on screen is
+     a field of the engine result, which
+     tests/verify-state-nexus-apportionment.mjs checks.
+     ========================================================================== */
+  (function(){
+    var TS = window.TwoStates;
+    var MAX_SALES = 6;
+    var usd = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+    var pctFmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+    function money(v){ return "$" + usd.format(Math.round(v)); }
+    function pct(v){ return pctFmt.format(v * 100) + "%"; }
+    function parse(s){
+      var t = String(s == null ? "" : s).replace(/[^0-9.]/g, "");
+      return t === "" ? 0 : +t;
+    }
+    function show(v){ return v ? usd.format(v) : ""; }
+    var PLACES = [["A", "State A"], ["B", "State B"], ["other", "Everywhere else"]];
+    var PLACE_NAME = { A: "State A", B: "State B", other: "everywhere else" };
+    var FORMULA_NAME = { single: "Single sales factor", three: "Three factors, equal weight", double: "Three factors, sales double-weighted" };
+    var RULE_WORD = { destination: "delivered here", throwback: "thrown back", cost: "work done here", market: "customer here" };
+
+    function rules(o){
+      var r = { formula: "single", services: "market", throwback: false, economicNexus: false, employeesOnlySolicit: false };
+      for (var k in o) r[k] = o[k];
+      return r;
+    }
+    function G(amount, from, to){ return { type: "goods", amount: amount, from: from, to: to }; }
+    function S(amount, from, to){ return { type: "services", amount: amount, from: from, to: to }; }
+
+    /* Example facts. The expected results are worked by hand in the harness. */
+    var factorCase = function(formula){
+      return { income: 1000000, property: { A: 500000, other: 500000 }, payroll: { A: 400000, other: 600000 },
+        sales: [G(300000, "A", "A"), G(700000, "other", "other")], elsewhereTaxable: true,
+        A: rules({ formula: formula }), B: rules() };
+    };
+    var throwCase = function(on, B){
+      return { income: 1000000, property: { A: 100000 }, payroll: { A: 100000 },
+        sales: [G(400000, "A", "A"), G(600000, "A", "B")],
+        A: rules({ throwback: on }), B: rules(B) };
+    };
+    var solCase = function(extra){
+      return { income: 1000000, property: { A: 1000000 }, payroll: { A: 900000, B: 100000 },
+        sales: [G(400000, "A", "A"), G(400000, "A", "B")].concat(extra),
+        A: rules({ throwback: true, services: "cost" }), B: rules({ employeesOnlySolicit: true }) };
+    };
+    var EXAMPLES = {
+      predict: { income: 400000, property: { A: 200000 }, payroll: { A: 300000 }, sales: [S(1000000, "A", "B")],
+        A: rules({ services: "cost" }), B: rules({ services: "market", economicNexus: true }) },
+      swapped: { income: 400000, property: { A: 200000 }, payroll: { A: 300000 }, sales: [S(1000000, "A", "B")],
+        A: rules({ services: "market" }), B: rules({ services: "cost", economicNexus: true }) },
+      single: factorCase("single"),
+      three: factorCase("three"),
+      "double": factorCase("double"),
+      throwOff: throwCase(false),
+      throwOn: throwCase(true),
+      remote: throwCase(true, { economicNexus: true }),
+      solicit: solCase([]),
+      services: solCase([S(200000, "B", "B")])
+    };
+
+    function blank(){
+      return { income: 1000000, property: {}, payroll: {}, sales: [G(0, "A", "A")],
+               A: rules(), B: rules(), elsewhereTaxable: false };
+    }
+    var state = blank();
+    var $ = function(id){ return document.getElementById(id); };
+
+    function selectOf(options, value, label, onChange){
+      var el = document.createElement("select");
+      options.forEach(function(o){
+        var opt = document.createElement("option"); opt.value = o[0]; opt.textContent = o[1]; el.appendChild(opt);
+      });
+      el.value = value; el.setAttribute("aria-label", label);
+      el.addEventListener("change", function(){ onChange(el.value); });
+      return el;
+    }
+    function moneyInput(get, set, label){
+      var el = document.createElement("input"); el.type = "text"; el.inputMode = "numeric";
+      el.setAttribute("aria-label", label); el.value = show(get());
+      el.addEventListener("input", function(){ set(parse(el.value)); compute(); });
+      el.addEventListener("blur", function(){ el.value = show(get()); });
+      return el;
+    }
+    function rowHead(tr, text){
+      var th = document.createElement("th"); th.scope = "row"; th.textContent = text; tr.appendChild(th);
+    }
+    function ctlCell(tr, el){ var td = document.createElement("td"); td.className = "ctl"; td.appendChild(el); tr.appendChild(td); }
+
+    /* --- inputs -------------------------------------------------------- */
+    function drawWhere(){
+      var body = $("calcWhere").tBodies[0]; body.innerHTML = "";
+      [["property", "Property (average original cost; rented property at 8 × annual rent)"], ["payroll", "Payroll"]].forEach(function(row){
+        var tr = document.createElement("tr"); rowHead(tr, row[1]);
+        PLACES.forEach(function(p){
+          ctlCell(tr, moneyInput(function(){ return state[row[0]][p[0]] || 0; },
+            function(v){ state[row[0]][p[0]] = v; }, row[1] + " in " + p[1]));
+        });
+        body.appendChild(tr);
+      });
+    }
+
+    function drawSales(){
+      var body = $("calcSales").tBodies[0]; body.innerHTML = "";
+      var places = PLACES.map(function(p){ return [p[0], p[1]]; });
+      state.sales.forEach(function(s, i){
+        var n = "Sale " + (i + 1);
+        var tr = document.createElement("tr"); rowHead(tr, n);
+        ctlCell(tr, selectOf([["goods", "Goods"], ["services", "Services"]], s.type, n + ": kind", function(v){ s.type = v; compute(); }));
+        ctlCell(tr, moneyInput(function(){ return s.amount; }, function(v){ s.amount = v; }, n + ": amount"));
+        ctlCell(tr, selectOf(places, s.from, n + ": ships from, or work done in", function(v){ s.from = v; compute(); }));
+        ctlCell(tr, selectOf(places, s.to, n + ": delivered to, or customer in", function(v){ s.to = v; compute(); }));
+        var td = document.createElement("td");
+        if (state.sales.length > 1) {
+          var b = document.createElement("button"); b.type = "button"; b.textContent = "×";
+          b.setAttribute("aria-label", "Remove " + n);
+          b.addEventListener("click", function(){ state.sales.splice(i, 1); drawSales(); compute(); });
+          td.appendChild(b);
+        }
+        tr.appendChild(td);
+        body.appendChild(tr);
+      });
+      $("calcAddSale").disabled = state.sales.length >= MAX_SALES;
+    }
+
+    function drawRules(){
+      var body = $("calcRules").tBodies[0]; body.innerHTML = "";
+      var ROWS = [
+        ["formula", "Apportionment formula", "select", [["single", "Single sales factor"], ["three", "Three factors, equal weight"], ["double", "Three factors, sales double-weighted"]]],
+        ["services", "Sources services by", "select", [["market", "Market: where the customer is"], ["cost", "Cost of performance: where the work is done"]]],
+        ["throwback", "Has a throwback rule for goods", "check"],
+        ["economicNexus", "Sales here meet the state's economic nexus test", "check"],
+        ["employeesOnlySolicit", "Employees here only solicit orders (no collecting, repairs or approving orders)", "check"]
+      ];
+      ROWS.forEach(function(row){
+        var tr = document.createElement("tr"); rowHead(tr, row[1]);
+        ["A", "B"].forEach(function(k){
+          var label = PLACE_NAME[k] + ": " + row[1], el;
+          if (row[2] === "select") el = selectOf(row[3], state[k][row[0]], label, function(v){ state[k][row[0]] = v; compute(); });
+          else {
+            el = document.createElement("input"); el.type = "checkbox"; el.checked = !!state[k][row[0]];
+            el.setAttribute("aria-label", label);
+            el.addEventListener("change", function(){ state[k][row[0]] = el.checked; compute(); });
+          }
+          ctlCell(tr, el);
+        });
+        body.appendChild(tr);
+      });
+    }
+
+    function drawAll(){
+      $("calcIncome").value = show(state.income);
+      $("calcElsewhere").checked = !!state.elsewhereTaxable;
+      drawWhere(); drawSales(); drawRules();
+    }
+
+    $("calcIncome").addEventListener("input", function(e){ state.income = parse(e.target.value); compute(); });
+    $("calcIncome").addEventListener("blur", function(e){ e.target.value = show(state.income); });
+    $("calcElsewhere").addEventListener("change", function(e){ state.elsewhereTaxable = e.target.checked; compute(); });
+    $("calcAddSale").addEventListener("click", function(){
+      if (state.sales.length < MAX_SALES) { state.sales.push(G(0, "A", "A")); drawSales(); compute(); }
+    });
+    $("calcClear").addEventListener("click", function(){ state = blank(); $("calcExample").value = ""; drawAll(); compute(); });
+    $("calcExample").addEventListener("change", function(e){ if (e.target.value) load(e.target.value); });
+    $("calcPredict").addEventListener("click", function(){
+      load("predict"); $("calcExample").value = "";
+      $("calcSummary").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    function load(name){
+      var ex = JSON.parse(JSON.stringify(EXAMPLES[name]));
+      state = blank();
+      state.income = ex.income; state.property = ex.property || {}; state.payroll = ex.payroll || {};
+      state.sales = ex.sales; state.A = ex.A; state.B = ex.B; state.elsewhereTaxable = !!ex.elsewhereTaxable;
+      drawAll(); compute();
+    }
+
+    /* --- output -------------------------------------------------------- */
+    function nexusText(s){
+      if (!s.nexus) return "No";
+      return s.nexusReason === "physical" ? "Yes: physical presence" : "Yes: economic nexus";
+    }
+    function plText(s){
+      if (!s.nexus) return "Does not arise";
+      if (s.protected) return "Protects: every contact is goods shipped in from outside";
+      return "Does not protect: " + s.protectionLost.join("; ");
+    }
+    function weightText(s){
+      var w = s.weights, parts = [];
+      if (w.property) parts.push("property " + w.property);
+      if (w.payroll) parts.push("payroll " + w.payroll);
+      if (w.sales) parts.push("sales " + w.sales);
+      var t = parts.join(", ") + " (÷ " + s.weightTotal + ")";
+      if (s.dropped.length) t += "; " + s.dropped.join(" and ") + " left out: none anywhere";
+      return t;
+    }
+
+    function outTable(res){
+      var A = res.states.A, B = res.states.B, E = res.elsewhere;
+      var dash = "—";
+      var R = [
+        ["sect", "Can the state tax the business?"],
+        ["sub", "Nexus", "txt", [nexusText(A), nexusText(B), E.taxable ? "Yes (you said so)" : "No (you said so)"]],
+        ["sub", "P.L. 86-272", "txt", [plText(A), plText(B), dash]],
+        ["", "Can tax", "txt", [A.taxable ? "Yes" : "No", B.taxable ? "Yes" : "No", E.taxable ? "Yes" : "No"]],
+        ["sect", "Apportionment"],
+        ["sub", "Formula", "txt", [FORMULA_NAME[A.formula], FORMULA_NAME[B.formula], "Single sales factor (assumed)"]],
+        ["sub", "Property factor", "pct", [A.factors.property.ratio, B.factors.property.ratio, null]],
+        ["sub", "Payroll factor", "pct", [A.factors.payroll.ratio, B.factors.payroll.ratio, null]],
+        ["sub", "Sales in the state", "usd", [A.factors.sales.num, B.factors.sales.num, E.salesNum]],
+        ["sub", "Of which thrown back", "usd", [A.salesThrownBack, B.salesThrownBack, null]],
+        ["sub", "Sales factor", "pct", [A.factors.sales.ratio, B.factors.sales.ratio, E.pct]],
+        ["sub", "Weights", "txt", [weightText(A), weightText(B), "sales 1 (÷ 1)"]],
+        ["", "Apportionment percentage", "pct", [A.pct, B.pct, E.pct]],
+        ["sect", "Result"],
+        ["key", "Share the state taxes", "pct", [A.share, B.share, E.share]],
+        ["key", "Income the state taxes", "usd", [A.incomeTaxed, B.incomeTaxed, E.incomeTaxed]]
+      ];
+      var body = $("calcOut").tBodies[0]; body.innerHTML = "";
+      R.forEach(function(row){
+        var tr = document.createElement("tr"); tr.className = row[0];
+        var th = document.createElement("th"); th.scope = row[0] === "sect" ? "colgroup" : "row"; th.textContent = row[1];
+        tr.appendChild(th);
+        if (row[0] === "sect") { th.colSpan = 4; body.appendChild(tr); return; }
+        row[3].forEach(function(v){
+          var td = document.createElement("td");
+          if (row[2] === "txt") { td.className = "txt"; td.textContent = v; }
+          else if (v == null) td.textContent = "—";
+          else {
+            td.textContent = row[2] === "pct" ? pct(v) : (Math.abs(v) < 0.5 ? "—" : money(v));
+            if (row[0] === "key" && Math.abs(v) > 1e-9) td.className = "nz";
+          }
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+
+    function linesTable(res){
+      var body = $("calcLines").tBodies[0]; body.innerHTML = "";
+      res.lines.forEach(function(s, i){
+        var tr = document.createElement("tr");
+        rowHead(tr, "Sale " + (i + 1) + ": " + (s.type === "goods" ? "goods" : "services") + ", " + money(s.amount));
+        ["A", "B", "other"].forEach(function(k){
+          var td = document.createElement("td"); td.className = "txt";
+          var r = s.countedBy[k];
+          var taxes = k === "other" ? res.elsewhere.taxable : res.states[k].taxable;
+          td.textContent = r ? RULE_WORD[r] + (taxes ? "" : " (cannot tax)") : "—";
+          tr.appendChild(td);
+        });
+        var td = document.createElement("td");
+        td.textContent = s.timesTaxed === 0 ? "no state" : s.timesTaxed === 1 ? "1 state" : s.timesTaxed + " states";
+        if (s.timesTaxed !== 1) td.className = "nz";
+        tr.appendChild(td);
+        body.appendChild(tr);
+      });
+    }
+
+    function summary(res){
+      var t = res.totals, box = $("calcSummary"), items = [];
+      items.push("State A taxes " + pct(res.states.A.share) + " (" + money(res.states.A.incomeTaxed) + "), State B taxes " +
+        pct(res.states.B.share) + " (" + money(res.states.B.incomeTaxed) + ") and everywhere else taxes " +
+        pct(res.elsewhere.share) + " (" + money(res.elsewhere.incomeTaxed) + ").");
+      if (t.flag === "over") items.push("Taxed twice: the shares add to " + pct(t.share) + ". The states together tax " + pct(t.overShare) + " more than the whole income (" +
+        money(t.incomeOver) + "). The states do not coordinate.");
+      else if (t.flag === "under") items.push("Nowhere income: the shares add to " + pct(t.share) + ", so " + pct(t.underShare) + " of the income (" +
+        money(t.incomeUnder) + ") is taxed by no state.");
+      else items.push("The shares add to exactly 100%.");
+      if (t.salesCountedTwice > 0.5) items.push(money(t.salesCountedTwice) + " of sales is counted by more than one taxing state.");
+      if (t.salesInNoState > 0.5) items.push(money(t.salesInNoState) + " of sales is counted by no taxing state.");
+      box.className = "calc-summary" + (t.flag === "even" ? "" : " flag");
+      box.innerHTML = "";
+      var p = document.createElement("p"); p.style.margin = "0";
+      var b = document.createElement("strong");
+      b.textContent = "Total: " + pct(t.share) + (t.flag === "over" ? ", over 100%" : t.flag === "under" ? ", under 100%" : "");
+      p.appendChild(b); box.appendChild(p);
+      var ul = document.createElement("ul");
+      items.forEach(function(s){ var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+      box.appendChild(ul);
+    }
+
+    function clearOut(){
+      $("calcSummary").innerHTML = ""; $("calcSummary").className = "calc-summary";
+      ["calcOut", "calcLines"].forEach(function(id){ $(id).tBodies[0].innerHTML = ""; });
+    }
+
+    function compute(){
+      var msgs = $("calcMsgs"); msgs.innerHTML = "";
+      var res;
+      try {
+        res = TS.apportion({ income: state.income, property: state.property, payroll: state.payroll,
+          sales: state.sales, states: { A: state.A, B: state.B }, elsewhereTaxable: state.elsewhereTaxable });
+      } catch (e) {
+        (e.problems || [e.message]).forEach(function(m){ var li = document.createElement("li"); li.textContent = m; msgs.appendChild(li); });
+        clearOut();
+        return;
+      }
+      summary(res); outTable(res); linesTable(res);
+    }
+
+    load("single");
+    $("calcExample").value = "single";
   })();
   </script>
 </body>

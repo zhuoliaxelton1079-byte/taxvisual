@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Distribution or Exit | TaxVisual</title>
-<meta name="description" content="A flowchart that follows a partner out of a partnership by sale or by distribution. A sale covers total gain, the § 751(a) hot-asset split and the buyer&#x27;s § 754 adjustment. A distribution covers the money test, current versus liquidating basis rules, the § 733 leftover and § 735 character.">
+<meta name="description" content="A flowchart that follows a partner out of a partnership by sale or by distribution. A sale covers total gain, the § 751(a) hot-asset split and the buyer&#x27;s § 754 adjustment. A distribution covers the money test, current versus liquidating basis rules, the § 733 leftover and § 735 character. The calculator works out the gain or loss, the basis of each property received and the buyer&#x27;s adjustment.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +92,83 @@
   }
   @media (max-width: 900px){ .embed-frame{ height: 2200px; } }
   @media (max-width: 600px){ .embed-frame{ height: 1800px; } }
+
+  /* ----------------------------------------------------------------------
+     Calculator tab: one exit event. Every figure comes from
+     assets/js/basis-ledger.js (BasisLedger.partnerExit); this page only collects
+     inputs and lays out the result.
+     ---------------------------------------------------------------------- */
+  .calc{ max-width: 72rem; }
+  .calc p{ max-width: var(--measure); }
+  .calc-predict{
+    margin: var(--space-4) 0 var(--space-5);
+    padding: var(--space-4) var(--space-5);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    max-width: var(--measure);
+  }
+  .calc-predict p{ margin: 0 0 var(--space-3); }
+  .calc button, .calc select{
+    font: inherit; font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit; cursor: pointer;
+  }
+  .calc button:hover{ border-color: var(--accent); }
+  .calc button:focus-visible, .calc select:focus-visible, .calc input:focus-visible{
+    outline: 2px solid var(--accent); outline-offset: 1px;
+  }
+  .calc-bar{ display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-5); }
+  .calc-bar label{ display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; font-size: var(--text-sm); max-width: 100%; }
+  .calc select{ max-width: 100%; }
+  .calc{ min-width: 0; }
+  .calc-scroll{ max-width: 100%; }
+  .calc fieldset{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin: 0 0 var(--space-5);
+  }
+  .calc legend{ font-weight: var(--weight-semibold); padding: 0 var(--space-2); }
+  .calc-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--space-3) var(--space-5); }
+  .calc-grid label{ display: grid; gap: var(--space-1); font-size: var(--text-sm); }
+  .calc-grid .hint{ color: var(--muted); font-size: var(--text-xs, 0.8rem); }
+  .calc input[type="text"]{
+    font-family: var(--font-mono); font-size: var(--text-sm);
+    padding: var(--space-2); width: 100%; box-sizing: border-box; text-align: right;
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit;
+  }
+  .calc-choices{ display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-top: var(--space-4); font-size: var(--text-sm); }
+  .calc-choices label{ display: flex; gap: var(--space-2); align-items: baseline; }
+  .calc-scroll{ overflow-x: auto; margin-bottom: var(--space-5); }
+  .calc table{ border-collapse: collapse; font-size: var(--text-sm); min-width: 34rem; width: 100%; }
+  .calc th, .calc td{ padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  .calc thead th{ text-align: right; white-space: nowrap; }
+  .calc thead th:first-child, .calc tbody th{ text-align: left; font-weight: normal; }
+  .calc td{ text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+  .calc #calcIn td{ min-width: 7.5rem; }
+  .calc tr.sect th{ font-weight: var(--weight-semibold); padding-top: var(--space-4); border-bottom: 2px solid var(--rule); }
+  .calc tr.sub th{ padding-left: var(--space-5); color: var(--muted); }
+  .calc tr.key th, .calc tr.key td{ font-weight: var(--weight-semibold); }
+  .calc tr.flagrow td.nz{ color: var(--accent); font-weight: var(--weight-semibold); }
+  .calc .th-year{ display: inline-flex; gap: var(--space-2); align-items: center; }
+  .calc .th-year button{ padding: 0 var(--space-2); line-height: 1.4; }
+  .calc-msgs{ list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+  .calc-msgs li{ padding: var(--space-2) var(--space-3); border-left: 3px solid #b3261e; margin-bottom: var(--space-2); }
+  .calc-summary{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin-bottom: var(--space-5);
+  }
+  .calc-summary ul{ margin: var(--space-2) 0 0; padding-left: var(--space-5); }
+  .calc-scope{ color: var(--muted); font-size: var(--text-sm); }
+  .calc-h{ font-size: var(--text-lg); margin: var(--space-6) 0 var(--space-2); }
+  .calc select.cell-select{ width: 100%; }
+  .calc input.pct{ max-width: 6rem; }
+  .calc-note{ font-size: var(--text-sm); margin: 0 0 var(--space-5); }
+  .calc-modes{ display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 0 0 var(--space-5); font-size: var(--text-sm); }
+  .calc-modes label{ display: flex; gap: var(--space-2); align-items: baseline; }
+  [data-mode-only][hidden]{ display: none; }
+  .calc-scroll{ position: relative; }   /* keeps the visually hidden header label inside the scroll box */
 </style>
   <link rel="stylesheet" href="../../assets/css/ui.css">
   <script defer src="../../assets/js/ui.js"></script>
@@ -128,8 +205,8 @@
     <div class="container page-header">
       <p class="eyebrow"><a href="../index.html">Tools</a> &middot; Rule Flowcharts</p>
       <h1>Distribution or Exit</h1>
-      <p>A partner leaves a partnership by selling the interest or by taking property and money out. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch the sale route and the distribution route, then click any box to read its rule.</p>
-      <p class="scope-line">Scope: sale of a partnership interest and current and liquidating distributions to a partner. Not modelled: disproportionate distributions (§ 751(b)), § 734(b) adjustments, payments to a retiring partner (§ 736), the substantial built-in loss rule and §§ 737 and 704(c)(1)(B). The chart has no annual figures. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
+      <p>A partner leaves a partnership by selling the interest or by taking property and money out. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch the sale route and the distribution route, then click any box to read its rule, or open the calculator to work a sale or a distribution with your own figures.</p>
+      <p class="scope-line">Scope: sale of a partnership interest and current and liquidating distributions to a partner. Not modelled: disproportionate distributions (§ 751(b)), § 734(b) adjustments, payments to a retiring partner (§ 736), the substantial built-in loss rule and §§ 737 and 704(c)(1)(B). The chart and the calculator have no annual figures. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
     </div>
 
     <div class="container page-body">
@@ -139,6 +216,8 @@
                 aria-controls="panel-rule" aria-selected="true">The rule</button>
         <button role="tab" type="button" id="tab-example"
                 aria-controls="panel-example" aria-selected="false" tabindex="-1">Worked example</button>
+        <button role="tab" type="button" id="tab-calculator"
+                aria-controls="panel-calculator" aria-selected="false" tabindex="-1">Calculator</button>
       </div>
 
       <section class="panel" role="tabpanel" id="panel-rule" aria-labelledby="tab-rule" tabindex="0">
@@ -157,6 +236,84 @@
         </p>
         <iframe class="embed-frame" data-src="flowchart/example.html"
                 title="Flowchart worked example: Carlos liquidates his interest"></iframe>
+      </section>
+
+      <section class="panel" role="tabpanel" id="panel-calculator" aria-labelledby="tab-calculator" tabindex="0" hidden>
+        <div class="calc">
+          <p>Choose how the partner leaves or takes something out, then enter the figures. The calculator applies the money test first, then gives each property its basis, and shows any gain or loss.</p>
+
+          <div class="calc-predict">
+            <p><strong>Predict first.</strong> Partner B's outside basis is $10,000. In a current distribution B receives $8,000 of cash and land that has a partnership basis of $5,000 and is worth $7,000. What is B's basis in the land, and what is left in B's interest?</p>
+            <button type="button" id="calcPredict">Load this case and check</button>
+          </div>
+
+          <div class="calc-bar">
+            <label for="calcExample">Start from an example
+              <select id="calcExample">
+                <option value="">Choose…</option>
+                <option value="d">Chapter 6.4, D: cash over basis</option>
+                <option value="land">A current distribution of land only</option>
+                <option value="carlos">Carlos: the worked example (liquidation)</option>
+                <option value="cashonly">A liquidation in cash only: a loss</option>
+                <option value="increase">A liquidation that raises property basis</option>
+                <option value="sale">Chapter 6.4, A: selling the interest</option>
+                <option value="sale751">A sale with hot assets and a § 754 election</option>
+              </select>
+            </label>
+            <button type="button" id="calcClear">Clear all</button>
+          </div>
+
+          <div class="calc-modes" role="radiogroup" aria-label="What happens">
+            <label><input type="radio" name="exitMode" value="current" checked> Current distribution (the partner stays in)</label>
+            <label><input type="radio" name="exitMode" value="liquidating"> Liquidating distribution (the interest ends)</label>
+            <label><input type="radio" name="exitMode" value="sale"> Sale of the whole interest</label>
+          </div>
+
+          <fieldset>
+            <legend>The partner</legend>
+            <div class="calc-grid">
+              <label>Outside basis just before <span class="hint">including the share of partnership debt and this year's income to the date</span><input type="text" inputmode="numeric" data-in="basis"></label>
+              <label data-mode-only="dist">Cash received <input type="text" inputmode="numeric" data-in="cash"></label>
+              <label data-mode-only="dist">Decrease in share of partnership debt <span class="hint">counted as cash</span><input type="text" inputmode="numeric" data-in="liabRelief"></label>
+              <label data-mode-only="sale">Price paid by the buyer <input type="text" inputmode="numeric" data-in="price"></label>
+              <label data-mode-only="sale">Share of partnership debt the buyer takes over <input type="text" inputmode="numeric" data-in="liabShare"></label>
+              <label data-mode-only="sale">Seller's share of hot assets: value <span class="hint">receivables, depreciation recapture and inventory</span><input type="text" inputmode="numeric" data-in="hotFMV"></label>
+              <label data-mode-only="sale">Seller's share of hot assets: partnership basis <input type="text" inputmode="numeric" data-in="hotBasis"></label>
+              <label data-mode-only="sale">Seller's share of the partnership's basis in its assets <span class="hint">including the share of partnership debt; for the buyer's § 754 adjustment</span><input type="text" inputmode="numeric" data-in="shareInside"></label>
+            </div>
+          </fieldset>
+
+          <div data-mode-only="dist">
+            <h2 class="calc-h">Property distributed</h2>
+            <p class="calc-scope">Enter the partnership's basis in each property and its value. Receivables and inventory take their basis first; other property takes what is left. Marketable securities count as cash for the gain test, then get a basis like other property. Depreciation recapture on equipment counts as a receivable: enter it as a separate receivable with no basis, and the equipment as other property.</p>
+            <div class="calc-scroll">
+              <table id="calcProps">
+                <thead><tr><th scope="col">Property</th><th scope="col">Kind</th><th scope="col">Partnership basis</th><th scope="col">Value</th><th scope="col"><span class="visually-hidden">Remove</span></th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p><button type="button" id="calcAddProp">Add a property</button></p>
+          </div>
+
+          <ul class="calc-msgs" id="calcMsgs" role="alert"></ul>
+          <div class="calc-summary" id="calcSummary" aria-live="polite"></div>
+
+          <h2 class="calc-h">The result</h2>
+          <div class="calc-scroll">
+            <table id="calcOut">
+              <thead><tr><th scope="col">Step</th><th scope="col">Amount</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="calc-scroll" data-mode-only="dist">
+            <table id="calcPropOut">
+              <thead><tr><th scope="col">Property</th><th scope="col">Partnership basis</th><th scope="col">Partner's basis</th><th scope="col">Built-in gain</th><th scope="col">Character later</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <p class="calc-scope">The calculator assumes the distribution is proportionate, so the hot-asset exchange rule (§ 751(b)) does not apply, and that no property the partner contributed in the last seven years is involved (§§ 704(c)(1)(B) and 737). Marketable securities are counted at full value; the reduction for the partner's share of their gain is not modelled. In a sale, the seller's share of the hot-asset gain is ordinary and the rest is capital; holding period and the collectibles and unrecaptured § 1250 rates are not shown. The buyer's adjustment applies only if the partnership has a § 754 election (or must make one because of a substantial built-in loss); how it is spread over the assets is not shown. The seller's ordinary amount is taken as the share of hot-asset value less basis; special allocations of built-in gain to the seller (§ 704(c)) are not modelled. Payments to a retiring partner (§ 736), the partnership's own basis adjustment after a distribution (§ 734(b)) and the look-through rule for collectibles and unrecaptured § 1250 gain in a sale are not modelled.</p>
+        </div>
       </section>
 
     </div>
@@ -178,7 +335,7 @@
      attribute). Each panel hosts a whole generated page in an iframe.
      ========================================================================== */
   (function(){
-    var TABS = ["rule", "example"];
+    var TABS = ["rule", "example", "calculator"];
     var state = { tab: "rule" };
 
     /* Each chart waits in data-src until its tab is first opened, so nobody
@@ -263,6 +420,175 @@
 
     wireTabs();
     renderTabs();
+  })();
+  </script>
+  <script src="../../assets/js/basis-ledger.js"></script>
+  <script>
+  /* ==========================================================================
+     Calculator tab. Collects the inputs, calls BasisLedger.partnerExit and
+     lays out its result. No tax arithmetic happens here: every figure on
+     screen is a field of the engine result, which
+     tests/verify-basis-ledger.mjs checks.
+     ========================================================================== */
+  (function(){
+    var BL = window.BasisLedger, MAX_PROPS = 5;
+    var usd = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+    function money(v){ return (v < -0.5 ? "−$" : "$") + usd.format(Math.abs(Math.round(v))); }
+    function cell(v){ return Math.abs(v) < 0.5 ? "—" : money(v); }
+    function parse(s){ var t = String(s == null ? "" : s).replace(/[^0-9.]/g, ""); return t === "" ? 0 : +t; }
+    function show(v){ return v ? usd.format(v) : ""; }
+    var KIND_LABEL = { other: "Other property (land, equipment)", securities: "Marketable securities", inventory: "Inventory", receivable: "Unrealized receivables" };
+
+    var EXAMPLES = {
+      predict: { mode: "current", basis: 10000, cash: 8000, properties: [{ label: "Land", kind: "other", insideBasis: 5000, fmv: 7000 }] },
+      d: { mode: "current", basis: 10000, cash: 15000 },
+      land: { mode: "current", basis: 50000, properties: [{ label: "Land", kind: "other", insideBasis: 20000, fmv: 25000 }] },
+      carlos: { mode: "liquidating", basis: 50000, properties: [{ label: "Inventory", kind: "inventory", insideBasis: 30000, fmv: 40000 }, { label: "Land", kind: "other", insideBasis: 30000, fmv: 60000 }] },
+      cashonly: { mode: "liquidating", basis: 30000, cash: 12000 },
+      increase: { mode: "liquidating", basis: 30000, cash: 12000, properties: [{ label: "Lot 1", kind: "other", insideBasis: 5000, fmv: 9000 }, { label: "Lot 2", kind: "other", insideBasis: 5000, fmv: 5000 }] },
+      sale: { mode: "sale", basis: 90000, price: 100000, liabShare: 20000 },
+      sale751: { mode: "sale", basis: 90000, price: 100000, liabShare: 20000, hotFMV: 25000, hotBasis: 13000, shareInside: 90000 }
+    };
+    function blank(){ return { mode: "current", properties: [] }; }
+    var state = blank();
+    var $ = function(id){ return document.getElementById(id); };
+    var inputs = Array.prototype.slice.call(document.querySelectorAll("[data-in]"));
+
+    function drawMode(){
+      document.querySelector('input[name="exitMode"][value="' + state.mode + '"]').checked = true;
+      Array.prototype.forEach.call(document.querySelectorAll("[data-mode-only]"), function(el){
+        var want = el.getAttribute("data-mode-only");
+        el.hidden = want === "sale" ? state.mode !== "sale" : state.mode === "sale";
+      });
+    }
+    function drawProps(){
+      var body = $("calcProps").tBodies[0]; body.innerHTML = "";
+      state.properties.forEach(function(p, i){
+        var tr = document.createElement("tr");
+        var th = document.createElement("th"); th.scope = "row";
+        var name = document.createElement("input"); name.type = "text"; name.value = p.label || "";
+        name.style.textAlign = "left"; name.setAttribute("aria-label", "Property " + (i + 1) + ": name");
+        name.addEventListener("input", function(){ p.label = name.value; compute(); });
+        th.appendChild(name); tr.appendChild(th);
+        var td = document.createElement("td"), sel = document.createElement("select");
+        sel.className = "cell-select"; sel.setAttribute("aria-label", "Property " + (i + 1) + ": kind");
+        ["other", "securities", "inventory", "receivable"].forEach(function(k){ var o = document.createElement("option"); o.value = k; o.textContent = KIND_LABEL[k]; sel.appendChild(o); });
+        sel.value = p.kind; sel.addEventListener("change", function(){ p.kind = sel.value; compute(); });
+        td.appendChild(sel); tr.appendChild(td);
+        [["insideBasis", "partnership basis"], ["fmv", "value"]].forEach(function(f){
+          var c = document.createElement("td"), inp = document.createElement("input");
+          inp.type = "text"; inp.inputMode = "numeric"; inp.value = show(p[f[0]]);
+          inp.setAttribute("aria-label", "Property " + (i + 1) + ": " + f[1]);
+          inp.addEventListener("input", function(){ p[f[0]] = parse(inp.value); compute(); });
+          inp.addEventListener("blur", function(){ inp.value = show(p[f[0]]); });
+          c.appendChild(inp); tr.appendChild(c);
+        });
+        var rc = document.createElement("td"), rb = document.createElement("button");
+        rb.type = "button"; rb.textContent = "×"; rb.setAttribute("aria-label", "Remove property " + (i + 1));
+        rb.addEventListener("click", function(){ state.properties.splice(i, 1); drawProps(); compute(); });
+        rc.appendChild(rb); tr.appendChild(rc);
+        body.appendChild(tr);
+      });
+      $("calcAddProp").disabled = state.properties.length >= MAX_PROPS;
+    }
+    function drawAll(){
+      inputs.forEach(function(el){ el.value = show(state[el.getAttribute("data-in")]); });
+      drawMode(); drawProps();
+    }
+
+    inputs.forEach(function(el){
+      var k = el.getAttribute("data-in");
+      el.addEventListener("input", function(){ state[k] = parse(el.value); compute(); });
+      el.addEventListener("blur", function(){ el.value = show(state[k]); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="exitMode"]'), function(r){
+      r.addEventListener("change", function(){ state.mode = r.value; drawMode(); compute(); });
+    });
+    $("calcAddProp").addEventListener("click", function(){
+      if (state.properties.length < MAX_PROPS) { state.properties.push({ label: "Property " + (state.properties.length + 1), kind: "other" }); drawProps(); compute(); }
+    });
+    $("calcClear").addEventListener("click", function(){ state = blank(); $("calcExample").value = ""; drawAll(); compute(); });
+    $("calcExample").addEventListener("change", function(e){ if (e.target.value) load(e.target.value); });
+    $("calcPredict").addEventListener("click", function(){
+      load("predict"); $("calcExample").value = "";
+      $("calcSummary").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    function load(name){ state = JSON.parse(JSON.stringify(EXAMPLES[name])); if (!state.properties) state.properties = []; drawAll(); compute(); }
+
+    function rows(table, list){
+      var body = $(table).tBodies[0]; body.innerHTML = "";
+      list.forEach(function(row){
+        var tr = document.createElement("tr"); tr.className = row[0];
+        var th = document.createElement("th"); th.scope = "row"; th.textContent = row[1]; tr.appendChild(th);
+        row.slice(2).forEach(function(v){
+          var td = document.createElement("td");
+          if (typeof v === "number") { td.textContent = cell(v); if (Math.abs(v) >= 0.5) td.className = "nz"; }
+          else { td.textContent = v; td.style.fontFamily = "inherit"; td.style.whiteSpace = "normal"; }
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+    function summary(items){
+      var box = $("calcSummary"); box.innerHTML = "";
+      var ul = document.createElement("ul"); ul.style.margin = "0";
+      items.forEach(function(s){ var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+      box.appendChild(ul);
+    }
+
+    function compute(){
+      var msgs = $("calcMsgs"); msgs.innerHTML = "";
+      var r;
+      try { r = BL.partnerExit(state); }
+      catch (e) {
+        (e.problems || [e.message]).forEach(function(m){ var li = document.createElement("li"); li.textContent = m; msgs.appendChild(li); });
+        $("calcSummary").innerHTML = ""; $("calcOut").tBodies[0].innerHTML = ""; $("calcPropOut").tBodies[0].innerHTML = "";
+        return;
+      }
+      if (r.mode === "sale") {
+        rows("calcOut", [
+          ["", "Price paid by the buyer", state.price || 0],
+          ["sub", "+ Share of partnership debt the seller is relieved of", state.liabShare || 0],
+          ["", "Amount realized", r.realized],
+          ["sub", "− Outside basis", r.basis],
+          ["key", r.gain < -0.5 ? "Loss on the sale" : "Gain on the sale", r.gain],
+          ["sub", "Ordinary: share of the hot-asset gain (§ 751(a))", r.ordinary],
+          ["sub", "Capital: the rest (§ 741)", r.capital],
+          ["", "Buyer's outside basis", r.buyerBasis],
+          ["sub", "− Buyer's share of the partnership's basis in its assets", r.shareInside],
+          ["key", r.step743 < -0.5 ? "Buyer's basis adjustment with a § 754 election (a decrease)" : "Buyer's basis adjustment with a § 754 election", r.step743]
+        ]);
+        var it = [(r.gain < -0.5 ? "The seller has a loss of " + money(-r.gain) : "The seller has a gain of " + money(r.gain)) +
+          (Math.abs(r.ordinary) >= 0.5 ? ": " + money(r.ordinary) + " ordinary and " + money(r.capital) + " capital." : ", all capital.")];
+        if (state.shareInside) it.push("With a § 754 election, the buyer's share of the partnership's asset basis is adjusted by " + money(r.step743) + ", for the buyer only.");
+        summary(it);
+        return;
+      }
+      var list = [
+        ["", "Outside basis before", r.basis],
+        ["sub", "− Cash and debt relief, up to basis", r.money.taxFree],
+        ["sub", "Marketable securities at value (gain test only)", r.money.securities],
+        ["flagrow sub", "Money over basis: gain (§ 731(a)(1))", r.money.gain],
+        ["", "Basis left for property", r.afterMoney],
+        ["sub", r.mode === "liquidating" ? "Given to the property received (§ 732(b))" : "Given to the property received (§ 732(a))", r.toProperty]
+      ];
+      if (r.mode === "liquidating") list.push(["flagrow sub", "Basis not used: capital loss (§ 731(a)(2))", r.loss]);
+      else list.push(["key", "Outside basis after (§ 733)", r.remaining]);
+      rows("calcOut", list);
+      rows("calcPropOut", r.properties.map(function(p){ return ["", p.label, p.insideBasis, p.basis, p.builtInGain, p.character || "—"]; }));
+      var it = [];
+      if (r.money.gain > 0.5) it.push((r.money.securities > 0.5 ? "Money, counting the securities at value," : "Money") + " exceeds outside basis, so the partner recognizes " + money(r.money.gain) + " of gain." +
+        (r.money.securitiesGain > 0.5 ? " " + money(r.money.securitiesGain) + " of it is added to the securities' basis." : ""));
+      if (r.loss > 0.5) it.push("Only money, receivables and inventory came out, so the " + money(r.loss) + " of basis left over is a capital loss.");
+      r.properties.forEach(function(p){
+        var d = p.basis - p.insideBasis;
+        it.push(p.label + " takes a basis of " + money(p.basis) + (Math.abs(d) < 0.5 ? ", the same as the partnership's." : d < 0 ? ", " + money(-d) + " less than the partnership's." : ", " + money(d) + " more than the partnership's."));
+      });
+      if (r.mode === "current") it.push(money(r.remaining) + " of basis stays in the partnership interest.");
+      if (!r.money.gain && !r.loss && r.mode === "liquidating" && r.properties.length) it.push("No gain or loss: the property's basis adds up to the outside basis that was left.");
+      summary(it);
+    }
+    drawAll(); compute();
   })();
   </script>
 </body>

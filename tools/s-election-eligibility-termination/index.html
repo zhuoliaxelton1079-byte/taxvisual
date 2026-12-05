@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The S Election: Eligibility, Start and End | TaxVisual</title>
-<meta name="description" content="Runs a corporation through the four S eligibility tests, the Form 2553 timing rule, the three events that end the election, and the section 1377 choice between per-day allocation and closing the books after a mid-year sale. It shows that eligibility on every earlier day of the year, not the filing date, sets the first S year.">
+<meta name="description" content="Runs a corporation through the four S eligibility tests, the Form 2553 timing rule, the three events that end the election, and the section 1377 choice between per-day allocation and closing the books after a mid-year sale. It shows that eligibility on every earlier day of the year, not the filing date, sets the first S year. The calculator splits a year&#39;s income or loss between a seller and a buyer both ways, side by side.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +92,73 @@
   }
   @media (max-width: 900px){ .embed-frame{ height: 2200px; } }
   @media (max-width: 600px){ .embed-frame{ height: 1800px; } }
+
+  /* ----------------------------------------------------------------------
+     Calculator tab: the § 1377 split of a year's items between a seller and
+     a buyer. Every figure comes from assets/js/s-split.js (SSplit.split);
+     this page only collects inputs and lays out the result.
+     ---------------------------------------------------------------------- */
+  .calc{ max-width: 72rem; min-width: 0; }
+  .calc p{ max-width: var(--measure); }
+  .calc-predict{
+    margin: var(--space-4) 0 var(--space-5);
+    padding: var(--space-4) var(--space-5);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    max-width: var(--measure);
+  }
+  .calc-predict p{ margin: 0 0 var(--space-3); }
+  .calc button, .calc select{
+    font: inherit; font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit; cursor: pointer;
+  }
+  .calc button:hover{ border-color: var(--accent); }
+  .calc button:focus-visible, .calc select:focus-visible, .calc input:focus-visible{
+    outline: 2px solid var(--accent); outline-offset: 1px;
+  }
+  .calc-bar{ display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-5); }
+  .calc-bar label{ display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; font-size: var(--text-sm); max-width: 100%; }
+  .calc select{ max-width: 100%; }
+  .calc fieldset{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin: 0 0 var(--space-5);
+  }
+  .calc legend{ font-weight: var(--weight-semibold); padding: 0 var(--space-2); }
+  .calc-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--space-3) var(--space-5); }
+  .calc-grid label{ display: grid; gap: var(--space-1); font-size: var(--text-sm); }
+  .calc-grid .hint{ color: var(--muted); font-size: var(--text-xs, 0.8rem); }
+  .calc input[type="text"], .calc input[type="date"]{
+    font-family: var(--font-mono); font-size: var(--text-sm);
+    padding: var(--space-2); width: 100%; box-sizing: border-box; text-align: right;
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit;
+  }
+  .calc input[type="date"]{ text-align: left; color-scheme: light dark; }
+  .calc-choices{ display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-top: var(--space-4); font-size: var(--text-sm); }
+  .calc-choices label{ display: flex; gap: var(--space-2); align-items: baseline; }
+  .calc-scroll{ position: relative; max-width: 100%; overflow-x: auto; margin-bottom: var(--space-5); }
+  .calc table{ border-collapse: collapse; font-size: var(--text-sm); min-width: 34rem; width: 100%; }
+  .calc th, .calc td{ padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  .calc thead th{ text-align: right; white-space: nowrap; }
+  .calc thead th:first-child, .calc tbody th{ text-align: left; font-weight: normal; }
+  .calc thead th[scope="colgroup"]{ text-align: center; border-bottom: 2px solid var(--rule); }
+  .calc td{ text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+  .calc #calcIn td{ min-width: 9rem; }
+  .calc td.na{ font-family: var(--font-sans); color: var(--muted); }
+  .calc td.applies{ font-weight: var(--weight-semibold); }
+  .calc-msgs{ list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+  .calc-msgs li{ padding: var(--space-2) var(--space-3); border-left: 3px solid #b3261e; margin-bottom: var(--space-2); }
+  .calc-summary{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin-bottom: var(--space-5);
+  }
+  .calc-summary:empty{ display: none; }
+  .calc-summary ul{ margin: var(--space-2) 0 0; padding-left: var(--space-5); }
+  .calc-scope{ color: var(--muted); font-size: var(--text-sm); }
+  .calc-h{ font-size: var(--text-lg); margin: var(--space-6) 0 var(--space-2); }
 </style>
   <link rel="stylesheet" href="../../assets/css/ui.css">
   <script defer src="../../assets/js/ui.js"></script>
@@ -128,8 +195,8 @@
     <div class="container page-header">
       <p class="eyebrow"><a href="../index.html">Tools</a> &middot; Rule Flowcharts</p>
       <h1>The S Election: Eligibility, Start and End</h1>
-      <p>An S election has a calendar rule and several ways to lose it. This chart checks eligibility, the Form 2553 deadline, the events that end the election and the allocation after a mid-year sale. Click any box to read the rule.</p>
-      <p class="scope-line">Scope: eligibility, election timing, termination and the § 1377 allocation choice for a calendar-year corporation. Not modelled: entity-level taxes (§§ 1374, 1375, LIFO recapture), late-election and inadvertent-termination relief, the 20% qualifying-disposition election, QSub and trust-type details. There are no annual figures; the 100-shareholder, 25% and five-year thresholds are statutory. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
+      <p>An S election has a calendar rule and several ways to lose it. This chart checks eligibility, the Form 2553 deadline, the events that end the election and the allocation after a mid-year sale. Click any box to read the rule, or open the calculator to split a year&#39;s items between a seller and a buyer.</p>
+      <p class="scope-line">Scope: eligibility, election timing, termination and the § 1377 allocation choice for a calendar-year corporation. The calculator works the per-day split and the closing-of-the-books election for one sale in the year. Not modelled: entity-level taxes (§§ 1374, 1375, LIFO recapture), late-election and inadvertent-termination relief, the 20% qualifying-disposition election, QSub and trust-type details. There are no annual figures; the 100-shareholder, 25% and five-year thresholds are statutory. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
     </div>
 
     <div class="container page-body">
@@ -139,6 +206,8 @@
                 aria-controls="panel-rule" aria-selected="true">The rule</button>
         <button role="tab" type="button" id="tab-example"
                 aria-controls="panel-example" aria-selected="false" tabindex="-1">Worked example</button>
+        <button role="tab" type="button" id="tab-calculator"
+                aria-controls="panel-calculator" aria-selected="false" tabindex="-1">Calculator</button>
       </div>
 
       <section class="panel" role="tabpanel" id="panel-rule" aria-labelledby="tab-rule" tabindex="0">
@@ -157,6 +226,69 @@
         </p>
         <iframe class="embed-frame" data-src="flowchart/example.html"
                 title="Flowchart worked example: Brightwater&#x27;s first S year"></iframe>
+      </section>
+
+      <section class="panel" role="tabpanel" id="panel-calculator" aria-labelledby="tab-calculator" tabindex="0" hidden>
+        <div class="calc">
+          <p>A shareholder sells stock to a buyer during the year. Enter the sale and the corporation's items for the year, split at the sale date. The calculator shows each person's share under the per-day rule and under the closing-of-the-books election, side by side. Change any amount and the results update.</p>
+
+          <div class="calc-predict">
+            <p><strong>Predict first.</strong> Ava owns all the stock of an S corporation. She sells all of it to Ben on June 30, 2025. The corporation earned its whole $120,000 profit from January to June and broke even after that. No election is made. How much of the $120,000 does Ava report?</p>
+            <button type="button" id="calcPredict">Load this case and check</button>
+          </div>
+
+          <div class="calc-bar">
+            <label for="calcExample">Start from an example
+              <select id="calcExample">
+                <option value="">Choose…</option>
+                <option value="roadmap">Ava and Ben: June 30 sale, books closed</option>
+                <option value="leap">A leap year: 182 of 366 days</option>
+                <option value="loss">A loss year: sale on March 31</option>
+                <option value="forty">Seller owns 40% and sells all of it</option>
+                <option value="partial">Seller sells only part of the stock</option>
+              </select>
+            </label>
+            <button type="button" id="calcClear">Clear all</button>
+          </div>
+
+          <fieldset>
+            <legend>The sale</legend>
+            <div class="calc-grid">
+              <label>Sale date <span class="hint">the tax year is that calendar year</span><input type="date" id="calcDate"></label>
+              <label>Seller owns before the sale (%) <span class="hint">of all the corporation's stock</span><input type="text" inputmode="decimal" id="calcOwned"></label>
+              <label>Stock sold to the buyer (%) <span class="hint">of all the corporation's stock</span><input type="text" inputmode="decimal" id="calcSold"></label>
+            </div>
+            <div class="calc-choices">
+              <label><input type="checkbox" id="calcConsent"> The corporation, the seller and the buyer all consent to close the books</label>
+            </div>
+          </fieldset>
+
+          <h2 class="calc-h">The corporation's items for the year</h2>
+          <p class="calc-scope">Enter each item for the whole corporation, split at the end of the sale date. Enter a loss with a minus sign. Enter charitable contributions as a positive amount.</p>
+          <div class="calc-scroll">
+            <table id="calcIn">
+              <thead><tr><th scope="col">Item</th><th scope="col">January 1 through the sale date</th><th scope="col">After the sale date</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <ul class="calc-msgs" id="calcMsgs" role="alert"></ul>
+
+          <div class="calc-summary" id="calcSummary" aria-live="polite"></div>
+
+          <h2 class="calc-h">Each person's share</h2>
+          <div class="calc-scroll">
+            <table id="calcOut">
+              <thead>
+                <tr><th scope="col" rowspan="2">Item</th></tr>
+                <tr></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <p class="calc-scope">The per-day rule spreads each item for the whole year evenly over its days and divides each day's share among the shares owned that day (IRC § 1377(a)(1)). The seller is treated as owning the stock on the day of the sale (Reg. § 1.1377-1(a)(2)(ii)). Closing the books treats the year as two years, the first ending on the sale date (§ 1377(a)(2)). It is available only when the seller ends their entire interest, and only if the corporation and every affected shareholder consent: the seller and everyone the seller sold to that year (Reg. § 1.1377-1(b)). It cannot be made when the sale also ends the S election (Reg. § 1.1377-1(b)(1)). Shareholders who keep their stock all year stay on the per-day rule. Shares are rounded to whole dollars, and the buyer's share takes the rounding so the shares add to the item. Not modelled: the separate election for a qualifying disposition of 20% or more (Reg. § 1.1368-1(g)(2)), fiscal years and short years, a buyer who already owns stock, more than one sale in a year, a sale back to the corporation (where everyone who held stock that year must consent), a sale that ends the S election, and the basis, at-risk and passive loss limits on the shares.</p>
+        </div>
       </section>
 
     </div>
@@ -178,7 +310,7 @@
      attribute). Each panel hosts a whole generated page in an iframe.
      ========================================================================== */
   (function(){
-    var TABS = ["rule", "example"];
+    var TABS = ["rule", "example", "calculator"];
     var state = { tab: "rule" };
 
     /* Each chart waits in data-src until its tab is first opened, so nobody
@@ -263,6 +395,175 @@
 
     wireTabs();
     renderTabs();
+  })();
+  </script>
+  <script src="../../assets/js/s-split.js"></script>
+  <script>
+  /* ==========================================================================
+     Calculator tab. Collects the inputs, calls SSplit.split and lays out its
+     result. No tax arithmetic happens here: every figure on screen is a
+     field of the engine result, which
+     tests/verify-s-election-eligibility-termination.mjs checks.
+     ========================================================================== */
+  (function(){
+    var S = window.SSplit;
+    var usd = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+    var num = new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 });
+    function money(v){ return (v < 0 ? "−$" : "$") + usd.format(Math.abs(v)); }
+    /* Accepts 1,000 and -1,000 and (1,000); an empty box is 0. A stray
+       character makes the value NaN, which the engine reports. */
+    function parse(s){
+      var t = String(s == null ? "" : s).trim().replace(/[$,\s]/g, "").replace(/^\((.*)\)$/, "-$1").replace(/^[−–]/, "-");
+      return t === "" ? 0 : +t;
+    }
+    function show(v){ return v ? (v < 0 ? "-" : "") + usd.format(Math.abs(v)) : ""; }
+    function showPct(v){ return v || v === 0 ? num.format(v) : ""; }
+
+    var EXAMPLES = {
+      predict: { saleDate: "2025-06-30", ownedPct: 100, soldPct: 100, consent: false,
+                 items: { ordinary: { before: 120000, after: 0 } } },
+      roadmap: { saleDate: "2025-06-30", ownedPct: 100, soldPct: 100, consent: true,
+                 items: { ordinary: { before: 120000, after: 0 } } },
+      leap:    { saleDate: "2024-06-30", ownedPct: 100, soldPct: 100, consent: false,
+                 items: { ordinary: { before: 50000, after: 50000 } } },
+      loss:    { saleDate: "2025-03-31", ownedPct: 100, soldPct: 100, consent: true,
+                 items: { ordinary: { before: -30000, after: -60000 } } },
+      forty:   { saleDate: "2025-09-30", ownedPct: 40, soldPct: 40, consent: true,
+                 items: { ordinary: { before: 150000, after: 50000 }, interest: { before: 6000, after: 4000 },
+                          capGain: { before: 20000, after: 0 }, charity: { before: 1000, after: 4000 } } },
+      partial: { saleDate: "2025-06-30", ownedPct: 100, soldPct: 30, consent: true,
+                 items: { ordinary: { before: 120000, after: 0 } } }
+    };
+
+    function blank(){
+      return { saleDate: "2025-06-30", ownedPct: 100, soldPct: 100, consent: false, items: {} };
+    }
+    var state = blank();
+    var $ = function(id){ return document.getElementById(id); };
+
+    /* --- inputs -------------------------------------------------------- */
+    function drawItems(){
+      var body = $("calcIn").tBodies[0]; body.innerHTML = "";
+      S.ITEMS.forEach(function(it){
+        var tr = document.createElement("tr");
+        var th = document.createElement("th"); th.scope = "row"; th.textContent = it.label; tr.appendChild(th);
+        [["before", "January 1 through the sale date"], ["after", "After the sale date"]].forEach(function(part){
+          var td = document.createElement("td");
+          var inp = document.createElement("input");
+          inp.type = "text"; inp.inputMode = it.signed ? "text" : "numeric";
+          inp.setAttribute("aria-label", it.label + ": " + part[1]);
+          var cur = function(){ return (state.items[it.key] || {})[part[0]] || 0; };
+          inp.value = show(cur());
+          inp.addEventListener("input", function(){
+            state.items[it.key] = state.items[it.key] || {};
+            state.items[it.key][part[0]] = parse(inp.value); compute();
+          });
+          inp.addEventListener("blur", function(){ if (isFinite(cur())) inp.value = show(cur()); });
+          td.appendChild(inp); tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+
+    function drawAll(){
+      $("calcDate").value = state.saleDate;
+      $("calcOwned").value = showPct(state.ownedPct);
+      $("calcSold").value = showPct(state.soldPct);
+      $("calcConsent").checked = !!state.consent;
+      drawItems();
+    }
+
+    $("calcDate").addEventListener("input", function(e){ state.saleDate = e.target.value; compute(); });
+    $("calcOwned").addEventListener("input", function(e){ state.ownedPct = parse(e.target.value); compute(); });
+    $("calcSold").addEventListener("input", function(e){ state.soldPct = parse(e.target.value); compute(); });
+    $("calcConsent").addEventListener("change", function(e){ state.consent = e.target.checked; compute(); });
+    $("calcClear").addEventListener("click", function(){
+      state = blank(); $("calcExample").value = ""; drawAll(); compute();
+    });
+    $("calcExample").addEventListener("change", function(e){ if (e.target.value) load(e.target.value); });
+    $("calcPredict").addEventListener("click", function(){
+      load("predict"); $("calcExample").value = "";
+      $("calcSummary").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    function load(name){
+      state = JSON.parse(JSON.stringify(EXAMPLES[name]));
+      drawAll(); compute();
+    }
+
+    /* --- output -------------------------------------------------------- */
+    function th(text, scope, attrs){
+      var c = document.createElement("th"); c.scope = scope; c.textContent = text;
+      Object.keys(attrs || {}).forEach(function(k){ c.setAttribute(k, attrs[k]); });
+      return c;
+    }
+
+    function drawOut(res){
+      var head = $("calcOut").tHead.rows, r1 = head[0], r2 = head[1];
+      while (r1.cells.length > 1) r1.deleteCell(1);
+      r2.innerHTML = "";
+      var pd = res.applies === "perDay", others = res.othersPct > 0;
+      r1.appendChild(th("Per-day rule" + (pd ? " (applies)" : ""), "colgroup", { colspan: 2 }));
+      r1.appendChild(th("Closing the books" + (pd ? "" : " (applies)"), "colgroup", { colspan: 2 }));
+      if (others) r1.appendChild(th("Other owners (" + num.format(res.othersPct) + "%)", "col", { rowspan: 2 }));
+      ["Seller", "Buyer", "Seller", "Buyer"].forEach(function(t){ r2.appendChild(th(t, "col")); });
+
+      var body = $("calcOut").tBodies[0]; body.innerHTML = "";
+      res.items.forEach(function(it, i){
+        if (i > 0 && it.before === 0 && it.after === 0) return;
+        var tr = document.createElement("tr");
+        tr.appendChild(th(it.label, "row"));
+        function td(v, applies){
+          var c = document.createElement("td");
+          if (v === null) { c.textContent = "not available"; c.className = "na"; }
+          else { c.textContent = money(v); if (applies) c.className = "applies"; }
+          tr.appendChild(c);
+        }
+        td(it.perDay.seller, pd); td(it.perDay.buyer, pd);
+        td(it.closing ? it.closing.seller : null, !pd); td(it.closing ? it.closing.buyer : null, !pd);
+        if (others) td(it.perDay.others, false);
+        body.appendChild(tr);
+      });
+    }
+
+    function summary(res){
+      var box = $("calcSummary"), items = [], o = res.items[0];
+      items.push(res.year + " has " + res.daysInYear + " days" + (res.leap ? " (a leap year)" : "") +
+        ". The seller is treated as owning the stock on the sale date, so the seller counts " +
+        res.sellerDays + " days and the buyer " + res.buyerDays + ".");
+      if (res.keptPct > 0) items.push("The seller keeps " + num.format(res.keptPct) + "% of the stock after the sale, so the seller also shares in the days after it.");
+      items.push("Per day: the seller reports " + money(o.perDay.seller) + " of " + o.label.toLowerCase() +
+        " and the buyer " + money(o.perDay.buyer) + ", wherever in the year it was earned.");
+      if (o.closing) items.push("Closing the books: the seller reports " + money(o.closing.seller) +
+        " and the buyer " + money(o.closing.buyer) + ", as the books show for each part of the year.");
+      items.push(res.applies === "closing"
+        ? "Everyone consents and the seller's entire interest ends, so closing the books applies."
+        : "The per-day rule applies. " + res.closing.reason);
+      box.innerHTML = "";
+      var p = document.createElement("p"); p.style.margin = "0";
+      var b = document.createElement("strong"); b.textContent = "The split";
+      p.appendChild(b); box.appendChild(p);
+      var ul = document.createElement("ul");
+      items.forEach(function(s){ var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+      box.appendChild(ul);
+    }
+
+    function compute(){
+      var msgs = $("calcMsgs"); msgs.innerHTML = "";
+      var res;
+      try {
+        res = S.split(state);
+      } catch (e) {
+        (e.problems || [e.message]).forEach(function(m){ var li = document.createElement("li"); li.textContent = m; msgs.appendChild(li); });
+        $("calcSummary").innerHTML = "";
+        $("calcOut").tBodies[0].innerHTML = "";
+        return;
+      }
+      summary(res);
+      drawOut(res);
+    }
+
+    drawAll(); compute();
   })();
   </script>
 </body>
