@@ -324,9 +324,9 @@ window.TOOLS = [
   },
   {
     slug: "audit-path",
-    taxYear: "2025 - failure-to-file minimum",
+    taxYear: "2025-2026 - failure-to-file minimum",
     title: "From Notice to Court: The Audit Path",
-    description: "Follows an IRS examination from selection through the 30-day letter, Appeals, the 90-day notice of deficiency and the Tax Court, plus the pay-first refund route when a deadline is missed. Click-open text covers the accuracy-related, fraud and delinquency penalties and the reasonable-cause and disclosure defenses.",
+    description: "Follows an IRS examination from selection through the 30-day letter, Appeals, the 90-day notice of deficiency and the Tax Court, plus the pay-first refund route when a deadline is missed. Click-open text covers the accuracy-related, fraud and delinquency penalties and the reasonable-cause and disclosure defenses. The calculator works out the delinquency, accuracy-related and fraud penalties, with the defenses.",
     category: 'rule-flowcharts',
     status: 'live',
     url: "tools/audit-path/index.html",
@@ -335,7 +335,7 @@ window.TOOLS = [
     facts: [
       { label: "Authority", value: "IRC §§ 6212, 6213, 6501, 6651, 6662, 6663, 6664(c), 7422, 7463, 7482, 7521, 7803; Flora v. United States, 362 U.S. 145 (1960)" },
       { label: "Jurisdiction", value: "US federal" },
-      { label: "Format", value: "Animated flowchart + worked example" },
+      { label: "Format", value: "Animated flowchart + worked example + penalty calculator" },
       { label: "Not modelled", value: "Criminal cases, collection due process, offers in compromise, partnership audits, penalty arithmetic" }
     ]
   },
@@ -445,7 +445,7 @@ window.TOOLS = [
     slug: "equity-compensation-timing",
     taxYear: "2025 - statutory rules; 2025 forms",
     title: "When Is Equity Compensation Taxed?",
-    description: "Trace restricted stock (with or without a § 83(b) election), restricted stock units, nonqualified options and SARs, incentive stock options and § 423 purchase plans from grant to sale: when ordinary income arises, when the AMT applies, and what basis and holding period the shares carry. A forms tab follows the numbers onto the 2025 forms.",
+    description: "Trace restricted stock (with or without a § 83(b) election), restricted stock units, nonqualified options and SARs, incentive stock options and § 423 purchase plans from grant to sale: when ordinary income arises, when the AMT applies, and what basis and holding period the shares carry. A forms tab follows the numbers onto the 2025 forms. The calculator compares restricted stock with and without a § 83(b) election, side by side.",
     category: 'rule-flowcharts',
     status: 'live',
     url: "tools/equity-compensation-timing/index.html",
@@ -454,7 +454,7 @@ window.TOOLS = [
     facts: [
       { label: "Authority", value: "IRC §§ 56(b)(3), 83, 421–424, 3121(a)(22), (v)(2); Reg. §§ 1.83-2, 1.83-7, 1.421-2, 1.423-2" },
       { label: "Jurisdiction", value: "US federal" },
-      { label: "Format", value: "Animated flowchart + worked example + forms flow" },
+      { label: "Format", value: "Animated flowchart + worked example + forms flow + § 83(b) calculator" },
       { label: "Not modelled", value: "§ 83(i), § 409A, ISO $100,000 limit and three-month rule, employer deduction, fringe benefits, state taxes and NIIT" }
     ]
   },
@@ -513,7 +513,7 @@ window.TOOLS = [
     slug: "section-351-exchange",
     taxYear: "Current law (no annual figures)",
     title: "Section 351: Does It Qualify?",
-    description: "A flowchart that runs a transfer of property to a new corporation through the § 351 tests in order: property for stock, 80% control, liabilities under § 357, boot, then the transferor's stock basis and the corporation's carryover basis. A worked example with three founders shows recognized and deferred gain.",
+    description: "A flowchart that runs a transfer of property to a new corporation through the § 351 tests in order: property for stock, 80% control, liabilities under § 357, boot, then the transferor's stock basis and the corporation's carryover basis. A worked example with three founders shows recognized and deferred gain. The calculator works out control, each transferor's recognized gain and stock basis, and the corporation's basis.",
     category: 'rule-flowcharts',
     status: 'live',
     url: "tools/section-351-exchange/index.html",
@@ -522,15 +522,15 @@ window.TOOLS = [
     facts: [
       { label: "Authority", value: "IRC §§ 351, 357, 358, 362, 368(c), 1032, 1223" },
       { label: "Jurisdiction", value: "US federal" },
-      { label: "Format", value: "Animated flowchart + worked example" },
+      { label: "Format", value: "Animated flowchart + worked example + § 351 calculator" },
       { label: "Not modelled", value: "Investment-company transfers, nonqualified preferred stock detail, shareholder loans, the calculator" }
     ]
   },
   {
     slug: "book-income-to-taxable-income",
-    taxYear: "2025 - corporate rate and special-deduction limits",
+    taxYear: "2025-2026 - corporate rate and special-deduction limits",
     title: "Book Income to Taxable Income",
-    description: "A flowchart that sorts each book-tax difference (temporary or permanent, favorable or unfavorable), reconciles book income to Form 1120 line 28 on Schedule M-1 or M-3, then applies the dividends-received deduction, the NOL deduction and the flat 21% rate in the order the law requires.",
+    description: "A flowchart that sorts each book-tax difference (temporary or permanent, favorable or unfavorable), reconciles book income to Form 1120 line 28 on Schedule M-1 or M-3, then applies the dividends-received deduction, the NOL deduction and the flat 21% rate in the order the law requires. The calculator runs the M-1 bridge and the charitable, DRD and NOL limits for 2025 or 2026.",
     category: 'rule-flowcharts',
     status: 'live',
     url: "tools/book-income-to-taxable-income/index.html",
@@ -539,7 +539,7 @@ window.TOOLS = [
     facts: [
       { label: "Authority", value: "IRC §§ 11(b), 170(b)(2), 172, 243, 246(b); Form 1120 Schedules C, J, M-1, M-3" },
       { label: "Jurisdiction", value: "US federal" },
-      { label: "Format", value: "Animated flowchart + worked example" },
+      { label: "Format", value: "Animated flowchart + worked example + taxable-income calculator" },
       { label: "Not modelled", value: "§ 163(j), § 382, consolidated returns, credits, estimated tax penalties, CAMT, ASC 740 detail, the calculator" }
     ]
   },
@@ -581,7 +581,7 @@ window.TOOLS = [
     slug: "s-election-eligibility-termination",
     taxYear: "Structural rule - no annual figures",
     title: "The S Election: Eligibility, Start and End",
-    description: "Runs a corporation through the four S eligibility tests, the Form 2553 timing rule, the three events that end the election, and the section 1377 choice between per-day allocation and closing the books after a mid-year sale. It shows that eligibility on every earlier day of the year, not the filing date, sets the first S year.",
+    description: "Runs a corporation through the four S eligibility tests, the Form 2553 timing rule, the three events that end the election, and the section 1377 choice between per-day allocation and closing the books after a mid-year sale. It shows that eligibility on every earlier day of the year, not the filing date, sets the first S year. The calculator splits a year's items between a seller and a buyer both ways.",
     category: 'rule-flowcharts',
     status: 'live',
     url: "tools/s-election-eligibility-termination/index.html",
@@ -590,7 +590,7 @@ window.TOOLS = [
     facts: [
       { label: "Authority", value: "IRC §§ 1361, 1362, 1377; Reg. § 1.1377-1" },
       { label: "Jurisdiction", value: "US federal" },
-      { label: "Format", value: "Animated flowchart + worked example" },
+      { label: "Format", value: "Animated flowchart + worked example + § 1377 calculator" },
       { label: "Not modelled", value: "§ 1374, § 1375 and LIFO recapture taxes, relief procedures, the 20% qualifying-disposition election, QSub and trust details" }
     ]
   },
@@ -615,41 +615,41 @@ window.TOOLS = [
     slug: "partnership-formation-basis",
     taxYear: "Structural rule - no annual figures",
     title: "What Happens When Something Goes Into a Partnership?",
-    description: "A flowchart for what happens when cash, property or services go into a new partnership. It tests the § 721 exception and the disguised-sale rule, nets the § 752 liabilities and sets outside and inside basis. A separate path covers capital and profits interests received for services.",
+    description: "A flowchart for what happens when cash, property or services go into a new partnership. It tests the § 721 exception and the disguised-sale rule, nets the § 752 liabilities and sets outside and inside basis. A separate path covers capital and profits interests received for services. The calculator sets each partner's outside basis at formation and carries one partner's basis through up to five years.",
     category: 'rule-flowcharts',
     status: 'live',
     url: "tools/partnership-formation-basis/index.html",
     order: 37,
     featured: false,
     facts: [
-      { label: "Authority", value: "IRC §§ 707(a)(2)(B), 721, 722, 723, 731(a)(1), 752; Reg. §§ 1.707-3, 1.752-1(f), 1.752-3(a); Rev. Procs. 93-27, 2001-43" },
+      { label: "Authority", value: "IRC §§ 195, 704(d), 705, 707(a)(2)(B), 709, 721, 722, 723, 731(a)(1), 733, 752; Reg. §§ 1.707-3, 1.752-1(f), 1.752-2, 1.752-3(a); Rev. Procs. 93-27, 2001-43" },
       { label: "Jurisdiction", value: "US federal" },
-      { label: "Format", value: "Animated flowchart + worked example" },
-      { label: "Not modelled", value: "Basis ledger after formation, formation elections, § 704(c) methods, foreign partners, § 1061" }
+      { label: "Format", value: "Animated flowchart + worked example + formation and multi-year basis calculator" },
+      { label: "Not modelled", value: "Guarantees and special debt allocations, property distributions, formation elections other than §§ 709 and 195, § 704(c) methods, foreign partners, § 1061" }
     ]
   },
   {
     slug: "partner-exit-distribution",
     taxYear: "Structural rule - no annual figures",
     title: "Distribution or Exit",
-    description: "A flowchart that follows a partner out of a partnership by sale or by distribution. A sale covers total gain, the § 751(a) hot-asset split and the buyer's § 754 adjustment. A distribution covers the money test, current versus liquidating basis rules, the § 733 leftover and § 735 character.",
+    description: "A flowchart that follows a partner out of a partnership by sale or by distribution. A sale covers total gain, the § 751(a) hot-asset split and the buyer's § 754 adjustment. A distribution covers the money test, current versus liquidating basis rules, the § 733 leftover and § 735 character. The calculator works out the gain or loss, each property's basis and the buyer's adjustment.",
     category: 'rule-flowcharts',
     status: 'live',
     url: "tools/partner-exit-distribution/index.html",
     order: 38,
     featured: false,
     facts: [
-      { label: "Authority", value: "IRC §§ 731-733, 735, 741, 743, 751(a), 754" },
+      { label: "Authority", value: "IRC §§ 731-733, 735, 741, 743, 751(a), 752, 754; Reg. §§ 1.731-2, 1.743-1, 1.751-1" },
       { label: "Jurisdiction", value: "US federal" },
-      { label: "Format", value: "Animated flowchart + worked example" },
+      { label: "Format", value: "Animated flowchart + worked example + exit calculator" },
       { label: "Not modelled", value: "§ 751(b), § 734(b), § 736, substantial built-in loss, §§ 737 and 704(c)(1)(B)" }
     ]
   },
   {
     slug: "which-tax-entity",
-    taxYear: "2025 - self-employment wage base",
+    taxYear: "2025-2026 - Social Security wage base",
     title: "Which Tax Entity Do We Get?",
-    description: "A flowchart that classifies a business entity for federal tax purposes: the per se corporation test, the check-the-box election on Form 8832, the default by number of owners and the S election on Form 2553. It shows the deemed transaction an election causes.",
+    description: "A flowchart that classifies a business entity for federal tax purposes: the per se corporation test, the check-the-box election on Form 8832, the default by number of owners and the S election on Form 2553. It shows the deemed transaction an election causes. The calculator compares the tax on the same profit as a C corporation, S corporation, partnership and sole proprietorship.",
     category: 'rule-flowcharts',
     status: 'live',
     url: "tools/which-tax-entity/index.html",
@@ -658,15 +658,15 @@ window.TOOLS = [
     facts: [
       { label: "Authority", value: "Reg. §§ 301.7701-2, -3; IRC §§ 1361, 1362, 11(b)" },
       { label: "Jurisdiction", value: "US federal" },
-      { label: "Format", value: "Animated flowchart + worked example" },
+      { label: "Format", value: "Animated flowchart + worked example + entity comparison calculator" },
       { label: "Not modelled", value: "Trusts, foreign entities, late-election relief, QSubs, the tax cost of each classification" }
     ]
   },
   {
     slug: "fiduciary-income-dni",
-    taxYear: "2025 - trust brackets and exemptions",
+    taxYear: "2025 and 2026 - trust brackets and exemptions",
     title: "Fiduciary Income and DNI",
-    description: "A flowchart of how a trust or estate shifts income to its beneficiaries. It follows grantor-trust screening, distributable net income, the simple or complex deduction, the tiers, and what the trust is taxed on. A worked example compares keeping income with paying it out.",
+    description: "A flowchart of how a trust or estate shifts income to its beneficiaries. It follows grantor-trust screening, distributable net income, the simple or complex deduction, the tiers, and what the trust is taxed on. A worked example compares keeping income with paying it out. The calculator works out accounting income, DNI, the distribution deduction, the beneficiary's K-1 by character and the trust's tax for 2025 or 2026.",
     category: 'rule-flowcharts',
     status: 'live',
     url: "tools/fiduciary-income-dni/index.html",
@@ -675,7 +675,7 @@ window.TOOLS = [
     facts: [
       { label: "Authority", value: "IRC §§ 641-643, 651-652, 661-663, 1(e)" },
       { label: "Jurisdiction", value: "US federal" },
-      { label: "Format", value: "Animated flowchart + worked example" },
+      { label: "Format", value: "Animated flowchart + worked example + DNI calculator" },
       { label: "Not modelled", value: "Grantor trust detail, § 645, separate shares, charitable deduction, NIIT, § 199A, AMT, income-versus-corpus allocation, the calculator" }
     ]
   },
@@ -734,7 +734,7 @@ window.TOOLS = [
     slug: "state-nexus-apportionment",
     taxYear: "Generic state rules; no annual figures",
     title: "A Business and a State Income Tax",
-    description: "Run a business through one state's rules in order: nexus (physical presence, then economic nexus), P.L. 86-272, sourcing each sale (goods, throwback, services by market or cost of performance), the apportionment formula, the tax and any credit for another state's tax. The worked example shows one sale that two states each count in full.",
+    description: "Run a business through one state's rules in order: nexus (physical presence, then economic nexus), P.L. 86-272, sourcing each sale (goods, throwback, services by market or cost of performance), the apportionment formula, the tax and any credit for another state's tax. The worked example shows one sale that two states each count in full. The calculator applies each state's nexus, sourcing and formula rules to the same sales and shows whether the two shares add to more or less than 100%.",
     category: 'rule-flowcharts',
     status: 'live',
     url: "tools/state-nexus-apportionment/index.html",
@@ -743,7 +743,7 @@ window.TOOLS = [
     facts: [
       { label: "Authority", value: "15 U.S.C. § 381 (P.L. 86-272); state nexus, sourcing and apportionment statutes" },
       { label: "Jurisdiction", value: "U.S. states (generic, fictional states in the example)" },
-      { label: "Format", value: "Animated flowchart + worked example" },
+      { label: "Format", value: "Animated flowchart + worked example + two-state apportionment calculator" },
       { label: "Not modelled", value: "PTE elections and the SALT cap, nonresident withholding and composite returns, combined reporting, nonbusiness income, local and gross receipts taxes, the LO 1 entity comparison" }
     ]
   }

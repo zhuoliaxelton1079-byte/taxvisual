@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Which Tax Entity Do We Get? | TaxVisual</title>
-<meta name="description" content="A flowchart that classifies a business entity for federal tax purposes: the per se corporation test, the check-the-box election on Form 8832, the default by number of owners and the S election on Form 2553. It shows the deemed transaction an election causes.">
+<meta name="description" content="A flowchart that classifies a business entity for federal tax purposes: the per se corporation test, the check-the-box election on Form 8832, the default by number of owners and the S election on Form 2553. It shows the deemed transaction an election causes. The calculator compares one year&#39;s federal tax on the same profit for a C corporation, an S corporation, a partnership and a sole proprietorship.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +92,73 @@
   }
   @media (max-width: 900px){ .embed-frame{ height: 2200px; } }
   @media (max-width: 600px){ .embed-frame{ height: 1800px; } }
+
+  /* ----------------------------------------------------------------------
+     Calculator tab: the same profit under four entity types. Every figure
+     comes from assets/js/four-wrappers.js (FourWrappers.compare); this page
+     only collects inputs and lays out the result.
+     ---------------------------------------------------------------------- */
+  .calc{ max-width: 72rem; min-width: 0; }
+  .calc p{ max-width: var(--measure); }
+  .calc-predict{
+    margin: var(--space-4) 0 var(--space-5);
+    padding: var(--space-4) var(--space-5);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    max-width: var(--measure);
+  }
+  .calc-predict p{ margin: 0 0 var(--space-3); }
+  .calc button, .calc select{
+    font: inherit; font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit; cursor: pointer;
+  }
+  .calc select option{ color: initial; }
+  .calc button:hover{ border-color: var(--accent); }
+  .calc button:focus-visible, .calc select:focus-visible, .calc input:focus-visible{
+    outline: 2px solid var(--accent); outline-offset: 1px;
+  }
+  .calc-bar{ display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-5); }
+  .calc-bar label{ display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; font-size: var(--text-sm); max-width: 100%; }
+  .calc select{ max-width: 100%; }
+  .calc fieldset{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin: 0 0 var(--space-5); min-width: 0;
+  }
+  .calc legend{ font-weight: var(--weight-semibold); padding: 0 var(--space-2); }
+  .calc-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--space-3) var(--space-5); }
+  .calc-grid label{ display: grid; gap: var(--space-1); font-size: var(--text-sm); align-content: start; }
+  .calc-grid .hint{ color: var(--muted); font-size: var(--text-xs, 0.8rem); }
+  .calc input[type="text"]{
+    font-family: var(--font-mono); font-size: var(--text-sm);
+    padding: var(--space-2); width: 100%; box-sizing: border-box; text-align: right;
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit;
+  }
+  .calc-choices{ display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-4); font-size: var(--text-sm); }
+  .calc-choices label{ display: flex; gap: var(--space-2); align-items: baseline; max-width: var(--measure); }
+  .calc-scroll{ position: relative; max-width: 100%; overflow-x: auto; margin-bottom: var(--space-5); }
+  .calc table{ border-collapse: collapse; font-size: var(--text-sm); min-width: 34rem; width: 100%; }
+  .calc th, .calc td{ padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  .calc thead th{ text-align: right; }
+  .calc thead th:first-child, .calc tbody th{ text-align: left; font-weight: normal; }
+  .calc td{ text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+  .calc tr.sect th{ font-weight: var(--weight-semibold); padding-top: var(--space-4); border-bottom: 2px solid var(--rule); }
+  .calc tr.sub th{ padding-left: var(--space-5); color: var(--muted); }
+  .calc tr.key th, .calc tr.key td{ font-weight: var(--weight-semibold); }
+  .calc td.low{ color: var(--accent); }
+  .calc-msgs{ list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+  .calc-msgs li{ padding: var(--space-2) var(--space-3); border-left: 3px solid #b3261e; margin-bottom: var(--space-2); max-width: var(--measure); }
+  .calc-summary{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin-bottom: var(--space-5);
+  }
+  .calc-summary:empty{ display: none; }
+  .calc-summary ul{ margin: var(--space-2) 0 0; padding-left: var(--space-5); }
+  .calc-scope{ color: var(--muted); font-size: var(--text-sm); }
+  .calc-h{ font-size: var(--text-lg); margin: var(--space-6) 0 var(--space-2); }
 </style>
   <link rel="stylesheet" href="../../assets/css/ui.css">
   <script defer src="../../assets/js/ui.js"></script>
@@ -128,8 +195,8 @@
     <div class="container page-header">
       <p class="eyebrow"><a href="../index.html">Tools</a> &middot; Rule Flowcharts</p>
       <h1>Which Tax Entity Do We Get?</h1>
-      <p>A limited liability company has no fixed federal tax identity. Its classification depends on a short series of questions, and two forms, Form 8832 and Form 2553, can change the answer. Watch the steps, then click any box to read its rule.</p>
-      <p class="scope-line">Scope: federal classification of a domestic business entity, from the per se test through the check-the-box election and the S election. Not modelled: trusts, foreign eligible entities, late-election relief, qualified subchapter S subsidiaries and the tax cost of each classification. The only annual figure is the Social Security wage base of $176,100 for 2025, in click-open text. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
+      <p>A limited liability company has no fixed federal tax identity. Its classification depends on a short series of questions, and two forms, Form 8832 and Form 2553, can change the answer. Watch the steps, then click any box to read its rule, or open the calculator to see what each choice costs in tax on the same profit.</p>
+      <p class="scope-line">Scope: federal classification of a domestic business entity, from the per se test through the check-the-box election and the S election. The calculator adds one year&#39;s federal tax on the same profit under each classification, for 2025 or 2026, with the owner&#39;s rates entered by you. Not modelled: trusts, foreign eligible entities, late-election relief, qualified subchapter S subsidiaries, state tax and the § 199A limits. The annual figures are the Social Security wage base, $176,100 for 2025 and $184,500 for 2026. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
     </div>
 
     <div class="container page-body">
@@ -139,6 +206,8 @@
                 aria-controls="panel-rule" aria-selected="true">The rule</button>
         <button role="tab" type="button" id="tab-example"
                 aria-controls="panel-example" aria-selected="false" tabindex="-1">Worked example</button>
+        <button role="tab" type="button" id="tab-calculator"
+                aria-controls="panel-calculator" aria-selected="false" tabindex="-1">Same profit, four wrappers</button>
       </div>
 
       <section class="panel" role="tabpanel" id="panel-rule" aria-labelledby="tab-rule" tabindex="0">
@@ -157,6 +226,81 @@
         </p>
         <iframe class="embed-frame" data-src="flowchart/example.html"
                 title="Flowchart worked example: Harbor Design LLC elects S status"></iframe>
+      </section>
+
+      <section class="panel" role="tabpanel" id="panel-calculator" aria-labelledby="tab-calculator" tabindex="0" hidden>
+        <div class="calc">
+          <p>Enter one business's profit for the year and the owner's tax rates. The calculator figures the federal tax on that same profit four ways: as a C corporation, an S corporation, a partnership and a sole proprietorship. Change any input and the results update.</p>
+
+          <div class="calc-predict">
+            <p><strong>Predict first.</strong> A C corporation earns $100,000 and pays all of its after-tax profit to its owner as a dividend. The owner is in the top bracket and pays 20% plus the 3.8% net investment income tax on dividends. What share of the $100,000 goes to federal income tax, counting both the corporation and the owner?</p>
+            <button type="button" id="calcPredict">Load this case and check</button>
+          </div>
+
+          <div class="calc-bar">
+            <label for="calcExample">Start from an example
+              <select id="calcExample">
+                <option value="">Choose…</option>
+                <option value="retain">C corporation keeps all its profit</option>
+                <option value="dist15">C corporation pays it all out, 15% dividend rate</option>
+                <option value="qbi">Pass-through with the full § 199A deduction, no SE tax</option>
+                <option value="salary">S corporation salary of $60,000 vs. SE tax</option>
+                <option value="nosalary">S corporation that pays its owner no salary</option>
+                <option value="high">$300,000 of profit: wage base and the 0.9% tax</option>
+              </select>
+            </label>
+            <button type="button" id="calcClear">Clear all</button>
+          </div>
+
+          <fieldset>
+            <legend>The business and the owner</legend>
+            <div class="calc-grid">
+              <label for="calcYear">Tax year <span class="hint">sets the Social Security wage base</span>
+                <select id="calcYear"><option value="2026">2026</option><option value="2025">2025</option></select>
+              </label>
+              <label>Business profit <span class="hint">for the year, before any pay to the owner</span><input type="text" inputmode="numeric" id="calcProfit"></label>
+              <label>Owner's ordinary rate (%) <span class="hint">applied to business income and wages</span><input type="text" inputmode="decimal" id="calcOrd"></label>
+              <label>Owner's qualified-dividend rate (%) <span class="hint">0, 15 or 20 (§ 1(h)(11))</span><input type="text" inputmode="decimal" id="calcQd"></label>
+              <label>C corporation after-tax profit paid out (%) <span class="hint">the rest is kept in the corporation</span><input type="text" inputmode="decimal" id="calcDist"></label>
+              <label>S corporation salary to the owner <span class="hint">wages, with payroll tax</span><input type="text" inputmode="numeric" id="calcSalary"></label>
+              <label for="calcStatus">Filing status <span class="hint">sets the 0.9% Additional Medicare Tax threshold</span>
+                <select id="calcStatus">
+                  <option value="single">Single</option>
+                  <option value="hoh">Head of household</option>
+                  <option value="mfj">Married filing jointly</option>
+                  <option value="mfs">Married filing separately</option>
+                </select>
+              </label>
+            </div>
+            <div class="calc-choices">
+              <label><input type="checkbox" id="calcNiit"> The owner pays the 3.8% net investment income tax on dividends (§ 1411). Business income of an owner who materially participates in the business is not subject to it.</label>
+              <label><input type="checkbox" id="calcQbi"> Stipulate the full 20% § 199A deduction for the pass-throughs. The W-2 wage, specified service business and taxable income limits are not computed.</label>
+              <label><input type="checkbox" id="calcPayroll"> Include payroll tax and self-employment tax.</label>
+            </div>
+          </fieldset>
+
+          <ul class="calc-msgs" id="calcMsgs" role="alert"></ul>
+
+          <div class="calc-summary" id="calcSummary" aria-live="polite"></div>
+
+          <h2 class="calc-h">Tax on the same profit</h2>
+          <div class="calc-scroll">
+            <table id="calcOut">
+              <thead><tr><th scope="col">Tax</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <h2 class="calc-h">How each figure is reached</h2>
+          <div class="calc-scroll">
+            <table id="calcSteps">
+              <thead><tr><th scope="col">Step</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <p class="calc-scope">The C corporation pays tax at 21% on its profit (§ 11(b)). The owner pays tax again only on the part paid out as a dividend, so keeping profit in the corporation defers the second tax. It usually comes due later, as a dividend or as gain when the stock is sold, though some rules, such as the basis step-up at death, can remove it. Here the C corporation pays its owner no salary. The S corporation pays no income tax. Its salary bears Social Security tax of 12.4% up to the wage base and Medicare tax of 2.9%, split between the corporation and the owner; the corporation deducts its half. The owner reports the salary and the rest of the profit, and only the rest counts for § 199A. The partnership column is one active general partner's (or managing member's) share, and it is taxed like the sole proprietorship. A single-member LLC is taxed like the sole proprietorship column unless it elects corporate treatment. The partnership and the sole proprietorship pay self-employment tax on 92.35% of the profit (§ 1402(a)(12)), at 12.4% up to the wage base and 2.9% on all of it, and the owner deducts half of that tax (§ 164(f)). The 0.9% Additional Medicare Tax applies to wages or self-employment income over $200,000 ($250,000 joint, $125,000 married filing separately) and is not part of the deductible half. The owner is taken to have no other wages or income. Not modelled: tax brackets (your rates apply flat), state tax, the § 199A limits, the later tax on profit a C corporation keeps, a C corporation salary, guaranteed payments, fringe benefits, federal and state unemployment tax on the salary, and losses. Wage base: $176,100 for 2025 (IRS Publication 15) and $184,500 for 2026 (IRS Topic No. 751).</p>
+        </div>
       </section>
 
     </div>
@@ -178,7 +322,7 @@
      attribute). Each panel hosts a whole generated page in an iframe.
      ========================================================================== */
   (function(){
-    var TABS = ["rule", "example"];
+    var TABS = ["rule", "example", "calculator"];
     var state = { tab: "rule" };
 
     /* Each chart waits in data-src until its tab is first opened, so nobody
@@ -263,6 +407,206 @@
 
     wireTabs();
     renderTabs();
+  })();
+  </script>
+  <script src="../../assets/js/four-wrappers.js"></script>
+  <script>
+  /* ==========================================================================
+     Calculator tab. Collects the inputs, calls FourWrappers.compare and lays
+     out its result. No tax arithmetic happens here: every figure on screen is
+     a field of the engine result, which tests/verify-which-tax-entity.mjs
+     checks.
+     ========================================================================== */
+  (function(){
+    var FW = window.FourWrappers;
+    var usd = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+    function money(v){ return (v < -0.5 ? "−$" : "$") + usd.format(Math.abs(Math.round(v))); }
+    function cell(v){ return v == null || Math.abs(v) < 0.5 ? "—" : money(v); }
+    function pct(v){ return v == null ? "—" : (v * 100).toFixed(1) + "%"; }
+    function parse(s){
+      var t = String(s == null ? "" : s).replace(/[^0-9.]/g, "");
+      return t === "" ? 0 : +t;
+    }
+    function show(v){ return v ? usd.format(v) : ""; }
+    function showPct(v){ return v || v === 0 ? String(+(+v).toFixed(4)) : ""; }
+
+    var base = { year: "2025", profit: 100000, ordinaryRate: 37, qdRate: 20, niit: true, distributedPct: 100,
+                 salary: 60000, qbiFull: true, payroll: false, filingStatus: "single" };
+    function ex(over){ var o = JSON.parse(JSON.stringify(base)); for (var k in over) o[k] = over[k]; return o; }
+    var EXAMPLES = {
+      predict: ex({}),
+      retain: ex({ distributedPct: 0 }),
+      dist15: ex({ qdRate: 15, niit: false }),
+      qbi: ex({}),
+      salary: ex({ payroll: true }),
+      nosalary: ex({ payroll: true, salary: 0 }),
+      high: ex({ year: "2026", profit: 300000, salary: 200000, payroll: true })
+    };
+    function blank(){
+      return { year: "2026", profit: 0, ordinaryRate: 37, qdRate: 20, niit: true, distributedPct: 100,
+               salary: 0, qbiFull: true, payroll: true, filingStatus: "single" };
+    }
+    var state = blank();
+
+    var $ = function(id){ return document.getElementById(id); };
+    var MONEY = { calcProfit: "profit", calcSalary: "salary" };
+    var PCTS = { calcOrd: "ordinaryRate", calcQd: "qdRate", calcDist: "distributedPct" };
+    var CHECKS = { calcNiit: "niit", calcQbi: "qbiFull", calcPayroll: "payroll" };
+    var SELECTS = { calcYear: "year", calcStatus: "filingStatus" };
+
+    function drawAll(){
+      Object.keys(MONEY).forEach(function(id){ $(id).value = show(state[MONEY[id]]); });
+      Object.keys(PCTS).forEach(function(id){ $(id).value = showPct(state[PCTS[id]]); });
+      Object.keys(CHECKS).forEach(function(id){ $(id).checked = !!state[CHECKS[id]]; });
+      Object.keys(SELECTS).forEach(function(id){ $(id).value = state[SELECTS[id]]; });
+      $("calcStatus").disabled = !state.payroll;
+    }
+
+    Object.keys(MONEY).forEach(function(id){
+      var k = MONEY[id], el = $(id);
+      el.addEventListener("input", function(){ state[k] = parse(el.value); compute(); });
+      el.addEventListener("blur", function(){ el.value = show(state[k]); });
+    });
+    Object.keys(PCTS).forEach(function(id){
+      var k = PCTS[id], el = $(id);
+      el.addEventListener("input", function(){ state[k] = parse(el.value); compute(); });
+      el.addEventListener("blur", function(){ el.value = showPct(state[k]); });
+    });
+    Object.keys(CHECKS).forEach(function(id){
+      var k = CHECKS[id];
+      $(id).addEventListener("change", function(e){ state[k] = e.target.checked; drawAll(); compute(); });
+    });
+    Object.keys(SELECTS).forEach(function(id){
+      var k = SELECTS[id];
+      $(id).addEventListener("change", function(e){ state[k] = e.target.value; compute(); });
+    });
+
+    $("calcClear").addEventListener("click", function(){ state = blank(); $("calcExample").value = ""; drawAll(); compute(); });
+    $("calcExample").addEventListener("change", function(e){ if (e.target.value) load(e.target.value); });
+    $("calcPredict").addEventListener("click", function(){
+      load("predict"); $("calcExample").value = "";
+      $("calcSummary").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    function load(name){ state = JSON.parse(JSON.stringify(EXAMPLES[name])); drawAll(); compute(); }
+
+    /* --- output -------------------------------------------------------- */
+    function table(id, cols, rows, lowKey){
+      var head = $(id).tHead.rows[0];
+      while (head.cells.length > 1) head.deleteCell(1);
+      cols.forEach(function(c){ var th = document.createElement("th"); th.scope = "col"; th.textContent = c.label; head.appendChild(th); });
+      var body = $(id).tBodies[0]; body.innerHTML = "";
+      rows.forEach(function(row){
+        var tr = document.createElement("tr"); tr.className = row[0];
+        var th = document.createElement("th"); th.scope = row[0] === "sect" ? "colgroup" : "row"; th.textContent = row[1];
+        tr.appendChild(th);
+        if (row[0] === "sect") { th.colSpan = cols.length + 1; body.appendChild(tr); return; }
+        cols.forEach(function(c){
+          var td = document.createElement("td");
+          td.textContent = (row[3] || cell)(row[2](c));
+          if (row[0] === "key" && lowKey && lowKey.indexOf(c.key) > -1) td.className = "low";
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+
+    function only(keys, f){ return function(e){ return keys.indexOf(e.key) > -1 ? f(e) : null; }; }
+
+    function outRows(res){
+      var R = [
+        ["", "Entity-level income tax", function(e){ return e.entityTax; }],
+        ["", "Owner's income tax", function(e){ return e.ownerTax; }]
+      ];
+      if (res.input.payroll) R.push(["", "Payroll or self-employment tax", function(e){ return e.payrollTax; }]);
+      R.push(["key", "Total federal tax", function(e){ return e.total; }]);
+      R.push(["", "Effective combined rate", function(e){ return e.rate; }, pct]);
+      return R;
+    }
+
+    function stepRows(res){
+      var C = ["c"], S = ["s"], P = ["p", "sp"], SP = ["s", "p", "sp"];
+      var R = [
+        ["sect", "The entity"],
+        ["", "Profit before any pay to the owner", function(){ return res.input.profit; }],
+        ["sub", "− Salary to the owner", only(S, function(e){ return e.salary; })]
+      ];
+      if (res.input.payroll) R.push(["sub", "− Employer's payroll tax, deducted (§ 162)", only(S, function(e){ return e.employerPayroll; })]);
+      R = R.concat([
+        ["sub", "Corporate income tax at 21% (§ 11(b))", only(C, function(e){ return e.entityTax; })],
+        ["sub", "Paid out as a dividend", only(C, function(e){ return e.dividend; })],
+        ["sub", "Kept in the corporation", only(C, function(e){ return e.retained; })],
+        ["sect", "The owner's return"],
+        ["", "Wages", only(S, function(e){ return e.salary; })],
+        ["", "Business income passed through", function(e){ return e.key === "s" ? e.passThrough : e.key === "c" ? null : e.businessIncome; }]
+      ]);
+      if (res.input.payroll) R.push(["sub", "− Half of self-employment tax (§ 164(f))", only(P, function(e){ return e.halfSE; })]);
+      R = R.concat([
+        ["sub", "− § 199A deduction (20% of qualified business income)", only(SP, function(e){ return e.qbiDeduction; })],
+        ["", "Taxed at the ordinary rate", only(SP, function(e){ return e.taxable; })],
+        ["sub", "Dividend × qualified-dividend rate", only(C, function(e){ return e.dividendTax; })],
+        ["sub", "+ Net investment income tax at 3.8% (§ 1411)", only(C, function(e){ return e.niitTax; })],
+        ["key", "Owner's income tax", function(e){ return e.ownerTax; }]
+      ]);
+      if (res.input.payroll) R = R.concat([
+        ["sect", "Payroll and self-employment tax (" + res.year + " wage base " + money(res.wageBase) + ")"],
+        ["sub", "Employer half: 6.2% to the wage base + 1.45%", only(S, function(e){ return e.employerPayroll; })],
+        ["sub", "Employee half, withheld from salary", only(S, function(e){ return e.employeePayroll; })],
+        ["", "Net earnings from self-employment: 92.35% (§ 1402(a)(12))", only(P, function(e){ return e.nese; })],
+        ["sub", "SE tax: 12.4% up to the wage base", only(P, function(e){ return e.seSS; })],
+        ["sub", "SE tax: 2.9% on all of it", only(P, function(e){ return e.seMedicare; })],
+        ["sub", "Additional Medicare Tax: 0.9% over " + money(res.addlThreshold), only(SP, function(e){ return e.addlMedicare; })],
+        ["key", "Payroll or self-employment tax", function(e){ return e.payrollTax; }]
+      ]);
+      return R;
+    }
+
+    function summary(res){
+      var box = $("calcSummary"), items = [];
+      var c = res.byKey.c, s = res.byKey.s, p = res.byKey.p;
+      if (!(res.input.profit > 0)) { box.innerHTML = ""; return; }
+      res.warnings.forEach(function(w){ items.push("Warning: " + w); });
+      var line = "C corporation: " + money(c.entityTax) + " at the corporate level";
+      line += c.ownerTax > 0.5 ? " plus " + money(c.ownerTax) + " when the dividend is paid" : " and nothing yet at the owner level";
+      line += ", " + money(c.total) + " in all, or " + pct(c.rate) + " of the profit.";
+      if (c.retained > 0.5) line += " The " + money(c.retained) + " kept in the corporation is taxed again when it is paid out.";
+      items.push(line);
+      items.push("S corporation: " + money(s.total) + ", or " + pct(s.rate) + ".");
+      items.push("Partnership or multi-member LLC and sole proprietorship: " + money(p.total) + " each, or " + pct(p.rate) + ". Both put all the profit on the owner's return.");
+      var lows = res.lowest.map(function(k){ return res.byKey[k].label; });
+      items.push((lows.length > 1 ? "Lowest total this year, tied: " : "Lowest total this year: ") + lows.join(", ") + ".");
+      if (res.input.payroll) items.push("The C corporation pays its owner no salary here, so it shows no payroll tax.");
+      fill(box, "Same " + money(res.input.profit) + " of profit, " + res.year, items);
+    }
+
+    function fill(box, title, items){
+      box.innerHTML = "";
+      var p = document.createElement("p"); p.style.margin = "0";
+      var b = document.createElement("strong"); b.textContent = title;
+      p.appendChild(b); box.appendChild(p);
+      var ul = document.createElement("ul");
+      items.forEach(function(s){ var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+      box.appendChild(ul);
+    }
+
+    function compute(){
+      var msgs = $("calcMsgs"); msgs.innerHTML = "";
+      var res;
+      try {
+        res = FW.compare({ year: +state.year, profit: state.profit, ordinaryRate: state.ordinaryRate, qdRate: state.qdRate,
+                           niit: state.niit, distributedPct: state.distributedPct, salary: state.salary,
+                           qbiFull: state.qbiFull, payroll: state.payroll, filingStatus: state.filingStatus });
+      } catch (e) {
+        (e.problems || [e.message]).forEach(function(m){ var li = document.createElement("li"); li.textContent = m; msgs.appendChild(li); });
+        $("calcSummary").innerHTML = "";
+        ["calcOut", "calcSteps"].forEach(function(id){ $(id).tBodies[0].innerHTML = ""; });
+        return;
+      }
+      summary(res);
+      table("calcOut", res.entities, outRows(res), res.input.profit > 0 ? res.lowest : null);
+      table("calcSteps", res.entities, stepRows(res));
+    }
+
+    drawAll(); compute();
   })();
   </script>
 </body>

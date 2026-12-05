@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book Income to Taxable Income | TaxVisual</title>
-<meta name="description" content="A flowchart that sorts each book-tax difference (temporary or permanent, favorable or unfavorable), reconciles book income to Form 1120 line 28 on Schedule M-1 or M-3, then applies the dividends-received deduction, the NOL deduction and the flat 21% rate in the order the law requires.">
+<meta name="description" content="A flowchart that sorts each book-tax difference (temporary or permanent, favorable or unfavorable), reconciles book income to Form 1120 line 28 on Schedule M-1 or M-3, then applies the dividends-received deduction, the NOL deduction and the flat 21% rate in the order the law requires. The calculator runs the whole ladder for tax year 2025 or 2026: the Schedule M-1 bridge, the charitable floor and ceiling, the DRD and its taxable-income limit, the 80% NOL limit and the carryovers.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +92,69 @@
   }
   @media (max-width: 900px){ .embed-frame{ height: 2200px; } }
   @media (max-width: 600px){ .embed-frame{ height: 1800px; } }
+
+  /* ----------------------------------------------------------------------
+     Calculator tab: the corporate taxable-income ladder. Every figure comes
+     from assets/js/corp-ladder.js (CorpLadder.ladder); this page only
+     collects inputs and lays out the result.
+     ---------------------------------------------------------------------- */
+  .calc{ max-width: 72rem; min-width: 0; }
+  .calc p{ max-width: var(--measure); }
+  .calc-predict{
+    margin: var(--space-4) 0 var(--space-5);
+    padding: var(--space-4) var(--space-5);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    max-width: var(--measure);
+  }
+  .calc-predict p{ margin: 0 0 var(--space-3); }
+  .calc button, .calc select{
+    font: inherit; font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit; cursor: pointer;
+  }
+  .calc button:hover{ border-color: var(--accent); }
+  .calc button:focus-visible, .calc select:focus-visible, .calc input:focus-visible{
+    outline: 2px solid var(--accent); outline-offset: 1px;
+  }
+  .calc-bar{ display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-5); }
+  .calc-bar label{ display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; font-size: var(--text-sm); max-width: 100%; }
+  .calc select{ max-width: 100%; }
+  .calc fieldset{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin: 0 0 var(--space-5); min-width: 0;
+  }
+  .calc legend{ font-weight: var(--weight-semibold); padding: 0 var(--space-2); }
+  .calc-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--space-3) var(--space-5); }
+  .calc-grid label{ display: grid; gap: var(--space-1); font-size: var(--text-sm); align-content: start; }
+  .calc-grid .hint{ color: var(--muted); font-size: var(--text-xs, 0.8rem); }
+  .calc input[type="text"]{
+    font-family: var(--font-mono); font-size: var(--text-sm);
+    padding: var(--space-2); width: 100%; box-sizing: border-box; text-align: right;
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit;
+  }
+  .calc-scroll{ position: relative; max-width: 100%; overflow-x: auto; margin-bottom: var(--space-5); }
+  .calc table{ border-collapse: collapse; font-size: var(--text-sm); width: 100%; max-width: 44rem; }
+  .calc th, .calc td{ padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  .calc thead th{ text-align: right; white-space: nowrap; }
+  .calc thead th:first-child, .calc tbody th{ text-align: left; font-weight: normal; }
+  .calc td{ text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+  .calc tr.sect th{ font-weight: var(--weight-semibold); padding-top: var(--space-4); border-bottom: 2px solid var(--rule); }
+  .calc tr.sub th{ padding-left: var(--space-5); color: var(--muted); }
+  .calc tr.key th, .calc tr.key td{ font-weight: var(--weight-semibold); }
+  .calc tr.flagrow td.nz{ color: var(--accent); font-weight: var(--weight-semibold); }
+  .calc-msgs{ list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+  .calc-msgs li{ padding: var(--space-2) var(--space-3); border-left: 3px solid #b3261e; margin-bottom: var(--space-2); }
+  .calc-summary{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin-bottom: var(--space-5);
+  }
+  .calc-summary ul{ margin: var(--space-2) 0 0; padding-left: var(--space-5); }
+  .calc-scope{ color: var(--muted); font-size: var(--text-sm); }
+  .calc-h{ font-size: var(--text-lg); margin: var(--space-6) 0 var(--space-2); }
 </style>
   <link rel="stylesheet" href="../../assets/css/ui.css">
   <script defer src="../../assets/js/ui.js"></script>
@@ -128,8 +191,8 @@
     <div class="container page-header">
       <p class="eyebrow"><a href="../index.html">Tools</a> &middot; Rule Flowcharts</p>
       <h1>Book Income to Taxable Income</h1>
-      <p>A C corporation starts from book net income and ends at taxable income. The chart sorts each difference, reconciles to line 28 on Schedule M-1 or M-3, then applies the dividends-received deduction and the NOL deduction in that order, because each limit depends on what came before it.</p>
-      <p class="scope-line">Scope: book-tax differences, the M-1 or M-3 reconciliation to line 28, the DRD, the NOL deduction and the flat rate. Not modelled: § 163(j), § 382, consolidated returns, credits, estimated tax, CAMT, deferred tax accounting. The rate and limits used are the 21% rate, the 10% charitable ceiling, the DRD tiers (50%, 65%, 100%) and the 80% NOL limit. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
+      <p>A C corporation starts from book net income and ends at taxable income. The chart sorts each difference, reconciles to line 28 on Schedule M-1 or M-3, then applies the dividends-received deduction and the NOL deduction in that order, because each limit depends on what came before it. Open the calculator to run your own numbers through every step.</p>
+      <p class="scope-line">Scope: book-tax differences, the M-1 or M-3 reconciliation to line 28, the DRD, the NOL deduction and the flat rate. The calculator adds the charitable carryover, a capital loss carryback and pre-2018 NOLs, for tax year 2025 or 2026. Not modelled: § 163(j), § 382, consolidated returns, credits, estimated tax, CAMT, deferred tax accounting. The rate and limits used are the 21% rate, the 10% charitable ceiling (with a 1% floor for tax years beginning after 2025), the DRD tiers (50%, 65%, 100%) and the 80% NOL limit, all set by the Code. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
     </div>
 
     <div class="container page-body">
@@ -139,6 +202,8 @@
                 aria-controls="panel-rule" aria-selected="true">The rule</button>
         <button role="tab" type="button" id="tab-example"
                 aria-controls="panel-example" aria-selected="false" tabindex="-1">Worked example</button>
+        <button role="tab" type="button" id="tab-calculator"
+                aria-controls="panel-calculator" aria-selected="false" tabindex="-1">Calculator</button>
       </div>
 
       <section class="panel" role="tabpanel" id="panel-rule" aria-labelledby="tab-rule" tabindex="0">
@@ -157,6 +222,118 @@
         </p>
         <iframe class="embed-frame" data-src="flowchart/example.html"
                 title="Flowchart worked example: Maple Ridge Supply&#x27;s reconciliation"></iframe>
+      </section>
+
+      <section class="panel" role="tabpanel" id="panel-calculator" aria-labelledby="tab-calculator" tabindex="0" hidden>
+        <div class="calc">
+          <p>Enter one year of a C corporation's figures. The calculator reconciles book income to line 28, then takes the charitable deduction, the dividends-received deduction and the NOL deduction, each with its own limit, and applies the 21% rate. Change any amount and the results update.</p>
+
+          <div class="calc-predict">
+            <p><strong>Predict first.</strong> Maple Ridge Supply's line 28 income is $710,000. It deducts $65,000 of dividends received and has a $700,000 NOL carried over from 2022. The NOL can offset only 80% of taxable income. Is that 80% of $710,000? What is taxable income?</p>
+            <button type="button" id="calcPredict">Load this case and check</button>
+          </div>
+
+          <div class="calc-bar">
+            <label for="calcYear">Tax year beginning in
+              <select id="calcYear">
+                <option value="2025">2025</option>
+                <option value="2026">2026</option>
+              </select>
+            </label>
+            <label for="calcExample">Start from an example
+              <select id="calcExample">
+                <option value="">Choose…</option>
+                <option value="maple">Maple Ridge Supply: the worked example (2025)</option>
+                <option value="maple2026">Maple Ridge in 2026: the 1% charitable floor</option>
+                <option value="drdLimit">DRD limited to 50% of taxable income</option>
+                <option value="cliff">Less income, bigger DRD: the NOL exception</option>
+                <option value="nol">Pre-2018 and later NOLs together</option>
+                <option value="charity">Gifts over 10% in 2026: what carries forward</option>
+                <option value="floor">Gifts under 10% in 2026: the floor amount is lost</option>
+                <option value="capLoss">A capital loss carried back</option>
+                <option value="both">Charitable and NOL limits that depend on each other</option>
+              </select>
+            </label>
+            <button type="button" id="calcClear">Clear all</button>
+          </div>
+
+          <fieldset>
+            <legend>Book income and Schedule M-1 items</legend>
+            <div class="calc-grid">
+              <label>Net income per books <span class="hint">after all expenses, including the gifts below; a loss can be negative</span><input type="text" inputmode="decimal" data-f="bookIncome"></label>
+              <label>Federal income tax expense <span class="hint">never deductible: permanent</span><input type="text" inputmode="numeric" data-f="fedTax"></label>
+              <label>Other add-backs that reverse later <span class="hint">temporary: warranty accrual, book depreciation over tax</span><input type="text" inputmode="numeric" data-f="addTemp"></label>
+              <label>Other add-backs that never reverse <span class="hint">permanent: fines, lobbying, the disallowed half of meals</span><input type="text" inputmode="numeric" data-f="addPerm"></label>
+              <label>Subtractions that reverse later <span class="hint">temporary: tax depreciation over book</span><input type="text" inputmode="numeric" data-f="subTemp"></label>
+              <label>Subtractions that never reverse <span class="hint">permanent: tax-exempt interest</span><input type="text" inputmode="numeric" data-f="subPerm"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Charitable contributions</legend>
+            <div class="calc-grid">
+              <label>Given this year <span class="hint">expensed on the books</span><input type="text" inputmode="numeric" data-f="contributions"></label>
+              <label>Carryover from earlier years <span class="hint">within its 5 years</span><input type="text" inputmode="numeric" data-f="charityCarryIn"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Dividends from domestic corporations (already in book income)</legend>
+            <div class="calc-grid">
+              <label>Owned under 20% <span class="hint">50% deduction</span><input type="text" inputmode="numeric" data-f="div50"></label>
+              <label>Owned 20% to under 80% <span class="hint">65% deduction</span><input type="text" inputmode="numeric" data-f="div65"></label>
+              <label>Member of the same affiliated group <span class="hint">same affiliated group (80% of vote and value), separate returns: 100%</span><input type="text" inputmode="numeric" data-f="div100"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Losses from other years</legend>
+            <div class="calc-grid">
+              <label>NOL carryover from before 2018 <span class="hint">deducted in full</span><input type="text" inputmode="numeric" data-f="nolPre2018"></label>
+              <label>NOL carryover from 2018 or later <span class="hint">limited to 80%</span><input type="text" inputmode="numeric" data-f="nolPost2017"></label>
+              <label>Capital gain net income this year <span class="hint">already in book income</span><input type="text" inputmode="numeric" data-f="capGainNet"></label>
+              <label>Capital loss carried back to this year <span class="hint">from one of the next 3 years</span><input type="text" inputmode="numeric" data-f="capLossCarryback"></label>
+            </div>
+          </fieldset>
+
+          <ul class="calc-msgs" id="calcMsgs" role="alert"></ul>
+
+          <div class="calc-summary" id="calcSummary" aria-live="polite"></div>
+
+          <h2 class="calc-h">The ladder</h2>
+          <div class="calc-scroll">
+            <table id="calcLadder">
+              <thead><tr><th scope="col">Step</th><th scope="col">Amount</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <h2 class="calc-h">Charitable deduction</h2>
+          <div class="calc-scroll">
+            <table id="calcCharity">
+              <thead><tr><th scope="col">Step</th><th scope="col">Amount</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <h2 class="calc-h">Dividends-received deduction</h2>
+          <div class="calc-scroll">
+            <table id="calcDRD">
+              <thead><tr><th scope="col">Step</th><th scope="col">Amount</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <h2 class="calc-h">NOL deduction and carryovers</h2>
+          <div class="calc-scroll">
+            <table id="calcNOL">
+              <thead><tr><th scope="col">Step</th><th scope="col">Amount</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <p class="calc-scope">Schedule M-1 ends at line 28 of the 2025 Form 1120: taxable income before the NOL deduction (line 29a) and the special deductions such as the DRD (line 29b). The law takes the DRD first, because its limit is measured before the NOL, and the 80% NOL limit is measured after the DRD. The charitable limit is measured before the DRD and any carryback but after NOL carryforwards, while the NOL limit is measured after the charitable deduction. When both limits bind, each depends on the other, and the calculator solves them together. The NOL carried forward is then larger than the loss less the deduction taken: the NOL used up is figured with the gift limit measured without this NOL (§ 172(b)(2)), and the charitable carryover shrinks by the same amount (§ 170(d)(2)(B)). A gift over the 10% ceiling carries forward 5 years, a temporary difference. For tax years beginning after 2025, the part under the 1% floor carries forward only from a year in which the 10% ceiling is also exceeded; otherwise it is lost, a permanent difference. Not modelled: § 163(j) business interest, § 382, consolidated returns, NOL carrybacks for farming and insurance losses, the expiry year of each carryover, the reduction of a charitable carryover in a year that itself has a net operating loss, the separate tracking of each loss year, foreign dividends, the DRD holding period, § 199A(g) and § 250. The rate and limits come from the Code (§§ 11(b), 170(b)(2), 243, 246(b), 172(a)(2)); none is adjusted for inflation.</p>
+        </div>
       </section>
 
     </div>
@@ -178,7 +355,7 @@
      attribute). Each panel hosts a whole generated page in an iframe.
      ========================================================================== */
   (function(){
-    var TABS = ["rule", "example"];
+    var TABS = ["rule", "example", "calculator"];
     var state = { tab: "rule" };
 
     /* Each chart waits in data-src until its tab is first opened, so nobody
@@ -263,6 +440,188 @@
 
     wireTabs();
     renderTabs();
+  })();
+  </script>
+  <script src="../../assets/js/corp-ladder.js"></script>
+  <script>
+  /* ==========================================================================
+     Calculator tab. Collects the inputs, calls CorpLadder.ladder and lays out
+     its result. No tax arithmetic happens here: every figure on screen is a
+     field of the engine result, which
+     tests/verify-book-income-to-taxable-income.mjs checks.
+     ========================================================================== */
+  (function(){
+    var CL = window.CorpLadder;
+    var usd = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+    function money(v){ return (v < -0.5 ? "−$" : "$") + usd.format(Math.abs(Math.round(v))); }
+    function cell(v){ return Math.abs(v) < 0.5 ? "—" : money(v); }
+    function pct(r){ return Math.round(r * 100) + "%"; }
+    function parse(s, signed){
+      var raw = String(s == null ? "" : s);
+      var neg = signed && /^\s*[−-]/.test(raw);
+      var t = raw.replace(/[^0-9.]/g, "");
+      return t === "" ? 0 : (neg ? -t : +t);
+    }
+    function show(v){ return v ? (v < 0 ? "-" : "") + usd.format(Math.abs(v)) : ""; }
+
+    var maple = { bookIncome: 640000, fedTax: 140000, addPerm: 10000, addTemp: 30000,
+                  subPerm: 20000, subTemp: 90000, contributions: 10000, div65: 100000, nolPost2017: 700000 };
+    function ext(a, b){ var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) o[k] = b[k]; return o; }
+    var EXAMPLES = {
+      maple: ext(maple, { taxYear: 2025 }),
+      maple2026: ext(maple, { taxYear: 2026 }),
+      drdLimit: { taxYear: 2025, bookIncome: 200000, div50: 300000 },
+      cliff: { taxYear: 2025, bookIncome: 140000, div50: 300000 },
+      nol: { taxYear: 2025, bookIncome: 500000, nolPre2018: 100000, nolPost2017: 600000 },
+      charity: { taxYear: 2026, bookIncome: 430000, contributions: 70000 },
+      floor: { taxYear: 2026, bookIncome: 470000, contributions: 30000 },
+      capLoss: { taxYear: 2025, bookIncome: 260000, contributions: 40000, capGainNet: 50000, capLossCarryback: 80000 },
+      both: { taxYear: 2025, bookIncome: 900000, contributions: 100000, nolPost2017: 2000000 }
+    };
+
+    var $ = function(id){ return document.getElementById(id); };
+    var inputs = Array.prototype.slice.call(document.querySelectorAll("#panel-calculator [data-f]"));
+    function blank(){ return { taxYear: 2025 }; }
+    var state = blank();
+
+    function drawInputs(){
+      inputs.forEach(function(el){ el.value = show(state[el.getAttribute("data-f")] || 0); });
+      $("calcYear").value = String(state.taxYear);
+    }
+    inputs.forEach(function(el){
+      var k = el.getAttribute("data-f"), signed = k === "bookIncome";
+      el.addEventListener("input", function(){ state[k] = parse(el.value, signed); compute(); });
+      el.addEventListener("blur", function(){ el.value = show(state[k] || 0); });
+    });
+    $("calcYear").addEventListener("change", function(e){ state.taxYear = +e.target.value; compute(); });
+    $("calcClear").addEventListener("click", function(){ state = blank(); $("calcExample").value = ""; drawInputs(); compute(); });
+    $("calcExample").addEventListener("change", function(e){ if (e.target.value) load(e.target.value); });
+    $("calcPredict").addEventListener("click", function(){
+      load("maple"); $("calcExample").value = "";
+      $("calcSummary").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    function load(name){ state = JSON.parse(JSON.stringify(EXAMPLES[name])); drawInputs(); compute(); }
+
+    /* rows: [class, label, value] or ["sect", label] */
+    function table(id, rows){
+      var body = $(id).tBodies[0]; body.innerHTML = "";
+      rows.forEach(function(row){
+        if (!row) return;
+        var tr = document.createElement("tr"); tr.className = row[0];
+        var th = document.createElement("th"); th.scope = row[0] === "sect" ? "colgroup" : "row"; th.textContent = row[1];
+        tr.appendChild(th);
+        if (row[0] === "sect") { th.colSpan = 2; body.appendChild(tr); return; }
+        var td = document.createElement("td");
+        td.textContent = typeof row[2] === "string" ? row[2] : cell(row[2]);
+        if (typeof row[2] === "number" && Math.abs(row[2]) >= 0.5) td.className = "nz";
+        tr.appendChild(td); body.appendChild(tr);
+      });
+    }
+
+    function fill(box, title, items){
+      box.innerHTML = "";
+      var p = document.createElement("p"); p.style.margin = "0";
+      var b = document.createElement("strong"); b.textContent = title;
+      p.appendChild(b); box.appendChild(p);
+      var ul = document.createElement("ul");
+      items.forEach(function(s){ var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+      box.appendChild(ul);
+    }
+
+    function summary(r){
+      var items = ["Line 28, taxable income before the NOL and special deductions: " + money(r.line28) + "."];
+      var d = r.drd, n = r.nol, c = r.charity;
+      if (d.full > 0.5) {
+        if (d.nolException) items.push("The full DRD of " + money(d.full) + " creates or increases a net operating loss, so the taxable-income limit does not apply (§ 246(b)(2)).");
+        else if (d.limited) items.push("The DRD is cut from " + money(d.full) + " to " + money(d.allowed) + " by the taxable-income limit (§ 246(b)), measured before the NOL.");
+        else items.push("The DRD is " + money(d.allowed) + "; the taxable-income limit does not bind.");
+      }
+      if (n.deduction > 0.5) items.push("The NOL deduction is " + money(n.deduction) + ", figured on " + money(n.base) + " of income after the charitable deduction, the DRD and any capital loss carryback" +
+        (n.postUsed < n.postIn - 0.5 ? "; the 80% limit holds the post-2017 loss to " + money(n.postUsed) + "." : "."));
+      if (n.newNOL > 0.5) items.push("This year has a net operating loss of " + money(n.newNOL) + ". It carries forward with no time limit.");
+      if (c.available > 0.5) {
+        var s = "Charitable deduction " + money(c.allowed) + " of " + money(c.available) + ".";
+        if (c.nolCut > 0.5) s += " Because the NOL carryover is figured as if more of the gift were deducted, " + money(c.nolCut) + " of the excess gift moves into the NOL carryover instead (§ 170(d)(2)(B)).";
+        if (c.carryOut > 0.5) s += " " + money(c.carryOut) + " carries forward up to 5 years.";
+        if (c.lost > 0.5) s += " " + money(c.lost) + " under the 1% floor is lost for good, because the 10% ceiling was not exceeded.";
+        items.push(s);
+      }
+      if (r.solvedTogether) items.push("The charitable and NOL limits each depend on the other here, so they are solved together.");
+      items.push("Taxable income " + money(r.taxableIncome) + "; tax at " + pct(r.rules.rate) + " is " + money(r.tax) + ".");
+      fill($("calcSummary"), "Tax year beginning in " + r.taxYear, items);
+    }
+
+    function compute(){
+      var msgs = $("calcMsgs"); msgs.innerHTML = "";
+      var r;
+      try { r = CL.ladder(state); }
+      catch (e) {
+        (e.problems || [e.message]).forEach(function(m){ var li = document.createElement("li"); li.textContent = m; msgs.appendChild(li); });
+        $("calcSummary").innerHTML = "";
+        ["calcLadder", "calcCharity", "calcDRD", "calcNOL"].forEach(function(id){ $(id).tBodies[0].innerHTML = ""; });
+        return;
+      }
+      var m = r.m1, c = r.charity, d = r.drd, n = r.nol, R = r.rules;
+      summary(r);
+      table("calcLadder", [
+        ["sect", "Schedule M-1: book income to line 28"],
+        ["", "Net income per books", m.bookIncome],
+        ["sub", "+ Federal income tax expense (permanent)", m.fedTax],
+        ["sub", "+ Add-backs that reverse later (temporary)", m.addTemp],
+        ["sub", "+ Add-backs that never reverse (permanent)", m.addPerm],
+        ["sub", "+ Charitable gifts over the deduction allowed", m.charityAddBack],
+        ["sub", "− Subtractions that reverse later (temporary)", m.subTemp],
+        ["sub", "− Subtractions that never reverse (permanent)", m.subPerm],
+        ["sub", "− Charitable carryover deducted beyond this year's gifts", m.charitySubtract],
+        ["key", "Line 28: before the NOL and special deductions", m.line28],
+        ["sect", "Below line 28, in the order the law applies them"],
+        ["sub", "− Dividends-received deduction (§ 243; line 29b)", d.allowed],
+        ["sub", "− Capital loss carried back (§ 1212(a)(1))", r.capLoss.applied],
+        ["", "Taxable income before the NOL deduction", r.tiBeforeNOL],
+        ["sub", "− NOL deduction (§ 172; line 29a)", n.deduction],
+        ["key", "Taxable income (line 30)", r.taxableIncome],
+        ["key", "Tax at " + pct(R.rate) + " (§ 11(b))", r.tax]
+      ]);
+      table("calcCharity", [
+        ["", "Income before the charitable deduction", r.beforeCharity],
+        ["sub", "− NOL carryforward deducted (carrybacks and the DRD are not)", c.nolInBase],
+        ["key", "Base for the limits (§ 170(b)(2)(D))", c.base],
+        R.charityFloor > 0 ? ["sub", pct(R.charityFloor) + " floor", c.floor] : ["sub", "Floor", "none before 2026"],
+        ["sub", pct(R.charityCeiling) + " ceiling", c.ceiling],
+        ["", "Gifts this year", c.current],
+        ["sub", "+ Carryover from earlier years", c.carryIn],
+        ["key", "Deducted", c.allowed],
+        ["flagrow sub", "Over the ceiling", c.overCeiling],
+        R.charityFloor > 0 ? ["flagrow sub", "Under the floor", c.underFloor] : null,
+        c.nolCut > 0.5 ? ["flagrow sub", "Excess gift that moves into the NOL carryover (§ 170(d)(2)(B))", c.nolCut] : null,
+        ["flagrow sub", "Carried forward up to 5 years (temporary)", c.carryOut],
+        R.charityFloor > 0 ? ["flagrow sub", "Lost to the floor (permanent)", c.lost] : null
+      ]);
+      table("calcDRD", [
+        ["", "Full deduction, under 20% owned (" + pct(R.drd.small) + ")", d.full50],
+        ["", "Full deduction, 20% to under 80% owned (" + pct(R.drd.twenty) + ")", d.full65],
+        ["", "Affiliated group member (" + pct(R.drd.affiliated) + ", no limit)", d.allowed100],
+        ["key", "Full deduction", d.full],
+        ["sect", d.nolException ? "Limit: does not apply, the full DRD creates or increases an NOL (§ 246(b)(2))" : "Limit (§ 246(b)(1), (3))"],
+        ["sub", "Base: line 28 less the affiliated dividends", d.base],
+        ["sub", pct(R.drd.twenty) + " limit on the 20%-owned deduction", d.limit65],
+        ["sub", pct(R.drd.small) + " limit, base less the 20%-owned dividends", d.limit50],
+        ["key", "Deduction allowed", d.allowed]
+      ]);
+      table("calcNOL", [
+        ["", "Taxable income before the NOL deduction", r.tiBeforeNOL],
+        ["sub", "− Pre-2018 losses, in full", n.preUsed],
+        ["sub", pct(R.nolLimit) + " limit on later losses", n.limit80],
+        ["sub", "− Post-2017 losses used", n.postUsed],
+        ["key", "NOL deduction", n.deduction],
+        (n.postAbsorbed < n.postUsed - 0.5 || n.preAbsorbed < n.preUsed - 0.5) ? ["sub", "NOL used up (§ 172(b)(2), gift limit refigured without this NOL)", n.preAbsorbed + n.postAbsorbed] : null,
+        ["flagrow sub", "Pre-2018 losses carried forward", n.preOut],
+        ["flagrow sub", "Later losses carried forward, including this year's", n.postOut],
+        ["flagrow sub", "Capital loss carryback not absorbed here", r.capLoss.unused]
+      ]);
+    }
+
+    drawInputs(); compute();
   })();
   </script>
 </body>

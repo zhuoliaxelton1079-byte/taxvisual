@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fiduciary Income and DNI | TaxVisual</title>
-<meta name="description" content="A flowchart of how a trust or estate shifts income to its beneficiaries. It follows grantor-trust screening, distributable net income, the simple or complex deduction, the tiers, and what the trust is taxed on. A worked example compares keeping income with paying it out.">
+<meta name="description" content="A flowchart of how a trust or estate shifts income to its beneficiaries. It follows grantor-trust screening, distributable net income, the simple or complex deduction, the tiers, and what the trust is taxed on. A worked example compares keeping income with paying it out. The calculator works out DNI, the distribution deduction, the trust's taxable income and tax for 2025 or 2026, and the beneficiary's K-1.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +92,73 @@
   }
   @media (max-width: 900px){ .embed-frame{ height: 2200px; } }
   @media (max-width: 600px){ .embed-frame{ height: 1800px; } }
+
+  /* ----------------------------------------------------------------------
+     Calculator tab: one year of a trust or estate, from income to DNI, the
+     distribution deduction, taxable income, tax and the K-1. Every figure
+     comes from assets/js/fiduciary-dni.js (FiduciaryDNI); this page only
+     collects inputs and lays out the result.
+     ---------------------------------------------------------------------- */
+  .calc{ max-width: 72rem; min-width: 0; }
+  .calc p{ max-width: var(--measure); }
+  .calc-predict{
+    margin: var(--space-4) 0 var(--space-5);
+    padding: var(--space-4) var(--space-5);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    max-width: var(--measure);
+  }
+  .calc-predict p{ margin: 0 0 var(--space-3); }
+  .calc button, .calc select{
+    font: inherit; font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit; cursor: pointer;
+  }
+  .calc button:hover{ border-color: var(--accent); }
+  .calc button:focus-visible, .calc select:focus-visible, .calc input:focus-visible{
+    outline: 2px solid var(--accent); outline-offset: 1px;
+  }
+  .calc-bar{ display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-5); }
+  .calc-bar label{ display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; font-size: var(--text-sm); max-width: 100%; }
+  .calc select{ max-width: 100%; }
+  .calc fieldset{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin: 0 0 var(--space-5); min-width: 0;
+  }
+  .calc legend{ font-weight: var(--weight-semibold); padding: 0 var(--space-2); }
+  .calc-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--space-3) var(--space-5); }
+  .calc-grid label{ display: grid; gap: var(--space-1); font-size: var(--text-sm); align-content: start; }
+  .calc-grid .hint{ color: var(--muted); font-size: var(--text-xs, 0.8rem); }
+  .calc input[type="text"]{
+    font-family: var(--font-mono); font-size: var(--text-sm);
+    padding: var(--space-2); width: 100%; box-sizing: border-box; text-align: right;
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit;
+  }
+  .calc input[disabled]{ opacity: 0.55; }
+  .calc-choices{ display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-top: var(--space-4); font-size: var(--text-sm); }
+  .calc-choices label{ display: flex; gap: var(--space-2); align-items: baseline; }
+  .calc-scroll{ position: relative; max-width: 100%; overflow-x: auto; margin-bottom: var(--space-5); }
+  .calc table{ border-collapse: collapse; font-size: var(--text-sm); min-width: 22rem; width: 100%; }
+  .calc th, .calc td{ padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  .calc thead th{ text-align: right; }
+  .calc thead th:first-child, .calc tbody th{ text-align: left; font-weight: normal; }
+  .calc td{ text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+  .calc tr.sect th{ font-weight: var(--weight-semibold); padding-top: var(--space-4); border-bottom: 2px solid var(--rule); }
+  .calc tr.sub th{ padding-left: var(--space-5); color: var(--muted); }
+  .calc tr.key th, .calc tr.key td{ font-weight: var(--weight-semibold); }
+  .calc tr.flagrow td.nz{ color: var(--accent); font-weight: var(--weight-semibold); }
+  .calc-msgs{ list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+  .calc-msgs li{ padding: var(--space-2) var(--space-3); border-left: 3px solid #b3261e; margin-bottom: var(--space-2); }
+  .calc-summary{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin-bottom: var(--space-5);
+  }
+  .calc-summary ul{ margin: var(--space-2) 0 0; padding-left: var(--space-5); }
+  .calc-scope{ color: var(--muted); font-size: var(--text-sm); }
+  .calc-h{ font-size: var(--text-lg); margin: var(--space-6) 0 var(--space-2); }
 </style>
   <link rel="stylesheet" href="../../assets/css/ui.css">
   <script defer src="../../assets/js/ui.js"></script>
@@ -128,8 +195,8 @@
     <div class="container page-header">
       <p class="eyebrow"><a href="../index.html">Tools</a> &middot; Rule Flowcharts</p>
       <h1>Fiduciary Income and DNI</h1>
-      <p>A trust or estate that distributes income shifts the tax on that income to the beneficiary. Distributable net income (DNI) sets how much shifts. This chart follows the steps from grantor-trust screening to the deduction, the tiers and the beneficiary's K-1.</p>
-      <p class="scope-line">Scope: non-grantor trusts and estates filing Form 1041, from DNI through the distribution deduction and beneficiary inclusion. Not modelled: grantor trust detail, § 645 election, separate share rule, charitable deduction, net investment income tax, § 199A, AMT, and allocation between income and corpus. The only annual figures are the 2025 trust brackets and the § 642(b) exemptions, in explanations. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
+      <p>A trust or estate that distributes income shifts the tax on that income to the beneficiary. Distributable net income (DNI) sets how much shifts. This chart follows the steps from grantor-trust screening to the deduction, the tiers and the beneficiary's K-1. Open the calculator to work out one year's tax for a trust or estate and its beneficiary.</p>
+      <p class="scope-line">Scope: non-grantor trusts and estates filing Form 1041, from DNI through the distribution deduction and beneficiary inclusion. Not modelled: grantor trust detail, § 645 election, separate share rule, charitable deduction, net investment income tax, § 199A, AMT. The chart allocates nothing between income and corpus; the calculator lets a capital gain go to either. Annual figures: the chart uses the 2025 trust brackets in explanations; the calculator uses the 2025 trust brackets and capital gain breakpoints from Rev. Proc. 2024-40 and the 2026 ones from Rev. Proc. 2025-32. The § 642(b) exemptions are fixed by statute. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
     </div>
 
     <div class="container page-body">
@@ -139,6 +206,8 @@
                 aria-controls="panel-rule" aria-selected="true">The rule</button>
         <button role="tab" type="button" id="tab-example"
                 aria-controls="panel-example" aria-selected="false" tabindex="-1">Worked example</button>
+        <button role="tab" type="button" id="tab-calculator"
+                aria-controls="panel-calculator" aria-selected="false" tabindex="-1">Calculator</button>
       </div>
 
       <section class="panel" role="tabpanel" id="panel-rule" aria-labelledby="tab-rule" tabindex="0">
@@ -157,6 +226,123 @@
         </p>
         <iframe class="embed-frame" data-src="flowchart/example.html"
                 title="Flowchart worked example: Accumulate or distribute?"></iframe>
+      </section>
+
+      <section class="panel" role="tabpanel" id="panel-calculator" aria-labelledby="tab-calculator" tabindex="0" hidden>
+        <div class="calc">
+          <p>Enter one year of a trust's or an estate's income, deductions and payouts. The calculator works out distributable net income (DNI), the distribution deduction, the trust's taxable income and tax, and what the beneficiary reports on the K-1. Change any amount and the results update.</p>
+
+          <div class="calc-predict">
+            <p><strong>Predict first.</strong> A complex trust earns $15,000 of interest and has no expenses. The beneficiary is in the 12% bracket. Should the trustee keep the $15,000 in the trust or pay it out? Guess the total tax each way.</p>
+            <button type="button" id="calcPredict">Load this case and check</button>
+          </div>
+
+          <div class="calc-bar">
+            <label for="calcExample">Start from an example
+              <select id="calcExample">
+                <option value="">Choose…</option>
+                <option value="simple">Simple trust: interest less fees, all paid out</option>
+                <option value="exempt">Tax-exempt interest: half of DNI paid out</option>
+                <option value="corpus">Capital gain kept in corpus</option>
+                <option value="income">Capital gain allocated to income and paid out</option>
+                <option value="over">Paid out more than DNI</option>
+                <option value="dividends">Interest and dividends: character on the K-1</option>
+                <option value="estate">Estate keeps its income</option>
+              </select>
+            </label>
+            <label for="calcYear">Tax year
+              <select id="calcYear">
+                <option value="2025">2025</option>
+                <option value="2026">2026</option>
+              </select>
+            </label>
+            <button type="button" id="calcClear">Clear all</button>
+          </div>
+
+          <fieldset>
+            <legend>The entity</legend>
+            <div class="calc-choices" style="margin-top:0">
+              <label><input type="radio" name="calcEntity" value="simple"> Simple trust (must pay out all income)</label>
+              <label><input type="radio" name="calcEntity" value="complex"> Complex trust</label>
+              <label><input type="radio" name="calcEntity" value="estate"> Estate</label>
+            </div>
+            <p class="calc-scope" style="margin-bottom:0">A trust that must pay out all its income keeps the $300 exemption even in a year it also distributes corpus (§ 642(b)(2)(B)). That case is not modelled here.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Income for the year</legend>
+            <div class="calc-grid">
+              <label>Taxable interest <input type="text" inputmode="numeric" data-f="interest"></label>
+              <label>Qualified dividends <input type="text" inputmode="numeric" data-f="dividends"></label>
+              <label>Tax-exempt interest <span class="hint">municipal bonds</span><input type="text" inputmode="numeric" data-f="taxExempt"></label>
+              <label>Net capital gain <span class="hint">long-term</span><input type="text" inputmode="numeric" data-f="capGain"></label>
+            </div>
+            <div class="calc-choices">
+              <span>The gain is</span>
+              <label><input type="radio" name="calcGain" value="corpus"> allocated to corpus and not paid out</label>
+              <label><input type="radio" name="calcGain" value="income"> allocated to income</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Deductions and payouts</legend>
+            <div class="calc-grid">
+              <label>Fiduciary fees <span class="hint">trustee or executor fees</span><input type="text" inputmode="numeric" data-f="fees"></label>
+              <label>Other deductions <span class="hint">tax preparation, legal fees</span><input type="text" inputmode="numeric" data-f="otherDeductions"></label>
+              <label>Paid or credited to the beneficiary <span class="hint" id="calcDistHint">cash or property paid this year</span><input type="text" inputmode="numeric" data-f="distributions" id="calcDist"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>The beneficiary's rates (for the comparison only)</legend>
+            <div class="calc-grid">
+              <label for="calcOrdRate">Rate on interest
+                <select id="calcOrdRate">
+                  <option value="0">0%</option><option value="0.1">10%</option><option value="0.12">12%</option>
+                  <option value="0.22">22%</option><option value="0.24">24%</option><option value="0.32">32%</option>
+                  <option value="0.35">35%</option><option value="0.37">37%</option>
+                </select>
+              </label>
+              <label for="calcPrefRate">Rate on dividends and gains
+                <select id="calcPrefRate">
+                  <option value="0">0%</option><option value="0.15">15%</option><option value="0.2">20%</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <ul class="calc-msgs" id="calcMsgs" role="alert"></ul>
+
+          <div class="calc-summary" id="calcSummary" aria-live="polite"></div>
+
+          <h2 class="calc-h">From income to tax</h2>
+          <div class="calc-scroll">
+            <table id="calcOut">
+              <thead><tr><th scope="col">Step</th><th scope="col">Amount</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <h2 class="calc-h">Who reports each kind of income</h2>
+          <p class="calc-scope">DNI keeps its character. Each kind of income goes to the beneficiary in the same share as it makes up DNI, and the deductions are spread over the kinds in proportion.</p>
+          <div class="calc-scroll">
+            <table id="calcK1">
+              <thead><tr><th scope="col">Kind of income</th><th scope="col">DNI</th><th scope="col">Beneficiary (K-1)</th><th scope="col">Kept by the entity</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <h2 class="calc-h">Keep it or pay it out?</h2>
+          <p class="calc-scope">The same facts with nothing paid out and with all of DNI paid out. The beneficiary's tax is an estimate at the flat rates entered above.</p>
+          <div class="calc-scroll">
+            <table id="calcCompare">
+              <thead><tr><th scope="col">Item</th><th scope="col">Keep it all</th><th scope="col">This case</th><th scope="col">Pay out all DNI</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <p class="calc-scope" id="calcScope">The calculator treats every deduction as charged to income and indirect. The part allocable to tax-exempt interest is disallowed under § 265, figured pro rata: deductions times tax-exempt interest over all receipts allocated to income, before deductions (a gain allocated to corpus is left out). The regulations require only a reasonable share, so this is one acceptable method, not the only one. The rest is spread over the taxable kinds of income in proportion. A simple trust is treated as paying out all of its accounting income whether or not it does. One beneficiary is assumed, or all of them taken together. The trust's tax uses the compressed trust brackets and the 0%, 15% and 20% rates on its own qualified dividends and capital gain, for the tax year chosen. Not modelled: the 3.8% net investment income tax (the summary only flags when it would apply), AMT, the charitable deduction, the qualified disability trust exemption, the tier system and separate shares for several beneficiaries, the 65-day election, gains paid out from corpus, capital losses, expenses charged to corpus or tied to one kind of income, depreciation and § 199A.</p>
+        </div>
       </section>
 
     </div>
@@ -178,7 +364,7 @@
      attribute). Each panel hosts a whole generated page in an iframe.
      ========================================================================== */
   (function(){
-    var TABS = ["rule", "example"];
+    var TABS = ["rule", "example", "calculator"];
     var state = { tab: "rule" };
 
     /* Each chart waits in data-src until its tab is first opened, so nobody
@@ -263,6 +449,224 @@
 
     wireTabs();
     renderTabs();
+  })();
+  </script>
+  <script src="../../assets/js/fiduciary-dni.js"></script>
+  <script>
+  /* ==========================================================================
+     Calculator tab. Collects the inputs, calls FiduciaryDNI.compute and
+     FiduciaryDNI.compare and lays out their results. No tax arithmetic
+     happens here: every figure on screen is a field of an engine result,
+     which tests/verify-fiduciary-income-dni.mjs checks.
+     ========================================================================== */
+  (function(){
+    var FD = window.FiduciaryDNI;
+    var usd = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+    var usd2 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function money(v){ return (v < -0.5 ? "−$" : "$") + usd.format(Math.abs(Math.round(v))); }
+    function taxMoney(v){ return "$" + usd2.format(v); }
+    function parse(s){
+      var t = String(s == null ? "" : s).replace(/[^0-9.]/g, "");
+      return t === "" ? 0 : +t;
+    }
+    function show(v){ return v ? usd.format(v) : ""; }
+
+    var EXAMPLES = {
+      predict:   { entity: "complex", interest: 15000, beneOrdinaryRate: 0.12 },
+      simple:    { entity: "simple", interest: 20000, fees: 2000 },
+      exempt:    { entity: "complex", interest: 30000, taxExempt: 10000, fees: 4000, distributions: 18000 },
+      corpus:    { entity: "complex", interest: 10000, capGain: 20000, gainToCorpus: true, distributions: 10000 },
+      income:    { entity: "complex", interest: 10000, capGain: 20000, gainToCorpus: false, distributions: 30000 },
+      over:      { entity: "complex", interest: 20000, fees: 2000, distributions: 25000 },
+      dividends: { entity: "complex", interest: 12000, dividends: 8000, fees: 2000, distributions: 9000, benePrefRate: 0.15 },
+      estate:    { entity: "estate", interest: 5000 }
+    };
+
+    function blank(){
+      return { year: 2025, entity: "complex", gainToCorpus: true, beneOrdinaryRate: 0.12, benePrefRate: 0.15 };
+    }
+    var state = blank();
+
+    var $ = function(id){ return document.getElementById(id); };
+    var inputs = Array.prototype.slice.call(document.querySelectorAll("#panel-calculator [data-f]"));
+    var entityRadios = Array.prototype.slice.call(document.querySelectorAll("input[name=calcEntity]"));
+    var gainRadios = Array.prototype.slice.call(document.querySelectorAll("input[name=calcGain]"));
+
+    function drawAll(){
+      inputs.forEach(function(el){ el.value = show(state[el.getAttribute("data-f")] || 0); });
+      entityRadios.forEach(function(r){ r.checked = r.value === state.entity; });
+      gainRadios.forEach(function(r){ r.checked = r.value === (state.gainToCorpus ? "corpus" : "income"); });
+      $("calcYear").value = String(state.year);
+      $("calcOrdRate").value = String(state.beneOrdinaryRate);
+      $("calcPrefRate").value = String(state.benePrefRate);
+    }
+
+    inputs.forEach(function(el){
+      var k = el.getAttribute("data-f");
+      el.addEventListener("input", function(){ state[k] = parse(el.value); compute(); });
+      el.addEventListener("blur", function(){ if (!el.disabled) el.value = show(state[k] || 0); });
+    });
+    entityRadios.forEach(function(r){ r.addEventListener("change", function(){ state.entity = r.value; compute(); }); });
+    gainRadios.forEach(function(r){ r.addEventListener("change", function(){ state.gainToCorpus = r.value === "corpus"; compute(); }); });
+    $("calcYear").addEventListener("change", function(e){ state.year = +e.target.value; compute(); });
+    $("calcOrdRate").addEventListener("change", function(e){ state.beneOrdinaryRate = +e.target.value; compute(); });
+    $("calcPrefRate").addEventListener("change", function(e){ state.benePrefRate = +e.target.value; compute(); });
+    $("calcClear").addEventListener("click", function(){
+      var y = state.year; state = blank(); state.year = y; $("calcExample").value = ""; drawAll(); compute();
+    });
+    $("calcExample").addEventListener("change", function(e){ if (e.target.value) load(e.target.value); });
+    $("calcPredict").addEventListener("click", function(){
+      load("predict"); $("calcExample").value = "";
+      $("calcSummary").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    function load(name){
+      var ex = EXAMPLES[name], y = state.year;
+      state = blank(); state.year = y;
+      for (var k in ex) state[k] = ex[k];
+      drawAll(); compute();
+    }
+
+    /* --- output -------------------------------------------------------- */
+    function rowsInto(id, rows, ncols){
+      var body = $(id).tBodies[0]; body.innerHTML = "";
+      rows.forEach(function(row){
+        var tr = document.createElement("tr"); tr.className = row[0];
+        var th = document.createElement("th"); th.scope = row[0] === "sect" ? "colgroup" : "row"; th.textContent = row[1];
+        tr.appendChild(th);
+        if (row[0] === "sect") { th.colSpan = ncols + 1; body.appendChild(tr); return; }
+        row.slice(2).forEach(function(v){
+          var td = document.createElement("td");
+          if (typeof v === "string") td.textContent = v;
+          else if (v == null) td.textContent = "—";
+          else { td.textContent = Math.abs(v) < 0.005 ? "—" : (row[0].indexOf("tax") > -1 ? taxMoney(v) : money(v)); if (Math.abs(v) >= 0.005) td.className = "nz"; }
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+
+    function mainRows(r){
+      var R = [
+        ["sect", "Income"],
+        ["", "Taxable interest", r.income.interest],
+        ["", "Qualified dividends", r.income.dividends],
+        ["", "Net capital gain", r.income.capGain],
+        ["key", "Gross income", r.income.gross],
+        ["sub", "Tax-exempt interest (not in gross income)", r.income.taxExempt],
+        ["sect", "Deductions"],
+        ["", "Fiduciary fees and other deductions", r.deductions.total],
+        ["flagrow sub", "− Part allocable to tax-exempt interest, disallowed (§ 265)", r.deductions.disallowed],
+        ["key", "Deductions allowed", r.deductions.allowed],
+        ["sect", "Distributable net income (§ 643(a))"],
+        ["", "Gross income less deductions allowed", r.dni.grossLessAllowed],
+        ["sub", "+ Tax-exempt interest, net of its deductions (§ 643(a)(5))", r.dni.byClass.taxExempt],
+        ["sub", "− Capital gain kept in corpus (§ 643(a)(3))", r.income.gainToCorpus],
+        ["key", "DNI", r.dni.total],
+        ["sect", "Distribution"],
+        ["", r.distribution.deemed ? "Accounting income, treated as paid out (§ 651)" : "Paid or credited (§ 661(a))", r.distribution.paid],
+        ["key", "Carried out to the beneficiary: the lesser of the payout or DNI", r.distribution.carried],
+        ["flagrow sub", "Paid over DNI: corpus, not taxed to the beneficiary", r.distribution.overDNI],
+        ["sub", "− Tax-exempt part, not deductible (§§ 651(b), 661(c))", r.k1.taxExempt],
+        ["key", "Distribution deduction", r.distDeduction],
+        ["sect", "Taxable income"],
+        ["", "Gross income − deductions allowed − distribution deduction", r.beforeExemption],
+        ["sub", "− Exemption (§ 642(b)), up to what is left", r.exemptionUsed],
+        ["key", "Taxable income", r.taxableIncome],
+        ["sect", "Tax (" + r.year + " brackets, " + r.cite + ")"],
+        ["sub", "Taxed at the trust brackets (§ 1(e))", r.tax.ordinary],
+        ["sub", "Qualified dividends and capital gain kept, at 0%", r.tax.atZero],
+        ["sub", "… at 15%", r.tax.atFifteen],
+        ["sub", "… at 20%", r.tax.atTwenty],
+        ["sub tax", "Tax at the trust brackets on all taxable income", r.tax.regular],
+        ["key tax", "Tax on the entity (the smaller)", r.trustTax]
+      ];
+      return R;
+    }
+
+    var CLASSES = [["interest", "Taxable interest"], ["dividends", "Qualified dividends"],
+                   ["capGain", "Capital gain"], ["taxExempt", "Tax-exempt interest"]];
+    function k1Rows(r){
+      var R = CLASSES.map(function(c){
+        return ["", c[1], r.dni.byClass[c[0]], r.k1[c[0]], r.kept.byClass[c[0]]];
+      });
+      R.push(["key", "Total", r.dni.total, r.k1.total, r.kept.dni]);
+      return R;
+    }
+
+    function compareRows(cmp, r){
+      var a = cmp.accumulate, d = cmp.distribute;
+      return [
+        ["", "Paid out", a.distribution.paid, r.distribution.paid, d.distribution.paid],
+        ["", "Entity's taxable income", a.taxableIncome, r.taxableIncome, d.taxableIncome],
+        ["tax", "Tax on the entity", a.trustTax, r.trustTax, d.trustTax],
+        ["tax", "Beneficiary's tax on the K-1 (estimate)", a.beneTax, r.beneTax, d.beneTax],
+        ["key tax", "Total tax", a.totalTax, r.totalTax, d.totalTax]
+      ];
+    }
+
+    function fill(box, title, items){
+      box.innerHTML = "";
+      var p = document.createElement("p"); p.style.margin = "0";
+      var b = document.createElement("strong"); b.textContent = title;
+      p.appendChild(b); box.appendChild(p);
+      var ul = document.createElement("ul");
+      items.forEach(function(s){ var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+      box.appendChild(ul);
+    }
+
+    function summary(r, cmp){
+      var items = [];
+      items.push("DNI is " + money(r.dni.total) + ". The beneficiary reports " + money(r.k1.taxable) + " of taxable income" +
+        (r.k1.taxExempt >= 0.5 ? " and " + money(r.k1.taxExempt) + " of tax-exempt interest" : "") + ".");
+      items.push("The " + r.entityName + " deducts " + money(r.distDeduction) + ", has " + money(r.taxableIncome) +
+        " of taxable income and owes " + taxMoney(r.trustTax) + " of tax.");
+      if (r.distribution.overDNI >= 0.5) items.push("The " + money(r.distribution.overDNI) + " paid over DNI comes out of corpus. Neither side pays tax on it.");
+      if (r.entity !== "simple") {
+        var a = cmp.accumulate.totalTax, d = cmp.distribute.totalTax;
+        items.push("Keeping everything costs " + taxMoney(a) + " in total; paying out all of DNI costs " + taxMoney(d) +
+          ", using the beneficiary's rates above. Each dollar of taxable DNI is taxed once, to the entity or to the beneficiary. Tax-exempt DNI is taxed to neither.");
+        if (cmp.accumulate.niitApplies) items.push("If it keeps everything, its adjusted gross income of " + money(cmp.accumulate.agi) +
+          " is over " + money(cmp.accumulate.niitStart) + ", where the top bracket starts. It would also owe the 3.8% net investment income tax on the income it keeps. This calculator does not compute that tax, so the real gap is wider than shown.");
+      } else {
+        items.push("A simple trust must pay out all its income, so it cannot choose to keep it.");
+        if (r.niitApplies) items.push("Its adjusted gross income of " + money(r.agi) + " is over " + money(r.niitStart) +
+          ", where the top bracket starts. It would also owe the 3.8% net investment income tax on the income it keeps. This calculator does not compute that tax.");
+      }
+      fill($("calcSummary"), r.entityName.charAt(0).toUpperCase() + r.entityName.slice(1) + ", " + r.year, items);
+    }
+
+    function clearOut(){
+      $("calcSummary").innerHTML = "";
+      ["calcOut", "calcK1", "calcCompare"].forEach(function(id){ $(id).tBodies[0].innerHTML = ""; });
+    }
+
+    function compute(){
+      var simple = state.entity === "simple";
+      var dist = $("calcDist");
+      dist.disabled = simple;
+      $("calcDistHint").textContent = simple ? "a simple trust is treated as paying out all its income" : "cash or property paid this year";
+      var msgs = $("calcMsgs"); msgs.innerHTML = "";
+      var input = {
+        year: state.year, entity: state.entity, gainToCorpus: state.gainToCorpus,
+        beneOrdinaryRate: state.beneOrdinaryRate, benePrefRate: state.benePrefRate
+      };
+      FD.FIELDS.forEach(function(k){ input[k] = state[k] || 0; });
+      var r, cmp;
+      try { r = FD.compute(input); cmp = FD.compare(input); }
+      catch (e) {
+        (e.problems || [e.message]).forEach(function(m){ var li = document.createElement("li"); li.textContent = m; msgs.appendChild(li); });
+        clearOut();
+        return;
+      }
+      if (simple) dist.value = show(r.distribution.paid);
+      summary(r, cmp);
+      rowsInto("calcOut", mainRows(r), 1);
+      rowsInto("calcK1", k1Rows(r), 3);
+      rowsInto("calcCompare", compareRows(cmp, r), 3);
+    }
+
+    drawAll(); compute();
   })();
   </script>
 </body>
