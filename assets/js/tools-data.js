@@ -598,17 +598,17 @@ window.TOOLS = [
     slug: "s-corp-basis-distributions",
     taxYear: "Structural rule - no annual figures",
     title: "S Corporation Basis and Distributions",
-    description: "Shows the yearly order of S shareholder basis adjustments (increases, distributions, nondeductible expenses, then losses), the stock-then-debt loss limit with suspension, and the AAA, E&P, basis and gain tiers for distributions. The worked example shows how the order decides the deduction.",
+    description: "Shows the yearly order of S shareholder basis adjustments (increases, distributions, nondeductible expenses, then losses), the stock-then-debt loss limit with suspension, and the AAA, E&P, basis and gain tiers for distributions. The worked example shows how the order decides the deduction, and the calculator carries one shareholder's basis through up to five years.",
     category: 'rule-flowcharts',
     status: 'live',
     url: "tools/s-corp-basis-distributions/index.html",
     order: 36,
     featured: false,
     facts: [
-      { label: "Authority", value: "IRC §§ 1366(d), 1367, 1368; Reg. §§ 1.1367-1, 1.1367-2" },
+      { label: "Authority", value: "IRC §§ 1366(d), 1367, 1368; Reg. §§ 1.1367-1, 1.1367-2, 1.1368-2; Rev. Ruls. 64-162, 68-537" },
       { label: "Jurisdiction", value: "US federal" },
-      { label: "Format", value: "Animated flowchart + worked example" },
-      { label: "Not modelled", value: "The multi-year ledger, at-risk and passive limits, property distributions, loan repayment gain, liquidating distributions" }
+      { label: "Format", value: "Animated flowchart + worked example + multi-year basis calculator" },
+      { label: "Not modelled", value: "Several shareholders or loans, at-risk and passive limits, property distributions, liquidating distributions" }
     ]
   },
   {
