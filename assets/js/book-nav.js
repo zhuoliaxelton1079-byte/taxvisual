@@ -59,6 +59,16 @@
   function linkItem(link) {
     var li = el('li');
     var a = el('a', null, link.title);
+    if (/^https?:\/\//.test(link.url)) {
+      // An outside site: no root prefix, its own tab, and said so.
+      a.href = link.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.className = 'book-nav-ext';
+      a.appendChild(el('span', 'visually-hidden', ' (opens in a new tab)'));
+      li.appendChild(a);
+      return li;
+    }
     a.href = root + link.url;
     if (pageKey(a.href) === here) {
       a.setAttribute('aria-current', 'page');

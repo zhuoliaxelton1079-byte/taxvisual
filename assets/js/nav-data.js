@@ -188,17 +188,18 @@ window.BOOK = {
       ]
     },
     {
-      label: 'Resources',
+      // The site's own practice page, then outside sources in the order a
+      // student of the textbook is most likely to need them. An https url
+      // opens in a new tab (book-nav.js).
+      label: 'Additional Resources',
       links: [
-        { title: 'All tools', url: 'tools/index.html' },
         { title: 'Whole-return practice', url: 'review/index.html' },
-        { title: 'Resources', url: 'resources/index.html' },
-        { title: 'IRS data dashboard', url: 'dashboard/index.html' },
-        { title: 'Concept guides', url: 'learn/guides/index.html' },
-        { title: 'Glossary', url: 'learn/glossary/index.html' },
-        { title: 'Methodology', url: 'methodology/index.html' },
-        { title: 'Updates', url: 'updates/index.html' },
-        { title: 'Site map', url: 'sitemap/index.html' }
+        { title: 'IRS Statistics of Income', url: 'https://www.irs.gov/statistics' },
+        { title: 'Congressional Budget Office', url: 'https://www.cbo.gov/' },
+        { title: 'Tax Policy Center', url: 'https://www.taxpolicycenter.org/' },
+        { title: 'Tax Foundation', url: 'https://taxfoundation.org/' },
+        { title: 'Penn Wharton Budget Model', url: 'https://budgetmodel.wharton.upenn.edu/' },
+        { title: 'PolicyEngine', url: 'https://policyengine.org/' }
       ]
     }
   ];

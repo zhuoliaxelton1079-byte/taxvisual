@@ -389,6 +389,12 @@
   font-weight: var(--weight-semibold);
 }
 
+/* An outside site: the same north-east arrow the topbar's textbook link uses. */
+.book-nav-ext::after {
+  content: " \2197";
+  color: var(--muted);
+}
+
 .book-nav-backdrop { display: none; }
 
 .book-nav-open .book-nav-backdrop {
