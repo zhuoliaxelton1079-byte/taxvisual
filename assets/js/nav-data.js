@@ -112,9 +112,12 @@ window.BOOK = {
           chapters: [
             ch('4.1', 'Property Acquisition and Cost Recovery', [
               tool('Depreciating an Asset: Section 179, Bonus and MACRS', 'depreciation-flowchart'),
-              tool('When a Gift Has Lost Value', 'gift-dual-basis')
+              tool('When a Gift Has Lost Value', 'gift-dual-basis'),
+              tool('The Mid-Quarter Test', 'mid-quarter-convention')
             ]),
-            ch('4.2', 'Property Disposition Overview'),
+            ch('4.2', 'Property Disposition Overview', [
+              tool('Where Does the Gain Land?', 'where-gain-lands')
+            ]),
             ch('4.3', 'Nontaxable Disposition and Related Party Transactions', [
               tool('Home-Sale Exclusion', 'section-121-exclusion'),
               tool('Imputed Interest: Loan or Sale?', 'imputed-interest')

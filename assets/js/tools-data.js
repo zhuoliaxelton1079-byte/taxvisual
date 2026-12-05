@@ -238,6 +238,40 @@ window.TOOLS = [
     ]
   },
   {
+    slug: 'mid-quarter-convention',
+    taxYear: 'Structural rule - fixed MACRS table rates only',
+    title: 'The Mid-Quarter Test',
+    description: 'Drag the equipment a business places in service each quarter and watch the 40% line on the fourth quarter. Once the fourth quarter passes 40% of the year, every asset switches from the half-year to the mid-quarter convention, which can lower or raise first-year depreciation.',
+    category: 'property-transactions',
+    status: 'live',
+    url: 'tools/mid-quarter-convention/index.html',
+    order: 46,
+    featured: false,
+    facts: [
+      { label: 'Authority', value: 'IRC §168(d)(3); Treas. Reg. §1.168(d)-1; Pub. 946 Tables A-1 to A-5' },
+      { label: 'Jurisdiction', value: 'US federal' },
+      { label: 'Model', value: '5- and 7-year property, 200% declining balance' },
+      { label: 'Not modelled', value: '§179, bonus depreciation, short tax years' }
+    ]
+  },
+  {
+    slug: 'where-gain-lands',
+    taxYear: 'Structural rule - no annual figures',
+    title: 'Where Does the Gain Land?',
+    description: 'Drag the sale price, adjusted basis and cost of a depreciated business asset to see the gain split into layers: a loss below adjusted basis, Section 1245 recapture or unrecaptured Section 1250 gain up to cost, and Section 1231 gain above it.',
+    category: 'property-transactions',
+    status: 'live',
+    url: 'tools/where-gain-lands/index.html',
+    order: 45,
+    featured: false,
+    facts: [
+      { label: 'Authority', value: 'IRC §§1001, 1231, 1245, 1250, 1(h)(6)' },
+      { label: 'Jurisdiction', value: 'US federal' },
+      { label: 'Model', value: 'Structural; no annual figures' },
+      { label: 'Not modelled', value: '§291, §1239, installment sales' }
+    ]
+  },
+  {
     slug: 'netting-gains-losses',
     taxYear: 'Structural rule - only the statutory $3,000 loss limit',
     title: 'Netting Gains and Losses: Section 1231 and Capital',
