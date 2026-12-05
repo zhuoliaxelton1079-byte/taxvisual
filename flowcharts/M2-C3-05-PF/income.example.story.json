@@ -1,0 +1,153 @@
+{
+  "version": 2,
+  "title": "Worked Example: Which of Alex's Receipts Are 2025 Income?",
+  "intro": "Alex is single, uses the cash method and took the standard deduction for 2024. Six items from 2025: (1) A $2,400 paycheck for late-December work was ready for pickup at the employer's office on December 30, 2025; Alex picked it up and cashed it on January 3, 2026. (2) The employer approved a $1,000 year-end bonus in December, payable only with the January 15, 2026 payroll. (3) Index fund shares bought for $4,000 were worth $7,000 at year end; Alex did not sell. (4) Alex's grandmother gave Alex $5,000. (5) Alex received an $800 state income tax refund for 2024. (6) A tutoring client paid Alex $1,500 in November 2025; in 2026 the client disputed the sessions and Alex refunded $500. All amounts are made up for practice. Before you start, make a prediction: the paycheck dated December 30 sat uncashed until January. Which year is it income, and which of the six items are 2025 income?",
+  "outro": "Two of the six items are 2025 income: the $2,400 paycheck, through constructive receipt, and the full $1,500 tutoring fee, under the claim of right doctrine. The bonus is 2026 income. The unsold shares, the gift and the state refund are not income for 2025. Alex deducts the $500 repayment in 2026.",
+  "scenes": [
+    {
+      "title": "1 · The shares",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "realized",
+          "title": "No sale",
+          "text": "The shares rose by $3,000, and Alex still owns them.",
+          "caption": "Item 3: no realization event."
+        },
+        {
+          "anchor": "not_realized",
+          "via": "e_real_no",
+          "title": "Not income yet",
+          "text": "The $3,000 gain is taxed only if and when Alex sells.",
+          "caption": "Item 3: not 2025 income."
+        }
+      ]
+    },
+    {
+      "title": "2 · The gift",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "excluded",
+          "via": "e_real_yes",
+          "title": "Excluded by § 102",
+          "text": "The $5,000 is realized, since Alex received it, and § 102 excludes gifts from the recipient's gross income. Any gift tax question belongs to the grandmother.",
+          "caption": "Item 4: a gift is excluded."
+        },
+        {
+          "anchor": "excl_out",
+          "via": "e_excl_yes",
+          "title": "Not taxed",
+          "text": "The gift never enters Alex's gross income.",
+          "caption": "Item 4: not income."
+        }
+      ]
+    },
+    {
+      "title": "3 · The state tax refund",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "recovery",
+          "via": "e_excl_no",
+          "title": "A recovery",
+          "text": "The $800 is a refund of state income tax paid for 2024.",
+          "caption": "Item 5: a recovery."
+        },
+        {
+          "anchor": "tbr",
+          "via": "e_rec_yes",
+          "title": "No tax benefit",
+          "text": "Alex took the standard deduction for 2024, so the state tax gave Alex no deduction and no tax saving.",
+          "caption": "Item 5: the deduction never helped."
+        },
+        {
+          "anchor": "excl_out",
+          "via": "e_tbr_no",
+          "title": "Not income",
+          "text": "Under § 111 the $800 stays out of gross income.",
+          "caption": "Item 5: not income."
+        }
+      ]
+    },
+    {
+      "title": "4 · The December 30 paycheck",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "nonrec",
+          "via": "e_rec_no",
+          "title": "Nothing to defer",
+          "text": "Wages are realized, not excluded and not a recovery, and no nonrecognition rule covers them.",
+          "caption": "Item 1: on to timing."
+        },
+        {
+          "anchor": "receipt",
+          "via": "e_non_no",
+          "title": "Constructive receipt",
+          "text": "The $2,400 check was ready for Alex on December 30. Alex could have picked it up, so it was made available in 2025.",
+          "caption": "Item 1: available in 2025."
+        },
+        {
+          "anchor": "claim",
+          "via": "e_rcpt_yes",
+          "title": "No strings attached",
+          "text": "The pay is Alex's outright, with no chance of having to return it.",
+          "caption": "Item 1: Alex's to keep."
+        },
+        {
+          "anchor": "this_year",
+          "via": "e_claim",
+          "title": "2025 income",
+          "text": "The paycheck is 2025 income even though Alex cashed it in January. The employer also reports it on Alex's 2025 Form W-2.",
+          "caption": "Item 1: taxed in 2025."
+        }
+      ]
+    },
+    {
+      "title": "5 · The year-end bonus",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "receipt",
+          "title": "Not available in 2025",
+          "text": "The $1,000 bonus was approved in December, but Alex could not get it before the January 15 payroll.",
+          "caption": "Item 2: not yet Alex's to take."
+        },
+        {
+          "anchor": "later",
+          "via": "e_rcpt_no",
+          "title": "2026 income",
+          "text": "The bonus is income in 2026, the year it was paid.",
+          "caption": "Item 2: taxed in 2026."
+        }
+      ]
+    },
+    {
+      "title": "6 · The disputed tutoring fee",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "receipt",
+          "title": "Received in November",
+          "text": "Alex received the $1,500 in November 2025 and could spend it freely.",
+          "caption": "Item 6: received in 2025."
+        },
+        {
+          "anchor": "claim",
+          "via": "e_rcpt_yes",
+          "title": "Claim of right",
+          "text": "The later dispute doesn't change 2025. Alex reports all $1,500 on Schedule C for 2025. The $500 refund is deducted as a business expense on Alex's 2026 Schedule C. If this had been wage income, a $500 repayment would not be deductible at all. The refund is under $3,000, so the special § 1341 computation doesn't apply.",
+          "caption": "Item 6: taxed in full in 2025."
+        },
+        {
+          "anchor": "this_year",
+          "via": "e_claim",
+          "title": "2025 income",
+          "text": "Together with the paycheck, Alex has $3,900 of 2025 income from these six items.",
+          "caption": "Two items are 2025 income."
+        }
+      ]
+    }
+  ]
+}

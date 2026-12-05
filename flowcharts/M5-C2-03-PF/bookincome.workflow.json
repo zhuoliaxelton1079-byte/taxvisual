@@ -1,0 +1,183 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Book Income to Taxable Income",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M5-C2-03-PF.native.html",
+    "legend": {
+      "entries": {
+        "database": { "label": "Decision (yes / no)" },
+        "frontend": { "label": "Difference type" },
+        "backend": { "label": "Adjustment or income line" },
+        "cloud": { "label": "Deduction or result" },
+        "security": { "label": "Tax" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "cls", "label": "Classify each difference" },
+    { "id": "rec", "label": "Reconcile to line 28" },
+    { "id": "wf", "label": "Line 28 to taxable income" },
+    { "id": "tax", "label": "Tax" }
+  ],
+  "nodes": [
+    {
+      "id": "diff", "lane": "cls", "col": 0, "yOffset": -55, "type": "database", "icon": "decision",
+      "label": "Book and tax differ?", "sublabel": "for this item", "tag": "ASC; IRC § 446",
+      "explanation": "Taxable income starts from the net income in the financial statements (GAAP or IFRS) and is adjusted for each item the Code treats differently (IRC § 446(a), (b)). Ask the question one item at a time. An item that book and tax recognize in the same amount and the same year needs no adjustment, such as most salaries and rent."
+    },
+    {
+      "id": "no_adj", "lane": "cls", "col": 0, "yOffset": 55, "type": "cloud", "icon": "success",
+      "label": "No adjustment", "sublabel": "same amount, same year", "tag": "Sch. M-1",
+      "explanation": "The item stays in book income and flows into taxable income unchanged. It does not appear on Schedule M-1 or in the difference columns of Schedule M-3."
+    },
+    {
+      "id": "timing", "lane": "cls", "col": 1, "type": "database", "icon": "decision",
+      "label": "Reverses in a later year?", "sublabel": "same total over time", "tag": "ASC 740",
+      "explanation": "Ask whether the difference undoes itself. Accelerated depreciation, accrued warranty costs, deferred revenue, bad debt reserves and charitable contributions over the annual limit shift income between years, so the total over the asset's or item's life is the same. Tax-exempt interest, nondeductible fines, the 50% meals limit and officer life insurance premiums never reverse."
+    },
+    {
+      "id": "temp", "lane": "cls", "col": 2, "yOffset": -55, "type": "frontend", "icon": "flag",
+      "label": "Temporary difference", "sublabel": "reverses later", "tag": "§§ 167, 168, 461",
+      "explanation": "A temporary difference changes the year the income or expense is taxed, not the total. The company records a deferred tax asset or liability for it on the books. Example: bonus or MACRS depreciation exceeds book depreciation in the early years, then book depreciation exceeds tax depreciation in the later years. Other examples are warranty expense (deducted when paid, § 461), deferred revenue (§ 451), the bad debt allowance (§ 166) and capital losses carried to other years (§ 1212)."
+    },
+    {
+      "id": "perm", "lane": "cls", "col": 2, "yOffset": 55, "type": "frontend", "icon": "flag",
+      "label": "Permanent difference", "sublabel": "never reverses", "tag": "§§ 103, 162(f), 264(a)",
+      "explanation": "A permanent difference is recognized for book or for tax and never for the other, so it has no effect on later years. Tax-exempt interest is excluded from taxable income (IRC § 103). Fines and penalties are not deductible (§ 162(f)). Federal income tax expense is not deductible. Meals are limited to 50% (§ 274(n)). Premiums on officer life insurance with the company as beneficiary are not deductible (§ 264(a)). The dividends-received deduction (§ 243) is also a permanent difference, but it is not on Schedule M-1. It comes off after line 28."
+    },
+    {
+      "id": "direction", "lane": "cls", "col": 3, "type": "database", "icon": "decision",
+      "label": "Taxable income higher?", "sublabel": "than book for this item", "tag": "Sch. M-1 lines 1-9",
+      "explanation": "The second question applies to both kinds of difference and sets the direction of the adjustment. If the item makes taxable income higher than book income in the year, the difference is unfavorable. If it makes taxable income lower, the difference is favorable. Temporary or permanent tells you whether it reverses. Favorable or unfavorable tells you whether to add or subtract."
+    },
+    {
+      "id": "add", "lane": "cls", "col": 4, "yOffset": -55, "type": "backend", "icon": "neutral",
+      "label": "Add to book income", "sublabel": "unfavorable difference", "tag": "Sch. M-1 lines 2-5",
+      "explanation": "Add the item to book income. On Schedule M-1 these are federal income tax per books, the excess of capital losses over capital gains (§ 1211(a)), income taxed but not yet on the books, and expenses on the books that are not deducted on the return, such as fines, the nondeductible part of meals, warranty accruals and the excess of charitable contributions over the limit. A corporation can use a capital loss only against capital gains; the unused loss carries back three years and forward five (§ 1212(a)(1))."
+    },
+    {
+      "id": "subtract", "lane": "cls", "col": 4, "yOffset": 55, "type": "backend", "icon": "neutral",
+      "label": "Subtract from book income", "sublabel": "favorable difference", "tag": "Sch. M-1 lines 7-8",
+      "explanation": "Subtract the item from book income. On Schedule M-1 these are income on the books that is not on the return, such as tax-exempt interest, and deductions on the return that were not charged against book income, such as extra tax depreciation and the use of an earlier charitable carryforward."
+    },
+    {
+      "id": "size", "lane": "rec", "col": 0, "type": "database", "icon": "decision",
+      "label": "Assets at the M-3 level?", "sublabel": "total assets, year end", "tag": "Form 1120 Sch. M-1, M-3",
+      "explanation": "A corporation with total assets of $10 million or more on the last day of the tax year files Schedule M-3 instead of Schedule M-1. A corporation with assets of $10 million or more but less than $50 million may fill out Part I of Schedule M-3 and use Schedule M-1 in place of Parts II and III. The $10 million figure is not adjusted for inflation."
+    },
+    {
+      "id": "m1", "lane": "rec", "col": 1, "yOffset": -55, "type": "backend", "icon": "neutral",
+      "label": "Schedule M-1", "sublabel": "one bridge, no split", "tag": "Sch. M-1",
+      "explanation": "Schedule M-1 starts with net income per books, adds the unfavorable items, subtracts the favorable ones, and ends at the line 28 income on page 1 of Form 1120 (line 10 of the schedule). It does not separate temporary from permanent differences, so the student does that sort first."
+    },
+    {
+      "id": "m3", "lane": "rec", "col": 1, "yOffset": 55, "type": "backend", "icon": "neutral",
+      "label": "Schedule M-3", "sublabel": "temporary and permanent columns", "tag": "Sch. M-3",
+      "explanation": "Schedule M-3 reconciles line by line for income and expenses, with separate columns for the temporary difference and the permanent difference on each line. That is why classifying each item is the main skill for either schedule. It ends at the same line 28 income."
+    },
+    {
+      "id": "line28", "lane": "rec", "col": 2, "type": "backend", "icon": "neutral",
+      "label": "Line 28 income", "sublabel": "before NOL and special deductions", "tag": "Form 1120 line 28",
+      "explanation": "Line 28 is taxable income before the net operating loss deduction and before the special deductions. Schedules M-1 and M-3 reconcile book income to this figure, not to final taxable income. The NOL deduction (line 29a) and the dividends-received deduction on Schedule C (line 29b) come below it, which is why the reconciliation has no NOL line. The charitable deduction on line 19 is already inside this figure. Its 10% cap is measured before the charitable deduction, the dividends-received deduction and NOL carrybacks, but after any NOL carryforward (IRC § 170(b)(2)(D)). Because the NOL limit is in turn measured after the charitable deduction, a corporation with both needs care. For tax years beginning after 2025, only contributions above 1% of that income are deductible (P.L. 119-21); there is no floor for 2025."
+    },
+    {
+      "id": "drd", "lane": "wf", "col": 0, "type": "database", "icon": "decision",
+      "label": "Domestic dividends?", "sublabel": "included in line 28 income", "tag": "§ 243; Sch. C",
+      "explanation": "Dividends from a domestic corporation are in book income and in line 28 income. The dividends-received deduction on Schedule C removes part of them (IRC § 243). Dividends from foreign corporations generally do not qualify, and holding-period and debt-financing rules can cut the deduction (§§ 246(c), 246A). The DRD is figured before the NOL."
+    },
+    {
+      "id": "drd_amt", "lane": "wf", "col": 1, "yOffset": -55, "type": "cloud", "icon": "success",
+      "label": "Deduct by ownership tier", "sublabel": "capped by taxable income", "tag": "§§ 243(a), (c), 246(b)",
+      "explanation": "The percentage depends on how much of the payer the corporation owns: 50% under 20%, 65% for 20% or more but under 80%, and 100% for qualifying dividends from a member of the same affiliated group (IRC § 243(a), (c)). The 50% and 65% deductions are limited to that percentage of taxable income figured before the DRD, the NOL deduction and capital loss carrybacks (§ 246(b)(1)). The limit does not apply if the full DRD creates or increases a net operating loss (§ 246(b)(2)). The NOL deduction is not subtracted first, so a large NOL carryover does not shrink the DRD limit."
+    },
+    {
+      "id": "nol", "lane": "wf", "col": 2, "type": "database", "icon": "decision",
+      "label": "NOL carryover?", "sublabel": "from earlier loss years", "tag": "§ 172; line 29a",
+      "explanation": "A net operating loss arises when deductions exceed gross income. Losses arising after 2020 have no carryback (with exceptions such as certain farming losses) and carry forward indefinitely. Use the oldest year first (IRC § 172(b)(2)). The deduction is taken after the dividends-received deduction, so the DRD lowers the income the NOL limit is measured against. Track each year's NOL in a supporting statement."
+    },
+    {
+      "id": "nol_amt", "lane": "wf", "col": 3, "yOffset": -55, "type": "cloud", "icon": "success",
+      "label": "Deduct up to 80%", "sublabel": "of income after the DRD", "tag": "§ 172(a)(2)(B)(ii)",
+      "explanation": "For losses arising after 2017, the NOL deduction is limited to 80% of taxable income figured without the NOL deduction, section 199A and section 250 deductions (IRC § 172(a)(2)(B)(ii)). The dividends-received deduction has already been subtracted. The unused part carries forward. Losses that arose before 2018 are not limited to 80%, and are deducted first. A loss from 2018 through 2020 is subject to the 80% limit when it is deducted in a year beginning after 2020."
+    },
+    {
+      "id": "ti", "lane": "wf", "col": 4, "type": "backend", "icon": "neutral",
+      "label": "Taxable income", "sublabel": "line 30", "tag": "Form 1120 line 30",
+      "explanation": "Taxable income is line 28 income minus the NOL deduction (line 29a) and the special deductions (line 29b)."
+    },
+    {
+      "id": "tax", "lane": "tax", "col": 0, "type": "security", "icon": "neutral",
+      "label": "Tax at the flat rate", "sublabel": "all taxable income", "tag": "§ 11(b)",
+      "explanation": "A C corporation pays a flat 21% of taxable income (IRC § 11(b)). There are no brackets. Credits and the corporate alternative minimum tax come after this step. Tax is computed on Schedule J."
+    },
+    {
+      "id": "report", "lane": "tax", "col": 1, "type": "backend", "icon": "neutral",
+      "label": "Report on Form 1120", "sublabel": "Schedules C, J, M-1 or M-3", "tag": "Form 1120",
+      "explanation": "Form 1120 carries the result. Schedule C supports the special deductions, Schedule J supports the tax and credits, and Schedule M-1 or M-3 supports line 28 income. Estimated tax payments are due in four installments (§ 6655)."
+    }
+  ],
+  "edges": [
+    { "id": "e_diff_no", "from": "diff", "to": "no_adj", "label": "no", "variant": "dashed" },
+    { "id": "e_diff_yes", "from": "diff", "to": "timing", "label": "yes" },
+    { "id": "e_tim_yes", "from": "timing", "to": "temp", "label": "yes" },
+    { "id": "e_tim_no", "from": "timing", "to": "perm", "label": "no" },
+    { "id": "e_temp_dir", "from": "temp", "to": "direction" },
+    { "id": "e_perm_dir", "from": "perm", "to": "direction" },
+    { "id": "e_dir_yes", "from": "direction", "to": "add", "label": "yes" },
+    { "id": "e_dir_no", "from": "direction", "to": "subtract", "label": "no" },
+    { "id": "e_add_size", "from": "add", "to": "size" },
+    { "id": "e_sub_size", "from": "subtract", "to": "size" },
+    { "id": "e_size_no", "from": "size", "to": "m1", "label": "no" },
+    { "id": "e_size_yes", "from": "size", "to": "m3", "label": "yes" },
+    { "id": "e_m1_l28", "from": "m1", "to": "line28" },
+    { "id": "e_m3_l28", "from": "m3", "to": "line28" },
+    { "id": "e_l28_drd", "from": "line28", "to": "drd" },
+    { "id": "e_drd_yes", "from": "drd", "to": "drd_amt", "label": "yes" },
+    { "id": "e_drd_no", "from": "drd", "to": "nol", "label": "no" },
+    { "id": "e_drdamt_nol", "from": "drd_amt", "to": "nol" },
+    { "id": "e_nol_yes", "from": "nol", "to": "nol_amt", "label": "yes" },
+    { "id": "e_nol_no", "from": "nol", "to": "ti", "label": "no" },
+    { "id": "e_nolamt_ti", "from": "nol_amt", "to": "ti" },
+    { "id": "e_ti_tax", "from": "ti", "to": "tax" },
+    { "id": "e_tax_rep", "from": "tax", "to": "report" }
+  ],
+  "cards": [
+    {
+      "dot": "violet", "title": "Order of the steps",
+      "items": [
+        "Sort each item with two questions: does it reverse, and does it raise or lower taxable income.",
+        "Add the unfavorable items and subtract the favorable ones on Schedule M-1 or M-3 to reach line 28.",
+        "Then the dividends-received deduction, then the NOL deduction, then taxable income and the 21% tax."
+      ]
+    },
+    {
+      "dot": "rose", "title": "Two questions, two answers",
+      "items": [
+        "Temporary or permanent: does the difference reverse? This decides the deferred tax effect.",
+        "Favorable or unfavorable: add or subtract? This decides the sign of the adjustment.",
+        "A permanent item can be favorable (tax-exempt interest) or unfavorable (fines)."
+      ]
+    },
+    {
+      "dot": "amber", "title": "Each limit depends on what came before",
+      "items": [
+        "The DRD limit uses income before the DRD and before the NOL.",
+        "The NOL limit uses income after the DRD.",
+        "Reverse the order and the amounts change."
+      ]
+    },
+    {
+      "dot": "slate", "title": "Not drawn here",
+      "items": [
+        "Business interest limit (§ 163(j)), ownership-change limits (§ 382), consolidated returns and credits.",
+        "Accounting period and method, estimated tax penalties and the corporate alternative minimum tax.",
+        "Deferred tax accounting under ASC 740 and the line detail of Schedule M-3.",
+        "The calculator: the chart shows the order, not the arithmetic."
+      ]
+    }
+  ]
+}

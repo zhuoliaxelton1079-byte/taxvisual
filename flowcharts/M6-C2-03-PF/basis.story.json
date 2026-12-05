@@ -1,0 +1,181 @@
+{
+  "version": 2,
+  "title": "S Corporation Basis and Distributions",
+  "intro": "Each year, a shareholder's stock basis is adjusted in a fixed order, and the order decides how much of a loss is deductible. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "outro": "Basis is adjusted in order: increases, distributions, nondeductible expenses, then losses and deductions. Each distribution is taxed in tiers: AAA, then E&P, then basis, then capital gain. A loss is deductible up to stock basis plus debt basis, and any excess is suspended until basis rises.",
+  "scenes": [
+    {
+      "title": "1 · Increases come first",
+      "points": [
+        {
+          "anchor": "s1",
+          "title": "Income raises basis",
+          "text": "Basis rises by the shareholder's share of income, including tax-exempt income, and by new contributions. Reg. § 1.1367-1(f).",
+          "caption": "Step 1 of 4."
+        }
+      ]
+    },
+    {
+      "title": "2 · Distributions next",
+      "points": [
+        {
+          "anchor": "s2",
+          "via": "e_s1",
+          "title": "Distributions reduce basis",
+          "text": "They reduce stock basis, but not below zero. Basis used here is not left to support the year's losses. IRC § 1367(a)(2)(A).",
+          "caption": "Step 2 of 4."
+        }
+      ]
+    },
+    {
+      "title": "3 · Tier one: AAA",
+      "points": [
+        {
+          "anchor": "t_aaa",
+          "via": "e_s2t",
+          "title": "Within AAA?",
+          "text": "The part of a distribution within the accumulated adjustments account is tax-free, up to stock basis. IRC § 1368(c)(1).",
+          "caption": "The first tier."
+        }
+      ]
+    },
+    {
+      "title": "4 · Tier two: E&P",
+      "points": [
+        {
+          "anchor": "t_ep",
+          "via": "e_aaa_y",
+          "title": "Excess over E&P?",
+          "text": "If AAA is exceeded and the corporation has C-year earnings and profits, the excess is a dividend up to that amount. IRC § 1368(c)(2).",
+          "caption": "The second tier."
+        }
+      ]
+    },
+    {
+      "title": "5 · Tier three: basis",
+      "points": [
+        {
+          "anchor": "t_bas",
+          "via": "e_ep_y",
+          "title": "Excess over basis?",
+          "text": "What is left reduces stock basis tax-free. Anything above basis is capital gain. IRC § 1368(b), (c)(3).",
+          "caption": "The third tier."
+        }
+      ]
+    },
+    {
+      "title": "6 · Where each dollar lands",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "t_free",
+          "via": "e_aaa_n",
+          "title": "Within AAA",
+          "text": "Tax-free, and basis is reduced.",
+          "caption": "AAA: tax-free."
+        },
+        {
+          "anchor": "t_div",
+          "via": "e_ep_n",
+          "title": "E&P",
+          "text": "Dividend, and basis is unchanged.",
+          "caption": "E&P: dividend."
+        },
+        {
+          "anchor": "t_roc",
+          "via": "e_bas_n",
+          "title": "Basis",
+          "text": "Tax-free return of capital.",
+          "caption": "Basis: tax-free."
+        },
+        {
+          "anchor": "t_gain",
+          "via": "e_bas_y",
+          "title": "Over basis",
+          "text": "Capital gain.",
+          "caption": "Over basis: gain."
+        }
+      ]
+    },
+    {
+      "title": "7 · Nondeductible expenses",
+      "points": [
+        {
+          "anchor": "s3",
+          "via": "e_s2",
+          "title": "Before losses",
+          "text": "Fines, penalties and similar expenses reduce basis after distributions and before losses, unless the shareholder elects under Reg. § 1.1367-1(g) to take losses first.",
+          "caption": "Step 3 of 4."
+        }
+      ]
+    },
+    {
+      "title": "8 · Losses and deductions last",
+      "points": [
+        {
+          "anchor": "s4",
+          "via": "e_s3",
+          "title": "The shareholder's share",
+          "text": "Losses use whatever basis remains after the earlier steps. IRC § 1367(a)(2)(B).",
+          "caption": "Step 4 of 4."
+        }
+      ]
+    },
+    {
+      "title": "9 · Stock basis first",
+      "points": [
+        {
+          "anchor": "l_stock",
+          "via": "e_s4",
+          "title": "Over stock basis?",
+          "text": "The loss is deductible up to stock basis plus debt basis. Stock basis is used first. IRC § 1366(d)(1).",
+          "caption": "Test stock basis."
+        }
+      ]
+    },
+    {
+      "title": "10 · Then debt basis",
+      "points": [
+        {
+          "anchor": "l_debt",
+          "via": "e_ls_y",
+          "title": "Direct loans only",
+          "text": "The excess reduces the basis of direct loans from the shareholder. A guaranteed bank loan has no basis. IRC § 1366(d)(1)(B).",
+          "caption": "Test debt basis."
+        }
+      ]
+    },
+    {
+      "title": "11 · Deducted or suspended",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "l_ok",
+          "via": "e_ld_n",
+          "title": "Deductible",
+          "text": "The part within stock and debt basis is deductible, if it also passes the at-risk, passive activity and excess business loss rules.",
+          "caption": "Within basis."
+        },
+        {
+          "anchor": "l_susp",
+          "via": "e_ld_y",
+          "title": "Suspended",
+          "text": "The rest is carried forward. IRC § 1366(d)(2).",
+          "caption": "Over basis."
+        }
+      ]
+    },
+    {
+      "title": "12 · A later year",
+      "points": [
+        {
+          "anchor": "r_rest",
+          "via": "e_susp",
+          "title": "Debt basis restored first",
+          "text": "A later net increase in basis, after that year's distributions and any suspended loss now allowed, restores debt basis before stock basis. IRC § 1367(b)(2)(B); Reg. § 1.1367-2(c).",
+          "caption": "Basis comes back."
+        }
+      ]
+    }
+  ]
+}

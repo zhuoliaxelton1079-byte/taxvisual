@@ -1,0 +1,340 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Will This Tax Strategy Survive?",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M1-C4-02-PF.native.html",
+    "legend": {
+      "entries": {
+        "database": {
+          "label": "Decision (yes / no)"
+        },
+        "cloud": {
+          "label": "Strategy survives"
+        },
+        "security": {
+          "label": "Strategy fails"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "tim",
+      "label": "Timing"
+    },
+    {
+      "id": "shf",
+      "label": "Shifting"
+    },
+    {
+      "id": "all",
+      "label": "Every strategy"
+    },
+    {
+      "id": "cnv",
+      "label": "Conversion"
+    },
+    {
+      "id": "fail",
+      "label": "Strategy fails",
+      "variant": "exception"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "lever",
+      "lane": "all",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "Start: which lever?",
+      "sublabel": "timing, shifting, conversion",
+      "tag": "IRC § 1 rates",
+      "explanation": "The goal of tax planning is the lowest total tax over several years, within the law. Each of the three levers uses a difference in tax rates. Timing moves income or deductions between years with different rates. Shifting moves income to a taxpayer in a lower bracket, or deductions to one in a higher bracket. Conversion changes the character of income, for example from ordinary income to long-term capital gain, which has lower rates (IRC § 1(h)). Each lever has its own limiting rule, and then every strategy faces the same two tests."
+    },
+    {
+      "id": "t_gate",
+      "lane": "tim",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "Income still unavailable?",
+      "sublabel": "no constructive receipt",
+      "tag": "Reg. § 1.451-2(a)",
+      "explanation": "A cash-method taxpayer is taxed on income when it is received, and also when it is constructively received: credited to the taxpayer's account, set apart or otherwise made available so that the taxpayer could draw on it at any time (Reg. § 1.451-2(a)). Turning down or delaying a payment that is already available does not defer the tax. Deferral works when the right to the money truly comes later, for example by billing after year end or through a traditional 401(k) or IRA. The same kind of test limits accelerating a deduction: the expense must belong to the year under the method of accounting, an accrual-method taxpayer must meet economic performance (§ 461(h)), and a deduction for prepaid state and local taxes helps only if the tax has been assessed, the taxpayer itemizes and stays within the cap, which is $40,000 for 2025, reduced for modified AGI over $500,000 (§ 164(b)(7))."
+    },
+    {
+      "id": "t_fail",
+      "lane": "tim",
+      "col": 2,
+      "type": "security",
+      "icon": "failure",
+      "label": "Taxed this year anyway",
+      "sublabel": "the money was available",
+      "tag": "Reg. § 1.451-2(a)",
+      "explanation": "Income that was available to the taxpayer is taxed in the year it became available, whether or not the taxpayer took it. The deferral fails, and reporting the income in the later year understates this year's tax."
+    },
+    {
+      "id": "s_gate",
+      "lane": "shf",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "Income source transferred?",
+      "sublabel": "the work or the property",
+      "tag": "Lucas v. Earl (1930)",
+      "explanation": "Income is taxed to the person who earns it, or to the person who owns the property that produces it (assignment of income doctrine: Lucas v. Earl, 281 U.S. 111 (1930); Helvering v. Horst, 311 U.S. 112 (1940)). Shifting works only if the other person really does the work, for reasonable pay (IRC § 162(a)(1)), or if the income-producing property itself is given away. Assigning a paycheck, or the interest from a bond the taxpayer keeps, fails. A gift of property may also require a gift tax return (§ 6019)."
+    },
+    {
+      "id": "s_fail",
+      "lane": "shf",
+      "col": 2,
+      "yOffset": -55,
+      "type": "security",
+      "icon": "failure",
+      "label": "Still taxed to you",
+      "sublabel": "assignment of income",
+      "tag": "§ 61",
+      "explanation": "If the taxpayer still does the work or still owns the property, the income stays the taxpayer's, no matter who receives the cash. Related-party arrangements get close IRS attention, so wages paid to family members need real work, reasonable pay and records."
+    },
+    {
+      "id": "s_kid",
+      "lane": "shf",
+      "col": 2,
+      "yOffset": 55,
+      "type": "database",
+      "icon": "decision",
+      "label": "Kiddie Tax applies?",
+      "sublabel": "a child's unearned income",
+      "tag": "§ 1(g)",
+      "explanation": "The Kiddie Tax applies to a child's unearned income, such as interest, dividends and gains, above a threshold (IRC § 1(g)). It covers a child under 18 at year end, a child of 18 whose earned income is not more than half of their support, and a full-time student under 24 whose earned income is not more than half of their support, as long as a parent is alive and the child doesn't file a joint return. A child's wages are earned income, so the Kiddie Tax never reaches them."
+    },
+    {
+      "id": "k_fail",
+      "lane": "shf",
+      "col": 3,
+      "yOffset": 55,
+      "type": "security",
+      "icon": "failure",
+      "label": "Taxed at parent's rate",
+      "sublabel": "above the threshold",
+      "tag": "§ 1(g); Form 8615",
+      "explanation": "For 2025, a child's first $1,350 of unearned income is covered by the standard deduction, the next $1,350 is taxed at the child's rate, and unearned income over $2,700 is taxed at the parent's rate (IRC § 1(g)(4); Rev. Proc. 2024-40). The shift works only for the first $2,700 a year. It is figured on Form 8615."
+    },
+    {
+      "id": "c_gate",
+      "lane": "cnv",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "Held more than one year?",
+      "sublabel": "the holding period",
+      "tag": "§§ 1222, 1(h)",
+      "explanation": "Gain on a capital asset held more than one year is long-term and taxed at 0%, 15% or 20% (IRC §§ 1222(3), 1(h)). Held one year or less, the gain is short-term and taxed at ordinary rates. Qualified dividends need their own holding period: more than 60 days in the 121-day period around the ex-dividend date (§ 1(h)(11)(B)(iii)). Some rules take the conversion back, such as depreciation recapture taxed as ordinary income (§ 1245) and the 28% rate for collectibles (§ 1(h)(4)). Tax-exempt municipal bond interest is a different kind of conversion: interest on a loan used to buy or carry those bonds is not deductible (§ 265(a)(2))."
+    },
+    {
+      "id": "c_fail",
+      "lane": "fail",
+      "col": 1,
+      "type": "security",
+      "icon": "failure",
+      "label": "Short-term: ordinary rates",
+      "sublabel": "held one year or less",
+      "tag": "§ 1222(1)",
+      "explanation": "A capital asset sold after one year or less produces short-term gain, taxed at the same rates as wages (IRC § 1222(1)). Waiting past the one-year mark changes the rate, but the taxpayer carries the market risk in the meantime."
+    },
+    {
+      "id": "subst",
+      "lane": "all",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "Economic substance?",
+      "sublabel": "a real non-tax purpose",
+      "tag": "§ 7701(o)",
+      "explanation": "A transaction to which the doctrine is relevant has economic substance only if it changes the taxpayer's economic position in a meaningful way apart from federal income tax, and the taxpayer has a substantial non-tax purpose for it (IRC § 7701(o)(1)). Under the related substance over form doctrine, a transaction is taxed by what it really is, not by its label. Under the step transaction doctrine, linked steps planned together are taxed as one transaction. Ordinary business choices, such as when to bill a customer or whether to hire a worker, are not what the doctrine targets. Arrangements that exist only on paper are."
+    },
+    {
+      "id": "sub_fail",
+      "lane": "fail",
+      "col": 2,
+      "type": "security",
+      "icon": "failure",
+      "label": "Tax benefit disallowed",
+      "sublabel": "plus a strict penalty",
+      "tag": "§§ 7701(o), 6662(b)(6)",
+      "explanation": "The IRS disregards the transaction and taxes what really happened. An underpayment from a transaction without economic substance carries a 20% penalty, or 40% if the facts were not adequately disclosed on the return (IRC § 6662(b)(6), (i)), and the reasonable cause defense does not apply (§ 6664(c)(2)). Interest runs on the unpaid tax."
+    },
+    {
+      "id": "honest",
+      "lane": "all",
+      "col": 3,
+      "type": "database",
+      "icon": "decision",
+      "label": "Facts reported truthfully?",
+      "sublabel": "avoidance vs. evasion",
+      "tag": "§§ 7201, 6663",
+      "explanation": "Tax avoidance is arranging real transactions to owe less tax under the law, and it is legal. Tax evasion is hiding income or misstating facts, such as backdating an invoice or reporting wages for work that never happened, and it is a crime (IRC § 7201). The line is drawn by the facts reported, not by how much tax is saved."
+    },
+    {
+      "id": "ev_fail",
+      "lane": "fail",
+      "col": 3,
+      "type": "security",
+      "icon": "failure",
+      "label": "Tax evasion",
+      "sublabel": "fraud penalty, crime",
+      "tag": "§§ 7201, 6663",
+      "explanation": "Willful evasion is a felony punishable by fines and up to five years in prison (IRC § 7201). The civil fraud penalty is 75% of the underpayment due to fraud (§ 6663), and a fraudulent return has no statute of limitations (§ 6501(c)(1))."
+    },
+    {
+      "id": "survive",
+      "lane": "all",
+      "col": 4,
+      "type": "cloud",
+      "icon": "success",
+      "label": "Strategy survives",
+      "sublabel": "legal tax avoidance",
+      "tag": "§ 6662",
+      "explanation": "The strategy holds up under the law as it stands. Risks remain. Congress can change rates or rules, so a strategy is judged over several years. A position without substantial authority can bring a 20% accuracy-related penalty if it creates a substantial understatement (IRC § 6662(d)). Records that show the business purpose and the facts are what defend the position in an audit."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_lev_tim",
+      "from": "lever",
+      "to": "t_gate",
+      "label": "timing"
+    },
+    {
+      "id": "e_lev_shf",
+      "from": "lever",
+      "to": "s_gate",
+      "label": "shifting"
+    },
+    {
+      "id": "e_lev_cnv",
+      "from": "lever",
+      "to": "c_gate",
+      "label": "conversion"
+    },
+    {
+      "id": "e_t_yes",
+      "from": "t_gate",
+      "to": "subst",
+      "label": "yes"
+    },
+    {
+      "id": "e_t_no",
+      "from": "t_gate",
+      "to": "t_fail",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_s_yes",
+      "from": "s_gate",
+      "to": "s_kid",
+      "label": "yes"
+    },
+    {
+      "id": "e_s_no",
+      "from": "s_gate",
+      "to": "s_fail",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_k_yes",
+      "from": "s_kid",
+      "to": "k_fail",
+      "label": "yes",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_k_no",
+      "from": "s_kid",
+      "to": "subst",
+      "label": "no"
+    },
+    {
+      "id": "e_c_yes",
+      "from": "c_gate",
+      "to": "subst",
+      "label": "yes"
+    },
+    {
+      "id": "e_c_no",
+      "from": "c_gate",
+      "to": "c_fail",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_sub_yes",
+      "from": "subst",
+      "to": "honest",
+      "label": "yes"
+    },
+    {
+      "id": "e_sub_no",
+      "from": "subst",
+      "to": "sub_fail",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_hon_yes",
+      "from": "honest",
+      "to": "survive",
+      "label": "yes"
+    },
+    {
+      "id": "e_hon_no",
+      "from": "honest",
+      "to": "ev_fail",
+      "label": "no",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "One lever, one limiting rule",
+      "items": [
+        "Timing: constructive receipt for income; the year-of-deduction rules and the SALT cap for deductions.",
+        "Shifting: the assignment of income doctrine, then the Kiddie Tax for a child's unearned income.",
+        "Conversion: the holding period, plus rules such as recapture that convert gain back to ordinary income."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Two tests for every strategy",
+      "items": [
+        "Economic substance: the transaction must change the taxpayer's economic position and have a real non-tax purpose.",
+        "Truthful reporting: avoidance uses real facts; evasion hides or invents them."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Judged over several years",
+      "items": [
+        "Deferral postpones tax; it lowers total tax only if the later rate is lower or the money earns a return meanwhile.",
+        "Tax law changes. P.L. 119-21 changed the SALT cap for 2025 through 2029, for example."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Not drawn here",
+      "items": [
+        "Grantor trust rules, related-party loss rules (§ 267) and installment sale rules.",
+        "State residency planning and the international rules (FATCA, FBAR, foreign tax credit limits).",
+        "How much tax a strategy saves, which depends on the brackets in each year."
+      ]
+    }
+  ]
+}

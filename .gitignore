@@ -32,3 +32,11 @@ Tax_Bracket_Ledger_Docs.xls
 #                            values, names and an address.
 data analytics/
 sample tax return for testing/
+
+# Rule flowchart sources (flowcharts/) are committed so the pages can be rebuilt,
+# but the authoring notes beside them are not: each chart's README and the
+# handoffs carry internal review notes and stay on disk only. _build/ is
+# Archify's scratch output; the finished pages go to tools/<slug>/flowchart/.
+flowcharts/_build/
+flowcharts/**/README.md
+flowcharts/**/HANDOFF.md

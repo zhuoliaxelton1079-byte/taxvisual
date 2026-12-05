@@ -1,0 +1,148 @@
+{
+  "version": 2,
+  "title": "Worked Example: Ruth's Deductions",
+  "intro": "Ruth is 66, single and has a valid Social Security number. In 2025 she earned $60,000 of wages from an employer that offers no retirement plan, and received a $30,000 pension, for total income of $90,000. She has not started Social Security and has no business. She has no tips or overtime pay. She contributed $8,000 to a traditional IRA for 2025 (the $7,000 limit plus the $1,000 catch-up for age 50 and over). In March she bought a new car assembled in the United States with a loan secured by the car, and paid $1,400 of interest on it during 2025. She also paid $6,000 of mortgage interest, $3,500 of property tax, $3,200 of state income tax and $300 of credit card interest, and gave $1,500 to charity. All amounts are made up for practice, using 2025 figures. Before you start, make a prediction: Ruth's income before adjustments is $90,000. How much of the $6,000 seniors deduction does she keep, and does her IRA contribution change the answer?",
+  "outro": "Ruth's taxable income is $57,270: AGI of $82,000, less the $17,750 standard deduction and $6,980 of Schedule 1-A deductions. She keeps $5,580 of the seniors deduction. Without the IRA deduction her AGI would be $90,000 and she would keep only $5,100, so the $8,000 contribution cuts taxable income by $8,480. An adjustment lowers MAGI too, and that shrinks every Schedule 1-A phase-out.",
+  "scenes": [
+    {
+      "title": "1 · The IRA contribution",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "adj",
+          "title": "An adjustment",
+          "text": "A traditional IRA contribution is deductible under § 62(a)(7). Ruth isn't covered by a workplace plan, so all $8,000 is deductible at any income.",
+          "caption": "The IRA goes above the line."
+        },
+        {
+          "anchor": "sch1",
+          "via": "e_adj_yes",
+          "title": "Schedule 1, line 20",
+          "text": "The $8,000 goes on Schedule 1, line 20 and through line 26 to Form 1040, line 10.",
+          "caption": "Subtracted from total income."
+        },
+        {
+          "anchor": "agi",
+          "via": "e_sch1",
+          "title": "AGI of $82,000",
+          "text": "Total income of $90,000 less $8,000 is AGI of $82,000. Ruth has no excluded foreign income, so her MAGI is also $82,000.",
+          "caption": "AGI and MAGI: $82,000."
+        }
+      ]
+    },
+    {
+      "title": "2 · Two Schedule 1-A deductions",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "s1a_q",
+          "via": "e_adj_no",
+          "title": "Seniors and car loan interest",
+          "text": "Ruth is 65 or older, files single and has an SSN, so she qualifies for the seniors deduction. Her new, U.S.-assembled car with a loan from 2025 qualifies for the car loan interest deduction.",
+          "caption": "Two of the four apply."
+        },
+        {
+          "anchor": "phase",
+          "via": "e_s1a_yes",
+          "title": "The phase-outs",
+          "text": "Seniors: $82,000 is $7,000 over $75,000, and 6% of $7,000 is $420, so she keeps $5,580. Car loan interest: MAGI is under $100,000, so all $1,400 counts.",
+          "caption": "$5,580 plus $1,400."
+        },
+        {
+          "anchor": "s1a_out",
+          "via": "e_phase",
+          "title": "Line 13b: $6,980",
+          "text": "Schedule 1-A, line 38 is $6,980, carried to Form 1040, line 13b.",
+          "caption": "Schedule 1-A total: $6,980."
+        }
+      ]
+    },
+    {
+      "title": "3 · No business income",
+      "points": [
+        {
+          "anchor": "qbi_q",
+          "via": "e_s1a_no",
+          "title": "Not QBI",
+          "text": "Wages and a pension are not qualified business income, so Ruth has no QBI deduction. Line 13a is zero.",
+          "caption": "No QBI deduction."
+        }
+      ]
+    },
+    {
+      "title": "4 · Itemize or take the standard deduction?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "item_q",
+          "via": "e_qbi_no",
+          "title": "Her Schedule A items",
+          "text": "Mortgage interest $6,000, property tax and state income tax $6,700 (far under the $40,000 cap) and charity $1,500 add up to $14,200.",
+          "caption": "Schedule A would total $14,200."
+        },
+        {
+          "anchor": "beat",
+          "via": "e_item_yes",
+          "title": "Smaller than the standard deduction",
+          "text": "Ruth's standard deduction is $15,750 plus $2,000 for age 65, or $17,750. That beats $14,200.",
+          "caption": "$17,750 is larger."
+        },
+        {
+          "anchor": "std",
+          "via": "e_beat_no",
+          "title": "Standard deduction",
+          "text": "Ruth takes $17,750 on line 12e. Her itemized costs give no extra benefit this year.",
+          "caption": "Line 12e: $17,750."
+        }
+      ]
+    },
+    {
+      "title": "5 · The credit card interest",
+      "points": [
+        {
+          "anchor": "not_ded",
+          "via": "e_item_no",
+          "title": "Personal interest",
+          "text": "The $300 of credit card interest is personal interest and isn't deductible anywhere. IRC § 163(h)(1).",
+          "caption": "No place on the return."
+        }
+      ]
+    },
+    {
+      "title": "6 · Taxable income",
+      "points": [
+        {
+          "anchor": "ti",
+          "via": "e_std_ti",
+          "title": "$57,270",
+          "text": "$82,000 minus $17,750, minus $0 of QBI deduction, minus $6,980 gives taxable income of $57,270 on line 15.",
+          "caption": "Line 15: $57,270."
+        }
+      ]
+    },
+    {
+      "title": "7 · What if Ruth skipped the IRA?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "agi",
+          "title": "AGI of $90,000",
+          "text": "With no adjustment, AGI and MAGI would both be $90,000.",
+          "caption": "Higher AGI and MAGI."
+        },
+        {
+          "anchor": "phase",
+          "title": "A smaller seniors deduction",
+          "text": "6% of the $15,000 over $75,000 is $900, so she would keep $5,100 instead of $5,580.",
+          "caption": "$480 of the seniors deduction lost."
+        },
+        {
+          "anchor": "ti",
+          "title": "$8,480 more taxable income",
+          "text": "Taxable income would be $90,000 minus $17,750 minus $6,500, or $65,750. The $8,000 IRA deduction saves $8,480 of taxable income.",
+          "caption": "The IRA also saves $480 of the seniors deduction."
+        }
+      ]
+    }
+  ]
+}

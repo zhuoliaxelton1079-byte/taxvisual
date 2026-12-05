@@ -1,0 +1,252 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Equity Compensation: Where the Numbers Go on the Forms",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M3-C1-04-PF-forms.native.html",
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Form you receive"
+        },
+        "backend": {
+          "label": "Capital gain forms"
+        },
+        "security": {
+          "label": "AMT forms"
+        },
+        "cloud": {
+          "label": "Form 1040"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "emp",
+      "label": "From the employer"
+    },
+    {
+      "id": "sale",
+      "label": "Sale of the shares"
+    },
+    {
+      "id": "amt",
+      "label": "Alternative minimum tax"
+    },
+    {
+      "id": "ret",
+      "label": "Return"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "w2",
+      "lane": "emp",
+      "col": 0,
+      "yOffset": -60,
+      "type": "external",
+      "label": "Form W-2",
+      "sublabel": "Boxes 1, 3, 5 and 12",
+      "tag": "box 12 code V",
+      "explanation": "Compensation from restricted stock, restricted stock units, nonqualified options and SARs is wages in boxes 1, 3 (up to the Social Security wage base) and 5. The spread on a nonqualified option exercise is also shown in box 12 with code V (2025 W-2 instructions). Ordinary income from a disqualifying sale of incentive stock option or § 423 shares goes in box 1 only, with no Social Security or Medicare wages; if the employer leaves it off, the employee still reports it as wages (Pub. 525). Box 1 goes to Form 1040, line 1a. Priya: box 1 includes $15,000 of option spread and $2,900 of ESPP income; box 12 shows V $15,000."
+    },
+    {
+      "id": "f3921",
+      "lane": "emp",
+      "col": 0,
+      "yOffset": 60,
+      "type": "external",
+      "label": "Form 3921",
+      "sublabel": "ISO exercise",
+      "tag": "boxes 1–5",
+      "explanation": "The employer files Form 3921 for each incentive stock option exercise (IRC § 6039). Box 1 is the grant date, box 2 the exercise date, box 3 the exercise price per share, box 4 the fair market value per share at exercise and box 5 the number of shares. Boxes 4 minus 3, times box 5, is the spread for Form 6251, line 2i. Boxes 1 and 2 start the two holding-period clocks, and box 3 times box 5 is the regular-tax basis. Priya: exercise price $20, value $50, 1,000 shares, so the spread is $30,000."
+    },
+    {
+      "id": "f3922",
+      "lane": "emp",
+      "col": 1,
+      "type": "external",
+      "label": "Form 3922",
+      "sublabel": "ESPP shares transferred",
+      "tag": "boxes 1–8",
+      "explanation": "The employer files Form 3922 when an employee first transfers legal title to shares bought under a § 423 plan (IRC § 6039). Box 1 is the grant (offering) date, box 2 the purchase date, box 3 the value per share at grant, box 4 the value per share at purchase, box 5 the price paid per share and box 6 the number of shares. Box 8 shows the price as if the option had been exercised at grant, when the price was not fixed at grant. Boxes 4 minus 5 give the disqualifying-disposition income; boxes 3 minus 8 (or 5) give the grant-date discount used for a qualifying one. Priya: value at grant $30, at purchase $40, price paid $25.50, 200 shares."
+    },
+    {
+      "id": "f1099b",
+      "lane": "sale",
+      "col": 0,
+      "type": "external",
+      "label": "Form 1099-B",
+      "sublabel": "Broker's sale report",
+      "tag": "boxes 1d, 1e",
+      "explanation": "The broker reports the proceeds (box 1d) and, for most shares, the cost basis (box 1e). For options granted after 2013, the reported basis is only the amount paid; it leaves out the ordinary income already taxed (Form 8949 instructions). Using box 1e as is would tax that income twice. Priya: option shares, proceeds $22,500, basis $5,000; ESPP shares, proceeds $8,400, basis $5,100."
+    },
+    {
+      "id": "f8949",
+      "lane": "sale",
+      "col": 1,
+      "type": "backend",
+      "emphasis": true,
+      "label": "Form 8949",
+      "sublabel": "Basis adjustment, code B",
+      "tag": "columns (d)–(h)",
+      "explanation": "Each sale gets a row: Part I for shares held one year or less, Part II for longer. Enter the proceeds in column (d) and the basis exactly as the broker reported it in column (e). When that basis leaves out compensation income, enter code B in column (f) and the missing income as a negative number in column (g). Column (h) is the corrected gain or loss: (d) minus (e) plus (g). Box A or D applies when the 1099-B showed basis reported to the IRS. Priya, Part I, Box A: option shares $22,500 minus $5,000 minus $15,000 is a $2,500 gain; ESPP shares $8,400 minus $5,100 minus $2,900 is a $400 gain."
+    },
+    {
+      "id": "schd",
+      "lane": "sale",
+      "col": 2,
+      "type": "backend",
+      "label": "Schedule D",
+      "sublabel": "Short- and long-term totals",
+      "tag": "lines 1b, 8b, 16",
+      "explanation": "Form 8949 totals go to Schedule D by box: Box A to line 1b and Box D to line 8b, for example. Line 7 nets the short-term results, line 15 the long-term results, and line 16 combines them. Line 16 goes to Form 1040, line 7a (2025 forms). Priya: line 1b and line 7 are $2,900 of short-term gain."
+    },
+    {
+      "id": "f6251",
+      "lane": "amt",
+      "col": 1,
+      "type": "security",
+      "emphasis": true,
+      "label": "Form 6251",
+      "sublabel": "Alternative minimum tax",
+      "tag": "lines 2i, 2k, 11",
+      "explanation": "Line 2i adds the incentive stock option spread at exercise for shares still held at year end (IRC § 56(b)(3)). In the year the shares are sold, line 2k makes a negative adjustment, because the AMT basis includes the spread already counted. Line 4 is alternative minimum taxable income, line 5 the exemption ($88,100 single for 2025), line 9 the tentative minimum tax and line 11 the AMT, the excess over the regular tax, which goes to Schedule 2, line 2. Priya: line 2i is $30,000."
+    },
+    {
+      "id": "sch2",
+      "lane": "amt",
+      "col": 2,
+      "type": "security",
+      "label": "Schedule 2, Part I",
+      "sublabel": "AMT added to tax",
+      "tag": "lines 2, 3",
+      "explanation": "Line 2 takes the AMT from Form 6251, line 11. Line 3 adds Part I and goes to Form 1040, line 17 (2025 forms). Priya's AMT depends on the rest of her return; the spread alone does not create AMT if her tentative minimum tax stays below her regular tax."
+    },
+    {
+      "id": "f8801",
+      "lane": "amt",
+      "col": 3,
+      "type": "security",
+      "label": "Form 8801",
+      "sublabel": "Credit in a later year",
+      "tag": "to Sch. 3, line 6b",
+      "explanation": "AMT caused by an incentive stock option spread is a timing difference, so it creates a minimum tax credit that carries forward (IRC § 53). In a later year when the regular tax is higher than the tentative minimum tax, Form 8801 figures the credit, which goes to Schedule 3, line 6b, and from Schedule 3, line 8 to Form 1040, line 20 (2025 forms)."
+    },
+    {
+      "id": "f1040",
+      "lane": "ret",
+      "col": 4,
+      "type": "cloud",
+      "emphasis": true,
+      "label": "Form 1040",
+      "sublabel": "Wages, gains and AMT",
+      "tag": "lines 1a, 7a, 17, 20",
+      "explanation": "Line 1a takes W-2 box 1. Line 7a takes the capital gain or loss from Schedule D, line 16. Line 17 takes Schedule 2, line 3, which includes any AMT. Line 20 takes Schedule 3, line 8, which includes any minimum tax credit from Form 8801 (2025 Form 1040). Priya: line 1a includes $17,900 of equity income, and line 7a is $2,900."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_w2_1040",
+      "from": "w2",
+      "to": "f1040",
+      "label": "box 1 to line 1a"
+    },
+    {
+      "id": "e_3921_6251",
+      "from": "f3921",
+      "to": "f6251",
+      "label": "boxes 3–5 to line 2i"
+    },
+    {
+      "id": "e_3922_8949",
+      "from": "f3922",
+      "to": "f8949",
+      "label": "boxes 3–5: income",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_1099_8949",
+      "from": "f1099b",
+      "to": "f8949",
+      "label": "box 1e to column (e)"
+    },
+    {
+      "id": "e_8949_d",
+      "from": "f8949",
+      "to": "schd",
+      "label": "totals to 1b or 8b"
+    },
+    {
+      "id": "e_d_1040",
+      "from": "schd",
+      "to": "f1040",
+      "label": "line 16 to 7a"
+    },
+    {
+      "id": "e_6251_s2",
+      "from": "f6251",
+      "to": "sch2",
+      "label": "line 11 to 2"
+    },
+    {
+      "id": "e_s2_1040",
+      "from": "sch2",
+      "to": "f1040",
+      "label": "line 3 to 17"
+    },
+    {
+      "id": "e_6251_8801",
+      "from": "f6251",
+      "to": "f8801",
+      "label": "later years",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_8801_1040",
+      "from": "f8801",
+      "to": "f1040",
+      "label": "via Sch. 3 to 20",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "How to read it",
+      "items": [
+        "Each box is a form. Each arrow is a number moving from one form to another.",
+        "Click a box to see what it does and where Priya's numbers from the forms story land on it."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Tax year",
+      "items": [
+        "Line and box numbers are from the 2025 forms and instructions (Forms 3921 and 3922, Rev. April 2025).",
+        "The 2026 Schedule 2 renumbers Part II, and the IRS renumbers lines from time to time, so check the current year's forms."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "The most common error",
+      "items": [
+        "Reporting the 1099-B basis as is. For compensatory shares it usually leaves out the income already on the W-2, so the same dollars are taxed twice.",
+        "Fix it on Form 8949 with code B and a negative adjustment in column (g)."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Not drawn here",
+      "items": [
+        "Restricted stock and RSU shares withheld to pay tax, and the § 83(i) deferral (W-2 codes GG and HH).",
+        "The Form 6251 capital gain computation (Part III) and the Form 8801 worksheet.",
+        "Form 1040 lines for ESPP or ISO income missing from the W-2; see Pub. 525."
+      ]
+    }
+  ]
+}

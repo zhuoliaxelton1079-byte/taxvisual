@@ -1,0 +1,194 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Must You File a Return?",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M2-C2-01-PF.native.html",
+    "legend": {
+      "entries": {
+        "database": { "label": "Decision (yes / no)" },
+        "frontend": { "label": "Find the limit" },
+        "cloud": { "label": "Must file" },
+        "backend": { "label": "Should file" },
+        "security": { "label": "No return required" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "must", "label": "Must file" },
+    { "id": "dep", "label": "Dependent" },
+    { "id": "own", "label": "Not a dependent" },
+    { "id": "other", "label": "Other triggers" },
+    { "id": "none", "label": "Not required", "variant": "exception" }
+  ],
+  "nodes": [
+    {
+      "id": "claimed",
+      "lane": "dep",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "Start: someone's dependent?",
+      "sublabel": "can anyone claim you?",
+      "tag": "§ 6012(a)(1), (f)",
+      "explanation": "Start here. The gross income limits depend first on whether another taxpayer can claim you as a dependent (IRC § 6012(a)(1), (f), which use the smaller standard deduction of § 63(c)(5)). What counts is whether you can be claimed, whether or not anyone actually claims you. A dependent has a smaller standard deduction, so a dependent reaches the filing line at a lower income. The dependency tests are in the Dependents and Filing Status chart."
+    },
+    {
+      "id": "dep_limits",
+      "lane": "dep",
+      "col": 1,
+      "type": "frontend",
+      "icon": "flag",
+      "label": "Use the dependent limits",
+      "sublabel": "unearned, earned, gross",
+      "tag": "§ 63(c)(5); Pub. 501",
+      "explanation": "A single dependent under 65 and not blind checks three limits for 2025 (Pub. 501, Table 2). Unearned income over $1,350, such as interest, dividends and capital gain distributions. Earned income over $15,750, such as wages, tips and taxable scholarships. Gross income over the larger of $1,350, or earned income (up to $15,300) plus $450. A dependent who is 65 or older or blind has higher limits: for a single dependent, unearned income over $3,350 and earned income over $17,750 (higher still if both). A married dependent must also file with gross income of $5 or more if the spouse files a separate return and itemizes."
+    },
+    {
+      "id": "dep_test",
+      "lane": "dep",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "Over any dependent limit?",
+      "sublabel": "each tested on its own",
+      "tag": "Pub. 501, Table 2",
+      "explanation": "Crossing any one of the limits means the dependent must file. Each limit is tested on its own. A student with $1,500 of interest and no wages must file, because unearned income is over $1,350, while a student with $9,000 of wages and nothing else does not have to. A dependent under every limit still checks the other triggers."
+    },
+    {
+      "id": "own_limits",
+      "lane": "own",
+      "col": 1,
+      "type": "frontend",
+      "icon": "flag",
+      "label": "Find your threshold",
+      "sublabel": "by filing status and age",
+      "tag": "§ 6012(a)(1), (f); Pub. 501",
+      "explanation": "The threshold is the basic standard deduction for your filing status, plus the extra amount for age 65 or older (IRC § 6012(a)(1), (f); Pub. 501). Blindness does not raise it, and neither does the new seniors deduction. For 2025, using the standard deduction set by P.L. 119-21 (Pub. 501, Table 1): single $15,750 ($17,750 if 65 or older); head of household $23,625 ($25,625); married filing jointly $31,500 ($33,100 if one spouse is 65 or older, $34,700 if both are); qualifying surviving spouse $31,500 ($33,100). Married filing separately is $5 at any age. Age is your age at the end of the year."
+    },
+    {
+      "id": "own_test",
+      "lane": "own",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "Gross income at threshold?",
+      "sublabel": "at or above the amount",
+      "tag": "§ 61; Pub. 501",
+      "explanation": "Compare gross income with your threshold. Gross income here is all income that isn't exempt from tax, counted before deductions and adjustments. It includes gains, with no netting of losses, and for a business the gross profit before expenses (Schedule C, line 7). It also includes gain from selling your main home, even the part § 121 excludes. Social Security benefits are left out unless you file separately and lived with your spouse during the year, or half your benefits plus your other income, including tax-exempt interest, is over $25,000 ($32,000 if filing jointly) (Pub. 501). Gross income at or above the threshold means you must file."
+    },
+    {
+      "id": "special",
+      "lane": "other",
+      "col": 3,
+      "type": "database",
+      "icon": "decision",
+      "label": "Special tax or trigger?",
+      "sublabel": "SE income, APTC, AMT and more",
+      "tag": "§ 6017; Pub. 501, Table 3",
+      "explanation": "Some returns are required at any income (Pub. 501, Table 3). Net earnings from self-employment of $400 or more (IRC § 6017); net earnings are 92.35% of Schedule C net profit. Advance premium tax credit paid for you, your spouse or a dependent (§ 36B(f)). A special tax reported on Schedule 2, such as the alternative minimum tax, the additional tax on an IRA or other retirement plan, household employment taxes, uncollected Social Security and Medicare tax on tips, or a recapture tax. If household employment taxes or the additional tax on a retirement plan is the only reason, Schedule H or Form 5329 can be filed by itself. Distributions from a health savings account or an Archer MSA. Church employee wages of $108.28 or more. A clean vehicle credit transferred to the dealer."
+    },
+    {
+      "id": "must",
+      "lane": "must",
+      "col": 3,
+      "type": "cloud",
+      "icon": "success",
+      "label": "You must file",
+      "sublabel": "a return is required",
+      "tag": "§§ 6012, 6017, 6072",
+      "explanation": "A return is required for the year. An individual return is due on the 15th day of the fourth month after the year ends, moved to the next business day when that falls on a weekend or holiday (IRC §§ 6072(a), 7503). Filing late with tax due, and without an extension, adds a failure-to-file penalty (§ 6651(a)(1))."
+    },
+    {
+      "id": "refund",
+      "lane": "other",
+      "col": 4,
+      "type": "database",
+      "icon": "decision",
+      "label": "Money to get back?",
+      "sublabel": "withholding or credits",
+      "tag": "§§ 31, 6511",
+      "explanation": "A person with no filing requirement may still be owed money. Federal income tax withheld from wages or other payments (§ 31), and estimated tax paid, come back only through a return. Refundable credits, such as the earned income credit, the additional child tax credit and the refundable part of the American opportunity credit, are paid only to people who file. A refund is generally lost if the return is filed more than three years after its due date (§ 6511)."
+    },
+    {
+      "id": "file_anyway",
+      "lane": "none",
+      "col": 3,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Not required, but file",
+      "sublabel": "the only way to get it back",
+      "tag": "§ 6511",
+      "explanation": "No filing requirement applies, and filing is still worth it: the refund or refundable credit is paid only through a return. The return reports all income in the normal way."
+    },
+    {
+      "id": "no_return",
+      "lane": "none",
+      "col": 4,
+      "type": "security",
+      "icon": "failure",
+      "label": "No return required",
+      "sublabel": "for this tax year",
+      "tag": "§ 6012",
+      "explanation": "No return is required for this year. Filing anyway does no harm, and it starts the usual three-year period for the IRS to assess tax (§ 6501(a)). Check again next year, because the thresholds change each year with inflation and income changes."
+    }
+  ],
+  "edges": [
+    { "id": "e_claim_yes", "from": "claimed", "to": "dep_limits", "label": "yes" },
+    { "id": "e_claim_no", "from": "claimed", "to": "own_limits", "label": "no" },
+    { "id": "e_dep_lim", "from": "dep_limits", "to": "dep_test" },
+    { "id": "e_dep_yes", "from": "dep_test", "to": "must", "label": "yes" },
+    { "id": "e_dep_no", "from": "dep_test", "to": "special", "label": "no" },
+    { "id": "e_own_lim", "from": "own_limits", "to": "own_test" },
+    { "id": "e_own_yes", "from": "own_test", "to": "must", "label": "yes" },
+    { "id": "e_own_no", "from": "own_test", "to": "special", "label": "no" },
+    { "id": "e_spec_yes", "from": "special", "to": "must", "label": "yes" },
+    { "id": "e_spec_no", "from": "special", "to": "refund", "label": "no", "variant": "dashed" },
+    { "id": "e_ref_yes", "from": "refund", "to": "file_anyway", "label": "yes" },
+    { "id": "e_ref_no", "from": "refund", "to": "no_return", "label": "no", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Order of the questions",
+      "items": [
+        "First, whether someone can claim you as a dependent. That picks which limits apply.",
+        "Then the gross income test: your own threshold, or the three dependent limits.",
+        "Below the limits, check the other triggers. Any one of them requires a return.",
+        "Last, whether filing would bring money back."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Gross income for this test",
+      "items": [
+        "All income that isn't exempt from tax, counted before any deduction.",
+        "Business income counts as gross profit, before expenses.",
+        "Gains count in full; losses are not netted against them.",
+        "Social Security benefits are usually left out."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Why file when you don't have to",
+      "items": [
+        "Withheld income tax and estimated payments come back only on a return.",
+        "Refundable credits are paid only to people who file.",
+        "The chance to claim a refund generally ends three years after the due date."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Not drawn here",
+      "items": [
+        "Nonresident aliens, dual-status taxpayers and U.S. citizens living abroad.",
+        "State filing requirements and a decedent's final return.",
+        "A parent's election to report a child's interest and dividends (Form 8814).",
+        "The dependency tests themselves, which have their own chart."
+      ]
+    }
+  ]
+}

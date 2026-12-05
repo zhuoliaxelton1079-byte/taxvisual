@@ -1,0 +1,97 @@
+{
+  "version": 2,
+  "title": "Worked Example: Carlos Liquidates His Interest",
+  "intro": "Carlos owns a 25 percent interest in a small partnership. His outside basis is $50,000. The partnership liquidates his entire interest by distributing two assets and no cash. The first is inventory with a partnership basis of $30,000 and a fair market value of $40,000. The second is land with a partnership basis of $30,000 and a fair market value of $60,000. Carlos is not relieved of any partnership liabilities, and the distribution is proportionate, so § 751(b) does not apply. All amounts are made up for practice. Before you start, make a prediction: what is Carlos's basis in the land?",
+  "outro": "Carlos takes a basis of $30,000 in the inventory and $20,000 in the land. The two add up to his $50,000 of outside basis, so he recognizes no gain or loss. The land's basis is below its partnership basis of $30,000, and the land now holds $40,000 of built-in gain. Inventory sold within five years of the distribution produces ordinary income. When a liquidation includes property other than cash, receivables and inventory, the total basis of what comes out is forced to equal outside basis.",
+  "scenes": [
+    {
+      "title": "1 · A distribution, not a sale",
+      "points": [
+        {
+          "anchor": "exit",
+          "title": "Property comes out",
+          "text": "No one buys Carlos's interest. The partnership distributes assets to him, so the distribution branch applies.",
+          "caption": "Step 1: a distribution."
+        }
+      ]
+    },
+    {
+      "title": "2 · No money",
+      "points": [
+        {
+          "anchor": "d_cash",
+          "via": "e_exit_no",
+          "title": "No cash and no debt relief",
+          "text": "Carlos receives no cash or marketable securities, and no net decrease in liabilities. Money is $0, which is not over his $50,000 of basis. He recognizes no gain.",
+          "caption": "Step 2: no gain on money."
+        }
+      ]
+    },
+    {
+      "title": "3 · The whole interest ends",
+      "points": [
+        {
+          "anchor": "d_liq",
+          "via": "e_cash_no",
+          "title": "A liquidating distribution",
+          "text": "Carlos will own nothing in the partnership afterward, so the distribution is liquidating.",
+          "caption": "Step 3: liquidating rules."
+        }
+      ]
+    },
+    {
+      "title": "4 · Land is more than cash and hot assets",
+      "points": [
+        {
+          "anchor": "l_only",
+          "via": "e_liq_yes",
+          "title": "No: land is distributed too",
+          "text": "Because land comes out with the inventory, no loss can be recognized. Unused basis, if there is any, moves into the property.",
+          "caption": "Step 4: not only cash and hot assets."
+        }
+      ]
+    },
+    {
+      "title": "5 · Allocate all $50,000",
+      "points": [
+        {
+          "anchor": "l_alloc",
+          "via": "e_only_no",
+          "title": "Inventory first, then land",
+          "text": "Inventory takes its partnership basis of $30,000. The remaining $20,000 of outside basis goes to the land, which had a partnership basis of $30,000, so the land's basis is reduced by $10,000. The total is $50,000, equal to outside basis.",
+          "caption": "Step 5: inventory $30,000, land $20,000."
+        }
+      ]
+    },
+    {
+      "title": "6 · Character",
+      "points": [
+        {
+          "anchor": "char",
+          "via": "e_alloc_char",
+          "title": "Inventory: five years",
+          "text": "If Carlos sells the inventory for $40,000 within five years, the $10,000 of gain is ordinary income. The land's holding period includes the partnership's. A later sale of the land at $60,000 would produce $40,000 of gain.",
+          "caption": "Step 6: character carries over."
+        }
+      ]
+    },
+    {
+      "title": "7 · What if only land had come out?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "l_only",
+          "title": "Planning change",
+          "text": "Suppose the partnership held no inventory, and Carlos's share was the land alone. It is still a liquidation, and land is not cash or a hot asset.",
+          "caption": "The facts change."
+        },
+        {
+          "anchor": "l_alloc",
+          "title": "Basis goes up",
+          "text": "All $50,000 of outside basis moves into the land, which is more than its $30,000 partnership basis. Carlos recognizes no gain, and the land's built-in gain falls to $10,000.",
+          "caption": "The land takes all of the outside basis."
+        }
+      ]
+    }
+  ]
+}

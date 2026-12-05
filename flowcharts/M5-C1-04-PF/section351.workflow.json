@@ -1,0 +1,284 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Section 351: Does It Qualify?",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M5-C1-04-PF.native.html",
+    "legend": {
+      "entries": {
+        "database": { "label": "Decision (yes / no)" },
+        "frontend": { "label": "Gain recognized" },
+        "backend": { "label": "Basis and holding period" },
+        "cloud": { "label": "No gain or loss" },
+        "security": { "label": "Outside § 351" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "tests", "label": "Does § 351 apply?" },
+    { "id": "out", "label": "Outside § 351", "variant": "exception" },
+    { "id": "gain", "label": "Transferor's gain" },
+    { "id": "sh", "label": "Transferor's basis" },
+    { "id": "corp", "label": "Corporation's side" }
+  ],
+  "nodes": [
+    {
+      "id": "property",
+      "lane": "tests",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "Property for stock?",
+      "sublabel": "cash or other assets",
+      "tag": "§ 351(a), (d)(1)",
+      "explanation": "Section 351(a) defers gain or loss when one or more persons transfer property to a corporation solely for its stock and, as a group, control the corporation right after the exchange. Property includes cash, tangible assets and intangibles such as patents. Services are not property (IRC § 351(d)(1)). A person who transfers both property and services counts as a transferor of property, but the regulations ignore property of relatively small value that is added only to bring the person into the group (Reg. § 1.351-1(a)(1)(ii))."
+    },
+    {
+      "id": "control",
+      "lane": "tests",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "Transferors hold 80% after?",
+      "sublabel": "voting power and each class",
+      "tag": "§§ 351(a), 368(c)",
+      "explanation": "Control means owning at least 80% of the total combined voting power and at least 80% of the shares of each other class of stock (IRC § 368(c); Rev. Rul. 59-259). The test applies to the transferors of property as a group, immediately after the exchange. Stock that a person receives only for services does not count toward the 80%, but it does count in the total shares outstanding. Founders who transfer property at different times can still count together if the transfers are part of one plan (Reg. § 1.351-1(a)(1))."
+    },
+    {
+      "id": "services",
+      "lane": "out",
+      "col": 0,
+      "type": "security",
+      "icon": "failure",
+      "label": "Services: ordinary income",
+      "sublabel": "the stock's value is pay",
+      "tag": "§§ 83(a), 351(d)(1)",
+      "explanation": "Stock received for services is compensation. The person reports the stock's fair market value as ordinary income (IRC §§ 61, 83(a)) and takes that value as the stock's basis. The corporation deducts or capitalizes the same amount (§ 83(h)). Because the person transferred no property, their shares do not count toward the 80% control test."
+    },
+    {
+      "id": "taxable",
+      "lane": "out",
+      "col": 1,
+      "type": "security",
+      "icon": "failure",
+      "label": "Taxable exchange",
+      "sublabel": "gain or loss recognized now",
+      "tag": "§ 1001",
+      "explanation": "If the transferors of property don't have 80% control right after the exchange, § 351 does not apply to anyone in the group. Each transferor recognizes the full gain or loss realized, the value of what they receive less the basis of what they give up (IRC § 1001). A loss can still be disallowed when the transferor owns more than 50% of the corporation's stock by value (§ 267(a)(1), (b)(2)). The stock and the corporation's assets take a fair market value cost basis (§ 1012)."
+    },
+    {
+      "id": "liab_b",
+      "lane": "gain",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "Liability has a bad purpose?",
+      "sublabel": "tax avoidance, no business use",
+      "tag": "§ 357(b)",
+      "explanation": "Normally a liability the corporation assumes is not boot (IRC § 357(a)). If the principal purpose of the assumption was to avoid federal income tax, or it had no bona fide business purpose, every liability the transferor passes to the corporation in the exchange is treated as money received (§ 357(b)(1)). That money is boot, so it enters the boot test that follows. Gain is still limited to the gain realized. When § 357(b) applies, § 357(c) does not (§ 357(c)(2)(A))."
+    },
+    {
+      "id": "liab_c",
+      "lane": "gain",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "Liabilities exceed basis?",
+      "sublabel": "total, for each transferor",
+      "tag": "§ 357(c)",
+      "explanation": "Add up the liabilities the corporation assumes from one transferor and compare them with the total adjusted basis of all property that transferor contributes (IRC § 357(c)(1)). If the liabilities are larger, the excess is gain, even though no cash changes hands. Without this rule the transferor's stock basis would go below zero. Liabilities that would give rise to a deduction when paid, such as a cash-method business's accounts payable, are left out of the comparison (§ 357(c)(3))."
+    },
+    {
+      "id": "excess_gain",
+      "lane": "gain",
+      "col": 2,
+      "yOffset": 55,
+      "type": "frontend",
+      "icon": "flag",
+      "label": "Gain on the excess",
+      "sublabel": "liabilities less basis",
+      "tag": "§ 357(c)(1)",
+      "explanation": "The transferor recognizes gain equal to the liabilities assumed minus the total basis of the property transferred (IRC § 357(c)(1)). The gain is capital or ordinary depending on the assets, allocated among them by relative fair market value (Reg. § 1.357-2(b)). It then raises both the transferor's stock basis and the corporation's basis in the assets. Any boot the transferor also receives is tested next."
+    },
+    {
+      "id": "boot",
+      "lane": "gain",
+      "col": 2,
+      "yOffset": -55,
+      "type": "database",
+      "icon": "decision",
+      "label": "Boot received?",
+      "sublabel": "cash, notes, other property",
+      "tag": "§ 351(b)",
+      "explanation": "Boot is anything the transferor receives other than the corporation's stock: cash, the corporation's notes or other debt, other property, and nonqualified preferred stock (IRC §§ 351(b), (g)). Stock warrants and options are not stock and count as boot. Liabilities count as boot only when § 357(b) applies. If the transferor receives only stock, no gain is recognized beyond any § 357(c) amount."
+    },
+    {
+      "id": "realized",
+      "lane": "gain",
+      "col": 3,
+      "type": "database",
+      "icon": "decision",
+      "label": "Realized a gain?",
+      "sublabel": "value received over basis",
+      "tag": "§§ 351(b), 1001(a)",
+      "explanation": "Compute the gain or loss realized: the value of the stock and boot received, plus any liabilities assumed, less the basis of the property given up (IRC § 1001(a)). When several assets are transferred, the test is made asset by asset, with the stock and boot allocated to each asset by relative fair market value (Rev. Rul. 68-55)."
+    },
+    {
+      "id": "boot_gain",
+      "lane": "gain",
+      "col": 4,
+      "yOffset": -55,
+      "type": "frontend",
+      "icon": "flag",
+      "label": "Gain up to the boot",
+      "sublabel": "lesser of gain or boot",
+      "tag": "§ 351(b)(1)",
+      "explanation": "The transferor recognizes the smaller of the gain realized or the fair market value of the boot received (IRC § 351(b)(1)). The rest of the gain is deferred. The character follows the asset: capital gain on a capital asset, § 1231 gain on business property, and ordinary income to the extent of depreciation recapture (§§ 1245, 1250). On depreciable property, a transferor who owns more than 50% of the corporation recognizes ordinary income (§ 1239)."
+    },
+    {
+      "id": "no_loss",
+      "lane": "gain",
+      "col": 4,
+      "yOffset": 55,
+      "type": "cloud",
+      "icon": "success",
+      "label": "Loss not recognized",
+      "sublabel": "even when boot is received",
+      "tag": "§ 351(b)(2)",
+      "explanation": "No loss is recognized in a § 351 exchange, even when the transferor receives boot (IRC § 351(b)(2)). The loss stays in the transferor's stock basis and is recognized when the stock is sold. The corporation's basis in the loss asset may be stepped down under § 362(e)(2), shown in the last lane."
+    },
+    {
+      "id": "stock_basis",
+      "lane": "sh",
+      "col": 4,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Stock basis",
+      "sublabel": "substituted, then adjusted",
+      "tag": "§ 358(a), (d)",
+      "explanation": "The transferor's stock basis starts with the basis of the property given up, minus the money and the fair market value of other boot received, minus liabilities the corporation assumed, plus the gain recognized (IRC § 358(a)(1), (d)(1)). Liabilities left out under § 357(c)(3) do not reduce basis (§ 358(d)(2)). Boot property takes its fair market value as basis (§ 358(a)(2)). A check: the stock's fair market value minus the deferred gain, or plus the deferred loss, gives the same basis. The stock's holding period includes the time the transferor held capital or § 1231 property (§ 1223(1))."
+    },
+    {
+      "id": "nogain_corp",
+      "lane": "corp",
+      "col": 0,
+      "type": "cloud",
+      "icon": "success",
+      "label": "No gain on issuing stock",
+      "sublabel": "money or property in",
+      "tag": "§§ 1032(a), 351(f)",
+      "explanation": "The corporation recognizes no gain or loss when it issues its own stock for money or property (IRC § 1032(a)). A shareholder's contribution of money or property is also excluded from the corporation's income (§ 118(a)). Paying boot in cash produces no gain. Paying boot with property that has gone up in value produces gain, as if the corporation sold it. A loss on boot property is not allowed (IRC §§ 351(f), 311(a), (b))."
+    },
+    {
+      "id": "corp_basis",
+      "lane": "corp",
+      "col": 1,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Asset basis carries over",
+      "sublabel": "plus gain the transferor had",
+      "tag": "§ 362(a)",
+      "explanation": "The corporation takes the transferor's basis in each asset, increased by the gain the transferor recognized on the exchange (IRC § 362(a)). The basis increase from a § 357(c) gain cannot lift an asset above its fair market value (§ 362(d)(1)). The corporation keeps depreciating the carryover basis on the transferor's schedule (§ 168(i)(7))."
+    },
+    {
+      "id": "builtin",
+      "lane": "corp",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "Net built-in loss?",
+      "sublabel": "total basis over total value",
+      "tag": "§ 362(e)(2)",
+      "explanation": "For each transferor, compare the total carryover basis of the property contributed with its total fair market value right after the exchange (IRC § 362(e)(2)(A)). If basis is higher, the property carries a net built-in loss, and the corporation's basis must come down. If value is equal or higher, the carryover basis stands."
+    },
+    {
+      "id": "stepdown",
+      "lane": "corp",
+      "col": 3,
+      "type": "frontend",
+      "icon": "flag",
+      "label": "Step basis down to value",
+      "sublabel": "or elect to cut stock basis",
+      "tag": "§ 362(e)(2)(A)–(C)",
+      "explanation": "The corporation's total basis in that transferor's property is reduced to its total fair market value. The reduction is spread among the loss assets in proportion to their built-in losses (IRC § 362(e)(2)(B)). The transferor and the corporation can elect instead to reduce the transferor's stock basis to its fair market value and leave the asset basis alone (§ 362(e)(2)(C)). Either way the same loss is not counted twice."
+    },
+    {
+      "id": "holding",
+      "lane": "corp",
+      "col": 4,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Holding period tacks",
+      "sublabel": "corporation counts prior years",
+      "tag": "§ 1223(2)",
+      "explanation": "Because the corporation's basis is figured from the transferor's basis, its holding period includes the time the transferor held the asset (IRC § 1223(2)). This applies to every asset with a carryover basis, whatever its character."
+    }
+  ],
+  "edges": [
+    { "id": "e_prop_yes", "from": "property", "to": "control", "label": "yes" },
+    { "id": "e_prop_no", "from": "property", "to": "services", "label": "no", "variant": "dashed" },
+    { "id": "e_ctrl_yes", "from": "control", "to": "liab_b", "label": "yes" },
+    { "id": "e_ctrl_no", "from": "control", "to": "taxable", "label": "no", "variant": "dashed" },
+    { "id": "e_lb_yes", "from": "liab_b", "to": "boot", "label": "yes" },
+    { "id": "e_lb_no", "from": "liab_b", "to": "liab_c", "label": "no" },
+    { "id": "e_lc_yes", "from": "liab_c", "to": "excess_gain", "label": "yes" },
+    { "id": "e_lc_no", "from": "liab_c", "to": "boot", "label": "no" },
+    { "id": "e_excess_boot", "from": "excess_gain", "to": "boot" },
+    { "id": "e_boot_yes", "from": "boot", "to": "realized", "label": "yes" },
+    { "id": "e_boot_no", "from": "boot", "to": "stock_basis", "label": "no" },
+    { "id": "e_real_yes", "from": "realized", "to": "boot_gain", "label": "gain" },
+    { "id": "e_real_no", "from": "realized", "to": "no_loss", "label": "loss", "variant": "dashed" },
+    { "id": "e_bg_basis", "from": "boot_gain", "to": "stock_basis" },
+    { "id": "e_nl_basis", "from": "no_loss", "to": "stock_basis" },
+    { "id": "e_basis_corp", "from": "stock_basis", "to": "nogain_corp" },
+    { "id": "e_corp_basis", "from": "nogain_corp", "to": "corp_basis" },
+    { "id": "e_cb_test", "from": "corp_basis", "to": "builtin" },
+    { "id": "e_bi_yes", "from": "builtin", "to": "stepdown", "label": "yes" },
+    { "id": "e_bi_no", "from": "builtin", "to": "holding", "label": "no" },
+    { "id": "e_step_hold", "from": "stepdown", "to": "holding" }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Order of the tests",
+      "items": [
+        "First the entry tests: property transferred for stock, and 80% control for the transferors as a group.",
+        "Then the transferor's gain: liabilities under § 357(b) and (c), then boot under § 351(b).",
+        "Then basis: the transferor's stock under § 358, the corporation's assets under § 362.",
+        "Fail an entry test and the exchange is taxed in full, or the stock is pay for services."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Deferred, not forgiven",
+      "items": [
+        "A gain that is not recognized stays in the stock basis: basis is lower than the stock's value by exactly the deferred gain.",
+        "The corporation's asset basis carries the same gain a second time, so it can be taxed at both levels later.",
+        "A deferred loss stays in the stock basis, and § 362(e)(2) keeps it from also sitting in the asset basis."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Formulas",
+      "items": [
+        "Gain recognized = lesser of gain realized or boot, plus any § 357(c) excess.",
+        "Stock basis = property basis − boot − liabilities assumed + gain recognized.",
+        "Check: stock basis = stock value − deferred gain (+ deferred loss).",
+        "Corporation's basis = transferor's basis + gain recognized, subject to § 362(e)(2)."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Not drawn here",
+      "items": [
+        "Transfers to an investment company (§ 351(e)) and nonqualified preferred stock details (§ 351(g)).",
+        "Contributions not for stock and non-shareholder contributions (§§ 118, 362(c)).",
+        "Shareholder loans versus capital, and imputed interest (§ 7872).",
+        "The § 351 calculator: the chart shows the order of the rules, not the arithmetic."
+      ]
+    }
+  ]
+}

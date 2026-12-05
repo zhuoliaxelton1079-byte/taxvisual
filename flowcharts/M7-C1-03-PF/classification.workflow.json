@@ -1,0 +1,210 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Which Tax Entity Do We Get?",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M7-C1-03-PF.native.html",
+    "legend": {
+      "entries": {
+        "database": { "label": "Decision (yes / no)" },
+        "frontend": { "label": "Step" },
+        "backend": { "label": "Tax classification" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "test", "label": "Per se and elections" },
+    { "id": "def", "label": "Default (no election)" },
+    { "id": "deemed", "label": "Cost of changing" },
+    { "id": "corp", "label": "Taxed as a corporation" }
+  ],
+  "nodes": [
+    {
+      "id": "per_se",
+      "lane": "test",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "Per se corporation?",
+      "sublabel": "no choice of classification",
+      "tag": "Reg. § 301.7701-2(b)",
+      "explanation": "Some entities are corporations for federal tax purposes with no choice: a business entity organized under a state corporation statute, a joint-stock company, a publicly traded partnership taxed as a corporation (§ 7704), an insurance company, certain banks, a state-owned entity and certain foreign entities (Reg. § 301.7701-2(b)). They cannot use the check-the-box rules, but they can still elect S status. A limited liability company is not a per se corporation. Every other business entity is an eligible entity that can choose how it is classified (Reg. § 301.7701-3(a))."
+    },
+    {
+      "id": "elect",
+      "lane": "test",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "Corporate election made?",
+      "sublabel": "Form 8832 or Form 2553",
+      "tag": "Reg. § 301.7701-3(c)",
+      "explanation": "An eligible entity can elect its classification on Form 8832 (Reg. § 301.7701-3(c)). The election takes effect on the date it states, which can be up to 75 days before the filing date or up to 12 months after it. After a change in classification, another change is barred for 60 months, unless the election was made when the entity was formed (Reg. § 301.7701-3(c)(1)(iv)). A timely Form 2553 filed by an eligible entity also counts as an election to be taxed as a corporation, so Form 8832 is not needed as well (Reg. § 301.7701-3(c)(1)(v)(C))."
+    },
+    {
+      "id": "owners",
+      "lane": "def",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "More than one owner?",
+      "sublabel": "default for a domestic LLC",
+      "tag": "Reg. § 301.7701-3(b)(1)",
+      "explanation": "A domestic eligible entity that makes no election is classified by its number of owners (Reg. § 301.7701-3(b)(1)). One owner makes it a disregarded entity. Two or more owners make it a partnership. For a foreign entity the default depends on whether any member has limited liability; that rule is not drawn here."
+    },
+    {
+      "id": "dre",
+      "lane": "def",
+      "col": 3,
+      "yOffset": -55,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Disregarded entity",
+      "sublabel": "taxed as its owner",
+      "tag": "Reg. § 301.7701-3(b)(1)(ii)",
+      "explanation": "A disregarded entity is ignored for federal income tax. The owner reports its income and deductions directly, on Schedule C, E or F of Form 1040 if the owner is an individual. An individual owner who runs a business through it owes self-employment tax on net earnings, though rental income is generally excluded (§ 1402(a)(1)): 15.3 percent on 92.35 percent of net earnings up to the Social Security wage base ($176,100 for 2025), 2.9 percent Medicare tax above it, and a further 0.9 percent Additional Medicare Tax on self-employment income above $200,000 ($250,000 on a joint return) (IRC §§ 1401, 1402). For employment tax, the entity is treated as a separate corporation for wages it pays to employees, but the owner is not an employee of it (Reg. § 301.7701-2(c)(2)(iv))."
+    },
+    {
+      "id": "part",
+      "lane": "def",
+      "col": 3,
+      "yOffset": 55,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Partnership",
+      "sublabel": "Form 1065, Subchapter K",
+      "tag": "Reg. § 301.7701-3(b)(1)(i)",
+      "explanation": "The partnership files Form 1065 and gives each partner a Schedule K-1. It pays no federal income tax, and the partners report their shares. A general partner or an active LLC member generally owes self-employment tax on a share of trade or business income, at the same rates and wage base described for a disregarded entity. A limited partner's distributive share is excluded from self-employment income (§ 1402(a)(13)). Regulations and the courts have not settled how that applies to LLC members. Guaranteed payments for services are always subject to self-employment tax. A partner is not an employee of the partnership, and payments for services are guaranteed payments (§ 707(c))."
+    },
+    {
+      "id": "deemed",
+      "lane": "deemed",
+      "col": 1,
+      "type": "frontend",
+      "icon": "flag",
+      "label": "Deemed transaction",
+      "sublabel": "an election is an event",
+      "tag": "Reg. § 301.7701-3(g)",
+      "explanation": "An election by an existing entity is treated as a transaction (Reg. § 301.7701-3(g)). Partnership to corporation: the partnership contributes all its assets and liabilities to the corporation for stock, then liquidates and distributes the stock to the partners. Disregarded entity to corporation: the owner contributes the assets and liabilities for stock. The contribution is tax-free if § 351 applies, but a conversion can still trigger gain, for example when liabilities exceed basis (§ 357(c)). It is not a fully taxable disposition, so an owner's suspended passive losses are not released by it (§ 469(g)). They carry forward against later passive income from the same business, and they are freed when the owner sells all of the stock in a fully taxable sale to an unrelated buyer. A corporation that elects to become a partnership or disregarded entity is treated as liquidating, which is generally taxable (§§ 331, 336); that path is not drawn. An election effective at formation has no deemed transaction."
+    },
+    {
+      "id": "s_q",
+      "lane": "corp",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "Form 2553 filed?",
+      "sublabel": "the S election",
+      "tag": "§ 1362(a), (b)",
+      "explanation": "An S election is made on Form 2553, and every shareholder must consent (IRC § 1362(a)). It must be filed no later than 2 months and 15 days after the beginning of the tax year it is to take effect, or at any time during the year before (§ 1362(b)). A late election can be accepted under Rev. Proc. 2013-30. An eligible entity that timely files Form 2553 is treated as having elected to be an association taxed as a corporation, so it needs no Form 8832 (Reg. § 301.7701-3(c)(1)(v)(C)). With no S election, an entity taxed as a corporation is a C corporation."
+    },
+    {
+      "id": "s_elig",
+      "lane": "corp",
+      "col": 3,
+      "yOffset": -55,
+      "type": "database",
+      "icon": "decision",
+      "label": "Meets the S tests?",
+      "sublabel": "owners, stock, timing",
+      "tag": "§ 1361(b)",
+      "explanation": "To be an S corporation the entity must be a domestic small business corporation (IRC § 1361(b)). It can have no more than 100 shareholders, who must be individuals, estates, certain trusts or certain tax-exempt organizations, with no nonresident alien shareholder. It can have only one class of stock; differences in voting rights alone do not create a second class. An LLC whose members have different rights to distributions can fail this test. Some corporations, such as insurance companies taxed under Subchapter L, are ineligible. If a test fails, the next box decides whether the entity is still a corporation."
+    },
+    {
+      "id": "corp_any",
+      "lane": "corp",
+      "col": 3,
+      "yOffset": 55,
+      "type": "database",
+      "icon": "decision",
+      "label": "Corporation anyway?",
+      "sublabel": "per se, or Form 8832 filed",
+      "tag": "Reg. § 301.7701-3(c)(1)(v)(C)",
+      "explanation": "A failed S election leaves a C corporation only if the entity is a corporation for some other reason. A per se corporation, or an eligible entity that filed Form 8832 to be taxed as a corporation, stays a corporation. An eligible entity that relied only on Form 2553 is treated as electing corporate status only if it meets every small business corporation test on the election's effective date (Reg. § 301.7701-3(c)(1)(v)(C)). If it fails a test from the start, there is no deemed election and no deemed transaction, so it keeps its default classification. An S election that was valid and ends later leaves a C corporation (§ 1362(d))."
+    },
+    {
+      "id": "c_corp",
+      "lane": "corp",
+      "col": 4,
+      "yOffset": 55,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "C corporation",
+      "sublabel": "Form 1120, entity-level tax",
+      "tag": "§ 11(b)",
+      "explanation": "Subchapter C: the corporation files Form 1120 and pays tax at a flat 21 percent of taxable income (IRC § 11(b)). Dividends it pays are taxed again to the shareholders, so profit that is distributed is taxed twice. Wages paid to shareholder-employees are deductible by the corporation and subject to payroll tax. Losses stay in the corporation. This is the result for a per se corporation with no S election, for an LLC that elected corporate treatment on Form 8832 without S status, and for a corporation whose S election fails or later ends."
+    },
+    {
+      "id": "s_corp",
+      "lane": "corp",
+      "col": 4,
+      "yOffset": -55,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "S corporation",
+      "sublabel": "Form 1120-S, flow-through",
+      "tag": "§§ 1361-1363, 1366",
+      "explanation": "Subchapter S: the corporation files Form 1120-S and gives each shareholder a Schedule K-1 with a pro rata share of income, deductions and credits. Pass-through income is not self-employment income, but a shareholder who works for the corporation must be paid reasonable compensation as wages, which are subject to payroll tax. Distributions are tax-free up to stock basis if the corporation has no earnings left from C corporation years (§ 1368(b), (c)). A former C corporation can owe built-in gains tax on appreciation that existed at conversion, for five years (§ 1374)."
+    }
+  ],
+  "edges": [
+    { "id": "e_per_yes", "from": "per_se", "to": "s_q", "label": "yes" },
+    { "id": "e_per_no", "from": "per_se", "to": "elect", "label": "no" },
+    { "id": "e_elect_yes", "from": "elect", "to": "deemed", "label": "yes" },
+    { "id": "e_elect_no", "from": "elect", "to": "owners", "label": "no" },
+    { "id": "e_deemed_s", "from": "deemed", "to": "s_q" },
+    { "id": "e_own_yes", "from": "owners", "to": "part", "label": "yes" },
+    { "id": "e_own_no", "from": "owners", "to": "dre", "label": "no" },
+    { "id": "e_s_yes", "from": "s_q", "to": "s_elig", "label": "yes" },
+    { "id": "e_s_no", "from": "s_q", "to": "c_corp", "label": "no" },
+    { "id": "e_el_yes", "from": "s_elig", "to": "s_corp", "label": "yes" },
+    { "id": "e_el_no", "from": "s_elig", "to": "corp_any", "label": "no", "variant": "dashed" },
+    { "id": "e_any_yes", "from": "corp_any", "to": "c_corp", "label": "yes" },
+    { "id": "e_any_no", "from": "corp_any", "to": "owners", "label": "no: default rules", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Order of the questions",
+      "items": [
+        "First: is the entity a per se corporation? If so, there is no check-the-box choice.",
+        "Then: did an eligible entity elect corporate treatment, on Form 8832 or by filing Form 2553?",
+        "With no election, the number of owners sets the default: one is disregarded, two or more is a partnership.",
+        "A corporation is a C corporation unless a valid S election is in effect."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "One form can do two jobs",
+      "items": [
+        "Form 8832 chooses how an eligible entity is classified.",
+        "Form 2553 chooses S status for a corporation.",
+        "A timely Form 2553 from an eligible entity is also a deemed election to be a corporation, so it needs no Form 8832.",
+        "If Form 2553 was the only election and it is invalid from the start, the entity keeps its default classification. A failed S election leaves a C corporation only if Form 8832 was filed or the S election ends later."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "What changes with the classification",
+      "items": [
+        "Disregarded entity: Schedule C, E or F, and self-employment tax for the owner.",
+        "Partnership: Form 1065 and Schedule K-1, with self-employment tax for most active members.",
+        "C corporation: Form 1120, entity-level tax, and a second tax on dividends.",
+        "S corporation: Form 1120-S, flow-through income, and wages that must be reasonable."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Not drawn here",
+      "items": [
+        "Trusts, joint ventures and other entities outside the business-entity rules.",
+        "Foreign eligible entities and their default rules.",
+        "Late-election relief, the 60-month exceptions and qualified subchapter S subsidiaries.",
+        "How much tax each classification costs. The profit and owner-rate comparison is a separate calculator."
+      ]
+    }
+  ]
+}

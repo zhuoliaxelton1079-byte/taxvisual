@@ -1,0 +1,390 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "When Is Equity Compensation Taxed?",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M3-C1-04-PF.native.html",
+    "legend": {
+      "entries": {
+        "database": {
+          "label": "Decision (yes / no)"
+        },
+        "messagebus": {
+          "label": "Ordinary income"
+        },
+        "frontend": {
+          "label": "No regular tax yet"
+        },
+        "cloud": {
+          "label": "Sale: capital gain or loss"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "rsa",
+      "label": "Restricted stock (RSA)"
+    },
+    {
+      "id": "rsu",
+      "label": "Restricted stock units"
+    },
+    {
+      "id": "nq",
+      "label": "Nonqualified options, SARs"
+    },
+    {
+      "id": "iso",
+      "label": "Incentive stock options"
+    },
+    {
+      "id": "espp",
+      "label": "§ 423 stock purchase plan"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "nq",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "Which award was granted?",
+      "sublabel": "start at the grant date",
+      "tag": "§§ 83, 421–424, 451",
+      "explanation": "Equity compensation is stock, or a right to stock, given for services. Each type has its own taxable moment. Restricted stock is taxed under IRC § 83. Restricted stock units are a promise to pay shares later. Nonqualified options are taxed under § 83 and its regulations. A stock appreciation right (SAR) is taxed when it is exercised and paid (§ 451). Incentive stock options (§ 422) and options under an employee stock purchase plan (§ 423) are statutory options, taxed under § 421. For each award, follow its lane to find when the first dollar is taxed, how much is ordinary income, and what basis and holding period the shares carry into a sale."
+    },
+    {
+      "id": "elect83b",
+      "lane": "rsa",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "§ 83(b) election filed?",
+      "sublabel": "within 30 days of the grant",
+      "tag": "§ 83(b)(2)",
+      "explanation": "A restricted stock award transfers real shares that the employee forfeits if they leave before vesting (a substantial risk of forfeiture, IRC § 83(c)(1)). The employee may elect to be taxed on the shares now instead of at vesting (§ 83(b)). The election must be filed with the IRS no later than 30 days after the shares are transferred, with a copy to the employer (§ 83(b)(2); Reg. § 1.83-2(c), (d)). There is no extension; if day 30 falls on a weekend or legal holiday, the next business day counts (§ 7503). Once made, the election can be revoked only with IRS consent. Restricted stock units have no shares at grant, so the election is not available for them."
+    },
+    {
+      "id": "rsa_grant",
+      "lane": "rsa",
+      "col": 2,
+      "yOffset": -55,
+      "type": "messagebus",
+      "icon": "active",
+      "label": "Ordinary income at grant",
+      "sublabel": "value at grant minus price paid",
+      "tag": "§ 83(b)(1)",
+      "explanation": "With the election, the employee has ordinary income in the grant year equal to the shares' fair market value at transfer, ignoring the vesting restrictions, minus any amount paid (IRC § 83(b)(1)). It is wages, reported on the W-2 and subject to Social Security and Medicare tax. Vesting later adds no income. The shares' basis is the amount paid plus the income reported, and the holding period starts at the grant (§ 83(f)). The election is a bet: if the shares are forfeited, no deduction is allowed for the income already taxed, and only the amount paid for the shares (if any) is a capital loss (§ 83(b)(1); Reg. § 1.83-2(a)). If the price falls, the election taxed more than vesting would have."
+    },
+    {
+      "id": "rsa_vest",
+      "lane": "rsa",
+      "col": 2,
+      "yOffset": 55,
+      "type": "messagebus",
+      "icon": "active",
+      "label": "Ordinary income at vesting",
+      "sublabel": "value at vesting minus price paid",
+      "tag": "§ 83(a)",
+      "explanation": "Without the election, nothing is taxed at grant. When the shares vest (become transferable or free of the forfeiture risk), the employee has ordinary income equal to their fair market value at that date minus any amount paid (IRC § 83(a)). It is wages, subject to income tax withholding and Social Security and Medicare tax. Dividends paid on shares before they vest are also wages (Reg. § 1.83-1(a)(1)). The basis is the value at vesting, and the holding period starts at vesting."
+    },
+    {
+      "id": "rsa_sale",
+      "lane": "rsa",
+      "col": 3,
+      "type": "cloud",
+      "icon": "success",
+      "label": "Sale: capital gain or loss",
+      "sublabel": "basis = income + price paid",
+      "tag": "§§ 1001, 1222",
+      "explanation": "Gain or loss on the sale is the amount realized minus basis (IRC § 1001). Basis is whatever was paid for the shares plus the ordinary income already taxed. The gain is long-term if the shares were held more than one year (§ 1222), counting from the grant with the election, or from vesting without it. With the election, all growth after the grant can be long-term capital gain."
+    },
+    {
+      "id": "rsu_vest",
+      "lane": "rsu",
+      "col": 2,
+      "type": "messagebus",
+      "icon": "active",
+      "label": "Income at delivery",
+      "sublabel": "value of the shares received",
+      "tag": "§§ 83(a), 451; § 3121(v)(2)",
+      "explanation": "A restricted stock unit is an unfunded promise to deliver shares (or cash) later, usually at vesting. A promise is not property, so nothing is taxed at grant and no § 83(b) election is possible. The employee has ordinary income when the shares are delivered, equal to their fair market value then (IRC §§ 83(a), 451). Social Security and Medicare tax apply at vesting, even if delivery is deferred (§ 3121(v)(2)). Employers often withhold some of the shares to cover the tax. The basis is the value at delivery, and the holding period starts then."
+    },
+    {
+      "id": "rsu_sale",
+      "lane": "rsu",
+      "col": 3,
+      "type": "cloud",
+      "icon": "success",
+      "label": "Sale: capital gain or loss",
+      "sublabel": "basis = value at delivery",
+      "tag": "§§ 1001, 1222",
+      "explanation": "Gain or loss is the sale price minus the value already taxed at delivery. Shares sold soon after delivery usually show little gain or loss. The gain is long-term only if the shares were held more than one year after delivery (IRC § 1222)."
+    },
+    {
+      "id": "nqso_ex",
+      "lane": "nq",
+      "col": 2,
+      "type": "messagebus",
+      "icon": "active",
+      "label": "Spread taxed at exercise",
+      "sublabel": "value minus exercise price",
+      "tag": "§ 83(a), (e)(3); Reg. § 1.83-7",
+      "explanation": "A nonqualified stock option is usually not taxed at grant, because it has no readily ascertainable fair market value (IRC § 83(e)(3); Reg. § 1.83-7). At exercise, the spread (fair market value of the shares minus the exercise price paid) is ordinary income. It is wages: the employer includes it in W-2 boxes 1, 3 and 5 and shows it in box 12 with code V, and withholds income, Social Security and Medicare tax. A stock appreciation right works the same way, without a purchase: the cash or stock received at exercise is ordinary wages when paid (§ 451). The shares' basis is the exercise price plus the spread, which equals their value at exercise, and the holding period starts at exercise."
+    },
+    {
+      "id": "nqso_sale",
+      "lane": "nq",
+      "col": 3,
+      "type": "cloud",
+      "icon": "success",
+      "label": "Sale: capital gain or loss",
+      "sublabel": "basis = value at exercise",
+      "tag": "§§ 1001, 1222",
+      "explanation": "Gain or loss is the sale price minus the value at exercise. It is long-term if the shares were held more than one year after exercise (IRC § 1222). A SAR paid in cash ends at exercise, with no shares to sell."
+    },
+    {
+      "id": "iso_ex",
+      "lane": "iso",
+      "col": 2,
+      "type": "frontend",
+      "icon": "waiting",
+      "label": "No regular tax at exercise",
+      "sublabel": "spread is an AMT adjustment",
+      "tag": "§§ 421(a), 56(b)(3)",
+      "explanation": "An incentive stock option must meet IRC § 422(b): granted under a shareholder-approved plan, exercise price at least the stock's value at grant, a term of 10 years or less, and not transferable. The holder must be an employee from grant until three months before exercise (§ 422(a)(2)). Neither grant nor exercise creates regular taxable income (§ 421(a)), and no Social Security or Medicare tax ever applies (§ 3121(a)(22)). For the alternative minimum tax, however, the spread at exercise (value minus exercise price) is added to alternative minimum taxable income, unless the shares are sold in the same year (§ 56(b)(3); Form 6251, line 2i). The shares then have a higher basis for the AMT than for the regular tax, and AMT paid because of the spread can come back later as a credit (§ 53; Form 8801). The employer reports the exercise on Form 3921."
+    },
+    {
+      "id": "iso_test",
+      "lane": "iso",
+      "col": 3,
+      "type": "database",
+      "icon": "decision",
+      "label": "Both holding periods met?",
+      "sublabel": "grant +2 yrs, exercise +1 yr",
+      "tag": "§ 422(a)(1)",
+      "explanation": "The sale is a qualifying disposition only if it comes more than two years after the option was granted and more than one year after the shares were acquired by exercise (IRC § 422(a)(1)). A sale, gift or other disposition before either date is a disqualifying disposition (§ 424(c) defines disposition). A transfer at death is not a disposition."
+    },
+    {
+      "id": "iso_qual",
+      "lane": "iso",
+      "col": 4,
+      "yOffset": -55,
+      "type": "cloud",
+      "icon": "success",
+      "label": "All long-term capital gain",
+      "sublabel": "basis = exercise price",
+      "tag": "§ 421(a)",
+      "explanation": "On a qualifying disposition, the whole gain (sale price minus exercise price) is long-term capital gain, and a loss is a capital loss (IRC § 421(a)). There is no ordinary income, and the employer gets no deduction. For the AMT, the gain in the year of sale is smaller, because the AMT basis includes the spread already counted at exercise; the difference is a negative adjustment on Form 6251, line 2k."
+    },
+    {
+      "id": "iso_disq",
+      "lane": "iso",
+      "col": 4,
+      "yOffset": 55,
+      "type": "messagebus",
+      "icon": "active",
+      "label": "Ordinary income up to gain",
+      "sublabel": "spread at exercise, capped",
+      "tag": "§§ 421(b), 422(c)(2)",
+      "explanation": "On a disqualifying disposition, the spread at exercise (value at exercise minus exercise price) becomes ordinary compensation income in the year of sale (IRC § 421(b)). If the shares are sold for less than their value at exercise, in a sale where a loss would be allowed, the ordinary income is limited to the actual gain, the sale price minus the exercise price (§ 422(c)(2)). The income is not subject to Social Security or Medicare tax (§ 3121(a)(22)). The basis becomes the exercise price plus the ordinary income, and any further gain is capital gain, short-term or long-term from the exercise date."
+    },
+    {
+      "id": "espp_buy",
+      "lane": "espp",
+      "col": 2,
+      "type": "frontend",
+      "icon": "waiting",
+      "label": "No tax at purchase",
+      "sublabel": "price can be 85% of value",
+      "tag": "§§ 421(a), 423(b)",
+      "explanation": "A § 423 employee stock purchase plan lets employees buy company stock through payroll deductions. The plan must be offered to nearly all employees, the price must be at least 85% of the stock's value at the grant (start of the offering) or at purchase, whichever is lower, and each employee can buy at most $25,000 of stock (valued at grant) per year (IRC § 423(b)). Nothing is taxed at grant or purchase (§ 421(a)), there is no AMT adjustment, and no Social Security or Medicare tax ever applies (§ 3121(a)(22)). When the price was below 100% of the value at grant, or not fixed at grant, the employer files Form 3922 after the employee first transfers legal title (§ 6039(a)(2))."
+    },
+    {
+      "id": "espp_test",
+      "lane": "espp",
+      "col": 3,
+      "type": "database",
+      "icon": "decision",
+      "label": "Both holding periods met?",
+      "sublabel": "grant +2 yrs, purchase +1 yr",
+      "tag": "§§ 423(a)(1), 421(c)",
+      "explanation": "A disposition is qualifying only if it is more than two years after the grant (the offering date) and more than one year after the purchase (IRC § 423(a)(1)). An earlier sale or gift is a disqualifying disposition. If the employee dies holding the shares, the holding periods do not apply (§ 421(c)(1)), and the qualifying rule measures income using the value at death (§ 423(c))."
+    },
+    {
+      "id": "espp_qual",
+      "lane": "espp",
+      "col": 4,
+      "yOffset": -55,
+      "type": "messagebus",
+      "icon": "active",
+      "label": "Ordinary income: lesser of",
+      "sublabel": "actual gain or grant discount",
+      "tag": "§ 423(c); Reg. § 1.423-2(k)",
+      "explanation": "When the price was set below the stock's value at grant, a qualifying disposition produces ordinary income equal to the lesser of two amounts (IRC § 423(c); Reg. § 1.423-2(k)): the actual gain (sale price minus the price paid) and the discount measured at grant (value at grant minus the price figured as if the option had been exercised at grant; Form 3922 boxes 3 and 8, or box 5 when box 8 is blank). The basis rises by that income, and the rest of the gain is long-term capital gain. If the shares are sold for less than the price paid, there is no ordinary income and the loss is a long-term capital loss. The employer gets no deduction."
+    },
+    {
+      "id": "espp_disq",
+      "lane": "espp",
+      "col": 4,
+      "yOffset": 55,
+      "type": "messagebus",
+      "icon": "active",
+      "label": "Ordinary: purchase spread",
+      "sublabel": "even if sold at a loss",
+      "tag": "§ 421(b); Reg. § 1.421-2(b)",
+      "explanation": "On a disqualifying disposition, the spread at purchase (value at purchase minus the price paid) is ordinary compensation income in the year of sale, even if the shares are sold for less (IRC § 421(b); Reg. § 1.421-2(b)). Unlike an incentive stock option, there is no cap at the actual gain. The basis becomes the price paid plus that income, so a sale below the purchase-date value shows a capital loss. It is not subject to Social Security or Medicare tax (§ 3121(a)(22)). The capital gain or loss is short-term or long-term from the purchase date."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_start_rsa",
+      "from": "start",
+      "to": "elect83b",
+      "label": "RSA"
+    },
+    {
+      "id": "e_start_rsu",
+      "from": "start",
+      "to": "rsu_vest",
+      "label": "RSU"
+    },
+    {
+      "id": "e_start_nq",
+      "from": "start",
+      "to": "nqso_ex",
+      "label": "NQSO or SAR"
+    },
+    {
+      "id": "e_start_iso",
+      "from": "start",
+      "to": "iso_ex",
+      "label": "ISO"
+    },
+    {
+      "id": "e_start_espp",
+      "from": "start",
+      "to": "espp_buy",
+      "label": "ESPP"
+    },
+    {
+      "id": "e_83b_yes",
+      "from": "elect83b",
+      "to": "rsa_grant",
+      "label": "yes"
+    },
+    {
+      "id": "e_83b_no",
+      "from": "elect83b",
+      "to": "rsa_vest",
+      "label": "no"
+    },
+    {
+      "id": "e_grant_sale",
+      "from": "rsa_grant",
+      "to": "rsa_sale",
+      "label": "vesting: no income"
+    },
+    {
+      "id": "e_vest_sale",
+      "from": "rsa_vest",
+      "to": "rsa_sale",
+      "label": "later sale"
+    },
+    {
+      "id": "e_rsu_sale",
+      "from": "rsu_vest",
+      "to": "rsu_sale",
+      "label": "later sale"
+    },
+    {
+      "id": "e_nq_sale",
+      "from": "nqso_ex",
+      "to": "nqso_sale",
+      "label": "later sale"
+    },
+    {
+      "id": "e_iso_test",
+      "from": "iso_ex",
+      "to": "iso_test",
+      "label": "sale"
+    },
+    {
+      "id": "e_iso_yes",
+      "from": "iso_test",
+      "to": "iso_qual",
+      "label": "yes"
+    },
+    {
+      "id": "e_iso_no",
+      "from": "iso_test",
+      "to": "iso_disq",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_espp_test",
+      "from": "espp_buy",
+      "to": "espp_test",
+      "label": "sale"
+    },
+    {
+      "id": "e_espp_yes",
+      "from": "espp_test",
+      "to": "espp_qual",
+      "label": "yes"
+    },
+    {
+      "id": "e_espp_no",
+      "from": "espp_test",
+      "to": "espp_disq",
+      "label": "no",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "When the first dollar is taxed",
+      "items": [
+        "Restricted stock: at grant with a § 83(b) election, otherwise at vesting.",
+        "Restricted stock units: when the shares are delivered, usually at vesting.",
+        "Nonqualified options and SARs: at exercise.",
+        "Incentive stock options: at sale for the regular tax, but the spread enters the AMT at exercise.",
+        "§ 423 stock purchase plan: at sale."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Basis and holding period",
+      "items": [
+        "Basis is the amount paid plus any ordinary income already taxed on the shares.",
+        "The holding period starts when the shares are taxed or acquired: grant with § 83(b), vesting, delivery, exercise or purchase.",
+        "For option and ESPP shares, Form 1099-B shows only the amount paid as basis, so the ordinary income must be added back on Form 8949 (code B). For RSU shares, check whether the broker included the income."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Payroll taxes",
+      "items": [
+        "Income from restricted stock, units, nonqualified options and SARs is wages: income tax withholding plus Social Security and Medicare tax.",
+        "Ordinary income from incentive stock options and § 423 plans is never subject to Social Security or Medicare tax (§ 3121(a)(22)), and withholding is not required."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Not drawn here",
+      "items": [
+        "The § 83(i) deferral election for private-company stock, and § 409A deferred compensation rules.",
+        "The ISO $100,000 first-exercisable limit and the three-month employment rule; options that fail them are taxed as nonqualified options.",
+        "The employer's deduction (§ 83(h)) and the § 162(m) pay cap.",
+        "Fringe benefits (chapter objective 2), state taxes and the net investment income tax on later gains."
+      ]
+    }
+  ]
+}

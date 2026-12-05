@@ -1,0 +1,110 @@
+{
+  "version": 2,
+  "title": "Worked Example: Maria Contributes Land",
+  "intro": "Maria and Ben form an equal partnership to build rental housing, and each gets a 50 percent interest in capital and profits. Maria contributes land with an adjusted basis of $60,000 and a fair market value of $150,000, subject to a $40,000 nonrecourse mortgage that she took out years ago to buy it. The partnership takes the land subject to the mortgage. Ben contributes $110,000 in cash. The partnership will hold rental property and no marketable securities, and it makes no payments to either partner after formation. The land is worth more than the mortgage, and the mortgage is less than Maria's basis, so the partners share the debt by profit share. All amounts are made up for practice. Before you start, make a prediction: what is Maria's outside basis, and how much gain does she recognize at formation?",
+  "outro": "Maria's outside basis is $40,000 and she recognizes no gain. Her net liability decrease is $20,000, which is less than her $60,000 basis. Ben's outside basis is $130,000. The partnership's inside basis is $170,000, which equals the two outside bases added together. The $90,000 of built-in gain stays in the land and will be allocated to Maria when the partnership sells it. Formation defers the gain on contributed property. It does not forgive it.",
+  "scenes": [
+    {
+      "title": "1 · Property and cash",
+      "points": [
+        {
+          "anchor": "what",
+          "title": "Both contribute property or cash",
+          "text": "Maria gives land and Ben gives cash. Neither gives services, so both follow the property side.",
+          "caption": "Step 1: property and cash only."
+        }
+      ]
+    },
+    {
+      "title": "2 · Not an investment company",
+      "points": [
+        {
+          "anchor": "inv",
+          "via": "e_what_prop",
+          "title": "No",
+          "text": "The partnership will hold rental housing, not mostly marketable securities, so § 721(b) does not apply.",
+          "caption": "Step 2: § 721(a) applies."
+        }
+      ]
+    },
+    {
+      "title": "3 · No cash back",
+      "points": [
+        {
+          "anchor": "dsale",
+          "via": "e_inv_no",
+          "title": "No transfer back to Maria",
+          "text": "The partnership pays Maria nothing after formation, so there is no disguised sale. Her mortgage is more than two years old and attached to the land, so it is a qualified liability and is not treated as payment to her (Reg. § 1.707-5(a)(6)). Her $90,000 of built-in gain is not taxed now.",
+          "caption": "Step 3: no sale to presume."
+        }
+      ]
+    },
+    {
+      "title": "4 · Net the liabilities",
+      "points": [
+        {
+          "anchor": "net",
+          "via": "e_dsale_no",
+          "title": "$40,000 off, $20,000 back",
+          "text": "The partnership takes the land subject to Maria's $40,000 mortgage. She is relieved of $40,000. Her share of partnership liabilities goes up by $20,000, half of the nonrecourse debt. The land is worth more than the debt and the debt is below its basis, so no minimum gain is allocated first. The net decrease is $20,000.",
+          "caption": "Step 4: net decrease of $20,000."
+        }
+      ]
+    },
+    {
+      "title": "5 · Is there gain?",
+      "points": [
+        {
+          "anchor": "excess",
+          "via": "e_net",
+          "title": "No: $20,000 is under $60,000",
+          "text": "The net decrease is treated as a $20,000 distribution of money. Maria's basis before the debt effect is $60,000, the basis of the land. Money does not exceed basis, so she recognizes no gain.",
+          "caption": "Step 5: the test is not met."
+        }
+      ]
+    },
+    {
+      "title": "6 · Outside basis",
+      "points": [
+        {
+          "anchor": "basis",
+          "via": "e_exc_no",
+          "title": "Maria $40,000, Ben $130,000",
+          "text": "Maria: $60,000 land basis, minus $40,000 relief, plus $20,000 share equals $40,000. Ben: $110,000 cash plus his $20,000 share of the mortgage equals $130,000.",
+          "caption": "Step 6: two outside bases."
+        }
+      ]
+    },
+    {
+      "title": "7 · Inside basis and built-in gain",
+      "points": [
+        {
+          "anchor": "inside",
+          "via": "e_basis_inside",
+          "title": "$170,000, with $90,000 of gain waiting",
+          "text": "The partnership's basis is $60,000 in the land and $110,000 in the cash, for $170,000. That equals $40,000 plus $130,000. The land's $90,000 built-in gain is allocated to Maria if the partnership sells it for $150,000.",
+          "caption": "Step 7: the gain is deferred."
+        }
+      ]
+    },
+    {
+      "title": "8 · What if cash came back?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "dsale",
+          "title": "Planning change",
+          "text": "Suppose the partnership paid Maria $30,000 of Ben's cash six months later. Those transfers are within two years of each other, so they are presumed to be a sale of part of the land unless the facts clearly show otherwise.",
+          "caption": "A cash-out inside two years is presumed a sale."
+        },
+        {
+          "anchor": "t_sale",
+          "via": "e_dsale_yes",
+          "title": "Part is taxed",
+          "text": "Maria would recognize gain on the part sold and the partnership would take a cost basis in it. The rest would still be a § 721 contribution.",
+          "caption": "Only the sold part is taxed."
+        }
+      ]
+    }
+  ]
+}

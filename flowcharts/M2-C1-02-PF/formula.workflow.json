@@ -1,0 +1,476 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "The Individual Tax Formula",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M2-C1-02-PF.native.html",
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Start"
+        },
+        "database": {
+          "label": "Decision (yes / no)"
+        },
+        "backend": {
+          "label": "Add or subtract"
+        },
+        "frontend": {
+          "label": "Deduction"
+        },
+        "messagebus": {
+          "label": "Tax and credits"
+        },
+        "cloud": {
+          "label": "Subtotal or result"
+        },
+        "security": {
+          "label": "Left out of income"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "inc",
+      "label": "Income"
+    },
+    {
+      "id": "excl",
+      "label": "Not in income",
+      "variant": "exception"
+    },
+    {
+      "id": "ded",
+      "label": "Deductions"
+    },
+    {
+      "id": "tax",
+      "label": "Tax and credits"
+    },
+    {
+      "id": "pay",
+      "label": "Payments"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "recv",
+      "lane": "inc",
+      "col": 0,
+      "type": "external",
+      "icon": "start",
+      "label": "Start: amounts received",
+      "sublabel": "cash, property, services",
+      "tag": "§ 61(a)",
+      "explanation": "The formula starts with everything of value received during the year: wages, tips, interest, dividends, business receipts, gains on sales, rents, prizes and more. Gross income means all income from whatever source derived (IRC § 61(a)). Income can arrive as cash, property or services, and property or services count at fair market value. A loan you must repay is not income, and neither is the return of your own investment."
+    },
+    {
+      "id": "excl",
+      "lane": "inc",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "Excluded by law?",
+      "sublabel": "a specific Code section",
+      "tag": "§§ 101–140",
+      "explanation": "An amount stays out of gross income only if a specific provision excludes it. Common exclusions are gifts and inheritances (IRC § 102), life insurance paid at death (§ 101), interest on state and local bonds (§ 103), employer-paid health coverage (§ 106), qualified scholarships for tuition and books (§ 117) and gain on selling a main home up to the § 121 limit. If no provision applies, the amount is gross income. The 2025 deductions for tips and overtime are not exclusions: the tips and overtime pay are gross income, and the deduction comes later, after AGI."
+    },
+    {
+      "id": "gi",
+      "lane": "inc",
+      "col": 2,
+      "type": "cloud",
+      "icon": "neutral",
+      "label": "Gross income",
+      "sublabel": "all income not excluded",
+      "tag": "§ 61",
+      "explanation": "Gross income is the total of every item that is not excluded (IRC § 61). Form 1040 calls this total income. A business or a rental enters as its net profit or loss, figured on its own schedule (Schedule C, Schedule E). The expenses subtracted there are above-the-line deductions under § 62(a)(1) and (a)(4), taken before the total is added up."
+    },
+    {
+      "id": "adj",
+      "lane": "inc",
+      "col": 3,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Subtract adjustments",
+      "sublabel": "above-the-line deductions",
+      "tag": "§ 62(a)",
+      "explanation": "Adjustments are the deductions listed in IRC § 62(a), subtracted from gross income to reach AGI. Common ones are student loan interest (§ 221), health savings account contributions (§ 223), deductible traditional IRA contributions (§ 219), half of self-employment tax (§ 164(f)), self-employed health insurance (§ 162(l)), educator expenses and alimony paid under a divorce agreement made before 2019. They are called above the line because they come off before AGI. Anyone who qualifies takes them, whether or not they itemize. They are reported in Schedule 1, Part II."
+    },
+    {
+      "id": "agi",
+      "lane": "inc",
+      "col": 4,
+      "type": "cloud",
+      "icon": "neutral",
+      "label": "Adjusted gross income",
+      "sublabel": "the benchmark for limits",
+      "tag": "§ 62",
+      "explanation": "AGI is gross income minus the adjustments (IRC § 62). Many later limits are measured against AGI or a modified AGI: the medical expense floor (7.5% of AGI, § 213(a)), the charitable deduction limits (§ 170(b)), and the phase-outs of most credits and of the new 2025 deductions. A lower AGI can open up other benefits, which is why an above-the-line deduction is often worth more than an itemized deduction of the same size."
+    },
+    {
+      "id": "excl_out",
+      "lane": "excl",
+      "col": 1,
+      "type": "security",
+      "icon": "failure",
+      "label": "Not in gross income",
+      "sublabel": "left out of the formula",
+      "tag": "§§ 101–140",
+      "explanation": "An excluded amount never enters gross income, so no later step taxes it. Some exclusions are permanent, such as gifts and municipal bond interest. Others only postpone tax: wages an employee puts into a traditional 401(k) are left out of taxable wages now and taxed when withdrawn (§ 402(e)(3)). Excluded items can still matter elsewhere. Tax-exempt interest, for example, counts when figuring how much of Social Security benefits is taxable (§ 86(b)(2))."
+    },
+    {
+      "id": "dep",
+      "lane": "ded",
+      "col": 4,
+      "type": "database",
+      "icon": "decision",
+      "label": "Someone can claim you?",
+      "sublabel": "as a dependent",
+      "tag": "§ 63(c)(5)",
+      "explanation": "If another taxpayer can claim you as a dependent, your basic standard deduction is limited (IRC § 63(c)(5)). The test is whether someone can claim you, even if they don't. A full-time student whose parents can claim them is the usual case. The dependency tests themselves are in chapter 2.2."
+    },
+    {
+      "id": "sd_lim",
+      "lane": "ded",
+      "col": 3,
+      "yOffset": -55,
+      "type": "frontend",
+      "icon": "neutral",
+      "label": "Limited standard amount",
+      "sublabel": "based on earned income",
+      "tag": "§ 63(c)(5)",
+      "explanation": "A dependent's basic standard deduction for 2025 is the greater of $1,350 or earned income plus $450, but never more than the regular amount for the filing status (IRC § 63(c)(5); Rev. Proc. 2024-40). Unearned income, such as interest, doesn't raise it. The additional amount for age 65 or blindness is added on top."
+    },
+    {
+      "id": "sd_full",
+      "lane": "ded",
+      "col": 3,
+      "yOffset": 55,
+      "type": "frontend",
+      "icon": "neutral",
+      "label": "Full standard amount",
+      "sublabel": "set by filing status",
+      "tag": "§ 63(c)",
+      "explanation": "For 2025 the basic standard deduction is $15,750 for single or married filing separately, $31,500 for married filing jointly or a qualifying surviving spouse, and $23,625 for head of household (IRC § 63(c), as amended by P.L. 119-21). A single or head-of-household filer who is 65 or older or blind adds $2,000 for each condition; a married filer adds $1,600 for each (Rev. Proc. 2024-40). The standard deduction is zero for a married person filing separately whose spouse itemizes (§ 63(c)(6))."
+    },
+    {
+      "id": "itm",
+      "lane": "ded",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "Itemized larger?",
+      "sublabel": "Schedule A vs. standard",
+      "tag": "§ 63(b), (d), (e)",
+      "explanation": "Itemized deductions are certain personal expenses listed on Schedule A: medical expenses over 7.5% of AGI (IRC § 213), state and local taxes (§ 164), home mortgage interest (§ 163(h)), charitable gifts (§ 170) and a few others. For 2025 the state and local tax cap is $40,000 ($20,000 married filing separately), reduced when modified AGI is over $500,000 but never below $10,000 (§ 164(b)(7), added by P.L. 119-21). You take either the standard deduction or itemized deductions, never both (§ 63(b), (e)), so itemizing pays only when the total is larger."
+    },
+    {
+      "id": "take_itm",
+      "lane": "ded",
+      "col": 1,
+      "yOffset": -55,
+      "type": "frontend",
+      "icon": "neutral",
+      "label": "Deduct itemized total",
+      "sublabel": "from Schedule A",
+      "tag": "§ 63(d)",
+      "explanation": "The Schedule A total replaces the standard deduction. A taxpayer can choose to itemize even when the total is smaller, and must itemize to deduct anything if married filing separately with a spouse who itemizes (IRC § 63(c)(6), (e))."
+    },
+    {
+      "id": "take_std",
+      "lane": "ded",
+      "col": 1,
+      "yOffset": 55,
+      "type": "frontend",
+      "icon": "neutral",
+      "label": "Deduct standard amount",
+      "sublabel": "no receipts needed",
+      "tag": "§ 63(c)",
+      "explanation": "Most taxpayers take the standard deduction, because their itemized deductions add up to less. It needs no records of personal expenses. Above-the-line adjustments and the deductions in the next box are still allowed."
+    },
+    {
+      "id": "extra",
+      "lane": "ded",
+      "col": 0,
+      "type": "frontend",
+      "icon": "neutral",
+      "label": "QBI and Schedule 1-A",
+      "sublabel": "taken with either choice",
+      "tag": "§§ 199A, 63(b)",
+      "explanation": "Some deductions come after AGI but are allowed whether or not you itemize (IRC § 63(b), (d)). The qualified business income deduction is generally up to 20% of qualified business income from a sole proprietorship or pass-through business (§ 199A, made permanent by P.L. 119-21). P.L. 119-21 added four more for 2025 through 2028, claimed on the new Schedule 1-A: qualified tips, up to $25,000 (§ 224); the premium part of qualified overtime pay, up to $12,500, or $25,000 on a joint return (§ 225); interest on a loan for a new U.S.-assembled personal vehicle, up to $10,000 (§ 163(h)(4)); and $6,000 for each taxpayer age 65 or older (§ 151(d)(5)(C)). Each phases out above a modified AGI level, and married couples must file jointly for all but the vehicle interest deduction. Because they come after AGI, they lower taxable income but not AGI."
+    },
+    {
+      "id": "ti",
+      "lane": "tax",
+      "col": 0,
+      "type": "cloud",
+      "icon": "neutral",
+      "label": "Taxable income",
+      "sublabel": "never below zero",
+      "tag": "§ 63(a)",
+      "explanation": "Taxable income is AGI minus the standard or itemized deduction, the QBI deduction and the Schedule 1-A deductions (IRC § 63). It is the base the tax rates apply to. If the deductions are larger than AGI, taxable income is zero, and the unused standard deduction is lost; it doesn't carry to another year."
+    },
+    {
+      "id": "tent",
+      "lane": "tax",
+      "col": 1,
+      "type": "messagebus",
+      "icon": "neutral",
+      "label": "Tax on taxable income",
+      "sublabel": "rates set by filing status",
+      "tag": "§ 1",
+      "explanation": "The rates in IRC § 1 apply to taxable income in layers of 10%, 12%, 22%, 24%, 32%, 35% and 37%. Each filing status has its own bracket edges, adjusted for inflation every year; P.L. 119-21 made these rates permanent. For 2025 a single filer pays 10% on the first $11,925 of taxable income and 12% on the amount from $11,925 to $48,475 (Rev. Proc. 2024-40). Qualified dividends and long-term capital gains are taxed at 0%, 15% or 20% instead (§ 1(h)). Filers with taxable income under $100,000 read the tax from the IRS Tax Table, which taxes the middle of each income band (most bands are $50 wide). The alternative minimum tax, if any, is added at this step."
+    },
+    {
+      "id": "nref",
+      "lane": "tax",
+      "col": 2,
+      "type": "messagebus",
+      "icon": "neutral",
+      "label": "Nonrefundable credits",
+      "sublabel": "can't go below zero",
+      "tag": "§ 26(a)",
+      "explanation": "A credit comes off the tax itself, dollar for dollar. Nonrefundable credits, such as the child tax credit, the credit for other dependents, the lifetime learning credit and the child and dependent care credit, can reduce income tax to zero but not below (IRC § 26(a)). Any excess is lost unless that credit allows a carryforward. A deduction saves the amount times the marginal rate; a credit saves the full amount."
+    },
+    {
+      "id": "other",
+      "lane": "tax",
+      "col": 3,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Add other taxes",
+      "sublabel": "self-employment tax and more",
+      "tag": "§§ 1401, 1411, 72(t)",
+      "explanation": "Other taxes are added after the nonrefundable credits, so those credits can't reduce them. The common ones are self-employment tax (IRC § 1401), the additional 10% tax on early retirement withdrawals (§ 72(t)), the net investment income tax (§ 1411), the additional Medicare tax (§ 3101(b)(2)) and household employment taxes. They are listed on Schedule 2."
+    },
+    {
+      "id": "total",
+      "lane": "tax",
+      "col": 4,
+      "type": "cloud",
+      "icon": "neutral",
+      "label": "Total tax",
+      "sublabel": "the year's liability",
+      "tag": "Form 1040",
+      "explanation": "Total tax is income tax after nonrefundable credits, plus the other taxes. It is the year's liability. Whether money comes back depends on what was already paid, which is the next step."
+    },
+    {
+      "id": "paid",
+      "lane": "pay",
+      "col": 4,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Subtract payments",
+      "sublabel": "and refundable credits",
+      "tag": "§§ 31, 32, 6315",
+      "explanation": "Payments are tax already sent in during the year: income tax withheld from wages and other payments (IRC § 31), estimated tax payments (§ 6315) and last year's overpayment applied to this year. Refundable credits are treated like payments, so they can produce a refund even when total tax is zero. Examples are the earned income credit (§ 32), the additional child tax credit (§ 24(d)), the refundable part of the American opportunity credit (§ 25A(i)) and, from 2025, part of the adoption credit (§ 23, as amended by P.L. 119-21)."
+    },
+    {
+      "id": "settle",
+      "lane": "pay",
+      "col": 3,
+      "type": "database",
+      "icon": "decision",
+      "label": "Paid more than total tax?",
+      "sublabel": "payments vs. liability",
+      "tag": "§§ 6151, 6402",
+      "explanation": "Compare total payments and refundable credits with total tax. If payments are larger, the difference is an overpayment. If total tax is larger, the difference is the amount owed. A refund is not a reward and a balance due is not a penalty: both only settle the gap between what was paid and what was owed."
+    },
+    {
+      "id": "refund",
+      "lane": "pay",
+      "col": 2,
+      "yOffset": -55,
+      "type": "cloud",
+      "icon": "success",
+      "label": "Refund",
+      "sublabel": "the overpayment",
+      "tag": "§ 6402",
+      "explanation": "The overpayment is refunded or, if the taxpayer chooses, applied to next year's estimated tax (IRC § 6402, § 6513(d))."
+    },
+    {
+      "id": "due",
+      "lane": "pay",
+      "col": 2,
+      "yOffset": 55,
+      "type": "cloud",
+      "icon": "stop",
+      "label": "Balance due",
+      "sublabel": "owed with the return",
+      "tag": "§ 6151",
+      "explanation": "The amount owed is due by the return's original due date, even if the filing deadline is extended (IRC § 6151(a)). If payments exactly equal total tax, the balance due is zero. Paying late adds interest and a failure-to-pay penalty (§§ 6601, 6651(a)(2)), and a penalty for underpaying estimated tax may also apply (§ 6654)."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_recv_excl",
+      "from": "recv",
+      "to": "excl"
+    },
+    {
+      "id": "e_excl_yes",
+      "from": "excl",
+      "to": "excl_out",
+      "label": "yes",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_excl_no",
+      "from": "excl",
+      "to": "gi",
+      "label": "no"
+    },
+    {
+      "id": "e_gi_adj",
+      "from": "gi",
+      "to": "adj"
+    },
+    {
+      "id": "e_adj_agi",
+      "from": "adj",
+      "to": "agi"
+    },
+    {
+      "id": "e_agi_dep",
+      "from": "agi",
+      "to": "dep"
+    },
+    {
+      "id": "e_dep_yes",
+      "from": "dep",
+      "to": "sd_lim",
+      "label": "yes"
+    },
+    {
+      "id": "e_dep_no",
+      "from": "dep",
+      "to": "sd_full",
+      "label": "no"
+    },
+    {
+      "id": "e_lim_itm",
+      "from": "sd_lim",
+      "to": "itm"
+    },
+    {
+      "id": "e_full_itm",
+      "from": "sd_full",
+      "to": "itm"
+    },
+    {
+      "id": "e_itm_yes",
+      "from": "itm",
+      "to": "take_itm",
+      "label": "yes"
+    },
+    {
+      "id": "e_itm_no",
+      "from": "itm",
+      "to": "take_std",
+      "label": "no"
+    },
+    {
+      "id": "e_itmd_extra",
+      "from": "take_itm",
+      "to": "extra"
+    },
+    {
+      "id": "e_std_extra",
+      "from": "take_std",
+      "to": "extra"
+    },
+    {
+      "id": "e_extra_ti",
+      "from": "extra",
+      "to": "ti"
+    },
+    {
+      "id": "e_ti_tent",
+      "from": "ti",
+      "to": "tent"
+    },
+    {
+      "id": "e_tent_nref",
+      "from": "tent",
+      "to": "nref"
+    },
+    {
+      "id": "e_nref_other",
+      "from": "nref",
+      "to": "other"
+    },
+    {
+      "id": "e_other_total",
+      "from": "other",
+      "to": "total"
+    },
+    {
+      "id": "e_total_paid",
+      "from": "total",
+      "to": "paid"
+    },
+    {
+      "id": "e_paid_settle",
+      "from": "paid",
+      "to": "settle"
+    },
+    {
+      "id": "e_settle_yes",
+      "from": "settle",
+      "to": "refund",
+      "label": "yes"
+    },
+    {
+      "id": "e_settle_no",
+      "from": "settle",
+      "to": "due",
+      "label": "no"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Order of the formula",
+      "items": [
+        "Gross income, minus adjustments, is AGI.",
+        "AGI, minus the standard or itemized deduction and the QBI and Schedule 1-A deductions, is taxable income.",
+        "Tax on taxable income, minus nonrefundable credits, plus other taxes, is total tax.",
+        "Total tax, minus payments and refundable credits, is the refund or the balance due."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Deduction or credit",
+      "items": [
+        "A deduction lowers taxable income, so it saves the deduction times the marginal rate. At a 12% rate, each deducted dollar saves 12 cents.",
+        "A credit lowers the tax itself, so each dollar of credit saves a full dollar.",
+        "An above-the-line deduction also lowers AGI, which can raise other AGI-limited benefits.",
+        "A nonrefundable credit stops at zero tax. A refundable credit can be paid out as a refund."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "New for 2025 (P.L. 119-21)",
+      "items": [
+        "A larger standard deduction, now permanent and indexed for inflation.",
+        "Schedule 1-A deductions for qualified tips, qualified overtime, new-car loan interest and taxpayers 65 or older, for 2025 through 2028. They come after AGI and don't require itemizing.",
+        "A higher, temporary cap on the itemized deduction for state and local taxes."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Not drawn here",
+      "items": [
+        "The alternative minimum tax computation and the capital gain rate worksheets.",
+        "The dependency tests and filing status (chapter 2.2), and whether a return must be filed at all.",
+        "The Kiddie Tax, net operating losses and the excess advance premium tax credit repayment.",
+        "Each credit's own eligibility rules and phase-outs."
+      ]
+    }
+  ]
+}

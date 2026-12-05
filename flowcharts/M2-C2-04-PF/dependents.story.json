@@ -1,0 +1,240 @@
+{
+  "version": 2,
+  "title": "Dependents and Filing Status",
+  "intro": "Whether someone is your dependent is decided by a fixed set of tests, applied in a fixed order. The answer then feeds into your filing status. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "outro": "Run the general tests first. Then ask whether the person is a qualifying child, and if two people could claim the child, use the tie-breakers. Only a person who is nobody's qualifying child can be a qualifying relative: related or living with you all year, gross income under the limit, and over half their support from you. Filing status comes last, and it starts with whether you were married on December 31.",
+  "scenes": [
+    {
+      "title": "1 · Tests for every dependent",
+      "points": [
+        {
+          "anchor": "general",
+          "title": "Three general tests",
+          "text": "You can't claim a dependent if you are someone else's dependent. The person can't file a joint return, unless it is only to get a refund. And the person must be a U.S. citizen, national or resident, or a resident of Canada or Mexico. IRC § 152(b).",
+          "caption": "Every dependent passes three tests first."
+        }
+      ]
+    },
+    {
+      "title": "2 · Qualifying child",
+      "points": [
+        {
+          "anchor": "qc_tests",
+          "via": "e_gen_yes",
+          "title": "Relationship, residence, age, support",
+          "text": "Your child, sibling or a descendant of either; lived with you over half the year; under 19, or under 24 and a full-time student, or disabled, and younger than you; and did not pay over half of their own support. There is no income test. IRC § 152(c).",
+          "caption": "Test qualifying child first."
+        }
+      ]
+    },
+    {
+      "title": "3 · Can someone else claim the child?",
+      "points": [
+        {
+          "anchor": "multi",
+          "via": "e_qc_yes",
+          "title": "Only one person gets the child",
+          "text": "A child who lives with a parent and a grandparent can be the qualifying child of both. If you are the only one who qualifies, the child is yours.",
+          "caption": "Check whether anyone else qualifies too."
+        }
+      ]
+    },
+    {
+      "title": "4 · Tie-breakers",
+      "points": [
+        {
+          "anchor": "tie",
+          "via": "e_multi_yes",
+          "title": "Parent, then time, then AGI",
+          "text": "They apply only when more than one eligible person claims the child. A parent beats anyone who isn't a parent. Between two parents filing separately, the parent the child lived with longer wins, and the higher AGI breaks an exact tie. If no claimant is a parent, the highest AGI wins. A non-parent can claim instead of a parent only with a higher AGI than any parent who could. IRC § 152(c)(4).",
+          "caption": "The tie-breakers pick one claimant."
+        }
+      ]
+    },
+    {
+      "title": "5 · A qualifying child",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "qc_dep",
+          "via": "e_tie_win",
+          "title": "Your dependent",
+          "text": "The child is your dependent, and may also open head of household and several credits, each with its own extra conditions.",
+          "caption": "Win the tie-breaker, or face no tie, and the child is yours."
+        },
+        {
+          "anchor": "not_dep",
+          "via": "e_tie_lose",
+          "title": "Losing the tie",
+          "text": "The child is the other person's dependent, not yours. And because the child is still someone's qualifying child, you can't claim the child as a qualifying relative either.",
+          "caption": "Lose it, and the child is someone else's."
+        }
+      ]
+    },
+    {
+      "title": "6 · Not a qualifying child",
+      "points": [
+        {
+          "anchor": "anyone_qc",
+          "via": "e_qc_no",
+          "title": "Is the person anyone's qualifying child?",
+          "text": "If the person is the qualifying child of any taxpayer, they can't be anyone's qualifying relative. IRC § 152(d)(1)(D).",
+          "caption": "A qualifying child of anyone stops here."
+        }
+      ]
+    },
+    {
+      "title": "7 · Related, or in your household",
+      "points": [
+        {
+          "anchor": "qr_rel",
+          "via": "e_any_no",
+          "title": "The relationship test",
+          "text": "Relatives on the § 152(d)(2)(A)–(G) list, such as a parent, sibling, niece, nephew, aunt, uncle or in-law, don't have to live with you. Anyone else, a cousin or a friend, must live with you the entire year.",
+          "caption": "Close relatives pass; others must live with you all year."
+        }
+      ]
+    },
+    {
+      "title": "8 · Gross income",
+      "points": [
+        {
+          "anchor": "qr_income",
+          "via": "e_rel_yes",
+          "title": "Under the exemption amount",
+          "text": "The person's taxable gross income must be under the exemption amount: $5,200 for 2025. Tax-exempt income and nontaxable Social Security benefits don't count. IRC § 152(d)(1)(B).",
+          "caption": "A qualifying relative has an income limit."
+        }
+      ]
+    },
+    {
+      "title": "9 · Support",
+      "points": [
+        {
+          "anchor": "qr_support",
+          "via": "e_inc_yes",
+          "title": "Over half, or a support agreement",
+          "text": "You must pay more than half of the person's total support. When a group shares the cost and no one pays over half, a member who paid more than 10% and meets the other tests can claim the person under a multiple support agreement. IRC § 152(d)(3).",
+          "caption": "This time, your support is what counts."
+        }
+      ]
+    },
+    {
+      "title": "10 · A qualifying relative",
+      "points": [
+        {
+          "anchor": "qr_dep",
+          "via": "e_sup_yes",
+          "title": "Your dependent",
+          "text": "The person is your dependent. Whether the person can also make you head of household depends on the relationship and where they live.",
+          "caption": "Pass all four and the person is your qualifying relative."
+        }
+      ]
+    },
+    {
+      "title": "11 · Not a dependent",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "not_dep",
+          "via": "e_gen_no",
+          "title": "Every path in",
+          "text": "Failing a general test, being someone's qualifying child, failing the relationship test, earning too much, or getting too little support from you: any one of these ends the claim for this year.",
+          "caption": "Any failed test ends the claim."
+        },
+        {
+          "anchor": "qr_income",
+          "via": "e_inc_no",
+          "title": "Earned too much",
+          "text": "Income at or above the limit ends the claim, even if you pay all of the person's support.",
+          "caption": "Income at the limit or above fails."
+        },
+        {
+          "anchor": "qr_support",
+          "via": "e_sup_no",
+          "title": "Too little support",
+          "text": "If you paid half or less, and there is no support agreement, the person isn't your dependent.",
+          "caption": "Half or less fails."
+        }
+      ]
+    },
+    {
+      "title": "12 · Filing status: married?",
+      "points": [
+        {
+          "anchor": "married",
+          "title": "December 31 decides",
+          "text": "Your marital status on the last day of the year applies to the whole year. A divorce or separate-maintenance decree final by then makes you unmarried. IRC § 7703(a).",
+          "caption": "Filing status starts with the last day of the year."
+        }
+      ]
+    },
+    {
+      "title": "13 · Married",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "apart",
+          "via": "e_mar_yes",
+          "title": "Considered unmarried",
+          "text": "A married person who lived apart from their spouse for the last six months of the year, files separately and pays over half the cost of a home for a dependent child is treated as unmarried. IRC § 7703(b).",
+          "caption": "Some married people count as unmarried."
+        },
+        {
+          "anchor": "mfj",
+          "via": "e_apart_no",
+          "title": "Joint or separate",
+          "text": "Everyone else who is married chooses between married filing jointly and married filing separately.",
+          "caption": "Otherwise, the couple picks joint or separate."
+        }
+      ]
+    },
+    {
+      "title": "14 · Unmarried: a surviving spouse?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "qss",
+          "via": "e_mar_no",
+          "title": "Spouse died in the last two years",
+          "text": "If your spouse died in either of the two years before this one, you haven't remarried and you keep up a home for your dependent child, you qualify. IRC § 2(a).",
+          "caption": "A recent widow or widower with a child keeps joint rates."
+        },
+        {
+          "anchor": "qss_out",
+          "via": "e_qss_yes",
+          "title": "Qualifying surviving spouse",
+          "text": "You use the joint brackets and standard deduction for up to two years after the year of death.",
+          "caption": "Joint rates, for two years at most."
+        }
+      ]
+    },
+    {
+      "title": "15 · Head of household or single",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "hoh",
+          "via": "e_qss_no",
+          "title": "A home for a qualifying person",
+          "text": "You pay over half the cost of your home, and a qualifying person lived there with you over half the year. A dependent parent can live in a separate home you pay over half the cost of. A relative you claim only by living with you all year, or only under a multiple support agreement, doesn't count. IRC § 2(b).",
+          "caption": "This is where your dependents count."
+        },
+        {
+          "anchor": "hoh_out",
+          "via": "e_hoh_yes",
+          "title": "Head of household",
+          "text": "Wider brackets and a bigger standard deduction than single.",
+          "caption": "Pass it: head of household."
+        },
+        {
+          "anchor": "single",
+          "via": "e_hoh_no",
+          "title": "Single",
+          "text": "An unmarried person who fails both tests files as single.",
+          "caption": "Fail it: single."
+        }
+      ]
+    }
+  ]
+}

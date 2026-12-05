@@ -1,0 +1,229 @@
+{
+  "version": 2,
+  "title": "From Line 16 to Refund",
+  "intro": "Once taxable income is known, page 2 of Form 1040 runs in a fixed order: the tax on taxable income, the alternative minimum tax, nonrefundable credits, other taxes, then payments and refundable credits. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule and its line on the 2025 form.",
+  "outro": "Figure the regular tax first, with gains stacked on top of ordinary income and the kiddie tax for a child with unearned income. Add any AMT. Nonrefundable credits come off next and stop at zero. Self-employment tax, Additional Medicare Tax and the net investment income tax are added after the credits, so the credits never reach them. Withholding, estimated payments and refundable credits then decide whether the return ends in a refund or a balance due.",
+  "scenes": [
+    {
+      "title": "1 · Start from taxable income",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Line 15",
+          "text": "Taxable income is AGI minus the standard or itemized deduction and the other deductions on lines 12e to 13b. IRC § 63.",
+          "caption": "Everything here starts at line 15."
+        }
+      ]
+    },
+    {
+      "title": "2 · Is any income taxed at lower rates?",
+      "points": [
+        {
+          "anchor": "pref",
+          "via": "e_start_pref",
+          "title": "Net capital gain and qualified dividends",
+          "text": "Long-term gain in excess of short-term loss, and qualified dividends, get lower rates. A net short-term gain is ordinary income. IRC § 1(h).",
+          "caption": "Sort the income first."
+        }
+      ]
+    },
+    {
+      "title": "3 · Two ways to figure the tax",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "stack",
+          "via": "e_pref_yes",
+          "title": "Stacking",
+          "text": "Ordinary income fills the brackets first. The gains and qualified dividends sit on top, and where they land decides the rate: 0%, 15% or 20%. For 2025 the 0% rate reaches taxable income of $48,350 for a single filer. Rev. Proc. 2024-40.",
+          "caption": "Gains are taxed by where they land on top."
+        },
+        {
+          "anchor": "ordinary",
+          "via": "e_pref_no",
+          "title": "Ordinary rates",
+          "text": "With no preferential income, the Tax Table (under $100,000) or the Tax Computation Worksheet gives the tax at rates from 10% to 37%. Each rate applies only inside its bracket. IRC § 1(j).",
+          "caption": "Otherwise, ordinary rates only."
+        }
+      ]
+    },
+    {
+      "title": "4 · A child with investment income",
+      "points": [
+        {
+          "anchor": "kid",
+          "via": "e_ord_kid",
+          "title": "The kiddie tax test",
+          "text": "It reaches a child under 18 at year end, or 18, or a full-time student under 24, whose earned income was not more than half of their support, when unearned income is over $2,700 for 2025. IRC § 1(g)(2).",
+          "caption": "Check whether the kiddie tax applies."
+        }
+      ]
+    },
+    {
+      "title": "5 · The tax on line 16",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "f8615",
+          "via": "e_kid_yes",
+          "title": "Parent's rate",
+          "text": "The child's unearned income over $2,700 is taxed at the parent's rate on Form 8615. The rest is taxed at the child's rates. IRC § 1(g)(1).",
+          "caption": "The excess is taxed at the parent's rate."
+        },
+        {
+          "anchor": "line16",
+          "via": "e_kid_no",
+          "title": "Regular tax",
+          "text": "Line 16 holds the regular income tax, however it was figured.",
+          "caption": "Line 16 is the regular tax."
+        }
+      ]
+    },
+    {
+      "title": "6 · The alternative minimum tax",
+      "points": [
+        {
+          "anchor": "amtq",
+          "via": "e_16_amtq",
+          "title": "A second calculation",
+          "text": "Form 6251 adds back items such as state and local taxes and the incentive stock option spread, subtracts an exemption ($88,100 single, $137,000 joint for 2025) and taxes the rest at 26% or 28%. That is the tentative minimum tax. IRC § 55.",
+          "caption": "Compare the tentative minimum tax with the regular tax."
+        }
+      ]
+    },
+    {
+      "title": "7 · Only the excess is added",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "amt",
+          "via": "e_amt_yes",
+          "title": "AMT on Schedule 2",
+          "text": "If the tentative minimum tax is higher, the difference is the AMT. It goes on Schedule 2, line 2, and Part I flows to Form 1040, line 17.",
+          "caption": "AMT is the excess over the regular tax."
+        },
+        {
+          "anchor": "line18",
+          "via": "e_amt_no",
+          "title": "Line 18",
+          "text": "Line 18 is the income tax before credits: line 16 plus line 17.",
+          "caption": "This is what credits can reduce."
+        }
+      ]
+    },
+    {
+      "title": "8 · Nonrefundable credits",
+      "points": [
+        {
+          "anchor": "nrc",
+          "via": "e_18_nrc",
+          "title": "Lines 19 and 20",
+          "text": "Line 19 is the child tax credit ($2,200 per child under 17 for 2025, under P.L. 119-21) and the $500 credit for other dependents. Line 20 brings in Schedule 3, Part I: child and dependent care, education, saver's, foreign tax and other credits.",
+          "caption": "Subtract the nonrefundable credits."
+        }
+      ]
+    },
+    {
+      "title": "9 · Credits stop at zero",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "floor",
+          "via": "e_nrc_floor",
+          "title": "The limit",
+          "text": "Nonrefundable credits can reduce the income tax on line 18 to zero, never below. IRC § 26(a).",
+          "caption": "Do the credits exceed the tax?"
+        },
+        {
+          "anchor": "lost",
+          "via": "e_floor_yes",
+          "title": "The excess",
+          "text": "Most unused credits are lost. A few carry forward. The unused child tax credit can return on line 28 as the refundable additional child tax credit, up to $1,700 per child for 2025 and no more than 15% of earned income over $2,500.",
+          "caption": "Excess credit is lost, carried or refunded."
+        },
+        {
+          "anchor": "line22",
+          "via": "e_floor_no",
+          "title": "Line 22",
+          "text": "Line 22 is the income tax after credits, zero if the credits used it all.",
+          "caption": "Line 22 is never negative."
+        }
+      ]
+    },
+    {
+      "title": "10 · Taxes the credits can't reach",
+      "points": [
+        {
+          "anchor": "other",
+          "via": "e_22_other",
+          "title": "Schedule 2, Part II",
+          "text": "Self-employment tax, Additional Medicare Tax, the net investment income tax, the 10% additional tax on early retirement distributions and household employment taxes are added on line 23, after the credits.",
+          "caption": "Other taxes are added after the credits."
+        }
+      ]
+    },
+    {
+      "title": "11 · Total tax",
+      "points": [
+        {
+          "anchor": "line24",
+          "via": "e_other_24",
+          "title": "Line 24",
+          "text": "Line 24 is line 22 plus line 23. A taxpayer whose credits wiped out the income tax can still owe self-employment tax here, because the credit limit counts only the regular income tax and the AMT. IRC § 26(a), (b).",
+          "caption": "Credits never touch the Part II taxes."
+        }
+      ]
+    },
+    {
+      "title": "12 · Payments",
+      "points": [
+        {
+          "anchor": "payments",
+          "via": "e_24_pay",
+          "title": "Withholding and estimates",
+          "text": "Income tax withheld on Forms W-2 and 1099 (line 25d) and estimated tax payments (line 26) are credited against the total tax. IRC §§ 31, 6654.",
+          "caption": "Count what was already paid."
+        }
+      ]
+    },
+    {
+      "title": "13 · Refundable credits",
+      "points": [
+        {
+          "anchor": "refundable",
+          "via": "e_pay_ref",
+          "title": "Treated as payments",
+          "text": "The earned income credit, the additional child tax credit, 40% of the American opportunity credit, up to $5,000 of the adoption credit for 2025, and the net premium tax credit count as payments, so they can create a refund. Line 33 totals all payments.",
+          "caption": "Refundable credits are paid out even with no tax."
+        }
+      ]
+    },
+    {
+      "title": "14 · Refund or balance due",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "cmp",
+          "via": "e_ref_cmp",
+          "title": "Line 33 against line 24",
+          "text": "If total payments exceed total tax, the return shows an overpayment. If not, the difference is owed.",
+          "caption": "Compare payments with the total tax."
+        },
+        {
+          "anchor": "refund",
+          "via": "e_cmp_yes",
+          "title": "Overpayment",
+          "text": "Line 34 is refunded (line 35a) or applied to next year's estimated tax (line 36).",
+          "caption": "More paid than owed: a refund."
+        },
+        {
+          "anchor": "owe",
+          "via": "e_cmp_no",
+          "title": "Amount you owe",
+          "text": "Line 37 is the balance due. Line 38 adds a penalty unless the balance is under $1,000 or payments met a safe harbor: 90% of this year's tax or 100% of last year's (110% if last year's AGI was over $150,000). IRC § 6654.",
+          "caption": "Less paid than owed: a balance due."
+        }
+      ]
+    }
+  ]
+}

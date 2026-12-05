@@ -1,0 +1,171 @@
+{
+  "version": 2,
+  "title": "Worked Example: Who Claims Maya?",
+  "intro": "Maya is 22, a U.S. citizen and a full-time student. She lives all year with her mother, Dana, and her grandmother, Rosa, in a house Rosa owns; Rosa pays all of its costs. Dana divorced years ago, and Rosa's husband died ten years ago. Maya earned $9,000 at a part-time job, and she paid less than half of her own support. Dana's AGI is $48,000 and Rosa's is $62,000; neither is anyone else's dependent. All amounts are made up for practice, using 2025 figures. Before you start, make a prediction: who can claim Maya, and what filing status does each adult get?",
+  "outro": "Dana claims Maya as a qualifying child and files as single, because Rosa, not Dana, pays for the home. Rosa can't claim Maya while Dana does, and she files as single too. If Dana chooses not to claim Maya, Rosa can, because her AGI is higher than Dana's, and Rosa then qualifies as head of household. Two lessons: test qualifying child before qualifying relative, and a dependent alone does not make you head of household; you must also pay for the home.",
+  "scenes": [
+    {
+      "title": "1 · The general tests",
+      "points": [
+        {
+          "anchor": "general",
+          "title": "Maya passes",
+          "text": "Maya is unmarried, so she files no joint return. She is a U.S. citizen. And neither Dana nor Rosa is anyone else's dependent.",
+          "caption": "Step 1: Maya passes the general tests."
+        }
+      ]
+    },
+    {
+      "title": "2 · Is Maya a qualifying child?",
+      "points": [
+        {
+          "anchor": "qc_tests",
+          "via": "e_gen_yes",
+          "title": "Yes, for both adults",
+          "text": "For Dana, Maya is her child; for Rosa, a grandchild, which is a descendant of her child. Maya lived with both all year. She is under 24, a full-time student and younger than both. She did not pay over half of her own support. Her $9,000 of wages doesn't matter: a qualifying child has no income test.",
+          "caption": "Step 2: Maya is a qualifying child of Dana and of Rosa."
+        }
+      ]
+    },
+    {
+      "title": "3 · Two people qualify",
+      "points": [
+        {
+          "anchor": "multi",
+          "via": "e_qc_yes",
+          "title": "A tie to break",
+          "text": "Maya meets every test for two taxpayers, so only one of them can claim her.",
+          "caption": "Step 3: two adults can claim Maya."
+        }
+      ]
+    },
+    {
+      "title": "4 · The tie-breakers",
+      "points": [
+        {
+          "anchor": "tie",
+          "via": "e_multi_yes",
+          "title": "The parent wins",
+          "text": "Dana is Maya's parent and Rosa is not, so Dana wins. AGI comes into play only if Dana doesn't claim Maya: then Rosa may, because her $62,000 AGI is higher than Dana's $48,000.",
+          "caption": "Step 4: a parent beats a grandparent."
+        }
+      ]
+    },
+    {
+      "title": "5 · The result",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "qc_dep",
+          "via": "e_tie_win",
+          "title": "Dana",
+          "text": "Maya is Dana's qualifying child and her dependent.",
+          "caption": "Dana claims Maya."
+        },
+        {
+          "anchor": "not_dep",
+          "via": "e_tie_lose",
+          "title": "Rosa",
+          "text": "Rosa lost the tie, so Maya is not her dependent.",
+          "caption": "Rosa can't, while Dana does."
+        }
+      ]
+    },
+    {
+      "title": "6 · Could Rosa claim Maya as a relative instead?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "anyone_qc",
+          "via": "e_any_yes",
+          "title": "No: Maya is someone's qualifying child",
+          "text": "Maya is Dana's qualifying child, so she can't be anyone's qualifying relative.",
+          "caption": "The qualifying-relative path is closed."
+        },
+        {
+          "anchor": "qr_income",
+          "title": "She would fail anyway",
+          "text": "Maya's $9,000 of wages is over the $5,200 limit for 2025. Students who start with the qualifying-relative tests wrongly conclude that nobody can claim Maya.",
+          "caption": "Starting here gives the wrong answer."
+        }
+      ]
+    },
+    {
+      "title": "7 · Dana's filing status",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "married",
+          "title": "Unmarried on December 31",
+          "text": "Dana's divorce was final years ago.",
+          "caption": "Dana is unmarried."
+        },
+        {
+          "anchor": "qss",
+          "via": "e_mar_no",
+          "title": "Not a surviving spouse",
+          "text": "Dana is divorced, not widowed.",
+          "caption": "No surviving-spouse status."
+        },
+        {
+          "anchor": "hoh",
+          "via": "e_qss_no",
+          "title": "Dana doesn't pay for the home",
+          "text": "Maya is a qualifying person, but Rosa pays all the costs of the house. Dana pays less than half, so she fails the head-of-household test.",
+          "caption": "A dependent isn't enough on its own."
+        },
+        {
+          "anchor": "single",
+          "via": "e_hoh_no",
+          "title": "Single",
+          "text": "Dana files as single and claims Maya as her dependent.",
+          "caption": "Dana: single, with Maya as a dependent."
+        }
+      ]
+    },
+    {
+      "title": "8 · Rosa's filing status",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "qss",
+          "title": "Not a surviving spouse",
+          "text": "Rosa's husband died ten years ago, far outside the two-year window.",
+          "caption": "Too long ago for surviving-spouse status."
+        },
+        {
+          "anchor": "hoh",
+          "title": "No qualifying person",
+          "text": "Rosa pays for the home, but Maya is Dana's qualifying child, not Rosa's, once Dana claims her. Dana isn't Rosa's dependent: her income is far over the limit.",
+          "caption": "Rosa pays for the home but has no qualifying person."
+        },
+        {
+          "anchor": "single",
+          "via": "e_hoh_no",
+          "title": "Single",
+          "text": "Rosa files as single.",
+          "caption": "Rosa: single."
+        }
+      ]
+    },
+    {
+      "title": "9 · What if Dana doesn't claim Maya?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "tie",
+          "title": "Rosa may claim her",
+          "text": "If Dana doesn't claim Maya, Rosa can, because Rosa's AGI is higher than Dana's.",
+          "caption": "If the parent doesn't claim, the higher-AGI grandparent may."
+        },
+        {
+          "anchor": "hoh_out",
+          "via": "e_hoh_yes",
+          "title": "Rosa becomes head of household",
+          "text": "Maya is then Rosa's qualifying child, living in the home Rosa pays for, so Rosa files as head of household. Dana stays single either way. Families can compare both versions and choose the one with less total tax; each credit has its own rules to check.",
+          "caption": "The family can choose who claims Maya."
+        }
+      ]
+    }
+  ]
+}

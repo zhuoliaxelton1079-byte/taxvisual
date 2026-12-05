@@ -1,0 +1,195 @@
+{
+  "version": 2,
+  "title": "Section 351: Does It Qualify?",
+  "intro": "When founders move property into a new corporation for its stock, § 351 can defer their gain or loss. The chart runs the tests in the order the law applies them: two entry tests, then the transferor's gain, then the basis on both sides. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "outro": "Section 351 applies when property goes in for stock and the transferors of property hold 80% control right after. The transferor still recognizes gain for liabilities over basis, for liabilities assumed with a tax-avoidance purpose, and up to the boot received, but never a loss. The deferred gain or loss stays in the stock basis, and the corporation's asset basis carries over, with a step-down when the property has a net built-in loss. The gain is postponed until the stock or the asset is sold.",
+  "scenes": [
+    {
+      "title": "1 · Property for stock",
+      "points": [
+        {
+          "anchor": "property",
+          "title": "Only property counts",
+          "text": "Cash, equipment, land and patents are property. Services are not (IRC § 351(d)(1)). A founder who contributes only work for stock is outside § 351.",
+          "caption": "Start with what each person contributes."
+        }
+      ]
+    },
+    {
+      "title": "2 · Stock for services",
+      "points": [
+        {
+          "anchor": "services",
+          "via": "e_prop_no",
+          "title": "Ordinary income",
+          "text": "Stock received for services is pay. The founder reports its fair market value as ordinary income and takes that value as basis (IRC § 83(a)).",
+          "caption": "Services lead to income now."
+        }
+      ]
+    },
+    {
+      "title": "3 · The 80% control test",
+      "points": [
+        {
+          "anchor": "control",
+          "via": "e_prop_yes",
+          "title": "Transferors as a group",
+          "text": "Right after the exchange, the transferors of property must own at least 80% of the voting power and 80% of each other class of stock (IRC § 368(c)). Shares issued only for services count in the total but not on the transferors' side.",
+          "caption": "Count only the property transferors' shares."
+        }
+      ]
+    },
+    {
+      "title": "4 · Control fails",
+      "points": [
+        {
+          "anchor": "taxable",
+          "via": "e_ctrl_no",
+          "title": "A taxable exchange",
+          "text": "Every transferor in the group recognizes the full gain or loss realized (IRC § 1001), and the stock takes a cost basis equal to its value.",
+          "caption": "Below 80%, the whole exchange is taxed."
+        }
+      ]
+    },
+    {
+      "title": "5 · Liabilities with a bad purpose",
+      "points": [
+        {
+          "anchor": "liab_b",
+          "via": "e_ctrl_yes",
+          "title": "Tax avoidance turns liabilities into boot",
+          "text": "If the corporation took on a liability to avoid tax, or for no business reason, all of the liabilities it assumed from that transferor are treated as money received (IRC § 357(b)).",
+          "caption": "A normal liability is not boot."
+        }
+      ]
+    },
+    {
+      "title": "6 · Liabilities over basis",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "liab_c",
+          "via": "e_lb_no",
+          "title": "Compare totals",
+          "text": "Total the liabilities the corporation assumes from one transferor and compare them with the total basis of that transferor's property (IRC § 357(c)).",
+          "caption": "Liabilities above basis would push stock basis below zero."
+        },
+        {
+          "anchor": "excess_gain",
+          "via": "e_lc_yes",
+          "title": "The excess is gain",
+          "text": "The transferor recognizes gain equal to the liabilities minus the basis, even with no cash received. Basis of 20 and liabilities of 50 give a gain of 30.",
+          "caption": "The excess is taxed now."
+        }
+      ]
+    },
+    {
+      "title": "7 · Boot",
+      "points": [
+        {
+          "anchor": "boot",
+          "via": "e_lc_no",
+          "title": "Anything other than stock",
+          "text": "Cash, the corporation's notes, other property and nonqualified preferred stock are boot (IRC § 351(b), (g)). A transferor who receives only stock skips to basis.",
+          "caption": "Boot is the price of cash in hand."
+        }
+      ]
+    },
+    {
+      "title": "8 · Gain or loss realized",
+      "points": [
+        {
+          "anchor": "realized",
+          "via": "e_boot_yes",
+          "title": "Value received less basis",
+          "text": "Realized gain is the value of the stock, boot and liabilities assumed, less the basis of the property given up, asset by asset (IRC § 1001(a); Rev. Rul. 68-55).",
+          "caption": "Boot can only trigger a gain that exists."
+        }
+      ]
+    },
+    {
+      "title": "9 · Gain up to the boot, never a loss",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "boot_gain",
+          "via": "e_real_yes",
+          "title": "The lesser of the two",
+          "text": "Recognize the smaller of the gain realized or the boot (IRC § 351(b)(1)). Basis 50, value 100, boot 10: gain realized 50, gain recognized 10, gain deferred 40.",
+          "caption": "Gain is recognized up to the boot."
+        },
+        {
+          "anchor": "no_loss",
+          "via": "e_real_no",
+          "title": "No loss",
+          "text": "A loss is not recognized even when boot is received (IRC § 351(b)(2)). It stays in the stock basis.",
+          "caption": "Losses wait for a later sale."
+        }
+      ]
+    },
+    {
+      "title": "10 · The transferor's stock basis",
+      "points": [
+        {
+          "anchor": "stock_basis",
+          "via": "e_bg_basis",
+          "title": "Substituted basis",
+          "text": "Start with the property's basis, subtract boot and liabilities assumed, and add the gain recognized (IRC § 358). Basis 50, boot 10, gain 10: stock basis 50, which is the stock's value of 90 less the deferred gain of 40.",
+          "caption": "The deferred gain sits in the stock basis."
+        }
+      ]
+    },
+    {
+      "title": "11 · The corporation's side",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "nogain_corp",
+          "via": "e_basis_corp",
+          "title": "No gain on its own stock",
+          "text": "The corporation recognizes nothing when it issues stock for property (IRC § 1032(a)).",
+          "caption": "Issuing stock is not income."
+        },
+        {
+          "anchor": "corp_basis",
+          "via": "e_corp_basis",
+          "title": "Carryover basis plus gain",
+          "text": "The corporation takes the transferor's basis plus the gain the transferor recognized (IRC § 362(a)). Basis 50 plus gain 10 gives the corporation a basis of 60.",
+          "caption": "The same deferred gain also sits in the asset."
+        }
+      ]
+    },
+    {
+      "title": "12 · Built-in loss",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "builtin",
+          "via": "e_cb_test",
+          "title": "Total basis over total value?",
+          "text": "If one transferor's property has a total basis above its total value, the property has a net built-in loss (IRC § 362(e)(2)).",
+          "caption": "Test each transferor's property as a whole."
+        },
+        {
+          "anchor": "stepdown",
+          "via": "e_bi_yes",
+          "title": "Step down, or elect",
+          "text": "The corporation's basis drops to value. Basis 120, value 100: the corporation's basis is 100, unless both parties elect to cut the stock basis to 100 instead.",
+          "caption": "One loss, counted once."
+        }
+      ]
+    },
+    {
+      "title": "13 · Holding period",
+      "points": [
+        {
+          "anchor": "holding",
+          "via": "e_step_hold",
+          "title": "The clock carries over",
+          "text": "The corporation's holding period includes the transferor's (IRC § 1223(2)). The transferor's stock holding period includes the time the capital or § 1231 property was held (§ 1223(1)).",
+          "caption": "Both sides keep the old holding period."
+        }
+      ]
+    }
+  ]
+}

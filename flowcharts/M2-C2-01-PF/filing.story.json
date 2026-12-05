@@ -1,0 +1,151 @@
+{
+  "version": 2,
+  "title": "Must You File a Return?",
+  "intro": "Whether you must file a federal income tax return depends on a short series of questions. Gross income above a threshold is the usual reason, and there are others. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "outro": "Start with whether someone can claim you as a dependent, because that sets which limits apply. Compare gross income with your threshold, or with the three dependent limits. Below the limits, any special trigger, such as self-employment earnings of $400 or more or advance premium tax credit payments, still requires a return. With no requirement at all, file anyway if withholding or a refundable credit would come back to you.",
+  "scenes": [
+    {
+      "title": "1 · Can someone claim you?",
+      "points": [
+        {
+          "anchor": "claimed",
+          "title": "The first fork",
+          "text": "A person who can be claimed as someone's dependent has a smaller standard deduction, so the filing limits are lower. The question is whether you can be claimed, even if no one does. IRC § 6012(a)(1), (f).",
+          "caption": "Dependency status picks which limits apply."
+        }
+      ]
+    },
+    {
+      "title": "2 · Your own threshold",
+      "points": [
+        {
+          "anchor": "own_limits",
+          "via": "e_claim_no",
+          "title": "Status and age",
+          "text": "For 2025 the threshold is the standard deduction plus the extra amount for age 65: $15,750 single, $23,625 head of household, $31,500 married filing jointly. A single filer 65 or older uses $17,750. Married filing separately is only $5. Pub. 501, Table 1.",
+          "caption": "The threshold follows the standard deduction."
+        }
+      ]
+    },
+    {
+      "title": "3 · Compare gross income",
+      "points": [
+        {
+          "anchor": "own_test",
+          "via": "e_own_lim",
+          "title": "At or above the threshold",
+          "text": "Gross income is counted before any deduction: wages, interest, gains, and a business's gross profit before expenses. Most Social Security benefits are left out. Reaching the threshold means you must file.",
+          "caption": "Gross income, not taxable income, is compared."
+        }
+      ]
+    },
+    {
+      "title": "4 · A dependent's limits",
+      "points": [
+        {
+          "anchor": "dep_limits",
+          "via": "e_claim_yes",
+          "title": "Three separate limits",
+          "text": "For a single dependent in 2025: unearned income over $1,350, earned income over $15,750, or gross income over the larger of $1,350 or earned income plus $450. Pub. 501, Table 2.",
+          "caption": "A dependent has three limits instead of one."
+        }
+      ]
+    },
+    {
+      "title": "5 · Over any limit?",
+      "points": [
+        {
+          "anchor": "dep_test",
+          "via": "e_dep_lim",
+          "title": "One is enough",
+          "text": "A teenager with $1,500 of interest and no job must file. A student with $9,000 of summer wages and no other income does not have to.",
+          "caption": "Crossing any one limit requires a return."
+        }
+      ]
+    },
+    {
+      "title": "6 · Must file",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "must",
+          "via": "e_own_yes",
+          "title": "Gross income test met",
+          "text": "Gross income at or above your threshold requires a return.",
+          "caption": "Over the threshold: file."
+        },
+        {
+          "anchor": "must",
+          "via": "e_dep_yes",
+          "title": "Dependent limit crossed",
+          "text": "A dependent over any one of the three limits files a return of their own.",
+          "caption": "Over a dependent limit: file."
+        }
+      ]
+    },
+    {
+      "title": "7 · Below the limits: other triggers",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "special",
+          "via": "e_own_no",
+          "title": "A second door",
+          "text": "Net self-employment earnings of $400 or more, advance premium tax credit payments, a special tax on Schedule 2 such as the AMT or the additional tax on an early IRA withdrawal, household employment taxes, or HSA distributions each require a return. IRC § 6017; Pub. 501, Table 3.",
+          "caption": "Low income doesn't end the question."
+        },
+        {
+          "anchor": "special",
+          "via": "e_dep_no",
+          "title": "Dependents too",
+          "text": "The same triggers apply to a dependent. A teenager with $500 of net earnings from mowing lawns must file to pay self-employment tax.",
+          "caption": "The triggers apply to everyone."
+        }
+      ]
+    },
+    {
+      "title": "8 · A trigger is present",
+      "points": [
+        {
+          "anchor": "must",
+          "via": "e_spec_yes",
+          "title": "Must file",
+          "text": "Any one trigger requires a return, whatever the gross income.",
+          "caption": "One trigger is enough."
+        }
+      ]
+    },
+    {
+      "title": "9 · Is money owed to you?",
+      "points": [
+        {
+          "anchor": "refund",
+          "via": "e_spec_no",
+          "title": "Withholding and refundable credits",
+          "text": "Income tax withheld from a paycheck, estimated payments, and refundable credits such as the earned income credit come back only on a return. A refund claim generally expires three years after the due date. IRC § 6511.",
+          "caption": "Filing can still pay you back."
+        }
+      ]
+    },
+    {
+      "title": "10 · The two endings",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "file_anyway",
+          "via": "e_ref_yes",
+          "title": "Not required, but file",
+          "text": "Filing is the only way to get the money back.",
+          "caption": "Money to get back: file anyway."
+        },
+        {
+          "anchor": "no_return",
+          "via": "e_ref_no",
+          "title": "No return required",
+          "text": "No requirement and nothing to recover. Check again next year.",
+          "caption": "Nothing owed either way: no return needed."
+        }
+      ]
+    }
+  ]
+}

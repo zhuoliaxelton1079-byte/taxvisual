@@ -1,0 +1,171 @@
+{
+  "version": 2,
+  "title": "Worked Example: Priya's Three Withdrawals",
+  "intro": "Priya is 45 in 2025 and has never been disabled. In March she moves $60,000 from the 401(k) of an employer she left at age 41, straight into her traditional IRA in a direct rollover. In August she takes $30,000 from that traditional IRA, which holds only deductible contributions and pre-tax money, so it has no basis. She uses $10,000 of it to pay her son's college tuition that semester and $20,000 to remodel her kitchen. In October she takes $8,000 from her Roth IRA, which she opened in 2019 and into which she has put $25,000 of regular contributions and no conversions. All amounts are made up for practice, using 2025 rules. Before you start, make a prediction: how much of the $98,000 that moved is taxable, and how much carries the 10% additional tax?",
+  "outro": "Priya reports $30,000 of taxable IRA distributions. She owes the 10% additional tax on $20,000, which is $2,000, figured on Form 5329; the $10,000 of tuition is taxable and exempt from the penalty. The $60,000 rollover and the $8,000 Roth withdrawal are neither taxed nor penalized. All $30,000 from the traditional IRA is taxable, and only $20,000 of it is penalized: whether a distribution is taxable and whether it is penalized are two separate questions.",
+  "scenes": [
+    {
+      "title": "1 · The March rollover",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "rollover",
+          "title": "Direct rollover",
+          "text": "The $60,000 went straight from the 401(k) to the IRA. Nothing was withheld, and Priya never had the money.",
+          "caption": "Step 1: the rollover stays in a retirement account."
+        },
+        {
+          "anchor": "tax_free",
+          "via": "e_roll_yes",
+          "title": "Nothing taxable",
+          "text": "Priya reports the $60,000 as a pension distribution with a taxable amount of zero, marked as a rollover.",
+          "caption": "Not taxed, not penalized."
+        }
+      ]
+    },
+    {
+      "title": "2 · The August IRA withdrawal",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "rollover",
+          "title": "Not rolled over",
+          "text": "Priya spent the $30,000 on tuition and a kitchen, so none of it went back into an account within 60 days.",
+          "caption": "Step 2: this money left the retirement system."
+        },
+        {
+          "anchor": "is_roth",
+          "via": "e_roll_no",
+          "title": "Traditional IRA",
+          "text": "The money came from a pre-tax account.",
+          "caption": "Pre-tax rules apply."
+        }
+      ]
+    },
+    {
+      "title": "3 · How much is taxable?",
+      "points": [
+        {
+          "anchor": "pretax",
+          "via": "e_roth_no",
+          "title": "All $30,000",
+          "text": "The IRA has no basis, so the whole $30,000 is ordinary income. What she spent it on doesn't change that.",
+          "caption": "Step 3: all of it is taxable."
+        }
+      ]
+    },
+    {
+      "title": "4 · Under 59½",
+      "points": [
+        {
+          "anchor": "under59",
+          "via": "e_pre_age",
+          "title": "Yes, at 45",
+          "text": "Priya is 45, so the $30,000 taxable amount goes on to the exception question.",
+          "caption": "Step 4: an early distribution."
+        }
+      ]
+    },
+    {
+      "title": "5 · Which part has an exception?",
+      "points": [
+        {
+          "anchor": "exception",
+          "via": "e_age_yes",
+          "title": "Tuition yes, kitchen no",
+          "text": "Qualified higher education expenses for a child are an IRA exception, and they cover the $10,000 of tuition paid that year. A kitchen remodel is on no list. She already owns her home, so the first-home exception doesn't fit, and a hardship is not an exception.",
+          "caption": "Step 5: the exception covers only the tuition."
+        }
+      ]
+    },
+    {
+      "title": "6 · The split result",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "no_pen",
+          "via": "e_exc_yes",
+          "title": "$10,000: no 10% tax",
+          "text": "The tuition amount is still income, but it carries no additional tax.",
+          "caption": "Taxed, not penalized."
+        },
+        {
+          "anchor": "add_tax",
+          "via": "e_exc_no",
+          "title": "$20,000: 10% more",
+          "text": "10% of $20,000 is $2,000 of additional tax, on top of her regular income tax on the full $30,000.",
+          "caption": "Taxed and penalized."
+        }
+      ]
+    },
+    {
+      "title": "7 · The October Roth withdrawal",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "is_roth",
+          "title": "A Roth IRA",
+          "text": "The $8,000 came from her Roth IRA.",
+          "caption": "Step 7: Roth rules now."
+        },
+        {
+          "anchor": "qualified",
+          "via": "e_roth_yes",
+          "title": "Not qualified",
+          "text": "The five-year clock started January 1, 2019, so it has run. But Priya is 45, not disabled, and not buying a first home, so there is no trigger.",
+          "caption": "Five years, but no trigger."
+        }
+      ]
+    },
+    {
+      "title": "8 · Contributions first",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "roth_nonq",
+          "via": "e_q_no",
+          "title": "All contributions",
+          "text": "Regular contributions come out first. The $8,000 is less than her $25,000 of contributions, so none of it is earnings and none is taxable. She reports it on Form 8606 Part III.",
+          "caption": "Step 8: a return of her own after-tax money."
+        },
+        {
+          "anchor": "under59",
+          "via": "e_nq_age",
+          "title": "Nothing to penalize",
+          "text": "She is under 59½, but the 10% tax applies only to a taxable amount, and here that is zero.",
+          "caption": "No taxable part, no penalty."
+        }
+      ]
+    },
+    {
+      "title": "9 · RMDs",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "rmd_age",
+          "title": "Not yet",
+          "text": "Priya is decades from age 75, the RMD age for anyone born in 1960 or later.",
+          "caption": "No RMD this year."
+        },
+        {
+          "anchor": "rmd_ok",
+          "via": "e_rmd_no",
+          "title": "No excise tax",
+          "text": "Nothing was required, so nothing was missed.",
+          "caption": "The RMD lane doesn't apply."
+        }
+      ]
+    },
+    {
+      "title": "10 · What if she had used the 401(k)?",
+      "points": [
+        {
+          "anchor": "exception",
+          "title": "The education exception is IRA-only",
+          "text": "Had Priya paid the tuition with a $10,000 withdrawal from the 401(k) before rolling it over, no exception would apply: she left that job at 41, long before the year she turns 55, and education is not a plan exception. The extra tax would have been $1,000 more. The rollover into the IRA is what opened the exception.",
+          "caption": "The same expense can be penalized or not, depending on the account."
+        }
+      ]
+    }
+  ]
+}

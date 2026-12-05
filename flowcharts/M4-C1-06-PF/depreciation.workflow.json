@@ -1,0 +1,511 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Depreciating an Asset: Section 179, Bonus and MACRS",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M4-C1-06-PF.native.html",
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Asset"
+        },
+        "database": {
+          "label": "Decision (yes / no)"
+        },
+        "frontend": {
+          "label": "Basis step"
+        },
+        "backend": {
+          "label": "First-year write-off"
+        },
+        "cloud": {
+          "label": "Convention: the result"
+        },
+        "security": {
+          "label": "Restricted or stops here"
+        },
+        "messagebus": {
+          "label": "Outside MACRS"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "gate",
+      "label": "Is it depreciable?"
+    },
+    {
+      "id": "first",
+      "label": "First-year write-offs"
+    },
+    {
+      "id": "macrs",
+      "label": "MACRS"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "asset",
+      "lane": "gate",
+      "col": 0,
+      "yOffset": 60,
+      "type": "external",
+      "label": "Asset placed in service",
+      "sublabel": "One asset at a time",
+      "tag": "§ 167(a)",
+      "explanation": "Start with one asset in the year it is placed in service, meaning ready and available for its intended use, even if it is not used yet. That date, not the purchase date, starts depreciation and sets the quarter for the mid-quarter test. The purchase or binding contract date matters for one thing: the bonus rate. IRC § 167(a); Pub. 946, chapter 1."
+    },
+    {
+      "id": "depq",
+      "lane": "gate",
+      "col": 1,
+      "yOffset": 60,
+      "type": "database",
+      "icon": "decision",
+      "label": "Depreciable?",
+      "sublabel": "Business use, wears out",
+      "tag": "§ 167(a)",
+      "explanation": "Property is depreciable if you own it, use it in a business or to produce income, and it has a limited useful life that can be determined: it wears out, decays or becomes obsolete. Yes goes on to the next test. No stops here. IRC § 167(a); Pub. 946, chapter 1."
+    },
+    {
+      "id": "notdep",
+      "lane": "gate",
+      "col": 1,
+      "yOffset": -80,
+      "type": "security",
+      "label": "Not depreciated",
+      "sublabel": "Land, inventory, personal use",
+      "tag": "§ 167(a)",
+      "explanation": "Land never wears out, so it is never depreciated; only buildings and land improvements on it are. Inventory is not depreciated either: its cost comes back through cost of goods sold. Neither is property used only personally, such as your home or family car. Property placed in service and disposed of in the same year gets no depreciation. Pub. 946, chapter 1."
+    },
+    {
+      "id": "tang",
+      "lane": "gate",
+      "col": 2,
+      "yOffset": 60,
+      "type": "database",
+      "icon": "decision",
+      "label": "Tangible?",
+      "sublabel": "Physical property",
+      "tag": "§ 168(a)",
+      "explanation": "MACRS covers tangible property: buildings, machinery, vehicles, furniture, equipment. Yes goes on. No sends intangible property out of this chart, to amortization. IRC § 168(a)."
+    },
+    {
+      "id": "amort",
+      "lane": "gate",
+      "col": 2,
+      "yOffset": -80,
+      "type": "messagebus",
+      "label": "Amortize instead",
+      "sublabel": "Intangibles, software",
+      "tag": "§§ 197, 167(f)",
+      "explanation": "Most intangibles bought with a business, such as goodwill, customer lists and a covenant not to compete, are amortized straight line over 15 years (180 months) under § 197. Off-the-shelf computer software is depreciated straight line over 36 months under § 167(f)(1) (Form 4562, line 16), but it can also take § 179 and the special allowance, so run it through those two boxes first. On the return, amortization of § 197 intangibles goes in Form 4562, Part VI. IRC §§ 167(f)(1), 197."
+    },
+    {
+      "id": "basis",
+      "lane": "gate",
+      "col": 3,
+      "yOffset": 60,
+      "type": "frontend",
+      "label": "Depreciable basis",
+      "sublabel": "Cost times business use",
+      "tag": "§§ 1012, 167(c)",
+      "explanation": "Basis is usually cost: the price plus sales tax, freight, installation and testing. Leave out the land under a building. For property you converted from personal use, basis is the smaller of its fair market value or your adjusted basis on the day of the change. If the asset is used partly for personal purposes, multiply by the percentage used for business or investment. (Only the listed-property 50% test leaves investment use out.) Every later step works on what is left of this amount. IRC §§ 167(c), 1012; Reg. § 1.168(i)-4(b)."
+    },
+    {
+      "id": "listed",
+      "lane": "gate",
+      "col": 4,
+      "yOffset": 60,
+      "type": "database",
+      "icon": "decision",
+      "label": "Listed property?",
+      "sublabel": "Cars, transport, entertainment",
+      "tag": "§ 280F(d)(4)",
+      "explanation": "Listed property is property that invites personal use: passenger automobiles (6,000 pounds or less), other property used for transportation unless it is an excepted vehicle, and property used for entertainment, recreation or amusement. Computers have not been listed property since 2018. Yes goes to the business-use test. No goes straight to the section 179 decision. On the return, listed property goes in Form 4562, Part V, not Parts II and III. IRC § 280F(d)(4)."
+    },
+    {
+      "id": "bus50",
+      "lane": "gate",
+      "col": 5,
+      "yOffset": 60,
+      "type": "database",
+      "icon": "decision",
+      "label": "Business use > 50%?",
+      "sublabel": "Qualified business use",
+      "tag": "§ 280F(b)",
+      "explanation": "Count only use in a trade or business; investment use does not count toward the test. More than 50% (yes) goes on to section 179 and the special allowance like any other asset, but a passenger automobile's total first-year deduction is capped. For 2025 the cap is $20,200 with the special allowance or $12,200 without, then $19,600, $11,800 and $7,060 a year, all times the business-use percentage. 50% or less (no) loses both write-offs. If use later drops to 50% or less, the extra depreciation already taken is recaptured as income. IRC § 280F(a), (b); Pub. 946, chapter 5."
+    },
+    {
+      "id": "adsonly",
+      "lane": "gate",
+      "col": 5,
+      "yOffset": -80,
+      "type": "security",
+      "label": "ADS straight line only",
+      "sublabel": "No § 179, no bonus",
+      "tag": "§ 280F(b)(1)",
+      "explanation": "Listed property used 50% or less for business must use the alternative depreciation system: straight line over the ADS recovery period, with the half-year or mid-quarter convention, and its basis counts in the year's 40% test. Section 179 is not allowed, and neither is the special allowance, because property that must use ADS is not qualified property. A passenger automobile's ADS period is 5 years, so the first year under the half-year convention is 10% of the business-use basis. On the return: Form 4562, Part V, line 27. IRC §§ 280F(b)(1), (d)(1), 168(k)(2)(D)."
+    },
+    {
+      "id": "e179",
+      "lane": "first",
+      "col": 5,
+      "yOffset": 40,
+      "type": "database",
+      "icon": "decision",
+      "label": "Elect § 179?",
+      "sublabel": "Taxpayer's choice",
+      "tag": "§ 179(b), (d)",
+      "explanation": "Section 179 is an election, made asset by asset. It covers tangible personal property such as machinery and equipment, off-the-shelf software, and, if you choose, qualified real property: qualified improvement property, and roofs, heating and air conditioning, fire protection and alarm, and security systems added to a nonresidential building after the building was first placed in service. It does not cover a building itself, property bought from a related person, or listed property used 50% or less for business. Yes takes the deduction. No goes straight to the special allowance. IRC § 179(d), (e)."
+    },
+    {
+      "id": "s179",
+      "lane": "first",
+      "col": 4,
+      "yOffset": -60,
+      "type": "backend",
+      "label": "§ 179 deduction",
+      "sublabel": "Dollar and income limits",
+      "tag": "§ 179(b)",
+      "explanation": "Deduct the elected cost, subject to two limits. The dollar limit for 2025 is $2,500,000, reduced dollar for dollar by the cost of section 179 property placed in service above $4,000,000. The business income limit caps the deduction at taxable income from the active conduct of any trade or business; whatever it disallows carries forward to next year. A heavy SUV is limited to $31,300. Section 179 comes first, so basis left after it goes to the special allowance. On the return: Form 4562, Part I. IRC § 179(b); P.L. 119-21 § 70306."
+    },
+    {
+      "id": "bonq",
+      "lane": "first",
+      "col": 3,
+      "yOffset": 40,
+      "type": "database",
+      "icon": "decision",
+      "label": "Qualified for bonus?",
+      "sublabel": "20 years or less, not ADS",
+      "tag": "§ 168(k)(2)",
+      "explanation": "Qualified property is tangible property with a MACRS recovery period of 20 years or less, certain computer software, water utility property and certain productions. It can be new or used, as long as you did not use it before and did not buy it from a related person. Property that must use ADS does not qualify, and a building (27.5 or 39 years) does not qualify. The allowance applies automatically unless you elect out for a whole class of property. Yes takes it. No goes straight to MACRS. IRC § 168(k)(2), (7)."
+    },
+    {
+      "id": "bonus",
+      "lane": "first",
+      "col": 2,
+      "yOffset": -60,
+      "type": "backend",
+      "label": "Special allowance",
+      "sublabel": "100% or 40%",
+      "tag": "§ 168(k)",
+      "explanation": "The rate depends on when the property was acquired, which is the date of a binding written contract. Acquired after January 19, 2025: 100%, permanently, though for the first tax year ending after that date you can elect 40% instead. Acquired before January 20, 2025 and placed in service in 2025: 40%. The rate applies to the basis left after section 179. It reduces basis but is ignored in the mid-quarter test. On the return: Form 4562, line 14 (line 25 for listed property). IRC § 168(k)(1), (10), and former § 168(k)(6) for the 40% rate; P.L. 119-21 § 70301."
+    },
+    {
+      "id": "rest",
+      "lane": "first",
+      "col": 1,
+      "yOffset": 40,
+      "type": "frontend",
+      "label": "Basis left for MACRS",
+      "sublabel": "After § 179 and bonus",
+      "tag": "§ 168(k)(1)(B)",
+      "explanation": "Depreciable basis, minus any section 179 deduction, minus any special allowance. If 100% was taken, nothing is left and MACRS has nothing to do for this asset. Otherwise MACRS recovers what is left over the recovery period. IRC § 168(k)(1)(B)."
+    },
+    {
+      "id": "adsq",
+      "lane": "macrs",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "ADS required?",
+      "sublabel": "Or elected",
+      "tag": "§ 168(g)",
+      "explanation": "Most property uses the general depreciation system (GDS). ADS is required for tangible property used mostly outside the United States, tax-exempt use property, property financed with tax-exempt bonds, real property and qualified improvement property of a real property business that elected out of the interest limit, 10-year or longer property of an electing farming business, and listed property used 50% or less (already sent to ADS by the 50% test above). You can also elect ADS for a whole class of property for the year, or building by building; the election cannot be revoked. Yes uses ADS. No uses GDS. IRC § 168(g); Pub. 946, chapter 4."
+    },
+    {
+      "id": "ads",
+      "lane": "macrs",
+      "col": 2,
+      "yOffset": -70,
+      "type": "frontend",
+      "label": "ADS",
+      "sublabel": "Straight line, longer period",
+      "tag": "§ 168(g)(2)",
+      "explanation": "ADS uses straight line over a longer recovery period, usually the class life: for example 5 years for cars and computers, 10 years for office furniture, 12 years for property with no class life, 20 years for qualified improvement property, 30 years for residential rental property and 40 years for nonresidential real property. On the return: Form 4562, line 20. IRC § 168(g)(2), (3)."
+    },
+    {
+      "id": "gds",
+      "lane": "macrs",
+      "col": 2,
+      "yOffset": 70,
+      "type": "frontend",
+      "label": "GDS recovery class",
+      "sublabel": "3 to 39 years",
+      "tag": "§ 168(c), (e)",
+      "explanation": "Find the class in Pub. 946, Table B-1 or B-2. 5-year: cars, light trucks, computers. 7-year: office furniture, most machinery, and anything with no class life. 15-year: land improvements and qualified improvement property. 27.5-year: residential rental buildings. 39-year: nonresidential buildings. The 3-, 5-, 7- and 10-year classes use 200% declining balance, the 15- and 20-year classes use 150%, and buildings use straight line. On the return: Form 4562, line 19. IRC § 168(b), (c), (e)."
+    },
+    {
+      "id": "realq",
+      "lane": "macrs",
+      "col": 3,
+      "type": "database",
+      "icon": "decision",
+      "label": "Real property?",
+      "sublabel": "Residential or nonresidential",
+      "tag": "§ 168(d)(2)",
+      "explanation": "Residential rental and nonresidential real property (buildings) always use the mid-month convention, so yes ends here. Everything else, including land improvements, goes on to the mid-quarter test. IRC § 168(d)(2)."
+    },
+    {
+      "id": "mm",
+      "lane": "macrs",
+      "col": 4,
+      "yOffset": -70,
+      "type": "cloud",
+      "label": "Mid-month",
+      "sublabel": "Buildings",
+      "tag": "§ 168(d)(2)",
+      "explanation": "A building is treated as placed in service in the middle of its month. A 39-year building placed in service in July gets 5.5 months in the first year: 1.177% of basis (Pub. 946, Table A-7a). The same rule applies in the month the building is sold. IRC § 168(d)(2), (4)(B)."
+    },
+    {
+      "id": "q4",
+      "lane": "macrs",
+      "col": 4,
+      "yOffset": 70,
+      "type": "database",
+      "icon": "decision",
+      "label": "Q4 bases > 40%?",
+      "sublabel": "All the year's property",
+      "tag": "§ 168(d)(3)",
+      "explanation": "This test looks at all the personal property placed in service during the year, not one asset. Add up the depreciable bases placed in service in the last three months of the tax year and compare them with the total for the year. Leave out buildings, property placed in service and sold in the same year, and property not depreciated under MACRS. Use bases after section 179 but before the special allowance. More than 40% (yes): the mid-quarter convention applies to all of the year's personal property. 40% or less (no): half-year. IRC § 168(d)(3); Reg. § 1.168(d)-1(b)(4); Form 4562 instructions."
+    },
+    {
+      "id": "hy",
+      "lane": "macrs",
+      "col": 5,
+      "yOffset": 0,
+      "type": "cloud",
+      "label": "Half-year",
+      "sublabel": "The default",
+      "tag": "§ 168(d)(1)",
+      "explanation": "Every asset is treated as placed in service at the middle of the year, whatever the month, and the same half year is allowed in the year it is sold. First-year rates: 20% for 5-year property and 14.29% for 7-year property (Pub. 946, Table A-1). IRC § 168(d)(1), (4)(A)."
+    },
+    {
+      "id": "mq",
+      "lane": "macrs",
+      "col": 5,
+      "yOffset": 140,
+      "type": "cloud",
+      "label": "Mid-quarter",
+      "sublabel": "Heavy fourth quarter",
+      "tag": "§ 168(d)(3)",
+      "explanation": "Each asset is treated as placed in service at the middle of its quarter. That rewards first-quarter property and shrinks fourth-quarter property: 5-year property gets 35% if placed in service in the first quarter but only 5% in the fourth (Pub. 946, Tables A-2 to A-5). It stops a business from buying everything in December and taking half a year's depreciation. IRC § 168(d)(3), (4)(C)."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_a_dep",
+      "from": "asset",
+      "to": "depq"
+    },
+    {
+      "id": "e_dep_no",
+      "from": "depq",
+      "to": "notdep",
+      "label": "no",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "e_dep_yes",
+      "from": "depq",
+      "to": "tang",
+      "label": "yes"
+    },
+    {
+      "id": "e_tang_no",
+      "from": "tang",
+      "to": "amort",
+      "label": "no",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "e_tang_yes",
+      "from": "tang",
+      "to": "basis",
+      "label": "yes"
+    },
+    {
+      "id": "e_basis_listed",
+      "from": "basis",
+      "to": "listed"
+    },
+    {
+      "id": "e_listed_yes",
+      "from": "listed",
+      "to": "bus50",
+      "label": "yes"
+    },
+    {
+      "id": "e_bus_no",
+      "from": "bus50",
+      "to": "adsonly",
+      "label": "no",
+      "variant": "security",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "e_listed_no",
+      "from": "listed",
+      "to": "e179",
+      "label": "no"
+    },
+    {
+      "id": "e_bus_yes",
+      "from": "bus50",
+      "to": "e179",
+      "label": "yes",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e_179_yes",
+      "from": "e179",
+      "to": "s179",
+      "label": "yes"
+    },
+    {
+      "id": "e_179_no",
+      "from": "e179",
+      "to": "bonq",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_s179_bonq",
+      "from": "s179",
+      "to": "bonq",
+      "label": "basis left"
+    },
+    {
+      "id": "e_bonq_yes",
+      "from": "bonq",
+      "to": "bonus",
+      "label": "yes"
+    },
+    {
+      "id": "e_bonq_no",
+      "from": "bonq",
+      "to": "rest",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_bonus_rest",
+      "from": "bonus",
+      "to": "rest",
+      "label": "basis left"
+    },
+    {
+      "id": "e_rest_adsq",
+      "from": "rest",
+      "to": "adsq",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e_ads_yes",
+      "from": "adsq",
+      "to": "ads",
+      "label": "yes"
+    },
+    {
+      "id": "e_ads_no",
+      "from": "adsq",
+      "to": "gds",
+      "label": "no"
+    },
+    {
+      "id": "e_ads_real",
+      "from": "ads",
+      "to": "realq"
+    },
+    {
+      "id": "e_gds_real",
+      "from": "gds",
+      "to": "realq"
+    },
+    {
+      "id": "e_real_yes",
+      "from": "realq",
+      "to": "mm",
+      "label": "yes"
+    },
+    {
+      "id": "e_real_no",
+      "from": "realq",
+      "to": "q4",
+      "label": "no"
+    },
+    {
+      "id": "e_q4_no",
+      "from": "q4",
+      "to": "hy",
+      "label": "no"
+    },
+    {
+      "id": "e_q4_yes",
+      "from": "q4",
+      "to": "mq",
+      "label": "yes"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "The order never changes",
+      "items": [
+        "Basis first, then section 179, then the special allowance on what is left, then MACRS on what is left after that.",
+        "Listed property is tested before anything else is taken: 50% or less business use means ADS straight line with no section 179 and no special allowance.",
+        "The convention is decided once a year for all personal property, by the 40% test. Buildings always use mid-month."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "2025 figures",
+      "items": [
+        "Section 179: $2,500,000 limit, reduced dollar for dollar above $4,000,000 of section 179 property; $31,300 for a heavy SUV (P.L. 119-21 § 70306).",
+        "Special allowance: 100% for property acquired after January 19, 2025 (or elect 40% for the first tax year ending after that date); 40% for property acquired earlier and placed in service in 2025 (P.L. 119-21 § 70301).",
+        "Passenger automobile caps, placed in service in 2025: $20,200 the first year with the special allowance or $12,200 without, then $19,600, $11,800 and $7,060."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Where it's reported (Form 4562)",
+      "items": [
+        "Part I: section 179, including the dollar and business income limits and the carryover.",
+        "Part II: the special allowance for property other than listed property.",
+        "Part III: MACRS, GDS by recovery class and ADS. Part V: listed property, including its special allowance. Part VI: amortization.",
+        "Part IV, line 22, totals the year's depreciation and section 179."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "IRC quick reference",
+      "items": [
+        "§ 167: depreciation allowed · § 167(f): software · § 197: amortization of intangibles",
+        "§ 168: MACRS · (b) methods · (c), (e) recovery periods · (d) conventions · (g) ADS · (k) special allowance",
+        "§ 179: election to expense · § 280F: listed property and passenger automobile caps · § 1245, § 1250: recapture on sale",
+        "P.L. 119-21 (2025): §§ 70301 (special allowance), 70306 (section 179)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "What this chart leaves out",
+      "items": [
+        "Later years: the table rates for years 2 and on, the half year in the year of sale, and recapture on sale (§§ 1245, 1250).",
+        "Qualified production property (new § 168(n)), research costs (§ 174A), general asset accounts, short tax years and leased listed property.",
+        "State tax: many states do not follow the federal special allowance or section 179 limits."
+      ]
+    }
+  ]
+}

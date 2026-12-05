@@ -1,0 +1,163 @@
+{
+  "version": 2,
+  "title": "From Notice to Court: The Audit Path",
+  "intro": "An IRS examination follows a set path, and at each fork the taxpayer's answer, or silence, picks the next step. Two letters carry deadlines: the 30-day letter and the 90-day letter. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule and the penalties and defenses that come up along the way.",
+  "outro": "A return is selected and examined. If the taxpayer agrees, the tax is assessed. If not, the 30-day letter offers Appeals, and most cases settle there. Without a settlement, the 90-day letter gives the taxpayer 90 days to petition the Tax Court without paying first. Miss that deadline and the tax is assessed; the main way left to contest it is to pay in full and sue for a refund.",
+  "scenes": [
+    {
+      "title": "1 · Selection",
+      "points": [
+        {
+          "anchor": "select",
+          "title": "How a return is chosen",
+          "text": "Computer scores (DIF and UIDIF), mismatches with Forms W-2 and 1099, a related party's examination, and a few random research picks.",
+          "caption": "Most audits start with a score or a mismatch."
+        }
+      ]
+    },
+    {
+      "title": "2 · The examination",
+      "points": [
+        {
+          "anchor": "exam_type",
+          "via": "e_sel",
+          "title": "By mail, at an office, or in the field",
+          "text": "Correspondence audits are the most common; field audits are the most thorough. The taxpayer may bring a representative and may record an in-person interview with advance notice (IRC § 7521).",
+          "caption": "The taxpayer has rights at every stage."
+        }
+      ]
+    },
+    {
+      "title": "3 · The findings",
+      "points": [
+        {
+          "anchor": "agree",
+          "via": "e_exam",
+          "title": "Agree or not?",
+          "text": "No change closes the case. If the examiner proposes changes, the taxpayer can sign Form 4549 to agree, or dispute some or all of them.",
+          "caption": "The first fork: agree or disagree."
+        }
+      ]
+    },
+    {
+      "title": "4 · Agreed",
+      "points": [
+        {
+          "anchor": "agreed",
+          "via": "e_agree_yes",
+          "title": "Tax assessed",
+          "text": "Signing consents to assessment of the tax, any penalties and interest from the return's due date. The taxpayer pays or asks for an installment agreement.",
+          "caption": "Agreement ends the dispute."
+        }
+      ]
+    },
+    {
+      "title": "5 · The 30-day letter",
+      "points": [
+        {
+          "anchor": "letter30",
+          "via": "e_agree_no",
+          "title": "The examination report",
+          "text": "The letter encloses the report and explains appeal rights. It can propose a 20% accuracy-related penalty for negligence or a substantial understatement, which for an individual means more than the greater of 10% of the correct tax (5% with a qualified business income deduction) or $5,000. Fraud draws 75% instead.",
+          "caption": "Disagree and the IRS sends a 30-day letter."
+        }
+      ]
+    },
+    {
+      "title": "6 · Ask for Appeals",
+      "points": [
+        {
+          "anchor": "appeal",
+          "via": "e_30",
+          "title": "Within 30 days",
+          "text": "A written protest or small case request goes to the Independent Office of Appeals. Penalty defenses are argued here: reasonable cause and good faith (IRC § 6664(c)), or adequate disclosure of a position with a reasonable basis, which never covers negligence.",
+          "caption": "The 30-day letter opens the door to Appeals."
+        }
+      ]
+    },
+    {
+      "title": "7 · Appeals",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "settle",
+          "via": "e_app_yes",
+          "title": "Settle?",
+          "text": "Appeals can weigh the hazards of litigation and split the difference. Most cases settle here.",
+          "caption": "Appeals can settle; an examiner can't."
+        },
+        {
+          "anchor": "agreed",
+          "via": "e_set_yes",
+          "title": "Settled",
+          "text": "The taxpayer signs an agreement such as Form 870-AD, and the settled amount is assessed.",
+          "caption": "A settlement closes the case."
+        }
+      ]
+    },
+    {
+      "title": "8 · The 90-day letter",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "letter90",
+          "via": "e_app_no",
+          "title": "Notice of deficiency",
+          "text": "No Appeals request, or no settlement, leads to the statutory notice of deficiency. The IRS can't assess the tax for 90 days (150 if the notice is addressed outside the United States). IRC §§ 6212, 6213(a).",
+          "caption": "Silence or no deal leads to the 90-day letter."
+        },
+        {
+          "anchor": "letter90",
+          "via": "e_set_no",
+          "title": "No settlement",
+          "text": "If Appeals and the taxpayer can't agree, the same notice follows.",
+          "caption": "Both roads meet here."
+        }
+      ]
+    },
+    {
+      "title": "9 · Petition the Tax Court",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "petition",
+          "via": "e_90",
+          "title": "Within 90 days",
+          "text": "The notice states the last day to file. A petition filed by that date stops assessment until the case ends.",
+          "caption": "The 90-day letter opens the door to the Tax Court."
+        },
+        {
+          "anchor": "tax_court",
+          "via": "e_pet_yes",
+          "title": "No need to pay first",
+          "text": "The Tax Court is the main court that hears a tax dispute before the tax is paid. Disputes of $50,000 or less for a year can use the small tax case procedure (IRC § 7463). Appeals go to the taxpayer's own circuit.",
+          "caption": "Petition on time and the dispute goes to court."
+        }
+      ]
+    },
+    {
+      "title": "10 · No petition",
+      "points": [
+        {
+          "anchor": "assessed",
+          "via": "e_pet_no",
+          "title": "Assessed and billed",
+          "text": "After 90 days with no petition, the IRS assesses the tax and demands payment. An unpaid bill adds a 0.5% a month failure-to-pay penalty, and interest keeps running. IRC §§ 6213(c), 6651(a)(3).",
+          "caption": "Miss the deadline and the tax is assessed."
+        }
+      ]
+    },
+    {
+      "title": "11 · Pay, then sue",
+      "points": [
+        {
+          "anchor": "refund",
+          "via": "e_refund",
+          "title": "The refund route",
+          "text": "Pay the full tax, file a refund claim, then sue in a District Court or the Court of Federal Claims after the claim is denied or six months pass (IRC §§ 7422(a), 6532(a)(1); Flora v. United States, 362 U.S. 145 (1960)).",
+          "caption": "The last route costs the full tax up front."
+        }
+      ]
+    }
+  ]
+}

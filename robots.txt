@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /tools/_starter/
 Disallow: /dashboard/irs-soi/
+Disallow: /flowcharts/
 Disallow: /tools/netting-gains-losses/flowchart/
 Disallow: /tools/depreciation-flowchart/flowchart/
 Disallow: /tools/dependents-filing-status/flowchart/

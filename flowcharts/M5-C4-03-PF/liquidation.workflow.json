@@ -1,0 +1,341 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Liquidation: Section 331, 332 or 336?",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M5-C4-03-PF.native.html",
+    "legend": {
+      "entries": {
+        "database": {
+          "label": "Decision (yes / no)"
+        },
+        "cloud": {
+          "label": "Tax-free (no gain or loss)"
+        },
+        "backend": {
+          "label": "Taxed (gain or loss recognized)"
+        },
+        "frontend": {
+          "label": "Loss allowed"
+        },
+        "security": {
+          "label": "Loss not allowed"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "sub",
+      "label": "80% parent: section 332"
+    },
+    {
+      "id": "cc",
+      "label": "Taxable: sections 331 and 336"
+    },
+    {
+      "id": "none",
+      "label": "Corporation's loss denied",
+      "variant": "exception"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "gate",
+      "lane": "sub",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "80% corporate parent?",
+      "sublabel": "vote and value, to the end",
+      "tag": "§§ 332(b), 1504(a)(2)",
+      "explanation": "Section 332 applies only when a corporation owns at least 80% of the liquidating corporation's voting power and at least 80% of its stock value (IRC §§ 332(b)(1), 1504(a)(2)). The parent must hold that stake from the day the plan of liquidation is adopted until the last distribution, and must receive the property in complete cancellation of all the stock. The liquidation must finish within one tax year, or within three years after the close of the year of the first distribution (§ 332(b)(2), (3)). An individual, a partnership or a corporation below the 80% line does not qualify, so its stock is taxed under § 331."
+    },
+    {
+      "id": "p_min",
+      "lane": "sub",
+      "col": 3,
+      "type": "database",
+      "icon": "decision",
+      "label": "Minority holders too?",
+      "sublabel": "owners of the other stock",
+      "tag": "§§ 332, 337(a), 336",
+      "explanation": "An 80% parent can own all the stock, or it can share the corporation with minority holders, for example a parent with 85% and an individual with 15%. The parent's share is a § 332 liquidation either way. Minority holders are outside § 332, so they are taxed on their stock under § 331, and the liquidating corporation is taxed under § 336 on the assets it distributes to them (§ 337(a) covers only the 80-percent distributee defined in § 337(c)). If the parent owns everything, the whole liquidation is tax-free at both levels."
+    },
+    {
+      "id": "p_par",
+      "lane": "sub",
+      "col": 1,
+      "type": "cloud",
+      "icon": "success",
+      "label": "Parent: no gain or loss",
+      "sublabel": "carryover basis in assets",
+      "tag": "§§ 332(a), 334(b), 381",
+      "explanation": "The parent recognizes no gain or loss on receiving property in a § 332 liquidation (IRC § 332(a)). It takes the subsidiary's adjusted basis in each asset (§ 334(b)(1)), a carryover basis, and its holding period carries over too (§ 1223(2)). It also inherits the subsidiary's tax attributes, including earnings and profits, net operating losses and accounting methods, as in a merger (§ 381(a)). Its basis in the subsidiary's stock disappears."
+    },
+    {
+      "id": "p_sub",
+      "lane": "sub",
+      "col": 2,
+      "type": "cloud",
+      "icon": "success",
+      "label": "Subsidiary: nothing taxed",
+      "sublabel": "on the parent's share",
+      "tag": "§ 337(a)",
+      "explanation": "The liquidating subsidiary recognizes no gain or loss on property it distributes to the 80-percent distributee, the parent (IRC § 337(a)). The same is true when the subsidiary uses property to repay debt it owes the parent (§ 337(b)(1)). Gain on the assets is not erased: the parent takes it along in the carryover basis and is taxed when it later sells. Different rules apply when the parent is a tax-exempt organization (§ 337(b)(2)) or a foreign corporation (§ 367(e)(2)). This chart does not draw either one."
+    },
+    {
+      "id": "p_all",
+      "lane": "sub",
+      "col": 4,
+      "type": "cloud",
+      "icon": "success",
+      "label": "All tax-free now",
+      "sublabel": "no minority holders",
+      "tag": "§§ 332(a), 337(a)",
+      "explanation": "With no minority holders, the parent receives every asset, so neither the parent nor the subsidiary recognizes gain or loss (IRC §§ 332(a), 337(a)). The gain is deferred through the carryover basis until the parent sells the assets."
+    },
+    {
+      "id": "c_sh",
+      "lane": "cc",
+      "col": 0,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Shareholder: sale of stock",
+      "sublabel": "section 331 exchange",
+      "tag": "§§ 331(a), 334(a)",
+      "explanation": "A shareholder who is not an 80% parent treats the liquidating distribution as full payment for the stock (IRC § 331(a)). Gain or loss is the money plus the fair market value of the property received, less liabilities assumed, minus the stock basis. It is usually capital gain or loss, long-term or short-term by how long the stock was held. It is not a dividend. The shareholder's basis in each asset received is its fair market value (§ 334(a)), so the stock basis is replaced, not carried over. Minority holders of a subsidiary that also has an 80% parent are taxed this way too."
+    },
+    {
+      "id": "c_corp",
+      "lane": "cc",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "Asset worth below basis?",
+      "sublabel": "the corporation's side",
+      "tag": "§ 336(a)",
+      "explanation": "The liquidating corporation is treated as if it sold each distributed asset to the shareholder at fair market value (IRC § 336(a)). Gain is recognized on an asset worth more than its adjusted basis. An asset worth less than its basis produces a loss, but the loss rules in § 336(d) can deny it. This is the second level of tax in a taxable liquidation: the corporation pays on its gain, and the shareholder is then taxed on what is left. The same test applies to the part of the assets distributed to minority holders in a § 332 liquidation."
+    },
+    {
+      "id": "c_gain",
+      "lane": "cc",
+      "col": 2,
+      "yOffset": -55,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Corporation: gain",
+      "sublabel": "as if sold at value",
+      "tag": "§ 336(a)",
+      "explanation": "The corporation recognizes gain equal to fair market value minus adjusted basis on each appreciated asset it distributes (IRC § 336(a)). The gain is taxed at the corporate rate, and its character depends on the asset: ordinary income for inventory or depreciation recapture, capital or section 1231 gain for other property. When assets are distributed to an 80% parent, this gain is not recognized (§ 337(a)). It is recognized on assets that go to a minority holder."
+    },
+    {
+      "id": "c_332",
+      "lane": "cc",
+      "col": 2,
+      "yOffset": 55,
+      "type": "database",
+      "icon": "decision",
+      "label": "Is it a section 332 case?",
+      "sublabel": "80% parent liquidating",
+      "tag": "§ 336(d)(3)",
+      "explanation": "In a liquidation to which § 332 applies, the corporation recognizes no loss on any distribution in the liquidation, including a distribution to a minority holder (IRC § 336(d)(3)). For the parent's own share, the loss is already unrecognized under § 337(a). The result is one-sided: the corporation is taxed on gain in the assets it distributes to minority holders but gets no deduction for a loss on them."
+    },
+    {
+      "id": "c_d1",
+      "lane": "cc",
+      "col": 3,
+      "yOffset": 55,
+      "type": "database",
+      "icon": "decision",
+      "label": "Related and tainted?",
+      "sublabel": "non-pro rata or disqualified",
+      "tag": "§ 336(d)(1)",
+      "explanation": "No loss is recognized on a distribution to a related person if either of two things is also true (IRC § 336(d)(1)(A)). Both parts are needed: a related person, and a tainted distribution. The distribution is tainted if it is not pro rata, meaning the related shareholder gets more than their share of the property, or if the property is disqualified property, which the corporation acquired in a § 351 transaction or as a contribution to capital during the five years before the distribution (§ 336(d)(1)(B)). Property whose basis is figured from such property is also disqualified. Related person has the § 267 meaning. For example, a shareholder who owns more than 50% of the stock by value, counting stock owned by family members, is related."
+    },
+    {
+      "id": "c_d2",
+      "lane": "cc",
+      "col": 4,
+      "yOffset": 55,
+      "type": "database",
+      "icon": "decision",
+      "label": "Loss-stuffing plan?",
+      "sublabel": "built-in loss, tax aim",
+      "tag": "§ 336(d)(2)",
+      "explanation": "The second rule targets loss stuffing. If property was acquired in a § 351 transaction or as a contribution to capital as part of a plan with a principal purpose of recognizing a loss on liquidation, its basis is reduced for loss purposes by the built-in loss at the time it came in (IRC § 336(d)(2)(A)). Except as regulations provide, property contributed in the two years before the plan of liquidation is adopted is treated as part of such a plan (§ 336(d)(2)(B)(ii)). The corporation can still deduct a decline in value that happened after the contribution. Since 2004, § 362(e)(2) often cuts a built-in loss at the time of contribution, so this rule applies less often."
+    },
+    {
+      "id": "c_ok",
+      "lane": "cc",
+      "col": 4,
+      "yOffset": -55,
+      "type": "frontend",
+      "icon": "success",
+      "label": "Corporation: loss kept",
+      "sublabel": "as if sold at value",
+      "tag": "§ 336(a)",
+      "explanation": "The corporation recognizes the loss: fair market value minus adjusted basis, on property that passes all three loss tests. The loss is deducted on the corporation's final return, subject to the usual limits, such as capital loss rules for capital assets. The shareholder is then taxed under § 331 on whatever is distributed. An example is a pro rata distribution of equipment bought years ago that has fallen in value, in a liquidation where no 80% parent is involved."
+    },
+    {
+      "id": "loss_no",
+      "lane": "none",
+      "col": 3,
+      "type": "security",
+      "icon": "failure",
+      "label": "Loss disallowed",
+      "sublabel": "no deduction",
+      "tag": "§ 336(d)(1), (d)(3)",
+      "explanation": "The corporation gets no deduction for the loss. The shareholder is not affected by that: the shareholder still takes the property at fair market value and computes gain or loss on the stock under § 331. A disallowed loss is simply gone for the corporation. It does not carry forward or shift to the shareholder."
+    },
+    {
+      "id": "loss_cut",
+      "lane": "none",
+      "col": 4,
+      "type": "security",
+      "icon": "failure",
+      "label": "Loss limited to new drop",
+      "sublabel": "basis cut to market value",
+      "tag": "§ 336(d)(2)",
+      "explanation": "The corporation figures the loss using a basis cut down by the built-in loss the property had when it was contributed (IRC § 336(d)(2)(A)). If the property has fallen further since the contribution, that later decline is still a recognized loss. If it has not, the allowed loss is zero."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_gate_yes",
+      "from": "gate",
+      "to": "p_par",
+      "label": "yes"
+    },
+    {
+      "id": "e_gate_no",
+      "from": "gate",
+      "to": "c_sh",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_par_sub",
+      "from": "p_par",
+      "to": "p_sub",
+      "label": "then"
+    },
+    {
+      "id": "e_sub_min",
+      "from": "p_sub",
+      "to": "p_min",
+      "label": "then"
+    },
+    {
+      "id": "e_min_no",
+      "from": "p_min",
+      "to": "p_all",
+      "label": "no"
+    },
+    {
+      "id": "e_min_yes",
+      "from": "p_min",
+      "to": "c_sh",
+      "label": "yes: minority share"
+    },
+    {
+      "id": "e_sh_corp",
+      "from": "c_sh",
+      "to": "c_corp",
+      "label": "then"
+    },
+    {
+      "id": "e_corp_no",
+      "from": "c_corp",
+      "to": "c_gain",
+      "label": "no"
+    },
+    {
+      "id": "e_corp_yes",
+      "from": "c_corp",
+      "to": "c_332",
+      "label": "yes"
+    },
+    {
+      "id": "e_332_yes",
+      "from": "c_332",
+      "to": "loss_no",
+      "label": "yes",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_332_no",
+      "from": "c_332",
+      "to": "c_d1",
+      "label": "no"
+    },
+    {
+      "id": "e_d1_yes",
+      "from": "c_d1",
+      "to": "loss_no",
+      "label": "yes",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_d1_no",
+      "from": "c_d1",
+      "to": "c_d2",
+      "label": "no"
+    },
+    {
+      "id": "e_d2_yes",
+      "from": "c_d2",
+      "to": "loss_cut",
+      "label": "yes",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_d2_no",
+      "from": "c_d2",
+      "to": "c_ok",
+      "label": "no"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Order of the questions",
+      "items": [
+        "First the owner: is an 80% corporate parent liquidating the corporation? That one fact picks the section.",
+        "A parent's share goes through § 332 and § 337. Minority holders and all other shareholders go through § 331 for the shareholder and § 336 for the corporation.",
+        "A loss on the corporation's side faces three tests in order: the § 332 bar, the related-person rule and the loss-stuffing rule."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Layers of tax",
+      "items": [
+        "Taxable liquidation: two layers. The corporation is taxed on its gain, and the shareholder on the gain on the stock.",
+        "80% parent taking everything: none now. Basis and earnings and profits carry over, and the gain is taxed when the parent sells.",
+        "Parent with minority holders: none on the parent's share, two layers on the minority's share."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Loss rules, side by side",
+      "items": [
+        "§ 336(d)(3): no loss in a § 332 liquidation, even on assets distributed to minority holders.",
+        "§ 336(d)(1): no loss on a distribution to a related person that is also non-pro rata or of disqualified property.",
+        "§ 336(d)(2): basis reduced by the built-in loss on property contributed to create a loss."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Not drawn here",
+      "items": [
+        "Tax-free reorganizations (§ 368), the other half of chapter 5.4.",
+        "Tax-exempt parents (§ 337(b)(2)), foreign parents (§ 367(e)(2)) and the § 1248 rule for foreign corporations.",
+        "Liabilities, installment treatment of liquidating notes (§ 453(h)) and partial liquidations (§ 302(e)).",
+        "S corporation liquidations, which follow different pass-through rules."
+      ]
+    }
+  ]
+}

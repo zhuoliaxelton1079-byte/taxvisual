@@ -1,0 +1,132 @@
+{
+  "version": 2,
+  "title": "Worked Example: Carmen's Loan and Land Sale",
+  "intro": "On January 1, 2025, Carmen lends her son Leo $60,000 with no interest, repayable whenever she asks. Leo uses it to pay off his car loan and credit cards. It is the only loan between them, and it stays outstanding all year. Leo's only investment income for 2025 is $600 of savings interest. Carmen makes no other gifts to Leo that year. In June 2025 Carmen sells a vacant lot she has held as an investment, with a basis of $120,000, to an unrelated buyer for $180,000. The buyer pays $45,000 of principal each June from 2026 through 2029, plus 1% interest on the unpaid balance, so total payments are $184,500. Both use the cash method. For the example, assume a blended annual rate of 4% and a mid-term AFR of 4%, compounded semiannually; the real rates are published by the IRS. All amounts are made up for practice. Before you start, make a prediction: does the interest-free loan give Carmen taxable interest income for 2025, and does the 1% note change her gain on the lot?",
+  "outro": "The loan gives Carmen no interest income for 2025, because Leo's $600 of net investment income is under $1,000; she has still made a $2,400 gift of forgone interest, covered by the annual exclusion. On the lot, § 483 treats $12,648 of the payments as unstated interest, so her selling price is $167,352 and her capital gain falls from $60,000 to $47,352, while she reports that $12,648 as ordinary interest income as the payments come in. In both cases the AFR and the dollar thresholds, not the parties' own terms, decided how much was interest.",
+  "scenes": [
+    {
+      "title": "1 · The loan to Leo",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "kind",
+          "title": "A loan of money",
+          "text": "Carmen hands Leo $60,000 to be repaid on demand.",
+          "caption": "Step 1: the loan row."
+        },
+        {
+          "anchor": "below",
+          "via": "e_kind_loan",
+          "title": "Zero is below the AFR",
+          "text": "A demand loan with no interest is below any positive AFR.",
+          "caption": "Below market."
+        }
+      ]
+    },
+    {
+      "title": "2 · A gift loan, over the de minimis limit",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "type",
+          "via": "e_below_yes",
+          "title": "A gift loan",
+          "text": "Carmen forgoes the interest out of generosity, so the loan is a gift loan.",
+          "caption": "Step 2: covered by § 7872."
+        },
+        {
+          "anchor": "demin",
+          "via": "e_type_yes",
+          "title": "Over $10,000",
+          "text": "The balance is $60,000, so the $10,000 de minimis rule doesn't apply.",
+          "caption": "Too large to ignore."
+        }
+      ]
+    },
+    {
+      "title": "3 · Forgone interest",
+      "points": [
+        {
+          "anchor": "forgone",
+          "via": "e_demin_no",
+          "title": "$2,400 for 2025",
+          "text": "A fixed $60,000 outstanding all year at the assumed 4% blended rate gives $2,400 of forgone interest, less the $0 Leo actually pays.",
+          "caption": "Step 3: $2,400 is deemed transferred and returned."
+        }
+      ]
+    },
+    {
+      "title": "4 · Carmen's and Leo's results",
+      "points": [
+        {
+          "anchor": "gift_res",
+          "via": "e_gift",
+          "title": "A gift, and zero interest",
+          "text": "The loan is under $100,000, so Carmen's interest income is capped at Leo's net investment income. That is $600, which is $1,000 or less, so the interest is treated as zero. The $2,400 gift is under the $19,000 annual exclusion, so no gift tax return is needed. Leo has no interest deduction, and his use was personal anyway.",
+          "caption": "Step 4: the answer to the first prediction."
+        }
+      ]
+    },
+    {
+      "title": "5 · What if Leo had more investment income?",
+      "points": [
+        {
+          "anchor": "gift_res",
+          "title": "The cap rises with his income",
+          "text": "With $3,000 of net investment income, the cap would be $3,000, and Carmen would report all $2,400 as interest income. Had the loan been $110,000, the cap would not apply at all.",
+          "caption": "The borrower's income sets the lender's interest."
+        }
+      ]
+    },
+    {
+      "title": "6 · The land sale",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "kind",
+          "title": "A sale on credit",
+          "text": "Carmen sells the lot for $180,000, paid over four years.",
+          "caption": "Step 6: the sale row."
+        },
+        {
+          "anchor": "adequate",
+          "via": "e_kind_sale",
+          "title": "1% is not adequate",
+          "text": "The note runs four years, so the test rate is the mid-term AFR, assumed at 4%. Discounted at 4% compounded semiannually, the $184,500 of payments is worth $167,352, less than the $180,000 stated principal.",
+          "caption": "Stated interest falls short."
+        }
+      ]
+    },
+    {
+      "title": "7 · § 1274 or § 483?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "exc1274",
+          "via": "e_adeq_no",
+          "title": "Under $250,000",
+          "text": "Total payments, interest included, are $184,500, which can't exceed $250,000, so § 1274 does not apply. Payments are due more than a year after the sale, so § 483 does.",
+          "caption": "Step 7: a small sale goes to § 483."
+        },
+        {
+          "anchor": "s483",
+          "via": "e_exc_yes",
+          "title": "$12,648 of unstated interest",
+          "text": "The selling price becomes $167,352. The other $12,648 of principal is recast as interest, and Carmen reports it, along with the $4,500 of stated interest, as ordinary income when each payment arrives.",
+          "caption": "Part of the price becomes interest."
+        }
+      ]
+    },
+    {
+      "title": "8 · Carmen's gain",
+      "points": [
+        {
+          "anchor": "s483",
+          "title": "Capital gain shrinks",
+          "text": "Gain is $167,352 less her $120,000 basis, or $47,352, reported on Form 6252 as the payments come in, instead of $60,000. The buyer's basis in the lot is $167,352, and the buyer's $17,148 of total interest is personal or investment interest, depending on use.",
+          "caption": "Step 8: the answer to the second prediction."
+        }
+      ]
+    }
+  ]
+}

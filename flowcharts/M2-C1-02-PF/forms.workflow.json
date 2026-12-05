@@ -1,0 +1,377 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "The Tax Formula on the 2025 Form 1040",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M2-C1-02-PF-forms.native.html",
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Information return"
+        },
+        "backend": {
+          "label": "Income schedule"
+        },
+        "frontend": {
+          "label": "Deduction form"
+        },
+        "messagebus": {
+          "label": "Tax, credit or payment form"
+        },
+        "cloud": {
+          "label": "Form 1040 lines"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "src",
+      "label": "Income and deduction forms"
+    },
+    {
+      "id": "p1",
+      "label": "Form 1040: income to taxable income"
+    },
+    {
+      "id": "p2",
+      "label": "Form 1040: tax to refund"
+    },
+    {
+      "id": "sch2",
+      "label": "Tax, credit and payment forms"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "w2",
+      "lane": "src",
+      "col": 0,
+      "type": "external",
+      "icon": "none",
+      "label": "Form W-2 and Forms 1099",
+      "sublabel": "wages, interest, dividends",
+      "tag": "W-2 box 1, 1099-INT, 1099-DIV",
+      "explanation": "Employers and payers send these information returns to the taxpayer and the IRS. Form W-2, box 1 wages go on Form 1040, line 1a. Taxable interest from Form 1099-INT goes on line 2b, ordinary dividends from Form 1099-DIV on line 3b, and retirement distributions on lines 4b and 5b. Schedule B lists interest and dividends when either is over $1,500. Avery: a W-2 with $40,000 in box 1 and $3,000 of federal income tax withheld in box 2."
+    },
+    {
+      "id": "s1p1",
+      "lane": "src",
+      "col": 1,
+      "type": "backend",
+      "icon": "none",
+      "label": "Schedule 1, Part I",
+      "sublabel": "additional income",
+      "tag": "lines 1–10",
+      "explanation": "Income that has no line of its own on Form 1040: taxable state tax refunds (line 1), business income or loss from Schedule C (line 3), gains from Form 4797 (line 4), rents and pass-through income from Schedule E (line 5), unemployment compensation (line 7) and other income such as gambling winnings and prizes (lines 8a through 8z). Line 10 is the total, entered on Form 1040, line 8. Avery has none of these, so Avery doesn't file Schedule 1, Part I."
+    },
+    {
+      "id": "s1p2",
+      "lane": "src",
+      "col": 2,
+      "type": "backend",
+      "icon": "none",
+      "label": "Schedule 1, Part II",
+      "sublabel": "adjustments to income",
+      "tag": "lines 11–26",
+      "explanation": "The above-the-line deductions: educator expenses (line 11), the HSA deduction (line 13), the deductible part of self-employment tax (line 15), self-employed retirement contributions (line 16), self-employed health insurance (line 17), alimony paid (line 19a), the IRA deduction (line 20) and the student loan interest deduction (line 21). Line 26 is the total, entered on Form 1040, line 10. Avery: $2,000 on line 21, so line 26 is $2,000."
+    },
+    {
+      "id": "schA",
+      "lane": "src",
+      "col": 3,
+      "type": "frontend",
+      "icon": "none",
+      "label": "Schedule A",
+      "sublabel": "itemized deductions",
+      "tag": "line 17 to 1040 line 12e",
+      "explanation": "Schedule A lists medical and dental expenses (lines 1 to 4), state and local taxes (lines 5 to 7), interest (lines 8 to 10), gifts to charity (lines 11 to 14) and a few others. Line 17 is the total, entered on Form 1040, line 12e, if it is larger than the standard deduction or the taxpayer chooses to itemize (line 18). Avery would have only $1,600 of state income tax here, so Avery doesn't file Schedule A."
+    },
+    {
+      "id": "s1a",
+      "lane": "src",
+      "col": 4,
+      "type": "frontend",
+      "icon": "none",
+      "label": "Form 8995 and Schedule 1-A",
+      "sublabel": "QBI and new deductions",
+      "tag": "to 1040 lines 13a, 13b",
+      "explanation": "Form 8995 (or Form 8995-A for higher incomes) figures the qualified business income deduction; its line 15 goes on Form 1040, line 13a. Schedule 1-A is new for 2025: Part I figures modified AGI, and Parts II through V figure the deductions for qualified tips, qualified overtime, new-car loan interest and taxpayers 65 or older. Its line 38 total goes on Form 1040, line 13b. Both are allowed whether or not the taxpayer itemizes. Avery has no business, tips, overtime or car loan and is under 65, so both lines are blank."
+    },
+    {
+      "id": "l1",
+      "lane": "p1",
+      "col": 0,
+      "type": "cloud",
+      "icon": "none",
+      "label": "Lines 1a–7a: income",
+      "sublabel": "wages, interest, gains",
+      "tag": "Form 1040, page 1",
+      "explanation": "Form 1040 has its own lines for the most common income: wages (lines 1a to 1z), interest (2b), dividends (3b), IRA distributions (4b), pensions (5b), the taxable part of Social Security (6b) and capital gain or loss from Schedule D (7a). Tax-exempt interest (2a) and qualified dividends (3a) are shown for information but not added in. Avery: $40,000 on lines 1a and 1z."
+    },
+    {
+      "id": "l9",
+      "lane": "p1",
+      "col": 1,
+      "type": "cloud",
+      "icon": "none",
+      "label": "Line 9: total income",
+      "sublabel": "adds lines 1z through 8",
+      "tag": "Form 1040, page 1",
+      "explanation": "Line 9 adds lines 1z, 2b, 3b, 4b, 5b, 6b, 7a and 8. This is gross income in the formula, with business and rental income entering at net. Avery: $40,000."
+    },
+    {
+      "id": "l11",
+      "lane": "p1",
+      "col": 2,
+      "type": "cloud",
+      "icon": "none",
+      "label": "Line 11a: AGI",
+      "sublabel": "line 9 minus line 10",
+      "tag": "Form 1040, page 1",
+      "explanation": "Line 10 carries the adjustments from Schedule 1, line 26. Line 11a subtracts line 10 from line 9: this is adjusted gross income. Page 2 starts by repeating it on line 11b. Avery: $40,000 minus $2,000 is $38,000."
+    },
+    {
+      "id": "l12",
+      "lane": "p1",
+      "col": 3,
+      "type": "cloud",
+      "icon": "none",
+      "label": "Line 12e: deduction",
+      "sublabel": "standard or Schedule A",
+      "tag": "Form 1040, page 2",
+      "explanation": "Lines 12a to 12d are check boxes that change the standard deduction: someone can claim you as a dependent (12a), your spouse itemizes on a separate return (12b), dual-status alien (12c), and born before January 2, 1961, or blind (12d). Line 12e is the standard deduction or the Schedule A total. For 2025 the printed standard deduction is $15,750 single or married filing separately, $31,500 married filing jointly or qualifying surviving spouse, and $23,625 head of household. Avery checks no boxes and enters $15,750."
+    },
+    {
+      "id": "l15",
+      "lane": "p1",
+      "col": 4,
+      "type": "cloud",
+      "icon": "none",
+      "label": "Line 15: taxable income",
+      "sublabel": "line 11b minus line 14",
+      "tag": "Form 1040, page 2",
+      "explanation": "Line 13a is the QBI deduction and line 13b the Schedule 1-A deductions. Line 14 adds lines 12e, 13a and 13b. Line 15 subtracts line 14 from line 11b; if the result is zero or less, enter zero. Avery: line 14 is $15,750, and $38,000 minus $15,750 is $22,250."
+    },
+    {
+      "id": "l16",
+      "lane": "p2",
+      "col": 4,
+      "type": "cloud",
+      "icon": "none",
+      "label": "Line 16: tax",
+      "sublabel": "Tax Table or a worksheet",
+      "tag": "Form 1040, lines 16–18",
+      "explanation": "Line 16 is the tax on line 15, from the Tax Table if line 15 is under $100,000, otherwise from the Tax Computation Worksheet, or from the Qualified Dividends and Capital Gain Tax Worksheet or the Schedule D Tax Worksheet when lower capital gain rates apply. Line 17 adds Schedule 2, line 3 (the alternative minimum tax and any excess advance premium tax credit), and line 18 adds lines 16 and 17. Avery: the 2025 Tax Table shows $2,435 for $22,250 to $22,300 of taxable income, single, so lines 16 and 18 are $2,435."
+    },
+    {
+      "id": "l22",
+      "lane": "p2",
+      "col": 3,
+      "type": "cloud",
+      "icon": "none",
+      "label": "Lines 19–22: credits",
+      "sublabel": "line 22 not below zero",
+      "tag": "Form 1040, page 2",
+      "explanation": "Line 19 is the child tax credit or credit for other dependents from Schedule 8812. Line 20 is the other nonrefundable credits from Schedule 3, line 8. Line 21 adds them, and line 22 subtracts line 21 from line 18; if the result is zero or less, enter zero. That floor is what makes these credits nonrefundable. Avery has no credits, so line 22 is $2,435."
+    },
+    {
+      "id": "l24",
+      "lane": "p2",
+      "col": 2,
+      "type": "cloud",
+      "icon": "none",
+      "label": "Line 24: total tax",
+      "sublabel": "line 22 plus line 23",
+      "tag": "Form 1040, page 2",
+      "explanation": "Line 23 carries other taxes, including self-employment tax, from Schedule 2, line 21. Line 24 adds lines 22 and 23: this is total tax. Avery has no other taxes, so line 24 is $2,435."
+    },
+    {
+      "id": "l34",
+      "lane": "p2",
+      "col": 1,
+      "type": "cloud",
+      "icon": "none",
+      "label": "Line 34 or line 37",
+      "sublabel": "refund or amount owed",
+      "tag": "Form 1040, page 2",
+      "explanation": "If line 33 is more than line 24, line 34 is the overpayment. Line 35a is the part refunded and line 36 the part applied to 2026 estimated tax. If line 24 is more than line 33, line 37 is the amount owed. Avery: $3,000 minus $2,435 is $565 on line 34, all refunded on line 35a."
+    },
+    {
+      "id": "l33",
+      "lane": "p2",
+      "col": 0,
+      "type": "cloud",
+      "icon": "none",
+      "label": "Line 33: total payments",
+      "sublabel": "lines 25d, 26 and 32",
+      "tag": "Form 1040, page 2",
+      "explanation": "Line 25d totals federal income tax withheld (25a from Forms W-2, 25b from Forms 1099, 25c from other forms). Line 26 is estimated tax payments and last year's overpayment applied. Line 32 totals the refundable credits on lines 27a to 31. Line 33 adds lines 25d, 26 and 32. Avery: $3,000 on lines 25a, 25d and 33."
+    },
+    {
+      "id": "cred",
+      "lane": "sch2",
+      "col": 3,
+      "type": "messagebus",
+      "icon": "none",
+      "label": "Schedule 8812, Schedule 3",
+      "sublabel": "nonrefundable credits",
+      "tag": "to 1040 lines 19, 20",
+      "explanation": "Schedule 8812 figures the child tax credit and the credit for other dependents, entered on Form 1040, line 19. Schedule 3, Part I lists the other nonrefundable credits, such as the foreign tax credit, the child and dependent care credit (Form 2441), education credits (Form 8863) and the retirement savings contributions credit (Form 8880); its line 8 total goes on Form 1040, line 20. Avery has none."
+    },
+    {
+      "id": "s2",
+      "lane": "sch2",
+      "col": 2,
+      "type": "messagebus",
+      "icon": "none",
+      "label": "Schedule 2",
+      "sublabel": "additional taxes",
+      "tag": "line 3 to 17; line 21 to 23",
+      "explanation": "Schedule 2, Part I holds the alternative minimum tax (Form 6251) and the repayment of excess advance premium tax credit; its line 3 goes on Form 1040, line 17, before the credits. Part II holds the other taxes, such as self-employment tax (Schedule SE), the additional tax on early retirement withdrawals (Form 5329), the additional Medicare tax (Form 8959) and the net investment income tax (Form 8960); its line 21 goes on Form 1040, line 23, after the credits. Avery has none."
+    },
+    {
+      "id": "payw",
+      "lane": "sch2",
+      "col": 0,
+      "type": "messagebus",
+      "icon": "none",
+      "label": "Withholding and credits",
+      "sublabel": "W-2 box 2, refundable credits",
+      "tag": "to 1040 lines 25a–31",
+      "explanation": "Federal income tax withheld comes from Form W-2, box 2 (line 25a) and from Forms 1099 (line 25b). The refundable credits are the earned income credit (line 27a), the additional child tax credit from Schedule 8812 (line 28), the American opportunity credit from Form 8863 (line 29), the refundable adoption credit from Form 8839 (line 30) and other refundable credits from Schedule 3, line 15 (line 31). Avery: $3,000 from W-2 box 2 on line 25a, and no refundable credits."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_w2_l1",
+      "from": "w2",
+      "to": "l1",
+      "label": "box 1 to 1a"
+    },
+    {
+      "id": "e_l1_l9",
+      "from": "l1",
+      "to": "l9"
+    },
+    {
+      "id": "e_s1p1_l9",
+      "from": "s1p1",
+      "to": "l9",
+      "label": "line 10 to 8"
+    },
+    {
+      "id": "e_l9_l11",
+      "from": "l9",
+      "to": "l11"
+    },
+    {
+      "id": "e_s1p2_l11",
+      "from": "s1p2",
+      "to": "l11",
+      "label": "line 26 to 10"
+    },
+    {
+      "id": "e_l11_l12",
+      "from": "l11",
+      "to": "l12"
+    },
+    {
+      "id": "e_schA_l12",
+      "from": "schA",
+      "to": "l12",
+      "label": "line 17"
+    },
+    {
+      "id": "e_l12_l15",
+      "from": "l12",
+      "to": "l15"
+    },
+    {
+      "id": "e_s1a_l15",
+      "from": "s1a",
+      "to": "l15",
+      "label": "to 13a, 13b"
+    },
+    {
+      "id": "e_l15_l16",
+      "from": "l15",
+      "to": "l16",
+      "label": "line 15"
+    },
+    {
+      "id": "e_l16_l22",
+      "from": "l16",
+      "to": "l22",
+      "label": "line 18"
+    },
+    {
+      "id": "e_cred_l22",
+      "from": "cred",
+      "to": "l22",
+      "label": "to 19, 20"
+    },
+    {
+      "id": "e_l22_l24",
+      "from": "l22",
+      "to": "l24",
+      "label": "line 22"
+    },
+    {
+      "id": "e_s2_l24",
+      "from": "s2",
+      "to": "l24",
+      "label": "line 21 to 23"
+    },
+    {
+      "id": "e_l24_l34",
+      "from": "l24",
+      "to": "l34",
+      "label": "line 24"
+    },
+    {
+      "id": "e_payw_l33",
+      "from": "payw",
+      "to": "l33",
+      "label": "to 25a–31"
+    },
+    {
+      "id": "e_l33_l34",
+      "from": "l33",
+      "to": "l34",
+      "label": "line 33"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "How to read it",
+      "items": [
+        "Each box is a form, a schedule or a group of Form 1040 lines. Each arrow is a number moving from one line to another.",
+        "The top lane feeds page 1 and the top of page 2. The bottom lane feeds the tax, credit and payment lines.",
+        "Click a box to see what it holds and where Avery's numbers from the worked example land."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Tax year",
+      "items": [
+        "Line numbers are from the 2025 Form 1040 and its schedules.",
+        "New for 2025: line 7 is split into 7a and 7b, line 11 into 11a and 11b, line 12 into the 12a to 12d check boxes and the 12e amount, line 13b and Schedule 1-A carry the new deductions, and line 30 is the refundable adoption credit.",
+        "The IRS renumbers lines from time to time, so check the current year's forms before relying on a line number."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Not drawn here",
+      "items": [
+        "Schedules B, C, D, E and SE, and Form 4797, which feed Schedule 1 or lines 2b to 7a.",
+        "The tax worksheets used for capital gains and qualified dividends.",
+        "Line 38, the estimated tax penalty, and the third-party designee and signature sections."
+      ]
+    }
+  ]
+}

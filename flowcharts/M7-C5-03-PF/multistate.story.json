@@ -1,0 +1,199 @@
+{
+  "version": 2,
+  "title": "A Business and a State Income Tax",
+  "intro": "A business that sells across state lines has to ask the same questions about each state: does the state have the power to tax it, does federal law protect it, and what share of its income belongs to that state. Each decision box asks one yes/no question. Watch the steps, then click any box to read its rule. States write their own rules, so the answers can differ from state to state.",
+  "outro": "A state can tax a business only if there is nexus, either physical presence or an economic threshold. P.L. 86-272 can still shield a seller of tangible goods from a net income tax. Each sale is then assigned to a state by that state's sourcing rule, and the state's formula turns those sales into a percentage of the business's income. States do not coordinate, so the percentages from different states can add to more or less than 100 percent.",
+  "scenes": [
+    {
+      "title": "1 · Physical presence",
+      "points": [
+        {
+          "anchor": "n_phys",
+          "title": "The traditional test",
+          "text": "Owning or leasing property, having employees or agents, or keeping inventory in a state gives the business nexus there. Nexus is decided separately for each state.",
+          "caption": "Start with physical presence."
+        }
+      ]
+    },
+    {
+      "title": "2 · Economic nexus",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "n_econ",
+          "via": "e_phys_no",
+          "title": "Sales over a threshold",
+          "text": "Many states tax a business whose sales into the state pass a statutory threshold, even with no physical presence. South Dakota v. Wayfair (2018) is a sales tax case, and many states apply the same idea to income tax.",
+          "caption": "No physical presence is not the end of the question."
+        },
+        {
+          "anchor": "n_none",
+          "via": "e_econ_no",
+          "title": "No nexus",
+          "text": "If neither test is met, the state cannot tax the business's income, and the business has no filing duty there.",
+          "caption": "Below the threshold, no state income tax."
+        }
+      ]
+    },
+    {
+      "title": "3 · P.L. 86-272",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "n_272",
+          "via": "e_econ_yes",
+          "title": "A federal shield",
+          "text": "A state may not impose a net income tax on a seller whose only activity in the state is soliciting orders for tangible goods that are approved and shipped from outside the state. 15 U.S.C. § 381.",
+          "caption": "With nexus, ask whether federal law protects the seller."
+        },
+        {
+          "anchor": "n_prot",
+          "via": "e_272_yes",
+          "title": "Protected",
+          "text": "Services, intangibles, extra activity and gross receipts taxes are outside the protection, so other taxes can still apply.",
+          "caption": "Protected from the net income tax only."
+        }
+      ]
+    },
+    {
+      "title": "4 · Goods or services",
+      "points": [
+        {
+          "anchor": "s_goods",
+          "via": "e_272_no",
+          "title": "Each sale gets a state",
+          "text": "Sales of tangible goods are usually assigned to the state where the buyer receives them. Services and intangibles follow a different rule.",
+          "caption": "Source every sale to one state."
+        }
+      ]
+    },
+    {
+      "title": "5 · Throwback",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "t_dest",
+          "via": "e_goods_yes",
+          "title": "Taxable where delivered?",
+          "text": "If the seller cannot be taxed in the delivery state, a state with a throwback rule counts the sale in its own sales factor. A few states remove the sale from the factor instead.",
+          "caption": "Throwback catches goods no state would otherwise tax."
+        },
+        {
+          "anchor": "s_back",
+          "via": "e_dest_no",
+          "title": "Thrown back to origin",
+          "text": "The shipping state adds the sale to its factor. Without a throwback rule the income can be taxed in no state.",
+          "caption": "A state rule, not a federal one."
+        }
+      ]
+    },
+    {
+      "title": "6 · Services and intangibles",
+      "points": [
+        {
+          "anchor": "s_mkt",
+          "via": "e_goods_no",
+          "title": "Market or cost of performance",
+          "text": "Market-based states assign the sale to the customer's location. Cost-of-performance states assign it to where the seller does the work. When two states use different rules, both can claim the same sale.",
+          "caption": "States are split on this question."
+        }
+      ]
+    },
+    {
+      "title": "7 · The sale is assigned",
+      "points": [
+        {
+          "anchor": "s_num",
+          "via": "e_mkt_yes",
+          "title": "Added to a state's factor",
+          "text": "Under either rule the sale is assigned to a state. If two states each claim it, their percentages add to more than 100 percent. If neither claims it, they add to less.",
+          "caption": "No one makes the states agree."
+        }
+      ]
+    },
+    {
+      "title": "8 · The formula",
+      "points": [
+        {
+          "anchor": "a_form",
+          "via": "e_num_form",
+          "title": "Single sales factor or three factors",
+          "text": "Most states use sales only. Some average property, payroll and sales, and some count sales twice.",
+          "caption": "Apportionment follows the state's own formula."
+        }
+      ]
+    },
+    {
+      "title": "9 · The percentage",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "a_sales",
+          "via": "e_form_yes",
+          "title": "Sales over all sales",
+          "text": "The percentage is the state's sales divided by the business's sales everywhere.",
+          "caption": "Single sales factor."
+        },
+        {
+          "anchor": "a_three",
+          "via": "e_form_no",
+          "title": "Weighted factors",
+          "text": "The percentage is the average of the property, payroll and sales factors, with sales counted twice in a double-weighted state.",
+          "caption": "Three factors."
+        }
+      ]
+    },
+    {
+      "title": "10 · Apportioned income",
+      "points": [
+        {
+          "anchor": "a_pct",
+          "via": "e_sales_pct",
+          "title": "A share of the income",
+          "text": "The business multiplies its apportionable income by the percentage. Each state does this on its own, so the shares do not have to total 100 percent.",
+          "caption": "Each state computes its own share."
+        }
+      ]
+    },
+    {
+      "title": "11 · The tax and relief",
+      "points": [
+        {
+          "anchor": "x_tax",
+          "via": "e_pct_tax",
+          "title": "Rate times apportioned income",
+          "text": "The state applies its rate to the apportioned income. Rates and bases change often, so this page shows none.",
+          "caption": "The state's tax."
+        },
+        {
+          "anchor": "x_cred",
+          "via": "e_tax_cred",
+          "title": "Credit for the other state's tax?",
+          "text": "Individuals and owners of pass-through entities commonly get a resident credit from their home state. A C corporation usually does not, because apportionment is meant to divide the income.",
+          "caption": "Relief for double tax is not automatic."
+        }
+      ],
+      "action": "parallel"
+    },
+    {
+      "title": "12 · The result",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "x_credit",
+          "via": "e_cred_yes",
+          "title": "Credit, if allowed",
+          "text": "The credit is limited by the state's rules, such as the amount of its own tax on that income.",
+          "caption": "A credit reduces the double tax."
+        },
+        {
+          "anchor": "x_pay",
+          "via": "e_cred_no",
+          "title": "Pay the tax",
+          "text": "With no credit, two states taxing the same income cost more than one state would.",
+          "caption": "No relief available."
+        }
+      ]
+    }
+  ]
+}

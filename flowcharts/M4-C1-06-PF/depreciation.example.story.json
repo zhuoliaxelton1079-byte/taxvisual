@@ -1,0 +1,183 @@
+{
+  "version": 2,
+  "title": "Worked Example: One Bakery, Five Assets",
+  "intro": "Riley owns a wholesale bakery that bakes bread for grocery stores, as a sole proprietor, files on a calendar year, and has $150,000 of business income before depreciation. Riley has no business assets from earlier years. In 2025 Riley places five assets in service. Follow each one through the chart. All amounts are made up for practice, and the rates and limits are the 2025 ones. Click any box to read its rule.",
+  "outro": "Riley's 2025 total on Form 4562, line 22 is $75,334: $30,000 of section 179, $34,000 of special allowance, $9,734 of MACRS in Part III, and $1,600 for the car in Part V. The furniture and computers are fully deducted in year one; the oven, building and car keep depreciating in later years.",
+  "scenes": [
+    {
+      "title": "1 · Riley's five assets",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "asset",
+          "title": "Placed in service in 2025",
+          "text": "Office furniture, $30,000, March. A commercial oven, $60,000: the binding contract was signed January 10, 2025, and it was placed in service in February. Computers, $10,000, bought and placed in service in November. A car (5,000 pounds), $40,000, May, used 40% for business. The bakery building, $390,000 not counting the land, July.",
+          "caption": "Five assets, one year."
+        },
+        {
+          "anchor": "notdep",
+          "title": "The land",
+          "text": "Riley also paid $110,000 for the land under the building. Land is never depreciated.",
+          "caption": "The land stops here."
+        }
+      ]
+    },
+    {
+      "title": "2 · Basis",
+      "points": [
+        {
+          "anchor": "basis",
+          "via": [
+            "e_a_dep",
+            "e_dep_yes",
+            "e_tang_yes"
+          ],
+          "title": "All five are depreciable and tangible",
+          "text": "Each basis is its cost, except the car: $40,000 × 40% business use = $16,000.",
+          "caption": "The car's basis is the business part."
+        }
+      ]
+    },
+    {
+      "title": "3 · The car: listed property",
+      "points": [
+        {
+          "anchor": "bus50",
+          "via": [
+            "e_basis_listed",
+            "e_listed_yes"
+          ],
+          "title": "40% business use",
+          "text": "A passenger car is listed property, and 40% is not more than 50%.",
+          "caption": "The car fails the 50% test."
+        },
+        {
+          "anchor": "adsonly",
+          "via": "e_bus_no",
+          "title": "ADS straight line: $1,600",
+          "text": "No section 179, no special allowance. The ADS period for a car is 5 years, and the first year under the half-year convention is 10%: $16,000 × 10% = $1,600. The 2025 cap would allow up to $12,200 × 40% = $4,880, so the cap does not bite. On the forms: Form 4562, Part V, line 27, which flows through line 28 to line 21.",
+          "caption": "The car: $1,600."
+        }
+      ]
+    },
+    {
+      "title": "4 · The furniture: section 179",
+      "points": [
+        {
+          "anchor": "s179",
+          "via": [
+            "e_listed_no",
+            "e_179_yes"
+          ],
+          "title": "Riley elects § 179 on the furniture: $30,000",
+          "text": "Riley's section 179 property cost is far below $4,000,000, so the full $2,500,000 limit applies, and $30,000 is well under the business income limit. That limit is taxable business income figured before section 179 but after the other depreciation: $150,000 - $34,000 - $9,734 - $1,600 = $104,666. All $30,000 is deducted, so nothing is left for the special allowance or MACRS. On the forms: Form 4562, Part I, line 12.",
+          "caption": "Furniture: $30,000, fully deducted."
+        }
+      ]
+    },
+    {
+      "title": "5 · The oven: 40% bonus",
+      "points": [
+        {
+          "anchor": "bonq",
+          "via": "e_179_no",
+          "title": "No § 179; qualified for bonus",
+          "text": "Riley does not elect section 179 on the oven. A bakery that makes bread for resale is food manufacturing (asset class 20.4), so the oven is 7-year property, well under 20 years, and does not have to use ADS.",
+          "caption": "The oven qualifies."
+        },
+        {
+          "anchor": "bonus",
+          "via": "e_bonq_yes",
+          "title": "Contract before January 20: 40%",
+          "text": "The binding contract was signed January 10, 2025, before January 20, so the rate is 40%, not 100%, even though the oven was placed in service in February. $60,000 × 40% = $24,000. On the forms: Form 4562, line 14.",
+          "caption": "Oven: $24,000 of special allowance."
+        },
+        {
+          "anchor": "rest",
+          "via": "e_bonus_rest",
+          "title": "$36,000 left for MACRS",
+          "text": "$60,000 - $24,000 = $36,000.",
+          "caption": "The rest goes to MACRS."
+        }
+      ]
+    },
+    {
+      "title": "6 · The computers: 100% bonus",
+      "points": [
+        {
+          "anchor": "bonus",
+          "via": [
+            "e_179_no",
+            "e_bonq_yes"
+          ],
+          "title": "Bought after January 19: 100%",
+          "text": "The computers are 5-year property bought in November, after January 19, 2025, so the rate is 100%: $10,000. Nothing is left for MACRS. On the forms: Form 4562, line 14, which totals $34,000 with the oven.",
+          "caption": "Computers: $10,000, fully deducted."
+        }
+      ]
+    },
+    {
+      "title": "7 · The building: no write-offs, mid-month",
+      "points": [
+        {
+          "anchor": "bonq",
+          "via": [
+            "e_listed_no",
+            "e_179_no"
+          ],
+          "title": "A building is not qualified property",
+          "text": "A 39-year building is not section 179 property and its recovery period is over 20 years, so it gets neither write-off.",
+          "caption": "No § 179, no bonus."
+        },
+        {
+          "anchor": "mm",
+          "via": [
+            "e_bonq_no",
+            "e_rest_adsq",
+            "e_ads_no",
+            "e_gds_real",
+            "e_real_yes"
+          ],
+          "title": "39 years, mid-month: $4,590",
+          "text": "GDS, nonresidential real property, straight line over 39 years, placed in service in July: $390,000 × 1.177% = $4,590 (Pub. 946, Table A-7a). On the forms: Form 4562, line 19j.",
+          "caption": "Building: $4,590."
+        }
+      ]
+    },
+    {
+      "title": "8 · The 40% test",
+      "points": [
+        {
+          "anchor": "q4",
+          "via": [
+            "e_rest_adsq",
+            "e_ads_no",
+            "e_gds_real",
+            "e_real_no"
+          ],
+          "title": "$10,000 of $86,000 is in the fourth quarter",
+          "text": "Count the personal property only, after section 179 but before the special allowance: furniture $0 (all expensed), oven $60,000, car $16,000, computers $10,000. Total $86,000. Only the computers were placed in service in October to December: $10,000 is 11.6% of $86,000. The building is left out. Note that the computers count at full basis even though they were 100% bonused.",
+          "caption": "11.6% is not more than 40%."
+        },
+        {
+          "anchor": "hy",
+          "via": "e_q4_no",
+          "title": "Half-year: oven $5,144",
+          "text": "The oven is 7-year GDS property: $36,000 × 14.29% = $5,144 (Pub. 946, Table A-1). On the forms: Form 4562, line 19c. Lines 19c and 19j together are $9,734.",
+          "caption": "Oven: $5,144 of MACRS."
+        }
+      ]
+    },
+    {
+      "title": "9 · What if Riley had waited?",
+      "points": [
+        {
+          "anchor": "mq",
+          "title": "Buy the oven in December instead",
+          "text": "If the oven had been placed in service in December, the fourth quarter would hold $70,000 of $86,000, or 81%. Every piece of 2025 personal property would switch to mid-quarter, The oven's first year would drop to 3.57% of $36,000 = $1,285 (Pub. 946, Table A-5). Not everything falls: the car, placed in service in May (second quarter), would get 12.5% of $16,000 = $2,000 instead of $1,600.",
+          "caption": "Timing can flip the convention."
+        }
+      ]
+    }
+  ]
+}

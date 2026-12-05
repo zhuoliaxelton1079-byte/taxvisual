@@ -1,0 +1,335 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Which Return Do We File?",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M7-C3-04-PF.native.html",
+    "legend": {
+      "entries": {
+        "database": {
+          "label": "Decision (yes / no)"
+        },
+        "cloud": {
+          "label": "Return to file"
+        },
+        "security": {
+          "label": "No return, or status lost"
+        },
+        "backend": {
+          "label": "Status continues"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "who",
+      "label": "Who is the organization?"
+    },
+    {
+      "id": "none",
+      "label": "No return, or status lost",
+      "variant": "exception"
+    },
+    {
+      "id": "size",
+      "label": "Size"
+    },
+    {
+      "id": "ret",
+      "label": "Annual return"
+    },
+    {
+      "id": "add",
+      "label": "Also, and what if we stop?"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "exempt",
+      "lane": "who",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "Exempt from filing?",
+      "sublabel": "church or similar",
+      "tag": "§ 6033(a)(3)",
+      "explanation": "Most organizations exempt under § 501(a) must file an annual return (IRC § 6033(a)(1)). The statute excuses churches, their integrated auxiliaries, conventions or associations of churches, and the exclusively religious activities of religious orders (IRC § 6033(a)(3)(A)). The regulations and IRS guidance excuse a few other groups, such as certain governmental units (Reg. § 1.6033-2(g); Rev. Proc. 95-48). An excused organization files no annual return, but it can still owe Form 990-T for unrelated business income."
+    },
+    {
+      "id": "pf",
+      "lane": "who",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "Private foundation?",
+      "sublabel": "not a public charity",
+      "tag": "§ 509(a)",
+      "explanation": "A private foundation is a § 501(c)(3) organization that is not a public charity under § 509(a), usually because it is supported by a small group of donors rather than by the public. Every private foundation files Form 990-PF each year, whatever its size or financial status. The 990-N is not available to a private foundation."
+    },
+    {
+      "id": "r990pf",
+      "lane": "ret",
+      "col": 1,
+      "type": "cloud",
+      "icon": "success",
+      "label": "File Form 990-PF",
+      "sublabel": "every private foundation",
+      "tag": "§ 6033(a)(1)",
+      "explanation": "Form 990-PF reports the foundation's investment income, the excise tax on net investment income under § 4940, and its distributions and compliance with the private foundation rules of §§ 4941–4945. The return is required regardless of size."
+    },
+    {
+      "id": "big",
+      "lane": "size",
+      "col": 3,
+      "type": "database",
+      "icon": "decision",
+      "label": "At the Form 990 size?",
+      "sublabel": "receipts or assets",
+      "tag": "Form 990 instr.",
+      "explanation": "An organization that files an annual return and does not use the 990-N chooses its form by size. For 2025, an organization with gross receipts for the year of $200,000 or more, or total assets at the end of the year of $500,000 or more, files the full Form 990. An organization below both limits can use Form 990-EZ. The test is 'or more' for both amounts, so an organization with exactly $200,000 of receipts files Form 990. Receipts here are the current year's, not an average."
+    },
+    {
+      "id": "epost",
+      "lane": "size",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "Within e-Postcard limit?",
+      "sublabel": "receipts normally small",
+      "tag": "§ 6033(i)",
+      "explanation": "An organization whose gross receipts are normally $50,000 or less can file the electronic Form 990-N, or e-Postcard (IRC § 6033(i)). The IRS sets this limit under § 6033(a)(3)(B). Normally means: for an organization in its first year, $75,000 or less received or pledged that year; for one between one and three years old, an average of $60,000 or less over its first two years; for an older one, an average of $50,000 or less over the last three years, counting this one. Total assets do not matter for this test. The 990-N asks only for the name, address, EIN, tax year, a principal officer and confirmation that receipts are normally within the limit. An eligible organization may file Form 990 or 990-EZ instead."
+    },
+    {
+      "id": "r990",
+      "lane": "ret",
+      "col": 3,
+      "type": "cloud",
+      "icon": "success",
+      "label": "File Form 990",
+      "sublabel": "the full return",
+      "tag": "§ 6033(a)(1)",
+      "explanation": "The full Form 990 reports the organization's mission, governance, finances, compensation and schedules for specific activities. It is required when gross receipts are $200,000 or more or end-of-year total assets are $500,000 or more, unless the organization qualifies for the 990-N. An organization that is not eligible for the shorter forms files it as well."
+    },
+    {
+      "id": "r990ez",
+      "lane": "ret",
+      "col": 4,
+      "type": "cloud",
+      "icon": "success",
+      "label": "File Form 990-EZ",
+      "sublabel": "the short return",
+      "tag": "§ 6033(a)(1)",
+      "explanation": "Form 990-EZ is for an organization with gross receipts under $200,000 and end-of-year total assets under $500,000 that does not qualify for, or chooses not to file, the 990-N. It is optional: an eligible organization may file Form 990 instead."
+    },
+    {
+      "id": "r990n",
+      "lane": "ret",
+      "col": 2,
+      "type": "cloud",
+      "icon": "success",
+      "label": "File Form 990-N",
+      "sublabel": "the e-Postcard",
+      "tag": "§ 6033(i)",
+      "explanation": "The 990-N is filed online and is due on the 15th day of the fifth month after the end of the tax year. It is a notice, not a financial return, and it is not available to private foundations. An eligible organization may file a Form 990 or 990-EZ instead."
+    },
+    {
+      "id": "ut",
+      "lane": "add",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "Unrelated gross income?",
+      "sublabel": "at the Form 990-T limit",
+      "tag": "§ 6012(a)(2), (4)",
+      "explanation": "This is a separate question. Any exempt organization with gross income of $1,000 or more from an unrelated trade or business must file Form 990-T, in addition to whichever annual return applies (IRC § 6012(a)(2), (4); Reg. §§ 1.6012-2(e), 1.6012-3(a)(5)). Gross income means gross receipts less the cost of goods sold. The unrelated business test is drawn in the UBIT chart."
+    },
+    {
+      "id": "f990t",
+      "lane": "add",
+      "col": 1,
+      "type": "cloud",
+      "icon": "success",
+      "label": "Also file Form 990-T",
+      "sublabel": "in addition",
+      "tag": "§ 6012(a)(2), (4)",
+      "explanation": "Form 990-T reports unrelated business taxable income and the tax on it. It does not replace the annual return, and it is required even for an organization that is excused from filing an annual return."
+    },
+    {
+      "id": "miss",
+      "lane": "add",
+      "col": 3,
+      "type": "database",
+      "icon": "decision",
+      "label": "Skipped three years?",
+      "sublabel": "no return or notice",
+      "tag": "§ 6033(j)",
+      "explanation": "If an organization required to file an annual return or notice fails to do so for three consecutive years, its exempt status is revoked automatically on the due date of the third missed filing (IRC § 6033(j)). The 990-N counts as a required filing. The organization must apply for reinstatement. A small organization eligible for the 990-EZ or 990-N that applies within 15 months can often be reinstated back to the revocation date. Others must show reasonable cause for the missed years to get a retroactive date (§ 6033(j)(3); Rev. Proc. 2014-11)."
+    },
+    {
+      "id": "kept",
+      "lane": "add",
+      "col": 4,
+      "yOffset": 55,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Status continues",
+      "sublabel": "filings are current",
+      "tag": "§ 6033(j)",
+      "explanation": "As long as the organization files each required return or notice, automatic revocation does not apply. Late filings can still bring penalties, which are not drawn here."
+    },
+    {
+      "id": "nofile",
+      "lane": "none",
+      "col": 0,
+      "type": "security",
+      "icon": "failure",
+      "label": "No annual return",
+      "sublabel": "excused from filing",
+      "tag": "§ 6033(a)(3)",
+      "explanation": "An excused organization, such as a church, files no annual return. It does not lose its exemption by not filing."
+    },
+    {
+      "id": "no_t",
+      "lane": "none",
+      "col": 2,
+      "type": "security",
+      "icon": "failure",
+      "label": "No Form 990-T",
+      "sublabel": "gross income under the limit",
+      "tag": "§ 6012(a)(2), (4)",
+      "explanation": "If gross income from unrelated business is under the limit, Form 990-T is not required."
+    },
+    {
+      "id": "revoked",
+      "lane": "none",
+      "col": 4,
+      "type": "security",
+      "icon": "failure",
+      "label": "Exempt status revoked",
+      "sublabel": "automatic by law",
+      "tag": "§ 6033(j)",
+      "explanation": "The organization is no longer exempt. Its income is taxable, and it must apply to the IRS to regain exemption."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_x_y",
+      "from": "exempt",
+      "to": "nofile",
+      "label": "yes",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_x_n",
+      "from": "exempt",
+      "to": "pf",
+      "label": "no"
+    },
+    {
+      "id": "e_pf_y",
+      "from": "pf",
+      "to": "r990pf",
+      "label": "yes"
+    },
+    {
+      "id": "e_pf_n",
+      "from": "pf",
+      "to": "epost",
+      "label": "no"
+    },
+    {
+      "id": "e_ep_y",
+      "from": "epost",
+      "to": "r990n",
+      "label": "yes"
+    },
+    {
+      "id": "e_ep_n",
+      "from": "epost",
+      "to": "big",
+      "label": "no"
+    },
+    {
+      "id": "e_big_y",
+      "from": "big",
+      "to": "r990",
+      "label": "yes"
+    },
+    {
+      "id": "e_big_n",
+      "from": "big",
+      "to": "r990ez",
+      "label": "no"
+    },
+    {
+      "id": "e_ut_y",
+      "from": "ut",
+      "to": "f990t",
+      "label": "yes"
+    },
+    {
+      "id": "e_ut_n",
+      "from": "ut",
+      "to": "no_t",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_m_y",
+      "from": "miss",
+      "to": "revoked",
+      "label": "yes",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_m_n",
+      "from": "miss",
+      "to": "kept",
+      "label": "no"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Three separate questions",
+      "items": [
+        "Which annual return: private foundation first, then the e-Postcard test, then size.",
+        "Is Form 990-T also required for unrelated business income?",
+        "What happens if required filings stop: automatic revocation."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Size tests",
+      "items": [
+        "The e-Postcard test comes first and looks only at gross receipts, normally an average over several years.",
+        "Both Form 990 limits use 'or more', and assets are counted at year end.",
+        "Form 990-EZ is optional for an eligible organization."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Private foundations are different",
+      "items": [
+        "They file Form 990-PF whatever their size.",
+        "They cannot use the 990-N.",
+        "The excise taxes of §§ 4940–4945 are reported on that return."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Not drawn here",
+      "items": [
+        "Special rules for supporting organizations and sponsors of donor-advised funds.",
+        "Group returns, short tax years, and state filing and charitable solicitation rules.",
+        "Late-filing penalties and public disclosure rules.",
+        "Form 1023 and the application for recognition of exempt status.",
+        "Reinstatement procedures after revocation."
+      ]
+    }
+  ]
+}

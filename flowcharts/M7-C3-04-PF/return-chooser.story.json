@@ -1,0 +1,145 @@
+{
+  "version": 2,
+  "title": "Which Return Do We File?",
+  "intro": "An exempt organization chooses its annual return by what it is and how large it is, and a separate rule adds Form 990-T for unrelated business income. A third rule revokes exempt status when required filings stop for three years. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "outro": "Churches and similar groups file no annual return. Every private foundation files Form 990-PF. Everyone else checks the e-Postcard test first, which looks only at receipts, then size: Form 990 at the large end and 990-EZ below it. Form 990-T is added whenever unrelated gross income reaches the limit, and three years without a required filing end exempt status.",
+  "scenes": [
+    {
+      "title": "1 · Excused from filing?",
+      "points": [
+        {
+          "anchor": "exempt",
+          "title": "Churches and similar groups",
+          "text": "Churches, their integrated auxiliaries and conventions of churches are excused. IRC § 6033(a)(3).",
+          "caption": "Most organizations file."
+        }
+      ]
+    },
+    {
+      "title": "2 · Private foundation?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "pf",
+          "via": "e_x_n",
+          "title": "Form 990-PF, always",
+          "text": "A private foundation files Form 990-PF whatever its size.",
+          "caption": "Check this before size."
+        },
+        {
+          "anchor": "r990pf",
+          "via": "e_pf_y",
+          "title": "990-PF",
+          "text": "The size tests do not apply to a private foundation.",
+          "caption": "990-PF."
+        }
+      ]
+    },
+    {
+      "title": "3 · Small",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "epost",
+          "via": "e_pf_n",
+          "title": "Normally $50,000 or less",
+          "text": "Gross receipts that are normally $50,000 or less go on the e-Postcard. Normally is an average, with higher limits for new organizations. Assets do not count. IRC § 6033(i).",
+          "caption": "Smallest organizations."
+        },
+        {
+          "anchor": "r990n",
+          "via": "e_ep_y",
+          "title": "990-N",
+          "text": "An online notice, not a financial return.",
+          "caption": "990-N."
+        }
+      ]
+    },
+    {
+      "title": "4 · Large end",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "big",
+          "via": "e_ep_n",
+          "title": "At or above the limits",
+          "text": "Gross receipts of $200,000 or more for the year, or total assets of $500,000 or more at year end, means Form 990. Both tests are 'or more'.",
+          "caption": "Either test can trigger Form 990."
+        },
+        {
+          "anchor": "r990",
+          "via": "e_big_y",
+          "title": "Form 990",
+          "text": "The full return.",
+          "caption": "Form 990."
+        }
+      ]
+    },
+    {
+      "title": "5 · Below both limits",
+      "points": [
+        {
+          "anchor": "r990ez",
+          "via": "e_big_n",
+          "title": "990-EZ",
+          "text": "The short return, optional for eligible organizations.",
+          "caption": "990-EZ."
+        }
+      ]
+    },
+    {
+      "title": "6 · Unrelated business",
+      "points": [
+        {
+          "anchor": "ut",
+          "title": "Gross income of $1,000 or more",
+          "text": "A separate test, applied to every exempt organization. IRC § 6012(a)(2).",
+          "caption": "Separate from the annual return."
+        }
+      ]
+    },
+    {
+      "title": "7 · File 990-T too",
+      "points": [
+        {
+          "anchor": "f990t",
+          "via": "e_ut_y",
+          "title": "In addition",
+          "text": "Form 990-T is filed in addition to the annual return.",
+          "caption": "Both returns."
+        }
+      ]
+    },
+    {
+      "title": "8 · Three missed years",
+      "points": [
+        {
+          "anchor": "miss",
+          "title": "Automatic revocation",
+          "text": "Failing to file required returns or notices for three consecutive years revokes exempt status. IRC § 6033(j).",
+          "caption": "The 990-N counts as a filing."
+        }
+      ]
+    },
+    {
+      "title": "9 · Outcomes",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "revoked",
+          "via": "e_m_y",
+          "title": "Revoked",
+          "text": "The organization must apply to regain exemption.",
+          "caption": "Status lost."
+        },
+        {
+          "anchor": "kept",
+          "via": "e_m_n",
+          "title": "Status continues",
+          "text": "Current filing keeps the status.",
+          "caption": "Current filings keep status."
+        }
+      ]
+    }
+  ]
+}

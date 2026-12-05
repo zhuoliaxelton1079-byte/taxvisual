@@ -1,0 +1,171 @@
+{
+  "version": 2,
+  "title": "What Happens When Something Goes Into a Partnership?",
+  "intro": "A partner who puts cash, property or services into a new partnership gets an interest in return. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch the steps for property first, then for services, and click any box to read its rule.",
+  "outro": "Property contributed for an interest is not taxed under § 721, unless the partnership is an investment company or part of the deal is a disguised sale. Only the net decrease in the contributor's liabilities counts as money received, and it is taxed only if it exceeds outside basis. Services are different: a capital interest is taxed at its value, and a profits interest in the safe harbor is not. Formation defers the gain on contributed property. It stays in the property and comes back to the contributor under § 704(c).",
+  "scenes": [
+    {
+      "title": "1 · What is the partner contributing?",
+      "points": [
+        {
+          "anchor": "what",
+          "title": "Property or services",
+          "text": "Under § 721(a), no gain or loss is recognized when property is contributed for a partnership interest. Services are not property, so they follow a separate path.",
+          "caption": "Split cash and property from services first."
+        }
+      ]
+    },
+    {
+      "title": "2 · Investment company?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "inv",
+          "via": "e_what_prop",
+          "title": "The § 721(b) exception",
+          "text": "If the transfer diversifies the partners' holdings in a partnership of mostly marketable securities, § 721(a) does not apply.",
+          "caption": "Check the investment company test."
+        },
+        {
+          "anchor": "t_inv",
+          "via": "e_inv_yes",
+          "title": "Gain, not loss",
+          "text": "The contributor recognizes gain on the transfer. Basis goes up by the gain, in both the interest and the property.",
+          "caption": "Gain is taxed now."
+        }
+      ]
+    },
+    {
+      "title": "3 · Disguised sale?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "dsale",
+          "via": "e_inv_no",
+          "title": "Cash back within two years",
+          "text": "A contribution and a payment back to the partner within two years of each other are presumed to be a sale of part of the property. Transfers more than two years apart are presumed not to be.",
+          "caption": "A cash-out can undo the deferral."
+        },
+        {
+          "anchor": "t_sale",
+          "via": "e_dsale_yes",
+          "title": "Part is a sale",
+          "text": "The part treated as sold is taxed as a sale, and the partnership takes a cost basis in it. The rest remains a contribution.",
+          "caption": "Only the sold part is taxed."
+        }
+      ]
+    },
+    {
+      "title": "4 · Net the liabilities",
+      "points": [
+        {
+          "anchor": "net",
+          "via": "e_dsale_no",
+          "title": "Relief minus the new share",
+          "text": "Debt the partnership assumes or takes the property subject to lowers the contributor's own liabilities, which is a deemed distribution of money. The contributor's share of partnership liabilities rises, which is a deemed contribution. The two are netted, and only the net decrease counts (Reg. § 1.752-1(f)).",
+          "caption": "Only the net decrease is a distribution."
+        }
+      ]
+    },
+    {
+      "title": "5 · Does the net decrease exceed basis?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "excess",
+          "via": "e_net",
+          "title": "The § 731(a)(1) test",
+          "text": "The net decrease is treated as money. Gain arises only to the extent it exceeds outside basis before the debt effect. A partnership has no rule that taxes debt in excess of basis at formation; that is a corporate rule.",
+          "caption": "Gain only above basis."
+        },
+        {
+          "anchor": "t_731",
+          "via": "e_exc_yes",
+          "title": "Gain on the excess",
+          "text": "The gain is treated as gain from selling the interest, which is generally capital. Outside basis becomes zero.",
+          "caption": "The excess is taxed."
+        }
+      ]
+    },
+    {
+      "title": "6 · Outside basis",
+      "points": [
+        {
+          "anchor": "basis",
+          "via": "e_exc_no",
+          "title": "Money plus basis, adjusted for debt",
+          "text": "Outside basis is the money contributed plus the adjusted basis of the property, plus the partner's share of partnership liabilities and minus the liabilities the partner is relieved of (§§ 722, 752).",
+          "caption": "Outside basis is the partner's tax cost."
+        }
+      ]
+    },
+    {
+      "title": "7 · Inside basis and built-in gain",
+      "points": [
+        {
+          "anchor": "inside",
+          "via": "e_basis_inside",
+          "title": "Carryover basis",
+          "text": "The partnership takes the contributor's basis in each asset (§ 723). The built-in gain stays in the asset, and § 704(c)(1)(A) allocates it back to the contributor when the property is sold.",
+          "caption": "The gain is deferred, not forgiven."
+        }
+      ]
+    },
+    {
+      "title": "8 · Services: a capital interest",
+      "points": [
+        {
+          "anchor": "cap",
+          "via": "e_what_svc",
+          "title": "A share of the assets",
+          "text": "A capital interest would share in the proceeds if the partnership liquidated right after the grant. If the partner has no property to contribute, the question is whether the interest has a liquidation value.",
+          "caption": "Does the interest share in existing assets?"
+        }
+      ]
+    },
+    {
+      "title": "9 · Capital interest: taxed",
+      "points": [
+        {
+          "anchor": "t_svc",
+          "via": "e_cap_yes",
+          "title": "Compensation income",
+          "text": "A vested capital interest received for services is compensation, taxed as ordinary income at fair market value. The partner's outside basis equals the income recognized.",
+          "caption": "A capital interest is taxed when received."
+        }
+      ]
+    },
+    {
+      "title": "10 · Profits interest: the safe harbor",
+      "points": [
+        {
+          "anchor": "prof",
+          "via": "e_cap_no",
+          "title": "Rev. Proc. 93-27 and 2001-43",
+          "text": "A profits interest is not taxed at the grant unless it relates to a predictable income stream, is sold within two years, or is a publicly traded partnership interest. An unvested one also needs the partnership and the partner to treat the partner as owner from the grant date.",
+          "caption": "Three tests keep the safe harbor."
+        }
+      ]
+    },
+    {
+      "title": "11 · Profits interest: the result",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "svc_ok",
+          "via": "e_prof_yes",
+          "title": "Not taxed at grant",
+          "text": "No income at the grant, and no deduction for the partnership. Outside basis from the grant is zero.",
+          "caption": "Inside the safe harbor, no tax now."
+        },
+        {
+          "anchor": "t_svc",
+          "via": "e_prof_no",
+          "title": "Outside the safe harbor",
+          "text": "The interest can be taxed as compensation when it is granted, the same as a capital interest.",
+          "caption": "Fail a test, and the interest can be taxed."
+        }
+      ]
+    }
+  ]
+}

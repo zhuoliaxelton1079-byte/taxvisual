@@ -59,11 +59,12 @@ const EXTERNAL_REDIRECTS = new Set(['https://wisconsin.pressbooks.pub/taxation/'
 const NOT_BACKLOG = new Set(['tools/_starter/index.html']);
 
 /* On disk but not the website: git internals, dependencies, the design-source
-   material, and the two working folders (also gitignored) that hold teaching
-   material and sample returns. The gitignore alone is not enough — this walker
-   reads the filesystem, not the index. */
+   material, the rule flowchart sources and their build scratch (flowcharts/),
+   and the two working folders (also gitignored) that hold teaching material and
+   sample returns. The gitignore alone is not enough — this walker reads the
+   filesystem, not the index. */
 const SKIP_DIRS = new Set([
-  '.git', '.claude', 'node_modules', '_source',
+  '.git', '.claude', 'node_modules', '_source', 'flowcharts',
   'data analytics', 'sample tax return for testing',
 ]);
 

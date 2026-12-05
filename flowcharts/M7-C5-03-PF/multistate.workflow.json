@@ -1,0 +1,431 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "A Business and a State Income Tax",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M7-C5-03-PF.native.html",
+    "legend": {
+      "entries": {
+        "database": {
+          "label": "Decision (yes / no)"
+        },
+        "backend": {
+          "label": "Step or result"
+        },
+        "cloud": {
+          "label": "State tax due"
+        },
+        "security": {
+          "label": "No state income tax"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "nex",
+      "label": "Nexus"
+    },
+    {
+      "id": "none",
+      "label": "No state net income tax",
+      "variant": "exception"
+    },
+    {
+      "id": "sale",
+      "label": "Source each sale"
+    },
+    {
+      "id": "app",
+      "label": "Apportion the income"
+    },
+    {
+      "id": "tax",
+      "label": "Tax and credit"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n_phys",
+      "lane": "nex",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "Physical presence?",
+      "sublabel": "property, staff or inventory",
+      "tag": "Due process; Commerce Clause",
+      "explanation": "Nexus is the connection that lets a state tax a business. Traditionally the test was physical presence: owning or leasing property in the state, having employees or agents there, or keeping inventory there. A business with physical presence has nexus, so the next question is whether federal law still protects it. A business without physical presence is not finished yet, because many states also use an economic test."
+    },
+    {
+      "id": "n_econ",
+      "lane": "nex",
+      "col": 1,
+      "yOffset": 55,
+      "type": "database",
+      "icon": "decision",
+      "label": "Economic nexus met?",
+      "sublabel": "sales over the state threshold",
+      "tag": "State statute",
+      "explanation": "Many states tax an out-of-state business whose sales into the state, or other economic activity there, pass a statutory threshold, with no physical presence needed. The book's example is $500,000 of sales, and the amount differs by state. South Dakota v. Wayfair (2018) upheld economic nexus for sales tax. The Supreme Court has not decided an income tax case on the point, but many states apply an economic presence test to income and franchise taxes. Check the state's own threshold and its measuring period."
+    },
+    {
+      "id": "n_272",
+      "lane": "nex",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "P.L. 86-272 protects?",
+      "sublabel": "only soliciting tangible goods",
+      "tag": "15 U.S.C. § 381",
+      "explanation": "A federal law, P.L. 86-272, bars a state from imposing a net income tax on a business from outside the state whose only activity in the state is soliciting orders for tangible personal property, where the orders are approved and shipped from outside the state (15 U.S.C. § 381; Wisconsin Department of Revenue v. William Wrigley, Jr., Co., 505 U.S. 214 (1992)). It does not protect a corporation incorporated in the state or an individual who lives there (§ 381(b)). It does not protect sales of services or intangibles, or a business that does more than solicit, such as installing, repairing or keeping a stock of goods there, although trivial extra activity does not end the protection (Wrigley). It protects only against net income taxes, so a gross receipts tax or a franchise tax not measured by net income can still apply. Many states read solicitation narrowly, and Multistate Tax Commission guidance applies that to internet activity."
+    },
+    {
+      "id": "n_none",
+      "lane": "none",
+      "col": 1,
+      "type": "security",
+      "icon": "failure",
+      "label": "No nexus",
+      "sublabel": "no filing duty in this state",
+      "tag": "State statute",
+      "explanation": "Without nexus the state cannot impose its income tax on the business. The business has no filing duty there and none of its income is apportioned to the state. Nexus is decided separately for each state and each tax, and it can arise later as the business grows or hires someone in the state."
+    },
+    {
+      "id": "n_prot",
+      "lane": "none",
+      "col": 2,
+      "type": "security",
+      "icon": "failure",
+      "label": "Protected from income tax",
+      "sublabel": "other state taxes may apply",
+      "tag": "15 U.S.C. § 381",
+      "explanation": "The state cannot impose a net income tax on the business for this activity. Gross receipts taxes, franchise taxes not measured by net income and sales tax collection duties are outside P.L. 86-272, so the business may still owe or collect them. The protection is lost in any year in which the business does more in the state than solicit orders."
+    },
+    {
+      "id": "s_goods",
+      "lane": "sale",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "Sale of tangible goods?",
+      "sublabel": "the sales factor, item by item",
+      "tag": "State sourcing rules",
+      "explanation": "Each sale is assigned to one state for the sales factor. For tangible goods most states use the destination: the sale goes to the state where the buyer receives the goods. Services and intangible property follow a different rule, which differs from state to state. The state answers this question under its own law, so the same sale can be assigned differently by two states."
+    },
+    {
+      "id": "t_dest",
+      "lane": "sale",
+      "col": 1,
+      "yOffset": -55,
+      "type": "database",
+      "icon": "decision",
+      "label": "Taxable where delivered?",
+      "sublabel": "else throwback may apply",
+      "tag": "State throwback rules",
+      "explanation": "Some states have a throwback rule for goods shipped from the state to a buyer in another state where the seller is not taxable, for example because P.L. 86-272 protects it. The sale is then thrown back to the shipping state and counted in its sales factor. If the delivery state can tax the seller, the sale stays in the delivery state's factor. If the shipping state has no throwback rule, the sale is counted by no state, and the income can be taxed nowhere. A few states instead remove such a sale from the factor altogether, which is called throwout."
+    },
+    {
+      "id": "s_back",
+      "lane": "sale",
+      "col": 3,
+      "yOffset": -30,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Thrown back to origin",
+      "sublabel": "if this state has the rule",
+      "tag": "State throwback rules",
+      "explanation": "The shipping state adds the sale to its own sales factor, which raises its apportionment percentage. The sale is taxed once, by the shipping state, instead of by no state. Throwback is a state rule and not a federal one, so check whether the shipping state has it. Where the shipping state has no throwback rule, this box does not apply and the sale is nowhere income. Throwback can also add a second tax when two states both claim the sale under different rules."
+    },
+    {
+      "id": "s_mkt",
+      "lane": "sale",
+      "col": 1,
+      "yOffset": 55,
+      "type": "database",
+      "icon": "decision",
+      "label": "Market-based sourcing?",
+      "sublabel": "services and intangibles",
+      "tag": "State sourcing rules",
+      "explanation": "States are split on services and intangibles. Under market-based sourcing the sale goes to the state where the customer receives the benefit. Under cost of performance it goes to the state where the seller does the work. Either way the sale is assigned to some state under this state's rule, and the answer in the other state may be different. Some states use a hybrid rule or a special rule for an industry."
+    },
+    {
+      "id": "s_num",
+      "lane": "sale",
+      "col": 2,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Sale assigned to a state",
+      "sublabel": "by this state's own rule",
+      "tag": "State sourcing rules",
+      "explanation": "The sale is counted in the numerator of this state's sales factor if this state's rule assigns it here, and in the denominator of every state's factor. Two states that use different rules can each count the same sale in full, which makes their percentages add to more than 100 percent. If neither state counts it, the percentages add to less than 100 percent and part of the income is taxed nowhere."
+    },
+    {
+      "id": "a_form",
+      "lane": "app",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "Sales factor only?",
+      "sublabel": "this state's formula",
+      "tag": "State apportionment statute",
+      "explanation": "Apportionment divides the business's income among the states where it has nexus. Most states now use a single sales factor, where the share equals the state's sales divided by total sales everywhere. Some states use a three-factor formula of property, payroll and sales, and some double-weight the sales factor in a three-factor formula. The choice can change the result a great deal for a business with property and employees in a different state from its customers."
+    },
+    {
+      "id": "a_sales",
+      "lane": "app",
+      "col": 1,
+      "yOffset": -55,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "State sales share",
+      "sublabel": "state sales over all sales",
+      "tag": "State apportionment statute",
+      "explanation": "The apportionment percentage is the sales factor alone: sales assigned to the state divided by the business's total sales everywhere. A business with all its property and staff in one state and most of its customers in another is apportioned mostly to the state of its customers under this formula."
+    },
+    {
+      "id": "a_three",
+      "lane": "app",
+      "col": 1,
+      "yOffset": 55,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Weighted three factors",
+      "sublabel": "property, payroll and sales",
+      "tag": "State apportionment statute",
+      "explanation": "The percentage is the average of the property factor, the payroll factor and the sales factor, each a share for the state. A state that double-weights sales counts the sales factor twice and divides by four. Property is usually valued at original cost, and a state may include rented property at a multiple of annual rent. The state's own statute sets these details."
+    },
+    {
+      "id": "a_pct",
+      "lane": "app",
+      "col": 2,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Apportionment percent",
+      "sublabel": "share of income for this state",
+      "tag": "State apportionment statute",
+      "explanation": "The business multiplies its apportionable income, which starts from federal taxable income with the state's own additions and subtractions, by the state's percentage. States do not coordinate their formulas or sourcing rules, so the percentages from all the states a business files in do not have to add to 100 percent."
+    },
+    {
+      "id": "x_tax",
+      "lane": "tax",
+      "col": 0,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "State income tax",
+      "sublabel": "rate times apportioned income",
+      "tag": "State rate schedule",
+      "explanation": "The state's tax is its rate times the income apportioned to it, less the state's own credits. State rates, filing dates and the base itself change often, so the chart uses no rate. Some states also levy a franchise tax, a minimum fee or a gross receipts tax that applies whether or not the business has net income."
+    },
+    {
+      "id": "x_cred",
+      "lane": "tax",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "Credit for other state tax?",
+      "sublabel": "same income taxed twice",
+      "tag": "State credit statutes",
+      "explanation": "Double taxation arises when two states tax the same income, usually because their apportionment or sourcing rules differ, or because of throwback. Relief is not automatic. Individuals and owners of pass-through entities commonly get a resident credit for tax paid to other states on the same income, with limits that differ by state. The credit comes from the owner's home state, not from the state where the income was earned. A C corporation usually has no credit, because the apportionment formulas are supposed to divide the income. The credit may also be limited when the tax is imposed at the entity level and not at the owner level."
+    },
+    {
+      "id": "x_credit",
+      "lane": "tax",
+      "col": 2,
+      "yOffset": -55,
+      "type": "cloud",
+      "icon": "success",
+      "label": "Credit, if allowed",
+      "sublabel": "limited by the state's rules",
+      "tag": "State credit statutes",
+      "explanation": "The owner's home state allows a credit for the tax paid to the other state on the same income, up to the amount of its own tax on that income. The business or its owner claims it on the state return. Whether a credit is available at all depends on the state, the type of entity and the kind of tax."
+    },
+    {
+      "id": "x_pay",
+      "lane": "tax",
+      "col": 2,
+      "yOffset": 55,
+      "type": "cloud",
+      "icon": "success",
+      "label": "Pay this state's tax",
+      "sublabel": "no credit applies",
+      "tag": "State return",
+      "explanation": "The business pays this state's tax on its apportioned income. If another state also taxes the same income and there is no credit, the combined tax can exceed what a single state would have charged on the whole income. The cost of that mismatch is a planning issue for the entity's structure."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_phys_yes",
+      "from": "n_phys",
+      "to": "n_272",
+      "label": "yes"
+    },
+    {
+      "id": "e_phys_no",
+      "from": "n_phys",
+      "to": "n_econ",
+      "label": "no"
+    },
+    {
+      "id": "e_econ_yes",
+      "from": "n_econ",
+      "to": "n_272",
+      "label": "yes"
+    },
+    {
+      "id": "e_econ_no",
+      "from": "n_econ",
+      "to": "n_none",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_272_yes",
+      "from": "n_272",
+      "to": "n_prot",
+      "label": "yes",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_272_no",
+      "from": "n_272",
+      "to": "s_goods",
+      "label": "no"
+    },
+    {
+      "id": "e_goods_yes",
+      "from": "s_goods",
+      "to": "t_dest",
+      "label": "yes"
+    },
+    {
+      "id": "e_goods_no",
+      "from": "s_goods",
+      "to": "s_mkt",
+      "label": "no"
+    },
+    {
+      "id": "e_dest_yes",
+      "from": "t_dest",
+      "to": "s_num",
+      "label": "yes"
+    },
+    {
+      "id": "e_dest_no",
+      "from": "t_dest",
+      "to": "s_back",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_mkt_yes",
+      "from": "s_mkt",
+      "to": "s_num",
+      "label": "yes"
+    },
+    {
+      "id": "e_num_form",
+      "from": "s_num",
+      "to": "a_form"
+    },
+    {
+      "id": "e_form_yes",
+      "from": "a_form",
+      "to": "a_sales",
+      "label": "yes"
+    },
+    {
+      "id": "e_form_no",
+      "from": "a_form",
+      "to": "a_three",
+      "label": "no"
+    },
+    {
+      "id": "e_sales_pct",
+      "from": "a_sales",
+      "to": "a_pct"
+    },
+    {
+      "id": "e_three_pct",
+      "from": "a_three",
+      "to": "a_pct"
+    },
+    {
+      "id": "e_pct_tax",
+      "from": "a_pct",
+      "to": "x_tax"
+    },
+    {
+      "id": "e_tax_cred",
+      "from": "x_tax",
+      "to": "x_cred"
+    },
+    {
+      "id": "e_cred_yes",
+      "from": "x_cred",
+      "to": "x_credit",
+      "label": "yes"
+    },
+    {
+      "id": "e_cred_no",
+      "from": "x_cred",
+      "to": "x_pay",
+      "label": "no"
+    },
+    {
+      "id": "e_mkt_no",
+      "from": "s_mkt",
+      "to": "s_num",
+      "label": "no"
+    },
+    {
+      "id": "e_back_num",
+      "from": "s_back",
+      "to": "s_num"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Order of the questions",
+      "items": [
+        "First nexus: physical presence, then economic nexus. No nexus means no state income tax.",
+        "Then P.L. 86-272, which can protect a seller of tangible goods even with nexus.",
+        "Then the sale is assigned to a state, and the state's formula turns that into a percentage.",
+        "The tax and any credit for another state's tax come last."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Where states differ",
+      "items": [
+        "Economic nexus thresholds, and whether they apply to income tax.",
+        "Services and intangibles: market-based or cost of performance sourcing.",
+        "Single sales factor or a weighted three-factor formula.",
+        "Throwback rules and resident credits."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "What P.L. 86-272 does not cover",
+      "items": [
+        "Sales of services or intangibles.",
+        "Activity beyond soliciting orders, such as installation or keeping stock in the state.",
+        "Gross receipts taxes and franchise taxes not measured by net income.",
+        "It does not decide whether the sales tax applies; that is a separate nexus question."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Not drawn here",
+      "items": [
+        "Elective pass-through entity taxes and the federal limit on the state tax deduction.",
+        "Withholding and composite returns for nonresident owners.",
+        "Combined reporting, nonbusiness income and state additions and subtractions.",
+        "Local taxes, gross receipts taxes and sales tax collection."
+      ]
+    }
+  ]
+}

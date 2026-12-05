@@ -1,0 +1,311 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Distribution or Exit",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M6-C4-03-PF.native.html",
+    "legend": {
+      "entries": {
+        "database": { "label": "Decision (yes / no)" },
+        "frontend": { "label": "Step" },
+        "backend": { "label": "Result" },
+        "security": { "label": "Gain recognized" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "x", "label": "How the partner exits" },
+    { "id": "sale", "label": "Sale of the interest" },
+    { "id": "buyer", "label": "The buyer" },
+    { "id": "dist", "label": "Distribution" },
+    { "id": "liq", "label": "Liquidating distribution" },
+    { "id": "taxed", "label": "Gain recognized", "variant": "exception" }
+  ],
+  "nodes": [
+    {
+      "id": "exit",
+      "lane": "x",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "Was the interest sold?",
+      "sublabel": "or paid out as a distribution",
+      "tag": "§§ 731, 741",
+      "explanation": "A partner leaves in one of two ways: by selling or exchanging the interest to someone else, or by receiving a distribution from the partnership. A sale is taxed as a sale of the interest (IRC § 741). A distribution is generally not taxed to the partner or the partnership (§ 731(a), (b)), except as the rest of the chart shows. When a continuing partnership buys out a partner, the liquidation branch covers the payments for the partner's share of property (§ 736(b)). Other payments are ordinary income (§ 736(a)); they are not drawn here."
+    },
+    {
+      "id": "s_tot",
+      "lane": "sale",
+      "col": 1,
+      "type": "frontend",
+      "icon": "flag",
+      "label": "Total gain or loss",
+      "sublabel": "amount realized less basis",
+      "tag": "§§ 741, 752(d)",
+      "explanation": "Gain or loss is the amount realized less the partner's outside basis at the sale date (IRC §§ 741, 1001). The amount realized includes cash, the fair market value of other property, and the seller's share of partnership liabilities he is relieved of (§ 752(d); Reg. § 1.752-1(h)). The partnership's tax year closes for the selling partner on the sale date, and the partner reports the distributive share through that date (§ 706(c)(2)(A)). Outside basis is updated for that share before the gain is computed."
+    },
+    {
+      "id": "s_hot",
+      "lane": "sale",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "Hot assets inside?",
+      "sublabel": "receivables or inventory",
+      "tag": "§ 751(a)",
+      "explanation": "Under § 751(a), the part of the amount realized that is attributable to the partnership's unrealized receivables and inventory items is treated as received for those assets, not for the interest. Unrealized receivables include rights to payment not yet reported, such as cash-method accounts receivable, and recapture property such as depreciation recapture (§ 751(c)). Inventory items are inventory and other property that would not be a capital asset or § 1231 property in the partner's hands (§ 751(d)). Answer yes if the partnership holds any such asset with built-in gain or loss. The partner's share is found by treating the assets as sold at fair market value."
+    },
+    {
+      "id": "s_ord",
+      "lane": "sale",
+      "col": 3,
+      "yOffset": -55,
+      "type": "frontend",
+      "icon": "flag",
+      "label": "Ordinary part",
+      "sublabel": "share of hot-asset gain",
+      "tag": "§ 751(a); Reg. § 1.751-1(a)(2)",
+      "explanation": "The partner's share of the gain or loss from a hypothetical sale of the partnership's hot assets at fair market value is ordinary (Reg. § 1.751-1(a)(2)). The ordinary part can be larger than the total gain on the interest, in which case the remainder is a capital loss. Capital gain on the interest can also be taxed at the higher collectibles and unrecaptured § 1250 rates through a look-through rule; that detail is not drawn."
+    },
+    {
+      "id": "s_cap",
+      "lane": "sale",
+      "col": 4,
+      "yOffset": 55,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Rest is capital",
+      "sublabel": "gain or loss on the interest",
+      "tag": "§ 741",
+      "explanation": "Everything not attributed to hot assets is capital gain or loss, because the interest is a capital asset (§ 741). The total gain is the ordinary part plus the capital part, so the capital part is the total less the ordinary part. The holding period of the interest decides whether the gain is long-term or short-term."
+    },
+    {
+      "id": "b_754",
+      "lane": "buyer",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "Election in effect?",
+      "sublabel": "the § 754 election",
+      "tag": "§ 754",
+      "explanation": "The buyer's outside basis is the price paid, including assumed liabilities (§ 742), but the partnership's inside basis in its assets does not change when an interest is sold. A § 754 election, made on the partnership's return for the year of the transfer, lets the partnership adjust inside basis for the buyer under § 743(b) (Reg. § 1.754-1(b)). Once made, it applies to all later transfers and distributions until it is revoked with IRS consent. A mandatory § 743(b) reduction also applies, with no election, when the partnership has a substantial built-in loss (§ 743(a), (d)); that test is not drawn."
+    },
+    {
+      "id": "b_adj",
+      "lane": "buyer",
+      "col": 3,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "§ 743(b) adjustment",
+      "sublabel": "the buyer's share only",
+      "tag": "§§ 743(b), 755",
+      "explanation": "The adjustment is the difference between the buyer's outside basis and the buyer's share of the partnership's inside basis. It is spread among the partnership's assets under § 755, and it affects only the buyer: depreciation and gain on a later sale are figured for that partner alone. A positive adjustment is a step-up; a built-in loss produces a step-down. For example, outside basis of 200,000 against a share of inside basis of 80,000 gives a step-up of 120,000."
+    },
+    {
+      "id": "b_cost",
+      "lane": "buyer",
+      "col": 4,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Cost basis only",
+      "sublabel": "inside basis unchanged",
+      "tag": "§ 742",
+      "explanation": "Without an election, the buyer has outside basis equal to the price paid but shares in inside basis carried over from the seller. Depreciation and gain on a later sale of the assets use the old inside basis, so the buyer can be taxed on gain that the price already paid for. That mismatch is what the election repairs."
+    },
+    {
+      "id": "d_cash",
+      "lane": "dist",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "Money over outside basis?",
+      "sublabel": "incl. securities, debt relief",
+      "tag": "§ 731(a)(1)",
+      "explanation": "A distribution is not taxed to the partner except to the extent money exceeds the partner's outside basis immediately before the distribution (IRC § 731(a)(1)). Money for this test includes cash, a net decrease in the partner's share of partnership liabilities (§ 752(b)), and marketable securities, which are treated as money (§ 731(c)). The securities count at fair market value, reduced by the drop in the partner's share of the partnership's net gain in its securities (§ 731(c)(3)(B)). Advances or draws against a partner's share of income are tested against basis at the end of the year (Reg. § 1.731-1(a)(1)(ii)). The gain is treated as gain from the sale of the interest, so it is generally capital, subject to § 751. The partnership recognizes no gain or loss on the distribution (§ 731(b))."
+    },
+    {
+      "id": "d_gain",
+      "lane": "taxed",
+      "col": 1,
+      "type": "security",
+      "icon": "failure",
+      "label": "Gain recognized",
+      "sublabel": "money over basis",
+      "tag": "§ 731(a)(1)",
+      "explanation": "The partner recognizes gain equal to the money received that exceeds outside basis, and outside basis becomes zero. For example, a partner with outside basis of 10,000 who receives 15,000 in cash recognizes 5,000 of gain. If property also comes out, it takes a basis of zero, so the next question still applies."
+    },
+    {
+      "id": "d_liq",
+      "lane": "dist",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "Whole interest ends?",
+      "sublabel": "liquidating or current",
+      "tag": "§ 761(d)",
+      "explanation": "A distribution is liquidating if it ends the partner's entire interest in the partnership (§ 761(d)). Otherwise it is a current, or nonliquidating, distribution. The basis rules differ. A current distribution cannot move more basis into the property than the property had in the partnership's hands, while a liquidating distribution moves all of the remaining outside basis into the property, unless only cash, receivables and inventory come out (§ 732(a), (b)). Receivables and inventory never take more than the partnership's basis in them (§ 732(c)(1)(A))."
+    },
+    {
+      "id": "d_cap",
+      "lane": "dist",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "Property basis over cap?",
+      "sublabel": "outside basis less money",
+      "tag": "§ 732(a)",
+      "explanation": "In a current distribution, the partner's basis in distributed property other than money is the partnership's adjusted basis in it just before the distribution (§ 732(a)(1)). That basis cannot be more than the partner's outside basis reduced by any money received in the same transaction (§ 732(a)(2)). The cap is outside basis less money. Answer yes if the property's partnership basis is more than the cap."
+    },
+    {
+      "id": "d_carry",
+      "lane": "dist",
+      "col": 3,
+      "yOffset": -55,
+      "type": "frontend",
+      "icon": "flag",
+      "label": "Partnership basis carries",
+      "sublabel": "the same basis as before",
+      "tag": "§ 732(a)(1)",
+      "explanation": "The property keeps the partnership's adjusted basis. For example, a partner with outside basis of 50,000 who receives only land with a partnership basis of 20,000 takes a land basis of 20,000, and the other 30,000 of outside basis stays in the interest."
+    },
+    {
+      "id": "d_lim",
+      "lane": "dist",
+      "col": 3,
+      "yOffset": 55,
+      "type": "frontend",
+      "icon": "flag",
+      "label": "Basis limited to the cap",
+      "sublabel": "outside basis less money",
+      "tag": "§ 732(a)(2)",
+      "explanation": "The property takes the cap, which is outside basis less the money received. If several properties are distributed, the cap is divided among them: first to unrealized receivables and inventory, up to the partnership's basis in them, and then to the other property (§ 732(c)). The partner's outside basis is then zero. For example, outside basis of 10,000, cash of 8,000 and land with a partnership basis of 5,000 gives a land basis of 2,000."
+    },
+    {
+      "id": "d_stay",
+      "lane": "dist",
+      "col": 4,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Rest stays in interest",
+      "sublabel": "remaining outside basis",
+      "tag": "§ 733",
+      "explanation": "The partner's outside basis is reduced by the money received and by the basis taken in the distributed property, but not below zero (§ 733). Anything left stays in the partnership interest. It does not move into the property. Assigning all remaining outside basis to the property is the liquidating rule in § 732(b)."
+    },
+    {
+      "id": "l_only",
+      "lane": "liq",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "Only cash and hot assets?",
+      "sublabel": "money, receivables, inventory",
+      "tag": "§ 731(a)(2)",
+      "explanation": "A loss is recognized in a liquidating distribution only if the partner receives nothing but money, unrealized receivables and inventory, and the money plus the partnership's basis in those receivables and inventory is less than outside basis (§ 731(a)(2)). The loss is capital. If any other property, such as land or equipment, is distributed, no loss is recognized and the unused basis moves into that property."
+    },
+    {
+      "id": "l_loss",
+      "lane": "liq",
+      "col": 3,
+      "yOffset": -55,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Loss if basis is left",
+      "sublabel": "capital loss on the interest",
+      "tag": "§ 731(a)(2)",
+      "explanation": "The partner recognizes a capital loss equal to the outside basis that the money and the basis of the receivables and inventory do not use. Receivables and inventory take the partnership's basis in them. That basis is cut back if outside basis is too small to cover it (§ 732(c)). If the distribution is all money and the money exceeds outside basis, the gain test at the start of the distribution branch applied instead."
+    },
+    {
+      "id": "l_alloc",
+      "lane": "liq",
+      "col": 3,
+      "yOffset": 55,
+      "type": "frontend",
+      "icon": "flag",
+      "label": "Allocate all outside basis",
+      "sublabel": "hot assets first, then rest",
+      "tag": "§ 732(b), (c)",
+      "explanation": "In a liquidation, the total basis of the property received is outside basis less any money received (§ 732(b)). It is allocated first to unrealized receivables and inventory, up to the partnership's basis in them, and then to the other property (§ 732(c)). Within a class, a shortage of basis is taken first from property with unrealized depreciation and then in proportion to adjusted basis; an excess goes first to property with unrealized appreciation and then in proportion to fair market value (§ 732(c)(2), (3)). The total basis of what comes out is forced to equal outside basis. For example, outside basis of 50,000, inventory with a partnership basis of 30,000 and land with a partnership basis of 30,000 gives inventory 30,000 and land 20,000, with no gain or loss."
+    },
+    {
+      "id": "char",
+      "lane": "liq",
+      "col": 4,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Character carries over",
+      "sublabel": "§ 735 and holding period",
+      "tag": "§ 735",
+      "explanation": "Distributed property keeps the partnership's holding period (§ 735(b); § 1223(2)). Gain or loss on the later sale of unrealized receivables is always ordinary (§ 735(a)(1)). Gain or loss on inventory items is ordinary only if the property is sold within five years of the distribution (§ 735(a)(2)). The five-year rule applies to inventory, and receivables stay ordinary with no time limit. A disproportionate distribution of hot assets can be treated as an exchange under § 751(b); that rule is not drawn."
+    }
+  ],
+  "edges": [
+    { "id": "e_exit_yes", "from": "exit", "to": "s_tot", "label": "yes" },
+    { "id": "e_exit_no", "from": "exit", "to": "d_cash", "label": "no" },
+    { "id": "e_tot_hot", "from": "s_tot", "to": "s_hot" },
+    { "id": "e_tot_buyer", "from": "s_tot", "to": "b_754" },
+    { "id": "e_hot_yes", "from": "s_hot", "to": "s_ord", "label": "yes" },
+    { "id": "e_hot_no", "from": "s_hot", "to": "s_cap", "label": "no" },
+    { "id": "e_ord_cap", "from": "s_ord", "to": "s_cap" },
+    { "id": "e_b_yes", "from": "b_754", "to": "b_adj", "label": "yes" },
+    { "id": "e_b_no", "from": "b_754", "to": "b_cost", "label": "no", "variant": "dashed" },
+    { "id": "e_cash_yes", "from": "d_cash", "to": "d_gain", "label": "yes", "variant": "dashed" },
+    { "id": "e_cash_no", "from": "d_cash", "to": "d_liq", "label": "no" },
+    { "id": "e_gain_liq", "from": "d_gain", "to": "d_liq", "label": "if property too", "variant": "dashed" },
+    { "id": "e_liq_yes", "from": "d_liq", "to": "l_only", "label": "yes" },
+    { "id": "e_liq_no", "from": "d_liq", "to": "d_cap", "label": "no" },
+    { "id": "e_cap_yes", "from": "d_cap", "to": "d_lim", "label": "yes" },
+    { "id": "e_cap_no", "from": "d_cap", "to": "d_carry", "label": "no" },
+    { "id": "e_carry_stay", "from": "d_carry", "to": "d_stay" },
+    { "id": "e_lim_stay", "from": "d_lim", "to": "d_stay" },
+    { "id": "e_only_yes", "from": "l_only", "to": "l_loss", "label": "yes" },
+    { "id": "e_only_no", "from": "l_only", "to": "l_alloc", "label": "no" },
+    { "id": "e_loss_char", "from": "l_loss", "to": "char" },
+    { "id": "e_alloc_char", "from": "l_alloc", "to": "char" },
+    { "id": "e_stay_char", "from": "d_stay", "to": "char" }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Order of the questions",
+      "items": [
+        "First: was the interest sold, or did property and money come out of the partnership?",
+        "A sale: total gain, then the hot-asset split, then the buyer's basis.",
+        "A distribution: money over basis, then whether the whole interest ends, then basis in the property.",
+        "Character of the distributed property is the last step on both distribution paths."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Current or liquidating: the basis rule that differs",
+      "items": [
+        "Current: the property takes the partnership's basis, limited to outside basis less money (§ 732(a)).",
+        "Current: whatever outside basis is left stays in the interest (§ 733).",
+        "Liquidating: all outside basis less money goes into the property (§ 732(b)).",
+        "Liquidating: if other property comes out, no loss is recognized; the basis shifts to that property."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Where gain and loss arise",
+      "items": [
+        "Gain on a distribution only when money (including marketable securities and net debt relief) exceeds outside basis (§ 731(a)(1)).",
+        "Loss only in a liquidation of cash, receivables and inventory, when basis is left over (§ 731(a)(2)).",
+        "The partnership recognizes no gain or loss on a distribution (§ 731(b)).",
+        "A sale turns the partner's share of hot-asset gain into ordinary income right away (§ 751(a)). A proportionate distribution does not."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Not drawn here",
+      "items": [
+        "Disproportionate distributions of hot assets (§ 751(b)).",
+        "Partnership-level basis adjustments under § 734(b), and the mandatory step-down for a substantial built-in loss.",
+        "Payments to a retiring partner by a continuing partnership (§ 736).",
+        "Distributions of property contributed by a partner (§ 737) and the seven-year rule of § 704(c)(1)(B)."
+      ]
+    }
+  ]
+}
