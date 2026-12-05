@@ -46,46 +46,64 @@ window.BOOK = {
         {
           label: 'Module 1: Introduction to Taxation',
           chapters: [
-            ch('1.1', 'Foundations of Federal Taxation and Tax Research'),
-            ch('1.2', 'Tax Administration, Ethics, and Legal Duties in Tax Practice'),
-            ch('1.3', 'Audit Process and Taxpayer Penalties'),
-            ch('1.4', 'Tax Planning Framework')
+            ch('1.1', 'Foundations of Federal Taxation and Tax Research', [
+              tool('Which Authority Controls?', 'which-authority-controls')
+            ]),
+            ch('1.2', 'Tax Administration, Ethics, and Legal Duties in Tax Practice', [
+              tool('Is This Communication Privileged?', 'practitioner-privilege')
+            ]),
+            ch('1.3', 'Audit Process and Taxpayer Penalties', [
+              tool('From Notice to Court: The Audit Path', 'audit-path')
+            ]),
+            ch('1.4', 'Tax Planning Framework', [
+              tool('Will This Tax Strategy Survive?', 'tax-planning-levers')
+            ])
           ]
         },
         {
           label: 'Module 2: Overview of Individual Taxation',
           chapters: [
-            ch('2.1', 'Overview of Individual Tax Formula'),
+            ch('2.1', 'Overview of Individual Tax Formula', [
+              tool('The Tax Formula', 'tax-formula')
+            ]),
             ch('2.2', 'Filing Requirements, Filing Status and Dependents', [
-              tool('Dependents and Filing Status', 'dependents-filing-status')
+              tool('Dependents and Filing Status', 'dependents-filing-status'),
+              tool('Must You File a Return?', 'must-you-file')
             ]),
             ch('2.3', 'Gross Income', [
               tool('Social Security Benefit Inclusion', 'social-security-inclusion'),
               tool('The Tax Benefit Rule', 'tax-benefit-rule'),
-              tool('Annuity Payments and the Exclusion Ratio', 'annuity-exclusion-ratio')
+              tool('Annuity Payments and the Exclusion Ratio', 'annuity-exclusion-ratio'),
+              tool('Is It Taxed, and In Which Year?', 'income-inclusion-timing')
             ]),
             ch('2.4', 'Adjustments and Deductions', [
               tool('Charitable Deduction Limits', 'charitable-deduction-limits'),
-              tool('The QBI Deduction', 'qbi-deduction')
+              tool('The QBI Deduction', 'qbi-deduction'),
+              tool('Where Does This Deduction Go?', 'where-deduction-goes')
             ]),
             ch('2.5', 'Tax Computation and Credits', [
               tool('Income Tax Ledger', 'tax-bracket-ledger'),
-              tool('Comprehensive Tax Calculation', 'comprehensive-tax-calculation')
+              tool('Comprehensive Tax Calculation', 'comprehensive-tax-calculation'),
+              tool('From Line 16 to Refund', 'line-16-to-refund')
             ])
           ]
         },
         {
           label: 'Module 3: Advanced Individual Tax Topics',
           chapters: [
-            ch('3.1', 'Stock-Based Compensation and Fringe Benefits'),
+            ch('3.1', 'Stock-Based Compensation and Fringe Benefits', [
+              tool('When Is Equity Compensation Taxed?', 'equity-compensation-timing')
+            ]),
             ch('3.2', 'Tax-advantaged Saving Accounts', [
-              tool('Retirement Contribution Limits', 'retirement-contribution-limits')
+              tool('Retirement Contribution Limits', 'retirement-contribution-limits'),
+              tool('Is This Distribution Taxable? Penalized?', 'retirement-distribution-tax-penalty')
             ]),
             ch('3.3', 'Income (loss) from Business Activities and Loss Limitations', [
               tool('Loss Limitation Order', 'loss-limitation-order')
             ]),
             ch('3.4', 'Gift and Estate Taxes', [
-              tool('Unified Transfer Tax', 'unified-transfer-tax')
+              tool('Unified Transfer Tax', 'unified-transfer-tax'),
+              tool('What Is in the Gross Estate?', 'gross-estate-inclusion')
             ])
           ]
         },
@@ -98,7 +116,8 @@ window.BOOK = {
             ]),
             ch('4.2', 'Property Disposition Overview'),
             ch('4.3', 'Nontaxable Disposition and Related Party Transactions', [
-              tool('Home-Sale Exclusion', 'section-121-exclusion')
+              tool('Home-Sale Exclusion', 'section-121-exclusion'),
+              tool('Imputed Interest: Loan or Sale?', 'imputed-interest')
             ]),
             ch('4.4', 'Overall Netting of Capital Gain (Loss)', [
               tool('Netting Gains and Losses: Section 1231 and Capital', 'netting-gains-losses')
@@ -113,31 +132,57 @@ window.BOOK = {
         {
           label: 'Module 5: Taxation of Corporation',
           chapters: [
-            ch('5.1', 'C-Corp Formation and Overview'),
-            ch('5.2', 'Corporate Tax Reporting'),
-            ch('5.3', 'Corporate Distribution to Shareholders'),
-            ch('5.4', 'Corporation Liquidation and Reorganization')
+            ch('5.1', 'C-Corp Formation and Overview', [
+              tool('Section 351: Does It Qualify?', 'section-351-exchange')
+            ]),
+            ch('5.2', 'Corporate Tax Reporting', [
+              tool('Book Income to Taxable Income', 'book-income-to-taxable-income')
+            ]),
+            ch('5.3', 'Corporate Distribution to Shareholders', [
+              tool('Corporate Distributions: Which Rule?', 'corporate-distributions-router')
+            ]),
+            ch('5.4', 'Corporation Liquidation and Reorganization', [
+              tool('Liquidation: Section 331, 332 or 336?', 'liquidation-331-332-336')
+            ])
           ]
         },
         {
           label: 'Module 6: Taxation of flow-through entities',
           chapters: [
-            ch('6.1', 'S-Corp Election and Tax Reporting'),
-            ch('6.2', 'Shareholder’s Basis, Loss Limitations and S-corp Distributions', [
-              tool('Loss Limitation Order', 'loss-limitation-order')
+            ch('6.1', 'S-Corp Election and Tax Reporting', [
+              tool('The S Election: Eligibility, Start and End', 's-election-eligibility-termination')
             ]),
-            ch('6.3', 'Partnership - Formation and Tax Reporting'),
-            ch('6.4', 'Partnership - Distribution and Termination of Partnership Interest')
+            ch('6.2', 'Shareholder’s Basis, Loss Limitations and S-corp Distributions', [
+              tool('Loss Limitation Order', 'loss-limitation-order'),
+              tool('S Corporation Basis and Distributions', 's-corp-basis-distributions')
+            ]),
+            ch('6.3', 'Partnership - Formation and Tax Reporting', [
+              tool('What Happens When Something Goes Into a Partnership?', 'partnership-formation-basis')
+            ]),
+            ch('6.4', 'Partnership - Distribution and Termination of Partnership Interest', [
+              tool('Distribution or Exit', 'partner-exit-distribution')
+            ])
           ]
         },
         {
           label: 'Module 7: Special Entity Taxation Topics',
           chapters: [
-            ch('7.1', 'Entity Selection and Tax Planning'),
-            ch('7.2', 'Income Taxation of Trusts and Estates'),
-            ch('7.3', 'Tax-exempt Organizations'),
-            ch('7.4', 'International Tax Issues for Business Entities'),
-            ch('7.5', 'State and Local Tax Issues for Business Entities')
+            ch('7.1', 'Entity Selection and Tax Planning', [
+              tool('Which Tax Entity Do We Get?', 'which-tax-entity')
+            ]),
+            ch('7.2', 'Income Taxation of Trusts and Estates', [
+              tool('Fiduciary Income and DNI', 'fiduciary-income-dni')
+            ]),
+            ch('7.3', 'Tax-exempt Organizations', [
+              tool('Is This Income Taxed? The UBIT Test', 'ubit-test'),
+              tool('Which Return Do We File?', 'exempt-return-chooser')
+            ]),
+            ch('7.4', 'International Tax Issues for Business Entities', [
+              tool('Who Taxes This Payment?', 'who-taxes-this-payment')
+            ]),
+            ch('7.5', 'State and Local Tax Issues for Business Entities', [
+              tool('A Business and a State Income Tax', 'state-nexus-apportionment')
+            ])
           ]
         }
       ]
