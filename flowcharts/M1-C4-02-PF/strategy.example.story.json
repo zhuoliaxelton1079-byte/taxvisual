@@ -1,0 +1,214 @@
+{
+  "version": 2,
+  "title": "Worked Example: Jordan's Year-End Moves",
+  "intro": "Jordan is unmarried, files as head of household and is a self-employed graphic designer on the cash method, with about $150,000 of taxable income in 2025 and about the same expected in 2026, so Jordan's top rate is 24% both years. To keep the math simple, ignore the QBI deduction, self-employment tax and the net investment income tax. Jordan's son Eli is 16, lives with Jordan and has no income of his own. In December Jordan considers four moves, each judged on its own. Move 1: Jordan finished a $10,000 project on December 18 and plans to send the invoice on January 2. Move 2: give Eli corporate bonds that pay $5,000 of interest a year. Move 3: hire Eli to prepare image files, 300 hours at $20 an hour, with timesheets, for $6,000 of wages. Move 4: Jordan bought stock 11 months ago that now shows an $8,000 gain and could sell it now or wait two months. All amounts are made up for practice, using 2025 figures. Before you start, make a prediction: which of Jordan's four moves will hold up, and which rule could undo each one?",
+  "outro": "Moves 1, 3 and 4 survive and Move 2 only partly works. Billing in January defers $2,400 of tax for a year without saving it, because Jordan's rate is the same next year. Eli's wages save Jordan $1,440 and are covered by Eli's own standard deduction. Waiting two months to sell the stock saves $720. The bond gift cuts the tax on $5,000 of interest from $1,200 to $687, because the Kiddie Tax taxes the $2,300 over the threshold at Jordan's rate. Each lever is defeated or limited by one specific rule, and every strategy also has to rest on real facts.",
+  "scenes": [
+    {
+      "title": "1 · Four moves, three levers",
+      "points": [
+        {
+          "anchor": "lever",
+          "title": "Name each lever",
+          "text": "Move 1, billing in January, is timing. Moves 2 and 3, the bond gift and Eli's wages, are shifting. Move 4, waiting to sell the stock, is conversion from short-term to long-term gain.",
+          "caption": "Step 1: each move uses one lever."
+        }
+      ]
+    },
+    {
+      "title": "2 · Move 1: is the $10,000 available in December?",
+      "points": [
+        {
+          "anchor": "t_gate",
+          "via": "e_lev_tim",
+          "title": "Yes, it is still unavailable",
+          "text": "Jordan hasn't billed the client, and nothing has been paid, credited or set apart for Jordan. The $10,000 becomes available only when the client pays the January invoice.",
+          "caption": "Step 2: no constructive receipt."
+        }
+      ]
+    },
+    {
+      "title": "3 · Move 1: substance and reporting",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "subst",
+          "via": "e_t_yes",
+          "title": "An ordinary billing choice",
+          "text": "Deciding when to bill is a normal business decision, and the doctrine is aimed at arrangements built only for a tax benefit.",
+          "caption": "Nothing for the doctrine to strike down."
+        },
+        {
+          "anchor": "honest",
+          "via": "e_sub_yes",
+          "title": "Reported when paid",
+          "text": "Jordan reports the $10,000 on the 2026 return, the year it is paid.",
+          "caption": "The facts are reported truthfully."
+        },
+        {
+          "anchor": "survive",
+          "via": "e_hon_yes",
+          "title": "Survives, but only defers",
+          "text": "The $2,400 of tax (24% of $10,000) moves to 2026. Jordan's rate is 24% both years, so the move delays the tax without lowering it.",
+          "caption": "Step 3: Move 1 survives as a deferral."
+        }
+      ]
+    },
+    {
+      "title": "4 · Move 1 another way",
+      "points": [
+        {
+          "anchor": "t_fail",
+          "via": "e_t_no",
+          "title": "If the client had offered to pay",
+          "text": "Suppose the client had offered to pay the $10,000 on December 20 and Jordan had asked it to wait. The money was available in December, so it is 2025 income anyway.",
+          "caption": "Declining an available payment doesn't defer it."
+        }
+      ]
+    },
+    {
+      "title": "5 · Move 2: the bond gift",
+      "points": [
+        {
+          "anchor": "s_gate",
+          "via": "e_lev_shf",
+          "title": "The property itself moves",
+          "text": "Jordan gives Eli the bonds, not just the interest, so the interest is Eli's income. The bonds' value over the $19,000 annual exclusion requires a gift tax return, though no gift tax is due until Jordan's lifetime gifts pass the exemption.",
+          "caption": "Step 4: the assignment of income test is met."
+        }
+      ]
+    },
+    {
+      "title": "6 · Move 2: the Kiddie Tax",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "s_kid",
+          "via": "e_s_yes",
+          "title": "Yes: Eli is 16",
+          "text": "The $5,000 of interest is unearned income of a child under 18.",
+          "caption": "The Kiddie Tax applies."
+        },
+        {
+          "anchor": "k_fail",
+          "via": "e_k_yes",
+          "title": "Only partly works",
+          "text": "Eli's first $1,350 is covered by his standard deduction and the next $1,350 is taxed at his 10% rate, $135. The remaining $2,300 is taxed at Jordan's 24% rate, $552. Total tax is $687, compared with $1,200 if Jordan kept the bonds.",
+          "caption": "Step 5: the shift works only for the first $2,700."
+        }
+      ]
+    },
+    {
+      "title": "7 · Move 3: Eli's wages",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "s_gate",
+          "via": "e_lev_shf",
+          "title": "Eli does the work",
+          "text": "Eli really prepares the files, and $20 an hour is a reasonable wage for the work, so the $6,000 is Eli's income.",
+          "caption": "Real work at reasonable pay."
+        },
+        {
+          "anchor": "s_kid",
+          "via": "e_s_yes",
+          "title": "No: wages are earned income",
+          "text": "The Kiddie Tax reaches only unearned income, so Eli's wages are taxed at Eli's own rate.",
+          "caption": "Step 6: the Kiddie Tax doesn't apply."
+        }
+      ]
+    },
+    {
+      "title": "8 · Move 3: substance and reporting",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "subst",
+          "via": "e_k_no",
+          "title": "A real business purpose",
+          "text": "Jordan would otherwise pay someone else to prepare the files.",
+          "caption": "The arrangement has substance."
+        },
+        {
+          "anchor": "honest",
+          "via": "e_sub_yes",
+          "title": "Records back it up",
+          "text": "Timesheets, payment by check and a W-2 for Eli show the work and the pay.",
+          "caption": "Reported truthfully."
+        },
+        {
+          "anchor": "survive",
+          "via": "e_hon_yes",
+          "title": "Survives",
+          "text": "Jordan deducts $6,000 and saves $1,440 of income tax at 24%. Eli's standard deduction as a dependent is $6,450 ($6,000 of earned income plus $450), so Eli owes no income tax.",
+          "caption": "Step 7: Move 3 survives."
+        }
+      ]
+    },
+    {
+      "title": "9 · Move 4: selling now",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "c_gate",
+          "via": "e_lev_cnv",
+          "title": "Held 11 months",
+          "text": "Sold now, the stock has been held one year or less.",
+          "caption": "Not yet long-term."
+        },
+        {
+          "anchor": "c_fail",
+          "via": "e_c_no",
+          "title": "Short-term gain",
+          "text": "The $8,000 gain would be taxed at Jordan's 24% ordinary rate, $1,920.",
+          "caption": "Step 8: selling now costs the ordinary rate."
+        }
+      ]
+    },
+    {
+      "title": "10 · Move 4: waiting two months",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "c_gate",
+          "title": "Held more than a year",
+          "text": "If Jordan waits until the stock has been held more than one year, the gain is long-term.",
+          "caption": "The holding period is met."
+        },
+        {
+          "anchor": "subst",
+          "via": "e_c_yes",
+          "title": "A real investment",
+          "text": "Jordan keeps the stock and bears the risk that its price falls in the meantime.",
+          "caption": "The wait has substance."
+        },
+        {
+          "anchor": "survive",
+          "via": "e_hon_yes",
+          "title": "Survives",
+          "text": "At Jordan's income the long-term rate is 15%, so the tax is $1,200 instead of $1,920, a $720 saving, as long as the price holds.",
+          "caption": "Step 9: Move 4 survives."
+        }
+      ]
+    },
+    {
+      "title": "11 · Where evasion begins",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "honest",
+          "title": "If the facts were false",
+          "text": "Suppose Jordan paid Eli $6,000 for work Eli never did, or dated a December payment as January. The same tax saving would rest on false facts.",
+          "caption": "Invented facts change the answer."
+        },
+        {
+          "anchor": "ev_fail",
+          "via": "e_hon_no",
+          "title": "Tax evasion",
+          "text": "Reporting invented wages or a false date is evasion, with the 75% fraud penalty and possible prosecution.",
+          "caption": "Step 10: the same move with false facts is a crime."
+        }
+      ]
+    }
+  ]
+}

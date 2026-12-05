@@ -1,0 +1,107 @@
+{
+  "version": 2,
+  "title": "Worked Example: Hartwell's Liquidation",
+  "intro": "Lumen Corp. owns 85% of the stock of Hartwell Corp. and has owned it for many years. Ana, an individual, owns the other 15% and has a stock basis of $60,000. Hartwell adopts a plan to liquidate and distributes everything to its shareholders pro rata in one year, after paying all its debts. Its land is worth $600,000 and has a basis of $400,000, so the gain is $200,000. Its equipment is worth $80,000 and has a basis of $120,000, so the loss is $40,000. Ana receives 15% of each asset. Ignore Hartwell's own tax on its liquidation gain. All amounts are made up for practice. Before you start, make a prediction: how many layers of tax apply to Lumen's share and to Ana's share?",
+  "outro": "Lumen's 85% share bears no tax now: the gain of $170,000 on its share of the land is not recognized, and Lumen carries over Hartwell's basis. Ana's share bears two layers. Hartwell recognizes $30,000 of gain on her share of the land and none of the $6,000 loss on her share of the equipment, and Ana has a $42,000 capital gain on her stock. The one idea: who owns the stock decides the result.",
+  "scenes": [
+    {
+      "title": "1 · Is Lumen an 80% parent?",
+      "points": [
+        {
+          "anchor": "gate",
+          "title": "Yes",
+          "text": "Lumen owns 85% of Hartwell's vote and value and has owned it throughout the plan. Hartwell is liquidating in one year, so section 332 applies to Lumen's share.",
+          "caption": "Step 1: Lumen is an 80% parent."
+        }
+      ]
+    },
+    {
+      "title": "2 · Lumen's share",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "p_par",
+          "via": "e_gate_yes",
+          "title": "Lumen: no gain or loss",
+          "text": "Lumen receives 85% of each asset. It recognizes nothing and takes Hartwell's basis in those assets, plus Hartwell's earnings and profits.",
+          "caption": "Step 2: Lumen is tax-free."
+        },
+        {
+          "anchor": "p_sub",
+          "via": "e_par_sub",
+          "title": "Hartwell: nothing taxed",
+          "text": "Hartwell recognizes none of the $170,000 gain on Lumen's 85% of the land. The tax is deferred until Lumen sells.",
+          "caption": "Hartwell is tax-free on Lumen's share."
+        }
+      ]
+    },
+    {
+      "title": "3 · Are there minority holders?",
+      "points": [
+        {
+          "anchor": "p_min",
+          "via": "e_sub_min",
+          "title": "Ana, with 15%",
+          "text": "Ana is outside section 332, so her 15% share takes the taxable path.",
+          "caption": "Step 3: one minority holder."
+        }
+      ]
+    },
+    {
+      "title": "4 · Ana's own tax",
+      "points": [
+        {
+          "anchor": "c_sh",
+          "title": "$42,000 capital gain",
+          "text": "Ana receives assets worth $102,000 for stock with a basis of $60,000. Her capital gain is $42,000, and her basis in each asset is its market value. IRC §§ 331(a), 334(a).",
+          "caption": "Step 4: Ana is taxed under section 331.",
+          "via": "e_min_yes"
+        }
+      ]
+    },
+    {
+      "title": "5 · Ana's share, Hartwell's side",
+      "points": [
+        {
+          "anchor": "c_corp",
+          "via": "e_sh_corp",
+          "title": "As if sold to Ana",
+          "text": "Ana receives 15% of the land ($90,000) and 15% of the equipment ($12,000). Hartwell is treated as if it sold those assets to her at market value.",
+          "caption": "Step 5: Hartwell is taxed on Ana's share."
+        }
+      ]
+    },
+    {
+      "title": "6 · The gain on the land",
+      "points": [
+        {
+          "anchor": "c_gain",
+          "via": "e_corp_no",
+          "title": "$30,000 of gain",
+          "text": "On Ana's 15% of the land, Hartwell recognizes 15% of the $200,000 gain, which is $30,000.",
+          "caption": "Step 6: a corporate-level gain."
+        }
+      ]
+    },
+    {
+      "title": "7 · The loss on the equipment",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "c_332",
+          "via": "e_corp_yes",
+          "title": "A section 332 case",
+          "text": "Ana's 15% of the equipment has a $6,000 built-in loss. Because an 80% parent is liquidating Hartwell, section 332 applies, so the loss bar applies.",
+          "caption": "Step 7: a loss, in a section 332 case."
+        },
+        {
+          "anchor": "loss_no",
+          "via": "e_332_yes",
+          "title": "$6,000 loss disallowed",
+          "text": "Hartwell recognizes none of the loss, even though the equipment goes to a minority holder. IRC § 336(d)(3). If only individuals owned Hartwell and the equipment went out pro rata, the loss would be allowed.",
+          "caption": "Step 7: no loss."
+        }
+      ]
+    }
+  ]
+}

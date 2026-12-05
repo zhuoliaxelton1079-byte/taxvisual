@@ -1,0 +1,119 @@
+{
+  "version": 2,
+  "title": "Worked Example: Which Source Does Priya Follow?",
+  "intro": "Priya lives in Portland, Oregon, which is in the 9th Circuit. The IRS has denied a $4,800 deduction on her return, and she plans to take the case to the Tax Court. Her research turns up five sources. An IRS publication says the cost is not deductible. A 9th Circuit decision reads the Code section to allow the deduction on facts like hers. A private letter ruling issued to another taxpayer also allows it. A Tax Court memorandum decision, about a taxpayer in Texas, denies it. A 5th Circuit decision denies it too. No Supreme Court decision or regulation addresses the question. All facts and amounts are made up for practice. Before you start, make a prediction: a Tax Court memo and a decision from Priya's own circuit disagree. Which one does the Tax Court follow?",
+  "outro": "The Tax Court follows the 9th Circuit decision and allows Priya's deduction. The publication is secondary, the other taxpayer's ruling can't be relied on, and the Tax Court memo and the 5th Circuit decision are persuasive only. Had Priya lived in Texas when she filed her petition, the 5th Circuit decision would bind the Tax Court instead, and she would likely lose. Authority runs on two axes: the type of source, and where the taxpayer lives.",
+  "scenes": [
+    {
+      "title": "1 · The publication against the 9th Circuit",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "One source is secondary",
+          "text": "The IRS publication is secondary authority. The 9th Circuit decision is primary.",
+          "caption": "Step 1: sort the sources."
+        }
+      ]
+    },
+    {
+      "title": "2 · The publication loses",
+      "points": [
+        {
+          "anchor": "res_primary",
+          "via": "e_start_yes",
+          "title": "Set the publication aside",
+          "text": "The publication is the IRS's summary and has no legal weight in Priya's case. The IRS examiner may follow it, but the Tax Court will not.",
+          "caption": "Step 2: the primary source wins."
+        }
+      ]
+    },
+    {
+      "title": "3 · The other taxpayer's ruling",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "plr",
+          "title": "Someone else's PLR",
+          "text": "The private letter ruling agrees with Priya, but it was written for another taxpayer.",
+          "caption": "Step 3: whose ruling is it?"
+        },
+        {
+          "anchor": "res_noplr",
+          "via": "e_plr_yes",
+          "title": "No help in court",
+          "text": "Priya can't cite it as precedent (IRC § 6110(k)(3)). It shows how the IRS analyzed a similar question for someone else. Compared with the court decisions, the PLR still gives Priya nothing she can rely on.",
+          "caption": "She can read it, not rely on it."
+        }
+      ]
+    },
+    {
+      "title": "4 · The court decisions",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "court",
+          "title": "Three court decisions",
+          "text": "Three primary sources remain, and all are court decisions: the 9th Circuit, the 5th Circuit and a Tax Court memo.",
+          "caption": "Step 4: now ask whose court it is."
+        },
+        {
+          "anchor": "scotus",
+          "via": "e_court_yes",
+          "title": "No Supreme Court decision",
+          "text": "The Supreme Court has not decided the question, so nothing binds every court.",
+          "caption": "No answer from the top."
+        }
+      ]
+    },
+    {
+      "title": "5 · Priya's circuit",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "circuit",
+          "via": "e_sc_no",
+          "title": "Oregon is in the 9th Circuit",
+          "text": "Priya's appeal from the Tax Court would go to the 9th Circuit, because she lives in Oregon (IRC § 7482(b)(1)).",
+          "caption": "Step 5: the 9th Circuit is her circuit."
+        },
+        {
+          "anchor": "res_circuit",
+          "via": "e_cir_yes",
+          "title": "The Tax Court follows the 9th Circuit",
+          "text": "Under Golsen, the Tax Court follows the 9th Circuit decision squarely on point and allows the $4,800 deduction for Priya.",
+          "caption": "Her own circuit binds her trial court."
+        }
+      ]
+    },
+    {
+      "title": "6 · The rest are persuasive",
+      "points": [
+        {
+          "anchor": "res_persuasive",
+          "via": "e_cir_no",
+          "title": "Memo and 5th Circuit",
+          "text": "The Tax Court memo is not precedent, and the 5th Circuit does not bind a case appealable to the 9th. Both lose to Priya's own circuit.",
+          "caption": "Other courts persuade; they don't bind."
+        }
+      ]
+    },
+    {
+      "title": "7 · What if Priya lived in Texas?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "circuit",
+          "title": "The 5th Circuit becomes hers",
+          "text": "The circuit depends on where the taxpayer lives when the petition is filed (IRC § 7482(b)(1)). A Texas resident appeals to the 5th Circuit.",
+          "caption": "Move the taxpayer and the binding court changes."
+        },
+        {
+          "anchor": "res_circuit",
+          "title": "Same facts, opposite result",
+          "text": "The Tax Court would then follow the 5th Circuit and deny the deduction. The 9th Circuit decision would be persuasive only.",
+          "caption": "Same Tax Court, different answer."
+        }
+      ]
+    }
+  ]
+}

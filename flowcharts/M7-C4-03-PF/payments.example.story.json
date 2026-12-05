@@ -1,0 +1,111 @@
+{
+  "version": 2,
+  "title": "Worked Example: A Patent Royalty Between Two Foreign Companies",
+  "intro": "Aurelia Ltd is a foreign corporation with no office, employees or other business in the United States. It licenses a patent to Brightwater Ltd, also a foreign corporation, which uses the patent in factories in Ohio and pays Aurelia a royalty of $200,000. Aurelia is a resident of a treaty country whose treaty sets a 5 percent rate on royalties, and it gave Brightwater a completed Form W-8BEN-E before the payment. The patent is not related to a U.S. real property interest or a partnership. All amounts and the treaty rate are made up for practice. Before you start, make a prediction: is the royalty U.S.-source, and how much should Brightwater withhold?",
+  "outro": "The royalty is U.S.-source because the patent is used in the United States, even though the payer and the recipient are both foreign. Brightwater withholds $10,000 at the treaty rate and reports the payment on Forms 1042 and 1042-S. Without the Form W-8BEN-E it would owe withholding of $60,000 at the full rate and be liable for the tax itself. Source and documentation decide the result, and neither company's residence does.",
+  "scenes": [
+    {
+      "title": "1 · Source of the royalty",
+      "points": [
+        {
+          "anchor": "s_src",
+          "title": "Used in the United States",
+          "text": "A royalty is sourced where the intangible is used. Brightwater uses the patent in Ohio, so the $200,000 is U.S.-source. It does not matter that the payer and the recipient are foreign.",
+          "caption": "Step 1: the royalty is U.S.-source."
+        }
+      ]
+    },
+    {
+      "title": "2 · Who is paid",
+      "points": [
+        {
+          "anchor": "s_for",
+          "via": "e_src_yes",
+          "title": "A foreign corporation",
+          "text": "Aurelia is a foreign corporation, so the withholding rules apply. Brightwater is the withholding agent even though it is also foreign, and it is liable for tax it should have withheld.",
+          "caption": "Step 2: Aurelia is a foreign person."
+        }
+      ]
+    },
+    {
+      "title": "3 · Special regimes",
+      "points": [
+        {
+          "anchor": "s_spec",
+          "via": "e_for_yes",
+          "title": "None applies",
+          "text": "The payment is a royalty, not a sale of U.S. real property, not a partnership item and not a payment to a financial institution. It goes on to the effectively connected question.",
+          "caption": "Step 3: no special regime."
+        }
+      ]
+    },
+    {
+      "title": "4 · Effectively connected?",
+      "points": [
+        {
+          "anchor": "c_eci",
+          "via": "e_spec_no",
+          "title": "No U.S. trade or business",
+          "text": "Aurelia has no U.S. office, employees or other activity. It licenses the patent and does nothing else here, so the royalty is not effectively connected and Aurelia gave no Form W-8ECI.",
+          "caption": "Step 4: not effectively connected."
+        }
+      ]
+    },
+    {
+      "title": "5 · Statutory exemption?",
+      "points": [
+        {
+          "anchor": "f_ex",
+          "via": "e_eci_no",
+          "title": "None applies",
+          "text": "Portfolio interest is the main statutory exemption, and it covers interest only. A royalty has no statutory exemption.",
+          "caption": "Step 5: no exemption."
+        }
+      ]
+    },
+    {
+      "title": "6 · Treaty claim",
+      "points": [
+        {
+          "anchor": "f_tr",
+          "via": "e_ex_no",
+          "title": "A valid Form W-8BEN-E",
+          "text": "Aurelia gave Brightwater a completed Form W-8BEN-E claiming the treaty rate. The payer can rely on it.",
+          "caption": "Step 6: the treaty claim is documented."
+        }
+      ]
+    },
+    {
+      "title": "7 · The withholding",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "f_trout",
+          "via": "e_tr_yes",
+          "title": "Treaty rate",
+          "text": "Brightwater withholds 5 percent of $200,000, which is $10,000, and pays Aurelia the other $190,000.",
+          "caption": "Brightwater withholds $10,000."
+        },
+        {
+          "anchor": "f_30",
+          "via": "e_tr_no",
+          "title": "If the form were missing",
+          "text": "With no valid form, Brightwater would withhold 30 percent of $200,000, which is $60,000. Aurelia could then claim a refund of the difference by filing a return.",
+          "caption": "Without the form: $60,000."
+        }
+      ]
+    },
+    {
+      "title": "8 · Reporting",
+      "points": [
+        {
+          "anchor": "rep",
+          "via": "e_trout_rep",
+          "title": "Forms 1042 and 1042-S",
+          "text": "Brightwater deposits the $10,000 and, by March 15 of the next year, files Form 1042 and gives Aurelia a Form 1042-S that shows the royalty, the tax withheld and the treaty claim. It keeps the Form W-8BEN-E on file.",
+          "caption": "The withholding agent reports and keeps the form."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Is This Income Taxed? The UBIT Test",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M7-C3-03-PF.native.html",
+    "legend": {
+      "entries": {
+        "database": {
+          "label": "Decision (yes / no)"
+        },
+        "backend": {
+          "label": "Taxed as UBTI"
+        },
+        "security": {
+          "label": "Not taxed as UBTI"
+        },
+        "cloud": {
+          "label": "Return required"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "t",
+      "label": "Is it an unrelated business?"
+    },
+    {
+      "id": "none",
+      "label": "Not taxed as UBTI",
+      "variant": "exception"
+    },
+    {
+      "id": "x",
+      "label": "Exclusions and modifications"
+    },
+    {
+      "id": "r",
+      "label": "Taxable income"
+    },
+    {
+      "id": "f",
+      "label": "Form 990-T"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "tob",
+      "lane": "t",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "A trade or business?",
+      "sublabel": "selling goods or services",
+      "tag": "§ 513(c)",
+      "explanation": "Start with the activity, not the organization. A trade or business is any activity carried on to produce income from selling goods or performing services (IRC § 513(c)). Investing is not a trade or business here. Investment income, such as dividends, interest or rent from an endowment, goes straight to the passive-income test. An activity that is one part of a larger business still counts, even if the rest of the business is related to the exempt purpose. If the organization has several unrelated activities, each is tested and computed separately (IRC § 512(a)(6))."
+    },
+    {
+      "id": "reg",
+      "lane": "t",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "Regularly carried on?",
+      "sublabel": "frequency and continuity",
+      "tag": "§ 512(a)(1)",
+      "explanation": "The activity must be regularly carried on (IRC § 512(a)(1)). Regularity is judged against how a commercial business of the same kind operates, looking at the frequency and continuity of the activity and how it is pursued (Reg. § 1.513-1(c)). A seasonal business run every season is regular. A sandwich stand run by a hospital auxiliary for two weeks at a state fair is not regular under the regulation. Selling advertising in a periodical every issue is regular."
+    },
+    {
+      "id": "rel",
+      "lane": "t",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "Substantially related?",
+      "sublabel": "to the exempt purpose",
+      "tag": "§ 513(a)",
+      "explanation": "An unrelated trade or business is one that is not substantially related to the organization's exempt purpose, aside from the organization's need for income or its use of the profits (IRC § 513(a)). The question is whether the activity itself contributes importantly to the exempt purpose, judged by its nature, size and extent (Reg. § 1.513-1(d)). A museum gift shop selling items that relate to the exhibits can be related. A university selling ordinary merchandise to the public usually is not. Related income is not taxed, however much money it brings in."
+    },
+    {
+      "id": "excl",
+      "lane": "x",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "Statutory exclusion?",
+      "sublabel": "volunteers, convenience, gifts",
+      "tag": "§ 513(a)(1)–(3)",
+      "explanation": "Even an unrelated activity can fall outside the tax by statute. The three general exclusions are an activity in which substantially all the work is done by unpaid volunteers, an activity carried on mainly for the convenience of members, students, patients, officers or employees, and the sale of merchandise when substantially all of it was received as gifts (IRC § 513(a)(1)–(3)). The convenience exclusion applies only to § 501(c)(3) organizations and state colleges and universities. Other sections exclude certain bingo games (§ 513(f)), qualified sponsorship payments (§ 513(i)) and some low-cost items and mailing list exchanges (§ 513(h))."
+    },
+    {
+      "id": "pas",
+      "lane": "x",
+      "col": 3,
+      "type": "database",
+      "icon": "decision",
+      "label": "Passive-type income?",
+      "sublabel": "dividends, interest, rents",
+      "tag": "§ 512(b)",
+      "explanation": "Section 512(b) modifies the computation by leaving out most passive income: dividends, interest, annuities, royalties, rents from real property, and gains and losses from selling property that is not inventory. Rent for furniture or equipment leased with real property is left out only if it is 10% or less of the total rent. If it is more than 50%, none of the rent is left out. Rent based on the tenant's income or profits is not left out, but rent based on a fixed percentage of receipts or sales can be (§ 512(b)(3); Reg. § 1.512(b)-1(c)). Payments from a controlled organization are taxed in part (§ 512(b)(13)). Income from a business that is not passive goes straight to the computation."
+    },
+    {
+      "id": "debt",
+      "lane": "r",
+      "col": 3,
+      "type": "database",
+      "icon": "decision",
+      "label": "Debt-financed property?",
+      "sublabel": "borrowed to buy or improve",
+      "tag": "§ 514",
+      "explanation": "Income from debt-financed property is UBTI even though it is passive (IRC § 514). The taxable part is the share of the income equal to the average acquisition debt divided by the property's average adjusted basis. Property used substantially (85% or more) for the exempt purpose, and certain real estate bought by schools and pension trusts, are outside the rule (§ 514(b)(1)(A), (c)(9)). With no borrowing, the passive income stays excluded."
+    },
+    {
+      "id": "ubi",
+      "lane": "r",
+      "col": 4,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Compute UBTI",
+      "sublabel": "gross income less deductions",
+      "tag": "§ 512(a), (b)",
+      "explanation": "Unrelated business taxable income (UBTI) is the gross income from the unrelated trade or business, less the deductions directly connected with carrying it on (IRC § 512(a)(1)), with the modifications of § 512(b). The modifications include a net operating loss deduction, a charitable contribution deduction limited to 10% of UBTI for a corporation, and a $1,000 specific deduction (§ 512(b)(6), (10), (12)). The specific deduction is taken once, not once for each business. A loss from one unrelated business does not reduce the income of another (§ 512(a)(6)). A corporation pays tax at the corporate rate, and a trust at the § 1(e) trust rates (IRC § 511)."
+    },
+    {
+      "id": "form",
+      "lane": "f",
+      "col": 4,
+      "yOffset": -55,
+      "type": "database",
+      "icon": "decision",
+      "label": "Gross income at the limit?",
+      "sublabel": "from unrelated business",
+      "tag": "§ 6012(a)(2), (4)",
+      "explanation": "An organization with gross income of $1,000 or more from unrelated business must file Form 990-T. The rule is § 6012(a)(2) for a corporation and § 6012(a)(4) for a trust (Reg. §§ 1.6012-2(e), 1.6012-3(a)(5)). Gross income means gross receipts less the cost of goods sold. The test uses gross income, before other deductions, so an organization can have to file even if the deductions bring UBTI to zero. The return is due on the 15th day of the fifth month after year-end for a corporation and the 15th day of the fourth month for a trust. Estimated tax can also be due (§ 6655)."
+    },
+    {
+      "id": "file",
+      "lane": "f",
+      "col": 4,
+      "yOffset": 55,
+      "type": "cloud",
+      "icon": "success",
+      "label": "File Form 990-T",
+      "sublabel": "with the annual return",
+      "tag": "§ 6012(a)(2), (4)",
+      "explanation": "Form 990-T is filed in addition to the organization's Form 990, 990-EZ or 990-PF, not in place of it. The tax is paid with the return or through estimated payments. Which annual return applies is a separate question, drawn in the return chooser."
+    },
+    {
+      "id": "o_tob",
+      "lane": "none",
+      "col": 0,
+      "type": "security",
+      "icon": "failure",
+      "label": "Not a business",
+      "sublabel": "no sales, no investment",
+      "tag": "§ 513(c)",
+      "explanation": "With no trade or business and no investment income, such as a gift or a grant, there is no unrelated business income."
+    },
+    {
+      "id": "o_reg",
+      "lane": "none",
+      "col": 1,
+      "type": "security",
+      "icon": "failure",
+      "label": "Not regular",
+      "sublabel": "occasional activity",
+      "tag": "§ 512(a)(1)",
+      "explanation": "An activity that is not regularly carried on is outside the tax, however unrelated it is to the exempt purpose."
+    },
+    {
+      "id": "o_rel",
+      "lane": "none",
+      "col": 2,
+      "type": "security",
+      "icon": "failure",
+      "label": "Related: not taxed",
+      "sublabel": "serves the exempt purpose",
+      "tag": "§ 513(a)",
+      "explanation": "Income from a substantially related activity is not taxed, however much it earns."
+    },
+    {
+      "id": "o_ex",
+      "lane": "none",
+      "col": 3,
+      "yOffset": -55,
+      "type": "security",
+      "icon": "failure",
+      "label": "Excluded by statute",
+      "sublabel": "volunteers, convenience, gifts",
+      "tag": "§ 513(a)",
+      "explanation": "The statutory exclusions take the income out of the tax even though the activity is unrelated."
+    },
+    {
+      "id": "o_pas",
+      "lane": "none",
+      "col": 3,
+      "yOffset": 55,
+      "type": "security",
+      "icon": "failure",
+      "label": "Passive: not taxed",
+      "sublabel": "no borrowing",
+      "tag": "§§ 512(b), 514",
+      "explanation": "Passive-type income that is not debt-financed is modified out of UBTI."
+    },
+    {
+      "id": "nofile",
+      "lane": "none",
+      "col": 4,
+      "type": "security",
+      "icon": "failure",
+      "label": "No Form 990-T",
+      "sublabel": "gross income under the limit",
+      "tag": "§ 6012(a)(2), (4)",
+      "explanation": "If gross income from the unrelated business is under the limit, no Form 990-T is required. Gross income under $1,000 leaves no UBTI after the $1,000 specific deduction, so no tax is owed either."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_tob_y",
+      "from": "tob",
+      "to": "reg",
+      "label": "yes"
+    },
+    {
+      "id": "e_tob_n",
+      "from": "tob",
+      "to": "o_tob",
+      "label": "no, neither",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_tob_inv",
+      "from": "tob",
+      "to": "pas",
+      "label": "no, an investment"
+    },
+    {
+      "id": "e_reg_y",
+      "from": "reg",
+      "to": "rel",
+      "label": "yes"
+    },
+    {
+      "id": "e_reg_n",
+      "from": "reg",
+      "to": "o_reg",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_rel_n",
+      "from": "rel",
+      "to": "excl",
+      "label": "no"
+    },
+    {
+      "id": "e_rel_y",
+      "from": "rel",
+      "to": "o_rel",
+      "label": "yes",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_ex_n",
+      "from": "excl",
+      "to": "pas",
+      "label": "no"
+    },
+    {
+      "id": "e_ex_y",
+      "from": "excl",
+      "to": "o_ex",
+      "label": "yes",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_pas_y",
+      "from": "pas",
+      "to": "debt",
+      "label": "yes"
+    },
+    {
+      "id": "e_pas_n",
+      "from": "pas",
+      "to": "ubi",
+      "label": "no"
+    },
+    {
+      "id": "e_d_y",
+      "from": "debt",
+      "to": "ubi",
+      "label": "yes"
+    },
+    {
+      "id": "e_d_n",
+      "from": "debt",
+      "to": "o_pas",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_ubi_f",
+      "from": "ubi",
+      "to": "form"
+    },
+    {
+      "id": "e_f_y",
+      "from": "form",
+      "to": "file",
+      "label": "yes"
+    },
+    {
+      "id": "e_f_n",
+      "from": "form",
+      "to": "nofile",
+      "label": "no",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Order of the tests",
+      "items": [
+        "Is the activity a trade or business? Investment income goes straight to the passive-income test.",
+        "Is it regularly carried on?",
+        "Is it substantially related to the exempt purpose? If so, it is not taxed.",
+        "Does a statutory exclusion apply?",
+        "Then the modifications: passive income is left out unless the property is debt-financed.",
+        "Last, the return: Form 990-T at the gross income limit."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "The activity decides, not the organization",
+      "items": [
+        "A charity can run a taxed business.",
+        "The same item can be related for one organization and unrelated for another.",
+        "Being a nonprofit, or needing the money for its mission, does not make an activity related."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Where the money goes",
+      "items": [
+        "Gross income minus directly connected deductions is the starting point.",
+        "Each unrelated business is computed separately.",
+        "A specific deduction is allowed, and the charitable deduction is limited."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Not drawn here",
+      "items": [
+        "Controlled-organization rules in detail, and partnership and S corporation interests.",
+        "Allocating shared expenses between related and unrelated uses.",
+        "Social clubs and similar organizations, which have different rules (§ 512(a)(3)).",
+        "The tax rates themselves, and state-college variations.",
+        "Section 4968 on endowment income, and excise taxes on private foundations."
+      ]
+    }
+  ]
+}

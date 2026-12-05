@@ -1,0 +1,112 @@
+{
+  "version": 2,
+  "title": "Worked Example: Harbor Design LLC Elects S Status",
+  "intro": "Nina and Omar are U.S. citizens who each own 50 percent of Harbor Design LLC, a domestic limited liability company formed under state law three years ago. They have made no election, so the LLC has been taxed as a partnership by default. The LLC has one class of membership interest, with distributions in proportion to ownership. Both owners work in the business full time. They want the LLC taxed as an S corporation starting January 1 of the coming year, and they file Form 2553 with both consents about two months into that year, before the deadline. They file no Form 8832. All facts are made up for practice. Before you start, make a prediction: what is the LLC's federal tax classification after the election, and was Form 8832 also required?",
+  "outro": "Harbor Design LLC is an S corporation for federal tax purposes. The timely Form 2553 also counted as an election to be taxed as a corporation, so Form 8832 was not required. The election was a deemed transaction: the partnership contributed its assets to a corporation for stock and then distributed the stock to Nina and Omar. If either owner had been an ineligible shareholder, the S election would have been invalid, and with no Form 8832 the LLC would have stayed a partnership.",
+  "scenes": [
+    {
+      "title": "1 · Not a per se corporation",
+      "points": [
+        {
+          "anchor": "per_se",
+          "title": "No",
+          "text": "Harbor Design LLC was formed under a state LLC statute, so it is not a corporation under state law and is not on the per se list.",
+          "caption": "Step 1: an eligible entity."
+        }
+      ]
+    },
+    {
+      "title": "2 · A corporate election",
+      "points": [
+        {
+          "anchor": "elect",
+          "via": "e_per_no",
+          "title": "Yes, through Form 2553",
+          "text": "Nina and Omar file Form 2553. Because Harbor Design LLC is an eligible entity, the form also counts as an election to be taxed as a corporation. They do not file Form 8832.",
+          "caption": "Step 2: Form 2553 is enough."
+        }
+      ]
+    },
+    {
+      "title": "3 · The deemed transaction",
+      "points": [
+        {
+          "anchor": "deemed",
+          "via": "e_elect_yes",
+          "title": "Assets go over to a corporation",
+          "text": "The partnership is treated as contributing all of its assets and liabilities to a corporation for stock, then liquidating and distributing the stock to Nina and Omar. The partnership owns all of the stock right after the transfer, so § 351 generally makes the contribution tax-free.",
+          "caption": "Step 3: the election is treated as an event."
+        }
+      ]
+    },
+    {
+      "title": "4 · The S election",
+      "points": [
+        {
+          "anchor": "s_q",
+          "via": "e_deemed_s",
+          "title": "Filed on time with both consents",
+          "text": "Both owners signed. Form 2553 was filed within 2 months and 15 days of the start of the year, so the election takes effect on January 1.",
+          "caption": "Step 4: a timely election."
+        }
+      ]
+    },
+    {
+      "title": "5 · The S tests",
+      "points": [
+        {
+          "anchor": "s_elig",
+          "via": "e_s_yes",
+          "title": "All tests are met",
+          "text": "The entity is domestic, has two shareholders who are U.S. citizens, and has one class of interest with distributions in proportion to ownership.",
+          "caption": "Step 5: the entity qualifies."
+        }
+      ]
+    },
+    {
+      "title": "6 · The result",
+      "points": [
+        {
+          "anchor": "s_corp",
+          "via": "e_el_yes",
+          "title": "S corporation",
+          "text": "The entity files Form 1120-S and gives Nina and Omar each a Schedule K-1. Each of them must now be paid reasonable wages for the work they do.",
+          "caption": "Step 6: an S corporation."
+        }
+      ]
+    },
+    {
+      "title": "7 · What if Omar held his interest through a corporation?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "s_elig",
+          "title": "Planning change",
+          "text": "Suppose Omar's interest were owned by his wholly owned corporation, not by Omar. A corporation is not an eligible S shareholder, so the entity fails the tests.",
+          "caption": "The facts change."
+        },
+        {
+          "anchor": "corp_any",
+          "via": "e_el_no",
+          "title": "Not a corporation anyway",
+          "text": "The S election is invalid. Harbor Design LLC is not a per se corporation and filed no Form 8832, so Form 2553 never made it a corporation.",
+          "caption": "No deemed election to be a corporation."
+        },
+        {
+          "anchor": "owners",
+          "via": "e_any_no",
+          "title": "Back to the default",
+          "text": "With no valid election, there is no deemed transaction. The LLC still has two owners.",
+          "caption": "The default rules apply."
+        },
+        {
+          "anchor": "part",
+          "via": "e_own_yes",
+          "title": "Still a partnership",
+          "text": "Harbor Design LLC stays a partnership and keeps filing Form 1065.",
+          "caption": "The default classification stays."
+        }
+      ]
+    }
+  ]
+}

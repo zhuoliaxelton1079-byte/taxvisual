@@ -1,0 +1,245 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Is This Distribution Taxable? Penalized?",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M3-C2-03-PF.native.html",
+    "legend": {
+      "entries": {
+        "database": { "label": "Decision (yes / no)" },
+        "backend": { "label": "Taxable amount" },
+        "cloud": { "label": "No tax or no penalty" },
+        "security": { "label": "Extra tax" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "start", "label": "Start · pre-tax account" },
+    { "id": "roth", "label": "Roth account" },
+    { "id": "penalty", "label": "10% additional tax" },
+    { "id": "none", "label": "No tax or no penalty", "variant": "exception" },
+    { "id": "rmd", "label": "Required distributions" }
+  ],
+  "nodes": [
+    {
+      "id": "rollover",
+      "lane": "start",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "Start: rolled over in time?",
+      "sublabel": "into the same kind of account",
+      "tag": "§§ 402(c), 408(d)(3)",
+      "explanation": "Money that moves into another account of the same kind, pre-tax to pre-tax or Roth to Roth, is neither taxed nor penalized (IRC §§ 402(c), 408(d)(3)). A direct rollover or trustee-to-trustee transfer moves it between accounts; in an indirect rollover the owner receives the money and has 60 days to deposit it. An employer plan withholds 20% of an eligible rollover distribution paid to the owner (§ 3405(c)), so rolling over the full amount means adding the withheld part from other money. Only one indirect IRA-to-IRA rollover is allowed in any 12-month period (§ 408(d)(3)(B)), and required minimum distributions, substantially equal periodic payments and hardship distributions can't be rolled over (§ 402(c)(4)). A rollover from a pre-tax account to a Roth IRA is a conversion: answer no here, because the amount is taxable as a pre-tax distribution, but the 10% additional tax does not apply to it (§ 408A(d)(3)(A))."
+    },
+    {
+      "id": "is_roth",
+      "lane": "start",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "From a Roth account?",
+      "sublabel": "Roth IRA or designated Roth",
+      "tag": "§§ 408A, 402A",
+      "explanation": "A Roth IRA (IRC § 408A) and a designated Roth account in a 401(k), 403(b) or governmental 457(b) plan (§ 402A) hold after-tax contributions, and their distributions follow the Roth rules. Every other account follows the pre-tax rules: a traditional, SEP or SIMPLE IRA, and the pre-tax part of an employer plan."
+    },
+    {
+      "id": "pretax",
+      "lane": "start",
+      "col": 2,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Taxable except basis",
+      "sublabel": "ordinary income",
+      "tag": "§§ 72, 402(a), 408(d)(1)",
+      "explanation": "A distribution from a pre-tax account is ordinary income in the year it is received (IRC §§ 402(a), 408(d)(1)). The only tax-free part is basis: nondeductible IRA contributions or after-tax contributions to a plan. Basis comes out pro rata under § 72, so each distribution is partly basis and partly taxable. For this split, all of an owner's traditional, SEP and SIMPLE IRAs count as one account (§ 408(d)(2)), and Form 8606 tracks IRA basis. The payer reports the distribution on Form 1099-R. Whether the taxable part is also penalized is a separate question, answered in the next lane."
+    },
+    {
+      "id": "qualified",
+      "lane": "roth",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "Qualified distribution?",
+      "sublabel": "five years and a trigger",
+      "tag": "§§ 408A(d)(2), 402A(d)(2)",
+      "explanation": "A qualified distribution is tax-free and penalty-free, earnings included. It needs two things (IRC § 408A(d)(2)). First, five taxable years must have passed, counted from January 1 of the first tax year for which the owner made a contribution or conversion to any Roth IRA (Treas. Reg. § 1.408A-6, Q&A-2); for a designated Roth account the count starts with the first year of Roth contributions to that plan (§ 402A(d)(2)(B)). Second, a trigger: age 59½, death, disability, or, for a Roth IRA only, a first-time home purchase of up to $10,000 over a lifetime. A distribution that fails either test is nonqualified."
+    },
+    {
+      "id": "roth_nonq",
+      "lane": "roth",
+      "col": 2,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Earnings part is taxable",
+      "sublabel": "contributions come out first",
+      "tag": "§§ 408A(d)(4), 72(e)(8)",
+      "explanation": "A nonqualified Roth IRA distribution comes out in a fixed order (IRC § 408A(d)(4)(B)): regular contributions first, tax-free; then conversions, oldest first, also tax-free; then earnings, which are taxable. An owner who takes out no more than total contributions owes no income tax. The part of a conversion that was taxed when converted, if taken out within five years of that conversion, is subject to the 10% additional tax unless an exception applies, even though it is not taxed again (§ 408A(d)(3)(F)). A nonqualified distribution from a designated Roth account in an employer plan has no ordering rule: each payment is part contributions and part earnings, pro rata (§ 72(e)(8)). Form 8606 Part III figures the taxable part of a Roth IRA distribution."
+    },
+    {
+      "id": "under59",
+      "lane": "penalty",
+      "col": 3,
+      "type": "database",
+      "icon": "decision",
+      "label": "Under age 59½?",
+      "sublabel": "on the distribution date",
+      "tag": "§ 72(t)(1), (2)(A)(i)",
+      "explanation": "The 10% additional tax applies to a distribution received before age 59½ (IRC § 72(t)(1)). It is a second tax on top of regular income tax, and it applies only to the amount included in gross income. A tax-free return of basis or of Roth contributions is never penalized; the only tax-free amount that can be penalized is the taxed part of a Roth conversion taken out within five years. A conversion itself is never penalized (§ 408A(d)(3)(A)). At 59½ or older, no 10% tax applies to any account."
+    },
+    {
+      "id": "exception",
+      "lane": "penalty",
+      "col": 4,
+      "yOffset": -55,
+      "type": "database",
+      "icon": "decision",
+      "label": "An exception applies?",
+      "sublabel": "depends on the account type",
+      "tag": "§ 72(t)(2)",
+      "explanation": "Exceptions for both plans and IRAs (IRC § 72(t)(2)): death; total and permanent disability; substantially equal periodic payments, kept up for five years or until 59½, whichever is later, and from a plan only after leaving the job (§ 72(t)(3)(B)); unreimbursed medical expenses above 7.5% of AGI; an IRS levy; a reservist called to active duty; birth or adoption, up to $5,000 per child; terminal illness; and a qualified disaster recovery distribution, up to $22,000. SECURE 2.0 added two more for IRAs and defined contribution plans: one emergency personal expense distribution a year, up to $1,000 or the vested balance over $1,000 if less, and a domestic abuse victim distribution, up to the lesser of half the account or $10,300 for 2025. Employer plans only: leaving the employer in or after the year the employee turns 55 (50 for some public safety employees), and payments to an ex-spouse under a QDRO. IRAs only: qualified higher education expenses, a first-time home purchase up to $10,000 over a lifetime, and health insurance premiums paid while unemployed. A hardship withdrawal has no exception of its own."
+    },
+    {
+      "id": "add_tax",
+      "lane": "penalty",
+      "col": 4,
+      "yOffset": 55,
+      "type": "security",
+      "icon": "failure",
+      "label": "10% additional tax",
+      "sublabel": "on the taxable part",
+      "tag": "§ 72(t); Form 5329",
+      "explanation": "The owner pays an extra 10% of the taxable amount that no exception covers, on top of regular income tax (IRC § 72(t)(1)). A SIMPLE IRA distribution in the first two years of participation is taxed at 25% instead (§ 72(t)(6)). The tax is figured on Form 5329 and carried to Schedule 2. The distribution stays ordinary income either way."
+    },
+    {
+      "id": "tax_free",
+      "lane": "none",
+      "col": 1,
+      "type": "cloud",
+      "icon": "success",
+      "label": "Tax-free and penalty-free",
+      "sublabel": "rollover or qualified Roth",
+      "tag": "§§ 402(c), 408A(d)(1)",
+      "explanation": "A completed rollover and a qualified Roth distribution are neither taxed nor penalized (IRC §§ 402(c), 408(d)(3), 408A(d)(1)). Both still go on the return: the owner reports the gross amount with a taxable amount of zero and identifies a rollover as one. A rollover from a pre-tax account into a Roth IRA does not end here: it is a conversion, taxable but not penalized (§ 408A(d)(3)(A))."
+    },
+    {
+      "id": "no_pen",
+      "lane": "none",
+      "col": 3,
+      "type": "cloud",
+      "icon": "success",
+      "label": "No 10% additional tax",
+      "sublabel": "regular tax still applies",
+      "tag": "§ 72(t)(2)",
+      "explanation": "The distribution escapes the 10% additional tax, because the owner is 59½ or older or an exception covers it. Its taxable part is still ordinary income. An exception that is limited to an amount, such as education expenses paid that year, covers only that amount, and the rest of the distribution is penalized."
+    },
+    {
+      "id": "rmd_age",
+      "lane": "rmd",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "An RMD due this year?",
+      "sublabel": "age 73; 75 if born 1960+",
+      "tag": "§ 401(a)(9)(C)",
+      "explanation": "Owners of traditional IRAs and pre-tax plan accounts must take required minimum distributions starting at age 73 if born 1951 through 1959, or 75 if born in 1960 or later (IRC § 401(a)(9)(C), as amended by SECURE 2.0). The first RMD is due by April 1 of the year after the owner reaches that age, and each later one by December 31. An employee still working for the plan's sponsor who owns 5% or less of it can wait until April 1 after retiring; this applies to that employer's plan only. Roth IRA owners never take lifetime RMDs, and from 2024 neither do owners of designated Roth accounts (§ 402A(d)(5)). Beneficiaries follow separate rules, including the 10-year rule."
+    },
+    {
+      "id": "rmd_taken",
+      "lane": "rmd",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "Full RMD taken in time?",
+      "sublabel": "balance ÷ IRS table factor",
+      "tag": "§ 401(a)(9); Reg. 1.401(a)(9)-9",
+      "explanation": "The RMD is the account balance at the end of the prior year divided by the owner's factor from the Uniform Lifetime Table (Treas. Reg. § 1.401(a)(9)-9). An owner whose sole beneficiary is a spouse more than 10 years younger uses the Joint and Last Survivor Table instead. An IRA owner may total the RMDs of all traditional IRAs and take the sum from any of them; each employer plan's RMD comes from that plan. The RMD is taxed like any other distribution from the account, and it can't be rolled over (IRC § 402(c)(4)(B))."
+    },
+    {
+      "id": "rmd_ok",
+      "lane": "rmd",
+      "col": 2,
+      "yOffset": -55,
+      "type": "cloud",
+      "icon": "success",
+      "label": "No excise tax",
+      "sublabel": "met, or not yet due",
+      "tag": "§ 4974",
+      "explanation": "No excise tax is owed: either no RMD was due, or the full amount came out on time. Any amount taken is still taxed under the rules in the lanes above; an owner past 59½ owes no 10% additional tax on it."
+    },
+    {
+      "id": "rmd_pen",
+      "lane": "rmd",
+      "col": 2,
+      "yOffset": 55,
+      "type": "security",
+      "icon": "failure",
+      "label": "Excise tax on the shortfall",
+      "sublabel": "lower if corrected in time",
+      "tag": "§ 4974; Form 5329",
+      "explanation": "The owner owes an excise tax of 25% of the amount that should have come out and didn't (IRC § 4974(a); SECURE 2.0 cut it from 50%). The rate drops to 10% if the shortfall is taken out and the tax is reported within the correction window, which generally ends with the second year after the year of the miss (§ 4974(e)). The IRS can waive the tax for a reasonable error that is being corrected (§ 4974(d)); the owner asks for the waiver on Form 5329."
+    }
+  ],
+  "edges": [
+    { "id": "e_roll_yes", "from": "rollover", "to": "tax_free", "label": "yes" },
+    { "id": "e_roll_no", "from": "rollover", "to": "is_roth", "label": "no" },
+    { "id": "e_roth_yes", "from": "is_roth", "to": "qualified", "label": "yes" },
+    { "id": "e_roth_no", "from": "is_roth", "to": "pretax", "label": "no" },
+    { "id": "e_q_yes", "from": "qualified", "to": "tax_free", "label": "yes" },
+    { "id": "e_q_no", "from": "qualified", "to": "roth_nonq", "label": "no", "variant": "dashed" },
+    { "id": "e_pre_age", "from": "pretax", "to": "under59", "label": "taxable part" },
+    { "id": "e_nq_age", "from": "roth_nonq", "to": "under59", "label": "earnings or new conversion" },
+    { "id": "e_age_yes", "from": "under59", "to": "exception", "label": "yes" },
+    { "id": "e_age_no", "from": "under59", "to": "no_pen", "label": "no" },
+    { "id": "e_exc_yes", "from": "exception", "to": "no_pen", "label": "yes" },
+    { "id": "e_exc_no", "from": "exception", "to": "add_tax", "label": "no", "variant": "dashed" },
+    { "id": "e_rmd_yes", "from": "rmd_age", "to": "rmd_taken", "label": "yes" },
+    { "id": "e_rmd_no", "from": "rmd_age", "to": "rmd_ok", "label": "no" },
+    { "id": "e_take_yes", "from": "rmd_taken", "to": "rmd_ok", "label": "yes" },
+    { "id": "e_take_no", "from": "rmd_taken", "to": "rmd_pen", "label": "no", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Two separate questions",
+      "items": [
+        "Taxable? Pre-tax money and Roth earnings are. Basis, Roth contributions and completed rollovers are not.",
+        "Penalized? Only the taxable part, only before 59½, and only when no exception covers it.",
+        "A distribution at age 62 from a traditional IRA is taxable and carries no 10% tax.",
+        "The one tax-free amount that can be penalized is the taxed part of a Roth conversion taken out within five years."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Exceptions that depend on the account",
+      "items": [
+        "Employer plans only: leaving the job in or after the year you turn 55, and QDRO payments to an ex-spouse.",
+        "IRAs only: higher education expenses, a first-time home purchase, and health insurance premiums while unemployed.",
+        "Rolling plan money into an IRA before withdrawing it gives up the age-55 exception and opens the IRA-only ones."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Roth five-year clocks",
+      "items": [
+        "Qualified distribution: one clock for all of an owner's Roth IRAs, starting January 1 of the first tax year for which a contribution or conversion was made.",
+        "Conversions: each conversion has its own five years for the 10% additional tax on its taxed part.",
+        "Designated Roth accounts: each plan counts its own years."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Not drawn here",
+      "items": [
+        "Inherited accounts: the beneficiary rules and the 10-year rule.",
+        "Plan loans (§ 72(p)), net unrealized appreciation on employer stock, and withholding elections.",
+        "Repaying birth, adoption, disaster or emergency distributions.",
+        "The long-term care premium exception, which applies to distributions after December 29, 2025.",
+        "HSA, § 529 and Coverdell distributions, and state income tax."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "version": 2,
+  "title": "On the Forms: Avery's 2025 Form 1040",
+  "intro": "The worked example again, this time on the 2025 Form 1040. Avery is single, with $40,000 of wages, $2,000 of student loan interest and $3,000 of federal income tax withheld. Each step follows one number from the form where it starts to the Form 1040 line where it lands. Every amount is made up for practice. Click any box to read what that form or line holds.",
+  "outro": "Avery's return uses only Form 1040 and Schedule 1, Part II. Wages land on line 1a, the student loan interest reaches line 10 through Schedule 1, line 26, and AGI is $38,000 on line 11a. The $15,750 standard deduction on line 12e leaves $22,250 of taxable income on line 15, the Tax Table gives $2,435 on lines 16 and 24, and the $3,000 withheld on line 33 produces a $565 refund on line 34. Page 1 ends at AGI; page 2 runs from AGI to the refund. The IRS renumbers lines from time to time, so check the current year's forms before relying on a line number.",
+  "scenes": [
+    {
+      "title": "1 · Wages from the W-2",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "w2",
+          "title": "Form W-2, box 1",
+          "text": "Avery's W-2 shows $40,000 of wages in box 1 and $3,000 of federal income tax withheld in box 2.",
+          "caption": "The W-2 supplies two numbers."
+        },
+        {
+          "anchor": "l1",
+          "via": "e_w2_l1",
+          "title": "Lines 1a and 1z: $40,000",
+          "text": "Box 1 wages go on line 1a. Avery has no other wage items, so line 1z is also $40,000.",
+          "caption": "Wages land on line 1a."
+        }
+      ]
+    },
+    {
+      "title": "2 · Total income",
+      "points": [
+        {
+          "anchor": "l9",
+          "via": "e_l1_l9",
+          "title": "Line 9: $40,000",
+          "text": "Avery has no interest, dividends, gains or Schedule 1 income, so line 8 is blank and line 9 is $40,000.",
+          "caption": "Line 9 is gross income."
+        }
+      ]
+    },
+    {
+      "title": "3 · The adjustment on Schedule 1",
+      "points": [
+        {
+          "anchor": "s1p2",
+          "title": "Schedule 1, line 21: $2,000",
+          "text": "The student loan interest deduction goes on Schedule 1, line 21. Line 26, the total adjustments, is $2,000.",
+          "caption": "Adjustments are listed in Schedule 1, Part II."
+        }
+      ]
+    },
+    {
+      "title": "4 · AGI",
+      "points": [
+        {
+          "anchor": "l11",
+          "via": "e_s1p2_l11",
+          "title": "Line 11a: $38,000",
+          "text": "Schedule 1, line 26 goes on Form 1040, line 10. Line 11a is $40,000 minus $2,000, or $38,000. Page 2 repeats it on line 11b.",
+          "caption": "AGI ends page 1."
+        }
+      ]
+    },
+    {
+      "title": "5 · The standard deduction",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "schA",
+          "title": "No Schedule A",
+          "text": "Avery's only itemized deduction would be $1,600 of state income tax, less than the standard deduction, so Avery doesn't file Schedule A.",
+          "caption": "Schedule A would be smaller."
+        },
+        {
+          "anchor": "l12",
+          "via": "e_l11_l12",
+          "title": "Line 12e: $15,750",
+          "text": "Avery checks none of the boxes on lines 12a to 12d and enters the single standard deduction, $15,750.",
+          "caption": "The standard deduction goes on line 12e."
+        }
+      ]
+    },
+    {
+      "title": "6 · Taxable income",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "s1a",
+          "title": "Lines 13a and 13b: blank",
+          "text": "Avery has no business for Form 8995 and nothing for Schedule 1-A.",
+          "caption": "No QBI or Schedule 1-A deductions."
+        },
+        {
+          "anchor": "l15",
+          "via": "e_l12_l15",
+          "title": "Line 15: $22,250",
+          "text": "Line 14 is $15,750. Line 15 is $38,000 minus $15,750, or $22,250.",
+          "caption": "Taxable income is on line 15."
+        }
+      ]
+    },
+    {
+      "title": "7 · The tax",
+      "points": [
+        {
+          "anchor": "l16",
+          "via": "e_l15_l16",
+          "title": "Line 16: $2,435",
+          "text": "Line 15 is under $100,000, so Avery uses the 2025 Tax Table. The single column for $22,250 to $22,300 shows $2,435. Line 17 is blank, so line 18 is also $2,435.",
+          "caption": "The Tax Table gives the tax on line 16."
+        }
+      ]
+    },
+    {
+      "title": "8 · Credits",
+      "points": [
+        {
+          "anchor": "l22",
+          "via": "e_l16_l22",
+          "title": "Line 22: $2,435",
+          "text": "Avery has no Schedule 8812 or Schedule 3 credits, so lines 19 to 21 are blank and line 22 equals line 18.",
+          "caption": "Nonrefundable credits would come off here."
+        }
+      ]
+    },
+    {
+      "title": "9 · Total tax",
+      "points": [
+        {
+          "anchor": "l24",
+          "via": "e_l22_l24",
+          "title": "Line 24: $2,435",
+          "text": "Avery owes no self-employment tax or other Schedule 2 taxes, so line 23 is blank and total tax on line 24 is $2,435.",
+          "caption": "Line 24 is total tax."
+        }
+      ]
+    },
+    {
+      "title": "10 · Payments",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "payw",
+          "title": "W-2, box 2",
+          "text": "The $3,000 withheld goes on line 25a. Avery has no refundable credits.",
+          "caption": "Withholding goes on line 25a."
+        },
+        {
+          "anchor": "l33",
+          "via": "e_payw_l33",
+          "title": "Line 33: $3,000",
+          "text": "Lines 25a and 25d are $3,000, line 26 and line 32 are blank, so total payments on line 33 are $3,000.",
+          "caption": "Line 33 is total payments."
+        }
+      ]
+    },
+    {
+      "title": "11 · The refund",
+      "points": [
+        {
+          "anchor": "l34",
+          "via": "e_l33_l34",
+          "title": "Line 34: $565",
+          "text": "Line 33, $3,000, is more than line 24, $2,435, so Avery overpaid by $565. Avery enters $565 on line 35a to have it refunded.",
+          "caption": "The overpayment is on line 34."
+        }
+      ]
+    }
+  ]
+}

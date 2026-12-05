@@ -1,0 +1,191 @@
+{
+  "version": 2,
+  "title": "When Is Equity Compensation Taxed?",
+  "intro": "Five common equity awards follow five different tax paths. For each one, the chart shows when the first dollar is taxed, how much is ordinary income, and what basis and holding period the shares carry into a sale. Each decision box asks one question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "outro": "Restricted stock is taxed at vesting, or at grant with a § 83(b) election. Restricted stock units are taxed when the shares are delivered. Nonqualified options and SARs are taxed at exercise. Incentive stock options and § 423 purchase plans are taxed only at sale, and the holding-period test decides how much, if any, is ordinary income; an incentive stock option's spread also enters the AMT at exercise. In every case the basis is the amount paid plus the ordinary income already taxed, and the holding period starts at the taxable or purchase event.",
+  "scenes": [
+    {
+      "title": "1 · Start with the award",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Which award?",
+          "text": "Restricted stock (RSA), restricted stock units (RSU), nonqualified options or stock appreciation rights, incentive stock options (ISO), or options under a § 423 employee stock purchase plan (ESPP). Each has its own taxable moment.",
+          "caption": "The award type picks the lane."
+        }
+      ]
+    },
+    {
+      "title": "2 · Restricted stock: the election",
+      "points": [
+        {
+          "anchor": "elect83b",
+          "via": "e_start_rsa",
+          "title": "§ 83(b), within 30 days",
+          "text": "Real shares are transferred at grant, but the employee forfeits them if they leave before vesting. The employee can elect to be taxed now, by filing with the IRS within 30 days of the transfer. IRC § 83(b)(2).",
+          "caption": "Restricted stock offers a choice of when to be taxed."
+        }
+      ]
+    },
+    {
+      "title": "3 · Taxed at grant or at vesting",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "rsa_grant",
+          "via": "e_83b_yes",
+          "title": "With the election",
+          "text": "Ordinary income now equals the value at grant minus any price paid. Vesting later adds nothing. The holding period starts at grant. If the shares are later forfeited, the tax paid is not recovered. IRC § 83(b)(1).",
+          "caption": "Elect: tax the low grant value now."
+        },
+        {
+          "anchor": "rsa_vest",
+          "via": "e_83b_no",
+          "title": "Without the election",
+          "text": "Ordinary income at vesting equals the value then minus any price paid. It is wages, with payroll taxes. The holding period starts at vesting. IRC § 83(a).",
+          "caption": "Don't elect: tax the value at vesting."
+        }
+      ]
+    },
+    {
+      "title": "4 · Selling restricted stock",
+      "points": [
+        {
+          "anchor": "rsa_sale",
+          "via": "e_vest_sale",
+          "title": "Capital gain or loss",
+          "text": "Basis is the price paid plus the ordinary income already taxed. Gain after that is capital gain, long-term if held more than one year from the start of the holding period.",
+          "caption": "Growth after the taxable event is capital gain."
+        }
+      ]
+    },
+    {
+      "title": "5 · Restricted stock units",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "rsu_vest",
+          "via": "e_start_rsu",
+          "title": "Taxed when the shares arrive",
+          "text": "An RSU is only a promise, so nothing is taxed at grant and no § 83(b) election is possible. The value of the shares delivered, usually at vesting, is ordinary wages. Social Security and Medicare tax apply at vesting. IRC § 3121(v)(2).",
+          "caption": "RSUs: no election, taxed at delivery."
+        },
+        {
+          "anchor": "rsu_sale",
+          "via": "e_rsu_sale",
+          "title": "Basis is the value at delivery",
+          "text": "A later sale gives capital gain or loss measured from the delivery value, long-term after more than one year.",
+          "caption": "The clock starts at delivery."
+        }
+      ]
+    },
+    {
+      "title": "6 · Nonqualified options and SARs",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "nqso_ex",
+          "via": "e_start_nq",
+          "title": "The spread at exercise",
+          "text": "No tax at grant. At exercise, the value of the shares minus the exercise price is ordinary wages, shown in W-2 box 12 with code V. A SAR pays the appreciation directly, and the amount received is wages when paid. IRC §§ 83(e)(3), 451; Reg. § 1.83-7.",
+          "caption": "Nonqualified options: taxed at exercise."
+        },
+        {
+          "anchor": "nqso_sale",
+          "via": "e_nq_sale",
+          "title": "Basis is the value at exercise",
+          "text": "Gain or loss on a later sale is measured from the value at exercise, long-term after more than one year.",
+          "caption": "The clock starts at exercise."
+        }
+      ]
+    },
+    {
+      "title": "7 · Incentive stock options at exercise",
+      "points": [
+        {
+          "anchor": "iso_ex",
+          "via": "e_start_iso",
+          "title": "No regular tax, but AMT",
+          "text": "Neither grant nor exercise is taxed for the regular tax. The spread at exercise is added to alternative minimum taxable income on Form 6251, line 2i, unless the shares are sold the same year. IRC §§ 421(a), 56(b)(3).",
+          "caption": "ISOs: the AMT can reach the spread at exercise."
+        }
+      ]
+    },
+    {
+      "title": "8 · The ISO holding test",
+      "points": [
+        {
+          "anchor": "iso_test",
+          "via": "e_iso_test",
+          "title": "Two years and one year",
+          "text": "A qualifying disposition comes more than two years after the grant and more than one year after exercise. IRC § 422(a)(1).",
+          "caption": "Both holding periods decide the treatment."
+        }
+      ]
+    },
+    {
+      "title": "9 · Qualifying or not",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "iso_qual",
+          "via": "e_iso_yes",
+          "title": "Qualifying",
+          "text": "The whole gain over the exercise price is long-term capital gain. No ordinary income at all.",
+          "caption": "Meet the test: all long-term gain."
+        },
+        {
+          "anchor": "iso_disq",
+          "via": "e_iso_no",
+          "title": "Disqualifying",
+          "text": "The spread at exercise becomes ordinary income in the year of sale, but never more than the actual gain when the shares are sold below their exercise-date value. IRC § 422(c)(2).",
+          "caption": "Fail it: the spread is ordinary, capped at the gain."
+        }
+      ]
+    },
+    {
+      "title": "10 · § 423 stock purchase plans",
+      "points": [
+        {
+          "anchor": "espp_buy",
+          "via": "e_start_espp",
+          "title": "No tax at purchase",
+          "text": "Employees can buy at as little as 85% of the stock's value at the start of the offering or at purchase, whichever is lower. Nothing is taxed until the shares are sold, and there is no AMT adjustment. IRC §§ 421(a), 423(b).",
+          "caption": "ESPPs: taxed only at sale."
+        }
+      ]
+    },
+    {
+      "title": "11 · The ESPP holding test",
+      "points": [
+        {
+          "anchor": "espp_test",
+          "via": "e_espp_test",
+          "title": "Two years and one year",
+          "text": "A qualifying disposition comes more than two years after the offering date and more than one year after the purchase. IRC § 423(a)(1).",
+          "caption": "The same two holding periods."
+        }
+      ]
+    },
+    {
+      "title": "12 · Qualifying or not",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "espp_qual",
+          "via": "e_espp_yes",
+          "title": "Qualifying: the lesser amount",
+          "text": "Ordinary income is the lesser of the actual gain (sale price minus price paid) and the discount measured at grant. The rest is long-term capital gain. IRC § 423(c).",
+          "caption": "Meet the test: ordinary income is capped."
+        },
+        {
+          "anchor": "espp_disq",
+          "via": "e_espp_no",
+          "title": "Disqualifying: the purchase spread",
+          "text": "Ordinary income is the value at purchase minus the price paid, even if the shares are sold at a loss. The basis rises by that amount, so a lower sale price shows a capital loss. Reg. § 1.421-2(b).",
+          "caption": "Fail it: the full purchase discount is ordinary."
+        }
+      ]
+    }
+  ]
+}

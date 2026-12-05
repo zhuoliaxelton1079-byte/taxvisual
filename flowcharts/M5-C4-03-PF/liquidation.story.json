@@ -1,0 +1,159 @@
+{
+  "version": 2,
+  "title": "Liquidation: Section 331, 332 or 336?",
+  "intro": "A complete liquidation is taxed according to who owns the stock. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "outro": "Start with the owner. An 80% corporate parent liquidating a subsidiary gets no gain or loss, and carries over basis and earnings and profits. Every other shareholder is taxed on the stock under section 331, and the corporation is taxed as if it sold its assets to that shareholder under section 336. The corporation's gains on those assets are taxed, but its losses face three bars: the section 332 bar, the related-person rule and the loss-stuffing rule.",
+  "scenes": [
+    {
+      "title": "1 · Who owns the stock?",
+      "points": [
+        {
+          "anchor": "gate",
+          "title": "An 80% corporate parent?",
+          "text": "Section 332 applies only to a corporation that owns at least 80% of the vote and 80% of the value of the liquidating corporation, from the plan's adoption until the last distribution. IRC §§ 332(b), 1504(a)(2).",
+          "caption": "The owner decides the path."
+        }
+      ]
+    },
+    {
+      "title": "2 · The parent's share",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "p_par",
+          "via": "e_gate_yes",
+          "title": "Parent: no gain or loss",
+          "text": "The parent takes the subsidiary's basis in each asset and inherits its earnings and profits and other tax attributes. IRC §§ 332(a), 334(b), 381.",
+          "caption": "The parent steps into the subsidiary's shoes."
+        },
+        {
+          "anchor": "p_sub",
+          "via": "e_par_sub",
+          "title": "Subsidiary: nothing taxed",
+          "text": "The subsidiary recognizes no gain or loss on property distributed to the parent. IRC § 337(a).",
+          "caption": "The corporation's side is tax-free too."
+        }
+      ]
+    },
+    {
+      "title": "3 · Any minority holders?",
+      "points": [
+        {
+          "anchor": "p_min",
+          "via": "e_sub_min",
+          "title": "Parent only, or parent plus others",
+          "text": "A parent can own every share or share the corporation with minority holders. With none, the whole liquidation is tax-free. Minority holders take the taxable path. IRC §§ 331, 332.",
+          "caption": "Check for other shareholders."
+        },
+        {
+          "anchor": "p_all",
+          "via": "e_min_no",
+          "title": "No minority holders",
+          "text": "The parent receives every asset, so nothing is taxed now at either level. IRC §§ 332(a), 337(a).",
+          "caption": "All tax-free."
+        }
+      ],
+      "action": "parallel"
+    },
+    {
+      "title": "4 · Everyone else: shareholder side",
+      "points": [
+        {
+          "anchor": "c_sh",
+          "via": "e_gate_no",
+          "title": "A sale of the stock",
+          "text": "An individual, a corporation below 80%, or a minority holder next to an 80% parent treats the distribution as payment for the stock. Gain or loss is the amount received minus stock basis, usually capital. The assets take a market-value basis. IRC §§ 331(a), 334(a).",
+          "caption": "Section 331 applies to all other shareholders."
+        }
+      ]
+    },
+    {
+      "title": "5 · The corporation's side",
+      "points": [
+        {
+          "anchor": "c_corp",
+          "via": "e_sh_corp",
+          "title": "Treated as if it sold the assets",
+          "text": "The corporation recognizes gain or loss on each distributed asset as if it sold the asset at market value. That is the second layer of tax. IRC § 336(a).",
+          "caption": "The corporation is taxed too."
+        }
+      ]
+    },
+    {
+      "title": "6 · A gain",
+      "points": [
+        {
+          "anchor": "c_gain",
+          "via": "e_corp_no",
+          "title": "Gain is recognized",
+          "text": "Appreciated property produces gain equal to market value minus basis. In a section 332 liquidation this applies only to assets that go to minority holders. IRC §§ 336(a), 337(c).",
+          "caption": "Gains on these assets are taxed."
+        }
+      ]
+    },
+    {
+      "title": "7 · A loss in a section 332 case",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "c_332",
+          "via": "e_corp_yes",
+          "title": "Section 332 bars the loss",
+          "text": "If an 80% parent is liquidating the corporation, no loss is recognized on any distribution, including to minority holders. IRC § 336(d)(3).",
+          "caption": "Check the section 332 bar first."
+        },
+        {
+          "anchor": "loss_no",
+          "via": "e_332_yes",
+          "title": "Loss disallowed",
+          "text": "If the answer is yes, the corporation takes no deduction for the loss, and that ends the analysis for this asset.",
+          "caption": "A section 332 case takes no loss."
+        }
+      ]
+    },
+    {
+      "title": "8 · Related persons",
+      "points": [
+        {
+          "anchor": "c_d1",
+          "via": "e_332_no",
+          "title": "Non-pro rata or disqualified property",
+          "text": "Otherwise, no loss is recognized on a distribution to a related person, such as a more-than-50% owner, if the distribution is also not pro rata, or the property was contributed in a section 351 transaction or as a contribution to capital in the last five years. IRC § 336(d)(1).",
+          "caption": "Test the related-person rule."
+        }
+      ]
+    },
+    {
+      "title": "9 · Loss stuffing",
+      "points": [
+        {
+          "anchor": "c_d2",
+          "via": "e_d1_no",
+          "title": "A plan to create a loss",
+          "text": "If property was contributed as part of a plan with a principal purpose of recognizing a loss on liquidation, its basis is cut by the built-in loss. Contributions within two years of the plan are presumed to be part of such a plan. IRC § 336(d)(2).",
+          "caption": "Test the loss-stuffing rule."
+        }
+      ]
+    },
+    {
+      "title": "10 · Where the loss lands",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "c_ok",
+          "via": "e_d2_no",
+          "title": "Loss allowed",
+          "text": "Property that really lost value while the corporation held it, and passes all three tests, produces a recognized loss.",
+          "caption": "A genuine loss is allowed."
+        },
+        {
+          "anchor": "loss_cut",
+          "via": "e_d2_yes",
+          "title": "Limited to later decline",
+          "text": "A contributed built-in loss is cut off, and only a later decline in value counts.",
+          "caption": "A planned loss is limited."
+        }
+      ]
+    }
+  ]
+}

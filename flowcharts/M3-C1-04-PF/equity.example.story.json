@@ -1,0 +1,126 @@
+{
+  "version": 2,
+  "title": "Worked Example: Jordan's Restricted Stock, With and Without § 83(b)",
+  "intro": "Jordan joins a start-up and receives a restricted stock award of 1,000 shares, paying nothing for them. The shares are worth $3 each at grant and vest two years later, when they are worth $21. Jordan sells all 1,000 shares eighteen months after vesting for $52 each. To keep the comparison simple, assume every dollar of ordinary income is taxed at 35% and every dollar of long-term capital gain at 15%, and ignore payroll taxes and the net investment income tax. All amounts are made up for practice. Before you start, make a prediction: does the § 83(b) election raise or lower Jordan's total tax, and by how much?",
+  "outro": "Without the election Jordan pays $12,000 in total; with it, $8,400. The election moved $18,000 of growth from ordinary income at 35% to long-term capital gain at 15%, saving $3,600, and it taxed only the $3,000 grant value up front. The price of that saving is risk: the $1,050 paid at grant is lost if Jordan forfeits the shares, and if the price falls, the election costs more than waiting would have. Each award has its own taxable moment, and the § 83(b) election moves restricted stock's moment from vesting to grant.",
+  "scenes": [
+    {
+      "title": "1 · The award",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Restricted stock",
+          "text": "Jordan received actual shares, subject to forfeiture until they vest. That is a restricted stock award, taxed under IRC § 83.",
+          "caption": "Step 1: an RSA, so follow the top lane."
+        }
+      ]
+    },
+    {
+      "title": "2 · The 30-day decision",
+      "points": [
+        {
+          "anchor": "elect83b",
+          "via": "e_start_rsa",
+          "title": "Elect or not",
+          "text": "Jordan has 30 days from the grant to file a § 83(b) election. Play out both answers before choosing.",
+          "caption": "Step 2: two paths to compare."
+        }
+      ]
+    },
+    {
+      "title": "3 · Path A, no election: vesting",
+      "points": [
+        {
+          "anchor": "rsa_vest",
+          "via": "e_83b_no",
+          "title": "$21,000 of wages at vesting",
+          "text": "Nothing is taxed at grant. At vesting, 1,000 shares at $21 are $21,000 of ordinary income, taxed at 35%: $7,350. Jordan's basis is $21,000, and the holding period starts at vesting.",
+          "caption": "Path A: $7,350 of tax at vesting."
+        }
+      ]
+    },
+    {
+      "title": "4 · Path A: the sale",
+      "points": [
+        {
+          "anchor": "rsa_sale",
+          "via": "e_vest_sale",
+          "title": "$31,000 of long-term gain",
+          "text": "Proceeds of $52,000 minus the $21,000 basis is a $31,000 gain. Jordan held the shares eighteen months after vesting, so the gain is long-term: $31,000 at 15% is $4,650. Total for Path A: $7,350 plus $4,650 is $12,000.",
+          "caption": "Path A total: $12,000."
+        }
+      ]
+    },
+    {
+      "title": "5 · Path B, with the election: grant",
+      "points": [
+        {
+          "anchor": "rsa_grant",
+          "via": "e_83b_yes",
+          "title": "$3,000 of wages at grant",
+          "text": "The election taxes the shares at their grant value: 1,000 shares at $3 is $3,000 of ordinary income, taxed at 35%: $1,050. The basis is $3,000, and the holding period starts at grant.",
+          "caption": "Path B: $1,050 of tax at grant."
+        }
+      ]
+    },
+    {
+      "title": "6 · Path B: vesting and sale",
+      "points": [
+        {
+          "anchor": "rsa_sale",
+          "via": "e_grant_sale",
+          "title": "$49,000 of long-term gain",
+          "text": "Vesting adds no income. At the sale, $52,000 minus the $3,000 basis is a $49,000 gain, long-term because Jordan held the shares three and a half years from grant. At 15% that is $7,350. Total for Path B: $1,050 plus $7,350 is $8,400.",
+          "caption": "Path B total: $8,400."
+        }
+      ]
+    },
+    {
+      "title": "7 · Comparing the paths",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "rsa_vest",
+          "title": "Path A: $12,000",
+          "text": "The $18,000 of growth between grant and vesting was taxed as ordinary income at 35%.",
+          "caption": "Without the election, growth to vesting is ordinary."
+        },
+        {
+          "anchor": "rsa_grant",
+          "title": "Path B: $8,400",
+          "text": "The same $18,000 was taxed as long-term capital gain at 15%. The 20-point rate difference on $18,000 is the $3,600 saved.",
+          "caption": "With it, that growth is capital gain."
+        }
+      ]
+    },
+    {
+      "title": "8 · The risks of electing",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "rsa_grant",
+          "title": "Forfeiture",
+          "text": "If Jordan left before vesting and forfeited the shares, the $1,050 of tax paid at grant would not come back, and there would be no loss deduction because Jordan paid nothing for the shares. IRC § 83(b)(1).",
+          "caption": "A forfeiture loses the tax already paid."
+        },
+        {
+          "anchor": "rsa_vest",
+          "title": "A falling price",
+          "text": "If the shares were worth only $2 at vesting, Path A would tax $2,000 at vesting, or $700, less than the $1,050 the election cost. The drop below $3 would show up later only as a capital loss.",
+          "caption": "If the price falls, the election costs more."
+        }
+      ]
+    },
+    {
+      "title": "9 · What if it were an RSU?",
+      "points": [
+        {
+          "anchor": "rsu_vest",
+          "title": "No election possible",
+          "text": "Had Jordan received 1,000 restricted stock units instead, no shares would exist at grant, so there would be nothing to elect on. The $21,000 delivered at vesting would be ordinary income, the same as Path A.",
+          "caption": "Only restricted stock offers the § 83(b) choice."
+        }
+      ]
+    }
+  ]
+}

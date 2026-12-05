@@ -1,0 +1,139 @@
+{
+  "version": 2,
+  "title": "Which Tax Entity Do We Get?",
+  "intro": "A limited liability company has no fixed federal tax identity. Its classification depends on a short series of questions, and two forms, Form 8832 and Form 2553, can change the answer. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch the steps, then click any box to read its rule.",
+  "outro": "Check whether the entity is a per se corporation first. If it is not, an eligible entity is a partnership with two or more owners and a disregarded entity with one, unless it elects otherwise. An election to be a corporation is a deemed transaction, and an S election needs Form 2553 and a set of tests about owners and stock. An entity taxed as a corporation is a C corporation unless a valid S election is in effect.",
+  "scenes": [
+    {
+      "title": "1 · Per se corporation?",
+      "points": [
+        {
+          "anchor": "per_se",
+          "title": "Some entities have no choice",
+          "text": "A business entity organized as a corporation under state law is a corporation for tax purposes, and so are a few other listed entities. An LLC is not on the list.",
+          "caption": "Start by asking whether there is a choice."
+        }
+      ]
+    },
+    {
+      "title": "2 · Was a corporate election made?",
+      "points": [
+        {
+          "anchor": "elect",
+          "via": "e_per_no",
+          "title": "Form 8832 or Form 2553",
+          "text": "An eligible entity can elect to be taxed as a corporation on Form 8832. A timely Form 2553 does the same job, so the entity needs no Form 8832.",
+          "caption": "Eligible entities can choose."
+        }
+      ]
+    },
+    {
+      "title": "3 · No election: count the owners",
+      "points": [
+        {
+          "anchor": "owners",
+          "via": "e_elect_no",
+          "title": "The default rule",
+          "text": "A domestic LLC with no election takes the default classification from its number of owners (Reg. § 301.7701-3(b)(1)).",
+          "caption": "No election means the default applies."
+        }
+      ]
+    },
+    {
+      "title": "4 · Disregarded entity or partnership",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "dre",
+          "via": "e_own_no",
+          "title": "One owner",
+          "text": "The entity is disregarded. The owner reports everything on the owner's own return, and pays self-employment tax on net earnings.",
+          "caption": "One owner: disregarded."
+        },
+        {
+          "anchor": "part",
+          "via": "e_own_yes",
+          "title": "Two or more owners",
+          "text": "The entity is a partnership. It files Form 1065 and gives each partner a Schedule K-1.",
+          "caption": "Two or more owners: partnership."
+        }
+      ]
+    },
+    {
+      "title": "5 · An election is an event",
+      "points": [
+        {
+          "anchor": "deemed",
+          "via": "e_elect_yes",
+          "title": "A deemed transaction",
+          "text": "When an existing entity elects corporate status, the tax rules treat it as contributing its assets to a corporation for stock. A partnership then liquidates and distributes the stock. The contribution is tax-free if § 351 applies, but suspended passive losses are not released by it.",
+          "caption": "The change is treated as a transaction."
+        }
+      ]
+    },
+    {
+      "title": "6 · Is there an S election?",
+      "points": [
+        {
+          "anchor": "s_q",
+          "via": "e_deemed_s",
+          "title": "Form 2553",
+          "text": "All shareholders consent, and the form is filed within 2 months and 15 days of the start of the tax year the election is to take effect, or in the year before. A corporation that is per se reaches this question directly.",
+          "caption": "S status is its own election."
+        }
+      ]
+    },
+    {
+      "title": "7 · Does the entity pass the S tests?",
+      "points": [
+        {
+          "anchor": "s_elig",
+          "via": "e_s_yes",
+          "title": "Owners and stock",
+          "text": "No more than 100 shareholders, all eligible, no nonresident alien shareholder, and one class of stock. A failed test makes the election invalid.",
+          "caption": "An eligible entity must still pass the tests."
+        }
+      ]
+    },
+    {
+      "title": "8 · S corporation, or a failed test",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "s_corp",
+          "via": "e_el_yes",
+          "title": "S corporation",
+          "text": "Form 1120-S, with income passed through to shareholders. Shareholder-employees must be paid reasonable wages.",
+          "caption": "Valid election: S corporation."
+        },
+        {
+          "anchor": "corp_any",
+          "via": "e_el_no",
+          "title": "Is it a corporation anyway?",
+          "text": "A failed S election leaves a corporation only if the entity is a per se corporation or filed Form 8832. Form 2553 alone makes an eligible entity a corporation only if the S tests are met.",
+          "caption": "Failed test: check how it became a corporation."
+        }
+      ]
+    },
+    {
+      "title": "9 · C corporation or the default",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "c_corp",
+          "via": "e_any_yes",
+          "title": "C corporation",
+          "text": "Without a valid S election, a corporation pays entity-level tax on Form 1120. Dividends it pays are taxed again to shareholders.",
+          "caption": "Still a corporation: C corporation."
+        },
+        {
+          "anchor": "owners",
+          "via": "e_any_no",
+          "title": "Back to the default",
+          "text": "An eligible entity that relied only on Form 2553 never became a corporation. It keeps its default classification by number of owners.",
+          "caption": "No deemed election: the default applies."
+        }
+      ]
+    }
+  ]
+}

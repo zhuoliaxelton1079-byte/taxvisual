@@ -1,0 +1,127 @@
+{
+  "version": 2,
+  "title": "Fiduciary Income and DNI",
+  "intro": "A trust or estate that distributes income to a beneficiary shifts the tax on that income to the beneficiary. How much shifts is set by one number, distributable net income (DNI). Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "outro": "First rule out a grantor trust. Then compute DNI, which leaves out capital gains kept in corpus. A simple trust deducts the income it must pay out; a complex trust or estate deducts what it pays out. Both deductions stop at DNI. The beneficiary reports the distributed DNI with its character, and the trust is taxed on the rest at the compressed trust rates. The same dollar of income is taxed to the trust or to the beneficiary, never to both.",
+  "scenes": [
+    {
+      "title": "1 · Whose income is it?",
+      "points": [
+        {
+          "anchor": "grantor",
+          "title": "Grantor trust or separate taxpayer",
+          "text": "If the grantor is treated as the owner of the trust's income, the grantor reports it and the trust is done. A non-grantor trust or an estate is a separate taxpayer on Form 1041. IRC §§ 671–679.",
+          "caption": "Grantor trusts leave this chart."
+        }
+      ]
+    },
+    {
+      "title": "2 · Grantor trust exit",
+      "points": [
+        {
+          "anchor": "grantor_out",
+          "via": "e_gr_yes",
+          "title": "The grantor reports it",
+          "text": "The trust's items appear on the grantor's own return. There is no distribution deduction and no tier rule to apply.",
+          "caption": "The grantor is taxed."
+        }
+      ]
+    },
+    {
+      "title": "3 · Compute DNI",
+      "points": [
+        {
+          "anchor": "dni",
+          "via": "e_gr_no",
+          "title": "Taxable income, adjusted",
+          "text": "Start with the entity's taxable income. Add back the distribution deduction and the exemption. Add tax-exempt interest net of its allocable expenses. Leave out capital gains kept in corpus. IRC § 643(a).",
+          "caption": "DNI is the ceiling for everything that follows."
+        }
+      ]
+    },
+    {
+      "title": "4 · Simple or complex",
+      "points": [
+        {
+          "anchor": "simple",
+          "via": "e_dni_s",
+          "title": "Is all income paid out currently?",
+          "text": "A simple trust must distribute all income currently, has no charitable gifts in its terms and pays no corpus. Everything else is complex. An estate follows the complex rules. IRC § 651(a).",
+          "caption": "Pick the deduction."
+        }
+      ]
+    },
+    {
+      "title": "5 · Simple trust deduction",
+      "points": [
+        {
+          "anchor": "ded651",
+          "via": "e_s_yes",
+          "title": "Income paid, up to DNI",
+          "text": "The deduction is the income required to be distributed currently, capped at DNI and reduced by the tax-exempt share. Corpus gains stay taxable to the trust. IRC § 651.",
+          "caption": "Simple trusts deduct income required to be paid."
+        }
+      ]
+    },
+    {
+      "title": "6 · Complex trust or estate deduction",
+      "points": [
+        {
+          "anchor": "ded661",
+          "via": "e_s_no",
+          "title": "Amounts paid, up to DNI",
+          "text": "The deduction covers income required to be distributed plus other amounts properly paid, credited or required to be paid, capped at DNI. Distributions in the first 65 days may be treated as paid in the prior year. IRC §§ 661, 663(b).",
+          "caption": "Complex trusts and estates deduct what they pay."
+        }
+      ]
+    },
+    {
+      "title": "7 · The tiers",
+      "points": [
+        {
+          "anchor": "tiers",
+          "via": "e_661_tier",
+          "title": "Tier 1 first, then tier 2",
+          "text": "Income required to be distributed currently takes DNI first. Other distributions share what is left, in proportion if there is not enough. Amounts above DNI are corpus and are not taxable to the beneficiary. IRC § 662(a).",
+          "caption": "DNI is used up tier by tier."
+        }
+      ]
+    },
+    {
+      "title": "8 · The beneficiary",
+      "points": [
+        {
+          "anchor": "ben_incl",
+          "via": "e_tier_ben",
+          "title": "Include it, keep its character",
+          "text": "The beneficiary reports the distributed DNI on the Schedule K-1 from Form 1041. Interest stays interest and tax-exempt interest stays tax-exempt, in proportion to the DNI mix. IRC §§ 652(b), 662(b).",
+          "caption": "The beneficiary is taxed on the distributed DNI."
+        }
+      ]
+    },
+    {
+      "title": "9 · What the trust keeps",
+      "points": [
+        {
+          "anchor": "trust_tax",
+          "via": "e_661_tax",
+          "title": "Taxed at trust rates",
+          "text": "Gross income, less deductions, less the distribution deduction and the exemption, is taxable income. It is taxed at the compressed rates of § 1(e): for 2025 the 37% rate applies above $15,650. Kept qualified dividends and long-term capital gains get the lower capital gain rates. IRC §§ 1(e), 1(h), 642(b).",
+          "caption": "The trust pays tax on what it keeps."
+        }
+      ]
+    },
+    {
+      "title": "10 · One tax, two taxpayers",
+      "points": [
+        {
+          "anchor": "trust_tax",
+          "via": "e_651_tax",
+          "title": "Same income, one taxpayer",
+          "text": "What the trust distributes and deducts is taxed to the beneficiary. What it keeps is taxed to the trust. Because the trust reaches the top rate at a low income, distributing to a beneficiary in a lower bracket usually lowers the combined tax.",
+          "caption": "Distributed income is taxed once."
+        }
+      ]
+    }
+  ]
+}

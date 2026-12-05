@@ -1,0 +1,477 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "From Line 16 to Refund",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M2-C5-01-PF.native.html",
+    "legend": {
+      "entries": {
+        "database": {
+          "label": "Decision (yes / no)"
+        },
+        "external": {
+          "label": "Start"
+        },
+        "backend": {
+          "label": "Tax computation"
+        },
+        "messagebus": {
+          "label": "Tax added"
+        },
+        "cloud": {
+          "label": "Credit or payment"
+        },
+        "frontend": {
+          "label": "Form 1040 subtotal"
+        },
+        "security": {
+          "label": "Lost or owed"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "tax",
+      "label": "Tax on taxable income"
+    },
+    {
+      "id": "s2a",
+      "label": "Schedule 2, Part I"
+    },
+    {
+      "id": "nrc",
+      "label": "Nonrefundable credits"
+    },
+    {
+      "id": "s2b",
+      "label": "Schedule 2, Part II"
+    },
+    {
+      "id": "pay",
+      "label": "Payments and refundable credits"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "tax",
+      "col": 0,
+      "type": "external",
+      "icon": "start",
+      "label": "Start: taxable income",
+      "sublabel": "Form 1040, line 15",
+      "tag": "§ 63; line 15",
+      "explanation": "Taxable income is adjusted gross income minus the standard or itemized deduction, the qualified business income deduction and the new Schedule 1-A deductions (IRC § 63; Form 1040, lines 11b to 15). Everything on this chart happens after that number is known. The chart follows page 2 of the 2025 Form 1040 from line 16 to the refund or the amount owed."
+    },
+    {
+      "id": "pref",
+      "lane": "tax",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "Preferential income?",
+      "sublabel": "LTCG or qualified dividends",
+      "tag": "§ 1(h)",
+      "explanation": "Net capital gain (net long-term gain over any net short-term loss) and qualified dividends get lower rates (IRC § 1(h)(1), (h)(11)). A net short-term gain does not; it is taxed at ordinary rates like wages. If the return has no qualified dividends and no net capital gain, all taxable income is ordinary income."
+    },
+    {
+      "id": "stack",
+      "lane": "tax",
+      "col": 2,
+      "yOffset": -55,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Stack the gains on top",
+      "sublabel": "0%, 15% or 20% bracket",
+      "tag": "§ 1(h); QDCG worksheet",
+      "explanation": "Ordinary income fills the brackets first, and the preferential income sits on top of it. Where it lands sets its rate: for 2025, 0% up to taxable income of $48,350 (single), $64,750 (head of household) or $96,700 (married filing jointly); 15% up to $533,400, $566,700 or $600,050; and 20% above that (Rev. Proc. 2024-40, § 2.03). Unrecaptured § 1250 gain has a 25% ceiling and collectibles gain a 28% ceiling (§ 1(h)(1)(E)–(F)); those returns use the Schedule D Tax Worksheet instead of the Qualified Dividends and Capital Gain Tax Worksheet."
+    },
+    {
+      "id": "ordinary",
+      "lane": "tax",
+      "col": 2,
+      "yOffset": 55,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Ordinary rates only",
+      "sublabel": "Tax Table or rate schedule",
+      "tag": "§ 1(j)",
+      "explanation": "All taxable income is taxed at the ordinary rates of 10%, 12%, 22%, 24%, 32%, 35% and 37% (IRC § 1(j), made permanent by P.L. 119-21). Each rate applies only to the income inside its bracket. Taxable income under $100,000 uses the Tax Table in the Form 1040 instructions; larger amounts use the Tax Computation Worksheet. For 2025 a head of household pays 10% on the first $17,000 and 12% from there up to $64,850 (Rev. Proc. 2024-40)."
+    },
+    {
+      "id": "kid",
+      "lane": "tax",
+      "col": 3,
+      "type": "database",
+      "icon": "decision",
+      "label": "Kiddie tax applies?",
+      "sublabel": "child's unearned income",
+      "tag": "§ 1(g)",
+      "explanation": "The kiddie tax applies to a child who is under 18 at year end, or 18, or a full-time student under 24, whose earned income was not more than half of their own support (IRC § 1(g)(2)). At least one parent must be alive, the child must not file a joint return, and the child's unearned income (interest, dividends, capital gains) must be more than $2,700 for 2025 (twice the $1,350 amount in Rev. Proc. 2024-40, § 2.02). If it does not apply, the tax computed in the last step is the tax on line 16."
+    },
+    {
+      "id": "f8615",
+      "lane": "tax",
+      "col": 4,
+      "yOffset": -55,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Parent's rate on the excess",
+      "sublabel": "Form 8615",
+      "tag": "§ 1(g)(1); Form 8615",
+      "explanation": "The child's net unearned income (unearned income over $2,700 for 2025) is taxed at the parent's top rate, as if it were added to the parent's taxable income (IRC § 1(g)(1)). The rest of the child's income is taxed at the child's own rates. The child files Form 8615 with the child's return. A parent may instead report a young child's interest and dividends on the parent's own return with Form 8814, if the child's only income is interest and dividends of more than $1,350 and less than $13,500 for 2025 (§ 1(g)(7))."
+    },
+    {
+      "id": "line16",
+      "lane": "tax",
+      "col": 4,
+      "yOffset": 55,
+      "type": "frontend",
+      "icon": "neutral",
+      "label": "Line 16: regular tax",
+      "sublabel": "tax on taxable income",
+      "tag": "Form 1040, line 16",
+      "explanation": "Line 16 holds the regular income tax on taxable income, whichever method figured it. The boxes on line 16 flag Form 8814 (a child's income on the parent's return) and Form 4972 (lump-sum distributions). This is the starting point for everything below."
+    },
+    {
+      "id": "amtq",
+      "lane": "s2a",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "TMT above regular tax?",
+      "sublabel": "Form 6251, line 9 vs line 10",
+      "tag": "§ 55(a)",
+      "explanation": "The alternative minimum tax is a second calculation (IRC §§ 55 to 59). Alternative minimum taxable income starts from taxable income and adds back adjustments and preferences, such as the state and local tax deduction or the standard deduction, private activity bond interest and the spread on incentive stock options (§§ 56, 57; Form 6251, lines 1a to 3). An exemption comes off: for 2025, $88,100 for single or head of household and $137,000 for married filing jointly, reduced by 25% of AMTI over $626,350 or $1,252,700 (Form 6251, line 5). The rest is taxed at 26%, and at 28% above $239,100, giving the tentative minimum tax. AMT is owed only if the tentative minimum tax is higher than the regular tax as figured on Form 6251, line 10, after the foreign tax credit."
+    },
+    {
+      "id": "amt",
+      "lane": "s2a",
+      "col": 1,
+      "type": "messagebus",
+      "icon": "messagebus",
+      "label": "Add the AMT",
+      "sublabel": "the excess only",
+      "tag": "Form 6251, line 11; Sch. 2, line 2",
+      "explanation": "The AMT is the tentative minimum tax minus the regular tax, never the whole tentative minimum tax (IRC § 55(a); Form 6251, line 11). It goes on Schedule 2, line 2. Schedule 2, Part I also holds a repayment of excess advance premium tax credit (line 1a) and a few other additions to tax. Part I totals on line 3 and goes to Form 1040, line 17."
+    },
+    {
+      "id": "line18",
+      "lane": "s2a",
+      "col": 2,
+      "type": "frontend",
+      "icon": "neutral",
+      "label": "Line 18: before credits",
+      "sublabel": "line 16 plus line 17",
+      "tag": "Form 1040, line 18",
+      "explanation": "Line 18 adds the regular tax (line 16) and Schedule 2, Part I (line 17). This is the tax that nonrefundable credits can reduce: the income tax, including the AMT (IRC § 26(a)(2))."
+    },
+    {
+      "id": "nrc",
+      "lane": "nrc",
+      "col": 0,
+      "type": "cloud",
+      "icon": "success",
+      "label": "Nonrefundable credits",
+      "sublabel": "lines 19 and 20",
+      "tag": "§§ 21–25D, 26",
+      "explanation": "Line 19 is the child tax credit and the credit for other dependents from Schedule 8812: for 2025, $2,200 for each qualifying child under 17 with a Social Security number (IRC § 24(h), as amended by P.L. 119-21) and $500 for each other dependent, reduced by $50 for every $1,000 of modified AGI over $200,000 ($400,000 if married filing jointly). Line 20 is Schedule 3, Part I: the foreign tax credit, the child and dependent care credit (Form 2441), the education credits (Form 8863), the saver's credit, energy credits, the nonrefundable part of the adoption credit and others. Most other credits, such as the child care and education credits, come off first; the child tax credit is limited to the tax that is left (Credit Limit Worksheet A)."
+    },
+    {
+      "id": "floor",
+      "lane": "nrc",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "Credits more than the tax?",
+      "sublabel": "more than the line 18 tax",
+      "tag": "§ 26(a)",
+      "explanation": "Nonrefundable credits can reduce the income tax on line 18 to zero and no further (IRC § 26(a)). Line 22 subtracts the credits on line 21 from line 18 and enters zero if the result is negative. Most credits are capped on their own form or worksheet before they reach line 21, so the excess usually shows up there."
+    },
+    {
+      "id": "lost",
+      "lane": "nrc",
+      "col": 2,
+      "yOffset": -55,
+      "type": "security",
+      "icon": "failure",
+      "label": "Excess credit unused",
+      "sublabel": "lost, carried or refunded",
+      "tag": "§ 26(a); § 24(d), (h)(5)–(6)",
+      "explanation": "The part of a nonrefundable credit that the tax can't absorb is lost for most credits, such as the child and dependent care credit, the lifetime learning credit and the saver's credit. A few carry forward to later years: the nonrefundable adoption credit (five years, § 23(c)), the general business credit (§ 39), the foreign tax credit (§ 904(c)) and the credit for prior-year minimum tax (§ 53). The child tax credit is different: the unused part can come back as the refundable additional child tax credit on line 28. It is the smallest of three amounts: the unused credit, $1,700 per child for 2025, or 15% of earned income over $2,500 (§ 24(d), (h)(5)–(6); Rev. Proc. 2024-40, § 2.05)."
+    },
+    {
+      "id": "line22",
+      "lane": "nrc",
+      "col": 2,
+      "yOffset": 55,
+      "type": "frontend",
+      "icon": "neutral",
+      "label": "Line 22: after credits",
+      "sublabel": "never below zero",
+      "tag": "Form 1040, line 22",
+      "explanation": "Line 22 is the income tax after nonrefundable credits: line 18 minus line 21, but not less than zero. When the credits used up all the tax, line 22 is zero."
+    },
+    {
+      "id": "other",
+      "lane": "s2b",
+      "col": 0,
+      "type": "messagebus",
+      "icon": "messagebus",
+      "label": "Add other taxes",
+      "sublabel": "SE tax, Medicare, NIIT",
+      "tag": "Sch. 2, Part II; line 23",
+      "explanation": "Schedule 2, Part II lists taxes that are added after the credits. Self-employment tax (Schedule SE, line 12, carried to Schedule 2, line 4) is 15.3% of 92.35% of net earnings, with the 12.4% Social Security part only up to the $176,100 wage base for 2025 (IRC §§ 1401, 1402). Additional Medicare Tax (Form 8959) is 0.9% of wages and self-employment income over $200,000 ($250,000 married filing jointly, $125,000 married filing separately; §§ 1401(b)(2), 3101(b)(2)). Net investment income tax (Form 8960) is 3.8% of the smaller of net investment income or modified AGI over the same thresholds (§ 1411). Part II also holds the 10% additional tax on early retirement distributions (Form 5329) and household employment taxes (Schedule H). Line 21 totals Part II and goes to Form 1040, line 23."
+    },
+    {
+      "id": "line24",
+      "lane": "s2b",
+      "col": 1,
+      "type": "frontend",
+      "icon": "neutral",
+      "label": "Line 24: total tax",
+      "sublabel": "credits can't reach Part II",
+      "tag": "Form 1040, line 24; § 26(b)",
+      "explanation": "Line 24 adds line 22 and line 23. Because the Part II taxes are added after line 22, nonrefundable credits never reduce them. The credit limit counts only the regular income tax and the AMT (IRC § 26(a), (b)). Self-employment tax and the net investment income tax are separate taxes outside that limit, and § 26(b)(2) also leaves out the 10% early-distribution tax. A taxpayer whose income tax is wiped out by credits can still owe self-employment tax."
+    },
+    {
+      "id": "payments",
+      "lane": "pay",
+      "col": 0,
+      "type": "cloud",
+      "icon": "success",
+      "label": "Withholding and estimates",
+      "sublabel": "lines 25d and 26",
+      "tag": "§§ 31, 6654",
+      "explanation": "Federal income tax withheld from Forms W-2 and 1099 goes on lines 25a to 25d and is credited against the tax (IRC § 31(a)). Estimated tax payments for the year, plus any overpayment applied from last year's return, go on line 26 (§ 6654)."
+    },
+    {
+      "id": "refundable",
+      "lane": "pay",
+      "col": 1,
+      "type": "cloud",
+      "icon": "success",
+      "label": "Refundable credits",
+      "sublabel": "incl. leftover CTC (line 28)",
+      "tag": "lines 27a–31",
+      "explanation": "Refundable credits count as payments, so they can produce a refund (IRC § 6401(b)). Line 27a: the earned income credit (§ 32). Line 28: the additional child tax credit (§ 24(d)). Line 29: the refundable 40% of the American opportunity credit, up to $1,000 (§ 25A(i)). Line 30: the refundable part of the adoption credit, up to $5,000 for 2025 (§ 23, as amended by P.L. 119-21). Line 31: Schedule 3, Part II, which holds the net premium tax credit (§ 36B) and excess Social Security tax withheld when two or more employers together withheld on more than the wage base (§ 31(b)). Line 33 adds all payments and refundable credits."
+    },
+    {
+      "id": "cmp",
+      "lane": "pay",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "Payments more than tax?",
+      "sublabel": "line 33 vs line 24",
+      "tag": "Form 1040, lines 33, 24",
+      "explanation": "Compare total payments and refundable credits (line 33) with the total tax (line 24). If payments are larger, the difference is an overpayment. If the tax is larger, the difference is owed."
+    },
+    {
+      "id": "refund",
+      "lane": "pay",
+      "col": 3,
+      "yOffset": -55,
+      "type": "cloud",
+      "icon": "success",
+      "label": "Overpayment",
+      "sublabel": "refund or apply to next year",
+      "tag": "§ 6402; lines 34–36",
+      "explanation": "Line 34 is the overpayment. The taxpayer can take it as a refund (line 35a) or apply some or all of it to next year's estimated tax (line 36; IRC § 6402(b))."
+    },
+    {
+      "id": "owe",
+      "lane": "pay",
+      "col": 3,
+      "yOffset": 55,
+      "type": "security",
+      "icon": "failure",
+      "label": "Amount you owe",
+      "sublabel": "plus any penalty",
+      "tag": "§§ 6151, 6654; lines 37–38",
+      "explanation": "Line 37 is the balance due, payable by the return's original due date (IRC § 6151). Line 38 is the underpayment penalty, if any (§ 6654). There is no penalty if the tax owed after withholding and refundable credits is under $1,000, or if withholding and timely estimated payments covered the smaller of 90% of this year's tax or 100% of last year's tax (110% if last year's AGI was over $150,000, or $75,000 if married filing separately). There is also no penalty if last year was a full 12-month year with no tax liability (§ 6654(d), (e))."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_start_pref",
+      "from": "start",
+      "to": "pref"
+    },
+    {
+      "id": "e_pref_yes",
+      "from": "pref",
+      "to": "stack",
+      "label": "yes"
+    },
+    {
+      "id": "e_pref_no",
+      "from": "pref",
+      "to": "ordinary",
+      "label": "no"
+    },
+    {
+      "id": "e_stack_kid",
+      "from": "stack",
+      "to": "kid"
+    },
+    {
+      "id": "e_ord_kid",
+      "from": "ordinary",
+      "to": "kid"
+    },
+    {
+      "id": "e_kid_yes",
+      "from": "kid",
+      "to": "f8615",
+      "label": "yes"
+    },
+    {
+      "id": "e_kid_no",
+      "from": "kid",
+      "to": "line16",
+      "label": "no"
+    },
+    {
+      "id": "e_8615_16",
+      "from": "f8615",
+      "to": "line16"
+    },
+    {
+      "id": "e_16_amtq",
+      "from": "line16",
+      "to": "amtq"
+    },
+    {
+      "id": "e_amt_yes",
+      "from": "amtq",
+      "to": "amt",
+      "label": "yes"
+    },
+    {
+      "id": "e_amt_no",
+      "from": "amtq",
+      "to": "line18",
+      "label": "no"
+    },
+    {
+      "id": "e_amt_18",
+      "from": "amt",
+      "to": "line18"
+    },
+    {
+      "id": "e_18_nrc",
+      "from": "line18",
+      "to": "nrc"
+    },
+    {
+      "id": "e_nrc_floor",
+      "from": "nrc",
+      "to": "floor"
+    },
+    {
+      "id": "e_floor_no",
+      "from": "floor",
+      "to": "line22",
+      "label": "no"
+    },
+    {
+      "id": "e_floor_yes",
+      "from": "floor",
+      "to": "lost",
+      "label": "yes",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_lost_22",
+      "from": "lost",
+      "to": "line22",
+      "label": "line 22 is zero",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_22_other",
+      "from": "line22",
+      "to": "other"
+    },
+    {
+      "id": "e_other_24",
+      "from": "other",
+      "to": "line24"
+    },
+    {
+      "id": "e_24_pay",
+      "from": "line24",
+      "to": "payments"
+    },
+    {
+      "id": "e_pay_ref",
+      "from": "payments",
+      "to": "refundable"
+    },
+    {
+      "id": "e_ref_cmp",
+      "from": "refundable",
+      "to": "cmp"
+    },
+    {
+      "id": "e_cmp_yes",
+      "from": "cmp",
+      "to": "refund",
+      "label": "yes"
+    },
+    {
+      "id": "e_cmp_no",
+      "from": "cmp",
+      "to": "owe",
+      "label": "no",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "The order on page 2",
+      "items": [
+        "Line 16: regular tax on taxable income, with gains stacked on top and the kiddie tax where it applies.",
+        "Line 17: Schedule 2, Part I, mainly the AMT. Line 18 is the income tax before credits.",
+        "Lines 19 to 22: nonrefundable credits, which stop at zero.",
+        "Line 23: Schedule 2, Part II, added after the credits. Line 24 is the total tax.",
+        "Lines 25 to 33: withholding, estimates and refundable credits. Then a refund (line 34) or a balance due (line 37)."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Three kinds of credit",
+      "items": [
+        "Nonrefundable: reduces income tax to zero; any excess is lost or carried forward. Examples: child and dependent care, lifetime learning, saver's credit.",
+        "Refundable: treated as a payment, so it can create a refund. Examples: earned income credit, net premium tax credit.",
+        "Partly refundable: part reduces tax, the rest is paid out. Examples: child tax credit (additional child tax credit), American opportunity credit (40%), adoption credit (for 2025)."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Annual figures used here (2025)",
+      "items": [
+        "Child tax credit per child and its refundable cap; credit for other dependents.",
+        "Kiddie tax threshold; AMT exemptions, phase-out start and 28% breakpoint.",
+        "Capital gain rate breakpoints; Social Security wage base.",
+        "Each figure is in the click-open text with its source. Check them each year."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Not drawn here",
+      "items": [
+        "How taxable income is figured (lines 1 to 15).",
+        "The detailed rules for each credit, such as eligibility, phase-outs and the earned income credit table.",
+        "The Schedule D Tax Worksheet layers, the AMT capital gain computation (Form 6251, Part III) and the AMT foreign tax credit.",
+        "How to figure the underpayment penalty (Form 2210), and the annualized installment method."
+      ]
+    }
+  ]
+}

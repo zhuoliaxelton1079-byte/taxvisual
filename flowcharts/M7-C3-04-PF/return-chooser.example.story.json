@@ -1,0 +1,86 @@
+{
+  "version": 2,
+  "title": "Worked Example: Three Organizations",
+  "intro": "For 2025, three organizations each ask which return to file. The Riverbend Youth Fund is a public charity with $140,000 of gross receipts and $620,000 of total assets at year end. Its receipts have been well above $50,000 for years. The Hartwell Family Foundation is a private foundation with $90,000 of investment income. The Oak Street Food Pantry is a public charity with $38,000 of gross receipts, an average under $50,000 over the last three years, and $20,000 of assets. All amounts are made up for practice, using 2025 figures. Before you start, make a prediction: which form does each file?",
+  "outro": "Hartwell files Form 990-PF because every private foundation does, regardless of size. Oak Street has receipts normally under $50,000, so it files the 990-N, and its assets do not matter for that test. Riverbend fails the e-Postcard test. Its receipts are under $200,000, but its year-end assets of $620,000 are $500,000 or more, so it files the full Form 990. Either size test at the top triggers the full Form 990.",
+  "scenes": [
+    {
+      "title": "1 · Not excused",
+      "points": [
+        {
+          "anchor": "exempt",
+          "title": "None is a church",
+          "text": "None of the three is a church or an excused group, so each files an annual return.",
+          "caption": "Step 1: all three file."
+        }
+      ]
+    },
+    {
+      "title": "2 · Hartwell",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "pf",
+          "via": "e_x_n",
+          "title": "Private foundation",
+          "text": "Hartwell is a private foundation. Its size does not matter.",
+          "caption": "Step 2: private foundation."
+        },
+        {
+          "anchor": "r990pf",
+          "via": "e_pf_y",
+          "title": "990-PF",
+          "text": "Hartwell files Form 990-PF.",
+          "caption": "Hartwell: 990-PF."
+        }
+      ]
+    },
+    {
+      "title": "3 · Oak Street",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "epost",
+          "via": "e_pf_n",
+          "title": "Normally under $50,000",
+          "text": "Oak Street's receipts have averaged under $50,000 over the last three years, so it meets the e-Postcard test.",
+          "caption": "Step 3: within the e-Postcard limit."
+        },
+        {
+          "anchor": "r990n",
+          "via": "e_ep_y",
+          "title": "990-N",
+          "text": "Oak Street files the e-Postcard.",
+          "caption": "Oak Street: 990-N."
+        }
+      ]
+    },
+    {
+      "title": "4 · Riverbend",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "epost",
+          "via": "e_pf_n",
+          "title": "Not normally small",
+          "text": "Riverbend's receipts have been well above $50,000 for years, so it cannot use the e-Postcard.",
+          "caption": "Step 4: too large for the 990-N."
+        },
+        {
+          "anchor": "big",
+          "via": "e_ep_n",
+          "title": "Assets of $620,000",
+          "text": "Receipts of $140,000 are under $200,000, but year-end assets of $620,000 are $500,000 or more, so Riverbend is at the Form 990 size.",
+          "caption": "Assets trigger it."
+        },
+        {
+          "anchor": "r990",
+          "via": "e_big_y",
+          "title": "Form 990",
+          "text": "Riverbend files the full Form 990.",
+          "caption": "Riverbend: 990."
+        }
+      ]
+    }
+  ]
+}

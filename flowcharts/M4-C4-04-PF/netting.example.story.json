@@ -1,0 +1,307 @@
+{
+  "version": 2,
+  "title": "Worked Example: One Taxpayer, Three Years",
+  "intro": "Morgan, a single filer, runs a small business and invests on the side. Follow Morgan's sales through the chart, one decision at a time. All amounts are made up for practice. Click any box to read its rule. Line numbers are from the 2025 forms, used for all three years. Each capital-asset sale is listed on Form 8949: short-term with Box A checked, long-term with Box D.",
+  "outro": "Year 1 ended with $58,000 of net capital gain taxed in three rate groups ($1,000 at up to 28%, $50,000 at up to 25%, $7,000 at 0/15/20%) and $35,000 of net ordinary income from the business property. Year 2 ended with a $3,000 deduction and $7,000 carried forward, which re-entered the netting in Year 3. Only regular income tax rates are shown; the 3.8% net investment income tax is left out.",
+  "scenes": [
+    {
+      "title": "Year 1 · 1 · Morgan's sales",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "p1231",
+          "title": "Five business-property dispositions",
+          "text": "Equipment: cost $50,000, depreciation $30,000, sold for $35,000, held three years. Building: held eight years, cost $300,000, straight-line depreciation $80,000, sold for $340,000. Land used in the business: held eight years, basis $60,000, sold for $40,000. A delivery truck held eight months, sold at a $4,000 loss. A machine held four years was stolen (adjusted basis $6,000, no insurance); the theft was discovered in Year 1 with no prospect of recovery. On the forms: the equipment and building go in Form 4797, Part III; the land in Part I, line 2; the truck in Part II, line 10; and the theft on Form 4684, Section B.",
+          "caption": "Year 1: four sales and one theft of business property."
+        },
+        {
+          "anchor": "capasset",
+          "title": "Five capital-asset sales",
+          "text": "Gold coins held five years: $8,000 gain. Stock A held three years: $12,000 gain. Stock B held two years: $25,000 loss. Stock C held four months: $9,000 loss. Stock D held six months: $2,000 gain. On the forms: Stocks C and D go in Form 8949, Part I; the coins and Stocks A and B in Part II.",
+          "caption": "And five sales of investments."
+        }
+      ]
+    },
+    {
+      "title": "Year 1 · 2 · The truck fails the holding test",
+      "points": [
+        {
+          "anchor": "hold_bus",
+          "via": "e_p_hold",
+          "title": "Held more than one year?",
+          "text": "Every business-property sale gets this question first. The equipment, building, land and stolen machine were all held more than a year. The truck was held eight months.",
+          "caption": "Decision: held more than one year?"
+        },
+        {
+          "anchor": "ord_out",
+          "via": "e_hold_no",
+          "title": "No: $4,000 ordinary loss",
+          "text": "The truck's $4,000 loss is ordinary. It never enters Section 1231 or capital netting, and the capital loss limit does not touch it. On the forms: Form 4797, line 10.",
+          "caption": "The truck: a $4,000 ordinary loss."
+        }
+      ]
+    },
+    {
+      "title": "Year 1 · 3 · Recapture",
+      "points": [
+        {
+          "anchor": "recapture",
+          "via": "e_hold_yes",
+          "title": "Equipment and building",
+          "text": "Equipment: adjusted basis $20,000 ($50,000 - $30,000), so the gain is $15,000. That is less than the $30,000 of depreciation, so all $15,000 is § 1245 recapture. Building: adjusted basis $220,000, gain $120,000. Morgan is an individual, so straight-line depreciation means no ordinary recapture, but $80,000 of the gain came from depreciation. That $80,000 is unrecaptured § 1250 gain, still inside the $120,000 of Section 1231 gain. On the forms: Form 4797, lines 20 to 24 give the equipment's $15,000 gain. Line 25b recaptures the smaller of that gain or the $30,000 of depreciation on line 25a. The building's recapture on line 26g is $0.",
+          "caption": "Yes: on to recapture."
+        },
+        {
+          "anchor": "ordinary",
+          "via": "e_rec_ord",
+          "title": "$15,000 ordinary income",
+          "text": "The equipment's $15,000 of recapture is ordinary income on Form 4797. Nothing from the equipment is left for Section 1231. On the forms: line 31 totals the recapture, and line 13 moves it into Part II.",
+          "caption": "Recapture: $15,000 of ordinary income."
+        }
+      ]
+    },
+    {
+      "title": "Year 1 · 4 · The casualty test",
+      "points": [
+        {
+          "anchor": "casualty",
+          "via": "e_rec_cas",
+          "title": "Only the stolen machine is tested",
+          "text": "The theft is the only casualty or theft item: a $6,000 loss against $0 of casualty gains. The building and land sales pass straight through. On the forms: Form 4684, Section B, line 20 is the $6,000 basis, line 21 the $0 of insurance, and line 28 the $6,000 loss.",
+          "caption": "Decision: casualty losses larger than gains?"
+        },
+        {
+          "anchor": "ordinary",
+          "via": "e_cas_yes",
+          "title": "Yes: $6,000 ordinary loss",
+          "text": "The $6,000 loss is larger than the $0 of gains, so it stays out of Section 1231 and is an ordinary loss. On the forms: Form 4684, line 38a sends the loss to Form 4797, line 14.",
+          "caption": "The theft: a $6,000 ordinary loss."
+        }
+      ]
+    },
+    {
+      "title": "Year 1 · 5 · Net the Section 1231 items",
+      "points": [
+        {
+          "anchor": "net1231",
+          "via": "e_cas_no",
+          "title": "$120,000 - $20,000 = $100,000",
+          "text": "Building gain $120,000 (the $80,000 of unrecaptured § 1250 gain included) minus the land loss of $20,000 ($60,000 - $40,000) leaves a net Section 1231 gain of $100,000. On the forms: Form 4797, line 32 moves the building's $120,000 from Part III to line 6. The land's ($20,000) is on line 2, and line 7 totals $100,000.",
+          "caption": "Decision: is the net a gain? Yes, $100,000."
+        }
+      ]
+    },
+    {
+      "title": "Year 1 · 6 · The lookback",
+      "points": [
+        {
+          "anchor": "lookback",
+          "via": "e_net_yes",
+          "title": "Losses from the past five years?",
+          "text": "Morgan deducted $30,000 of net Section 1231 losses three years ago and none of it has been recaptured. On the forms: Form 4797, line 8.",
+          "caption": "Decision: unrecaptured losses? Yes, $30,000."
+        },
+        {
+          "anchor": "ordinary2",
+          "via": "e_look_yes",
+          "title": "$30,000 ordinary income",
+          "text": "$30,000 of this year's $100,000 gain is ordinary income. Morgan took $30,000 of ordinary losses before, and now gives that much back. On the forms: line 12 moves the $30,000 into Part II.",
+          "caption": "The lookback: $30,000 of ordinary income."
+        },
+        {
+          "anchor": "lt1231",
+          "via": "e_look_rest",
+          "title": "$70,000 is long-term capital gain",
+          "text": "$100,000 - $30,000 = $70,000 survives the lookback and is treated as long-term capital gain. On the forms: Form 4797, line 9 is $70,000, and it goes to Schedule D, line 11.",
+          "caption": "$70,000 goes on to capital netting."
+        }
+      ]
+    },
+    {
+      "title": "Year 1 · 7 · Split the $70,000 by rate",
+      "points": [
+        {
+          "anchor": "g25",
+          "via": "e_1250",
+          "title": "25% group: $50,000",
+          "text": "Step 1: cap the unrecaptured § 1250 gain at the net Section 1231 gain before the lookback. The smaller of $80,000 and $100,000 is $80,000. Step 2: take the $30,000 the lookback made ordinary out of it. Lookback income comes out of the highest-rate gain first, so it reduces the 25% gain before the 0/15/20% gain. $80,000 - $30,000 = $50,000 goes to the 25% group. Notice 97-59. On the forms, this is the Unrecaptured Section 1250 Gain Worksheet: line 1 is $80,000 (the smaller of Form 4797, lines 22 and 24), line 7 is $80,000 (the smaller of line 6 or Form 4797, line 7), line 8 is the $30,000 from Form 4797, line 8, and line 9 is $50,000.",
+          "caption": "$50,000 of unrecaptured § 1250 gain goes to the 25% group."
+        },
+        {
+          "anchor": "g15",
+          "via": "e_rest",
+          "title": "0/15/20% group: $20,000",
+          "text": "$70,000 - $50,000 = $20,000 of the Section 1231 gain goes to the 0/15/20% group.",
+          "caption": "The other $20,000 goes to the 0/15/20% group."
+        }
+      ]
+    },
+    {
+      "title": "Year 1 · 8 · Sort the capital assets",
+      "points": [
+        {
+          "anchor": "held_cap",
+          "via": "e_cap_held",
+          "title": "Held more than one year?",
+          "text": "Coins, Stock A and Stock B were held more than a year. Stocks C and D were not.",
+          "caption": "Decision: held more than one year?"
+        },
+        {
+          "anchor": "stnet",
+          "via": "e_held_no",
+          "title": "No: short-term",
+          "text": "Stock C's $9,000 loss and Stock D's $2,000 gain are short-term. On the forms: Form 8949, Part I.",
+          "caption": "Stocks C and D go to short-term."
+        },
+        {
+          "anchor": "iscoll",
+          "via": "e_held_yes",
+          "title": "Yes: collectible?",
+          "text": "The gold coins are collectibles. Stocks A and B are not.",
+          "caption": "Decision: collectible?"
+        },
+        {
+          "anchor": "g28",
+          "via": "e_coll_yes",
+          "title": "Yes: coins to the 28% group",
+          "text": "The coins' $8,000 gain goes to the 28% group. On the forms: the coins are also line 1 of the 28% Rate Gain Worksheet.",
+          "caption": "$8,000 to the 28% group."
+        },
+        {
+          "anchor": "g15",
+          "via": "e_coll_no",
+          "title": "No: stocks to the 0/15/20% group",
+          "text": "Stock A's $12,000 gain and Stock B's $25,000 loss go to the 0/15/20% group. On the forms: Form 8949, Part II holds the coins and Stocks A and B. Their total, a $5,000 loss, goes on Schedule D, line 8b.",
+          "caption": "Stocks A and B go to the 0/15/20% group."
+        }
+      ]
+    },
+    {
+      "title": "Year 1 · 9 · Net inside each group",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "g28",
+          "title": "28%: $8,000",
+          "text": "Coins $8,000. No collectibles losses. Schedule D does not split long-term gain by rate group. The worksheets in its instructions track the 28% and 25% groups.",
+          "caption": "28% group: $8,000 gain."
+        },
+        {
+          "anchor": "g25",
+          "title": "25%: $50,000",
+          "text": "From Section 1231 only, with no losses of its own.",
+          "caption": "25% group: $50,000 gain."
+        },
+        {
+          "anchor": "g15",
+          "title": "0/15/20%: $7,000",
+          "text": "$20,000 + $12,000 - $25,000 = $7,000. Stock B's loss is used up inside its own group before anything else.",
+          "caption": "0/15/20% group: $7,000 gain."
+        },
+        {
+          "anchor": "stnet",
+          "title": "Short-term: $7,000 loss",
+          "text": "$2,000 - $9,000 = a $7,000 net short-term loss. On the forms: Schedule D, line 1b, and line 7 shows the ($7,000).",
+          "caption": "Short-term: $7,000 loss."
+        }
+      ]
+    },
+    {
+      "title": "Year 1 · 10 · Net long-term against short-term",
+      "points": [
+        {
+          "anchor": "combine",
+          "via": [
+            "e_15_comb",
+            "e_st_comb"
+          ],
+          "title": "$65,000 gain meets a $7,000 loss",
+          "text": "Net long-term gain is $8,000 + $50,000 + $7,000 = $65,000. The $7,000 net short-term loss comes off the highest rate first: the 28% group drops from $8,000 to $1,000. The 25% and 0/15/20% groups are untouched. On the forms: Schedule D, line 15 is $65,000 (the $5,000 loss on line 8b plus the $70,000 on line 11), and line 16 is $58,000. The 28% Rate Gain Worksheet takes the short-term loss on line 6, so its line 7 is $1,000.",
+          "caption": "The short-term loss comes off the 28% gain."
+        }
+      ]
+    },
+    {
+      "title": "Year 1 · 11 · The result",
+      "points": [
+        {
+          "anchor": "ltgain",
+          "via": "e_comb_lt",
+          "title": "$58,000 of net capital gain",
+          "text": "$1,000 taxed at up to 28%, $50,000 at up to 25%, and $7,000 at 0%, 15% or 20%. Separately, the business property gave $35,000 of net ordinary income: $15,000 recapture + $30,000 lookback - $4,000 truck - $6,000 theft. On the forms: Schedule D, line 16 goes to Form 1040, line 7a. Line 18 is $1,000, from line 7 of the 28% Rate Gain Worksheet. Line 19 is $50,000, from line 18 of the Unrecaptured Section 1250 Gain Worksheet; its line 17 is zero, because line 14 ($8,000) plus line 15 (a $7,000 loss) is a gain: the 28% gain absorbed the short-term loss. Lines 18 and 19 are not zero, so line 20 sends Morgan to the Schedule D Tax Worksheet. The $35,000 is Form 4797, line 18b, which goes to Schedule 1.",
+          "caption": "Year 1: $58,000 of net capital gain, $35,000 net ordinary."
+        }
+      ]
+    },
+    {
+      "title": "Year 2 · 12 · A year of losses",
+      "points": [
+        {
+          "anchor": "stnet",
+          "via": [
+            "e_cap_held",
+            "e_held_no"
+          ],
+          "title": "Stock E: $6,000 short-term loss",
+          "text": "In Year 2 Morgan sells only two stocks. Stock E, held three months, loses $6,000. On the forms: Form 8949, Part I, then Schedule D, lines 1b and 7.",
+          "caption": "Year 2: a short-term loss."
+        },
+        {
+          "anchor": "g15",
+          "via": [
+            "e_held_yes",
+            "e_coll_no"
+          ],
+          "title": "Stock F: $4,000 long-term loss",
+          "text": "Stock F, held two years, loses $4,000. It is not a collectible, so it lands in the 0/15/20% group. On the forms: Form 8949, Part II, then Schedule D, lines 8b and 15.",
+          "caption": "And a long-term loss."
+        }
+      ]
+    },
+    {
+      "title": "Year 2 · 13 · Deduct, then carry",
+      "points": [
+        {
+          "anchor": "netloss",
+          "via": "e_comb_loss",
+          "title": "$10,000 net capital loss",
+          "text": "No gains to offset, so the net capital loss is $10,000: $6,000 short-term and $4,000 long-term. On the forms: Schedule D, line 16 is ($10,000).",
+          "caption": "Losses win: a $10,000 net capital loss."
+        },
+        {
+          "anchor": "deduct",
+          "via": "e_loss_ded",
+          "title": "Deduct $3,000",
+          "text": "As a single filer, Morgan deducts $3,000 against ordinary income. Morgan has enough other income that taxable income is not below zero, so the full $3,000 counts. The short-term part is used first, so the $3,000 comes out of the $6,000 short-term loss. On the forms: Schedule D, line 21 limits the loss to ($3,000), which goes to Form 1040, line 7a.",
+          "caption": "$3,000 comes off ordinary income."
+        },
+        {
+          "anchor": "carry",
+          "via": "e_ded_carry",
+          "title": "$7,000 carries forward",
+          "text": "Left over: $3,000 short-term and $4,000 long-term. Each keeps its character. The Year 2 return does not show the carryover. It is figured the next year on the Capital Loss Carryover Worksheet in the Schedule D instructions.",
+          "caption": "$7,000 carries to Year 3."
+        }
+      ]
+    },
+    {
+      "title": "Year 3 · 14 · The loop",
+      "points": [
+        {
+          "anchor": "stnet",
+          "via": "e_carry_st",
+          "title": "$3,000 short-term loss comes back",
+          "text": "In Year 3 the $3,000 short-term carryover goes into the short-term netting with Year 3's short-term sales. On the forms: line 8 of the Capital Loss Carryover Worksheet is $3,000, entered on Schedule D, line 6.",
+          "caption": "The short-term carryover loops back."
+        },
+        {
+          "anchor": "g28",
+          "via": "e_co_28",
+          "title": "$4,000 long-term loss comes back",
+          "text": "The $4,000 long-term carryover re-enters the long-term netting. If Year 3 has collectibles gain, the carryover comes off that 28% gain first. Any excess reduces the 25% group, then the 0/15/20% group. IRC §§ 1212(b)(1)(B), 1(h)(4)(B)(iii); Notice 97-59. On the forms: line 13 of that worksheet is $4,000, entered on Schedule D, line 14. When the 28% Rate Gain Worksheet is needed, it goes there too, as a loss on line 5; it also goes on line 16 of the Unrecaptured Section 1250 Gain Worksheet, which is how any excess reduces the 25% group.",
+          "caption": "The long-term carryover starts with the 28% group."
+        }
+      ]
+    }
+  ]
+}

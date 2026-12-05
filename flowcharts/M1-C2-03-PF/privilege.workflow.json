@@ -1,0 +1,258 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Is This Communication Privileged?",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M1-C2-03-PF.native.html",
+    "legend": {
+      "entries": {
+        "database": {
+          "label": "Decision (yes / no)"
+        },
+        "cloud": {
+          "label": "Privileged"
+        },
+        "security": {
+          "label": "Not privileged"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "comm",
+      "label": "Who and what"
+    },
+    {
+      "id": "forum",
+      "label": "Where it is used"
+    },
+    {
+      "id": "excl",
+      "label": "Shelter exclusion"
+    },
+    {
+      "id": "yes",
+      "label": "Privileged"
+    },
+    {
+      "id": "none",
+      "label": "Not privileged",
+      "variant": "exception"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "practitioner",
+      "lane": "comm",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "Start: a tax practitioner?",
+      "sublabel": "CPA, EA, attorney",
+      "tag": "§ 7525(a)(3)(A)",
+      "explanation": "IRC § 7525 extends the confidentiality protection of the attorney-client privilege to communications between a taxpayer and a federally authorized tax practitioner. That is an individual authorized under federal law to practice before the IRS, whose practice is regulated under 31 U.S.C. § 330 (Circular 230): a CPA, an enrolled agent, an attorney, and, within their limited fields, enrolled actuaries and enrolled retirement plan agents (§ 7525(a)(3)(A)). A friend, a relative, or a bookkeeper with no credential is not one. The practitioner must also be acting as a tax adviser when the communication is made."
+    },
+    {
+      "id": "advice",
+      "lane": "comm",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "Is it tax advice?",
+      "sublabel": "not return preparation",
+      "tag": "§ 7525(a)(3)(B)",
+      "explanation": "Tax advice is advice given by the practitioner on a matter within the scope of the practitioner's authority to practice before the IRS (§ 7525(a)(3)(B)). Advice on how the law applies to a transaction, or on how to respond to an IRS position, is tax advice. Information gathered to prepare a return is not, and neither is gathering or organizing the client's financial data, bookkeeping, or other accounting work. Information given to a preparer so it can go on a return is meant to be disclosed to the IRS, so it was never confidential (United States v. Frederick, 182 F.3d 496 (7th Cir. 1999)). Legal advice that can be separated from the return work may still qualify."
+    },
+    {
+      "id": "confid",
+      "lane": "comm",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "Made in confidence?",
+      "sublabel": "and kept that way",
+      "tag": "§ 7525(a)(1)",
+      "explanation": "The privilege applies only to the extent the communication would be privileged if it were between the taxpayer and an attorney (§ 7525(a)(1)). So the common-law conditions apply: the communication must be made in confidence for the purpose of getting advice, and the client must not have shared it with outsiders. Forwarding the advice to a friend or a business partner who is not part of the engagement can waive the privilege. The client holds the privilege and can waive it; the practitioner cannot. Stamping a letter \"confidential\" does not make it privileged."
+    },
+    {
+      "id": "federal",
+      "lane": "forum",
+      "col": 3,
+      "type": "database",
+      "icon": "decision",
+      "label": "A federal tax matter?",
+      "sublabel": "before the IRS or a U.S. court",
+      "tag": "§ 7525(a)(2)",
+      "explanation": "The privilege can be asserted only in a tax matter before the IRS or in a tax proceeding in federal court brought by or against the United States (§ 7525(a)(2)). It gives no protection in a state or local tax audit, before another federal agency such as the SEC, or in a private lawsuit, such as a divorce or a dispute with a business partner. In those settings the same advice from an attorney might still be protected by the attorney-client privilege."
+    },
+    {
+      "id": "noncrim",
+      "lane": "forum",
+      "col": 4,
+      "type": "database",
+      "icon": "decision",
+      "label": "Is the matter noncriminal?",
+      "sublabel": "no criminal case or probe",
+      "tag": "§ 7525(a)(2)",
+      "explanation": "Both settings in § 7525(a)(2) are limited to noncriminal matters. A civil examination, a collection matter, an Appeals case and a Tax Court case qualify. If the IRS refers the case to Criminal Investigation, or the government brings a criminal prosecution, § 7525 can't be used to keep the communication out. The attorney-client privilege has no such limit, which is one reason a client facing possible criminal exposure should retain an attorney."
+    },
+    {
+      "id": "shelter",
+      "lane": "excl",
+      "col": 4,
+      "type": "database",
+      "icon": "decision",
+      "label": "Written shelter promotion?",
+      "sublabel": "promoting participation",
+      "tag": "§ 7525(b)",
+      "explanation": "The privilege does not apply to any written communication between a practitioner and any person (or that person's directors, officers, employees, agents, representatives or owners) in connection with promoting that person's direct or indirect participation in a tax shelter (§ 7525(b)). A tax shelter here is any partnership, entity, plan or arrangement with a significant purpose of avoiding or evading federal income tax (§ 6662(d)(2)(C)(ii)). Since 2004 the exclusion is not limited to corporations, and courts read it broadly; it is not limited to marketing to the public (Valero Energy Corp. v. United States, 569 F.3d 626 (7th Cir. 2009)). Oral advice is outside the exclusion."
+    },
+    {
+      "id": "privileged",
+      "lane": "yes",
+      "col": 4,
+      "type": "cloud",
+      "icon": "success",
+      "label": "Privileged",
+      "sublabel": "the IRS can't compel it",
+      "tag": "§ 7525(a)",
+      "explanation": "The communication is privileged. The privilege can be claimed only in a noncriminal federal tax matter before the IRS or in federal court. There, the client can refuse to produce it, and the practitioner can refuse to disclose it, for example in response to an IRS summons. The privilege covers the communication only: the underlying facts and the client's own records are not protected and must still be produced if requested."
+    },
+    {
+      "id": "not_priv",
+      "lane": "none",
+      "col": 3,
+      "type": "security",
+      "icon": "failure",
+      "label": "Not privileged",
+      "sublabel": "can be compelled",
+      "tag": "§ 7525",
+      "explanation": "The communication can be compelled as evidence. The practitioner may still have a duty not to disclose it voluntarily. IRC § 7216 makes it a crime for a preparer to knowingly or recklessly disclose or use return information without authorization, and professional codes, such as the AICPA Code and state board rules, require confidentiality. Those duties limit what the practitioner may share on their own; they do not stop the IRS or a court from compelling disclosure. A practitioner should explain these limits to the client and not promise protection the law does not give."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_prac_yes",
+      "from": "practitioner",
+      "to": "advice",
+      "label": "yes"
+    },
+    {
+      "id": "e_prac_no",
+      "from": "practitioner",
+      "to": "not_priv",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_adv_yes",
+      "from": "advice",
+      "to": "confid",
+      "label": "yes"
+    },
+    {
+      "id": "e_adv_no",
+      "from": "advice",
+      "to": "not_priv",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_conf_yes",
+      "from": "confid",
+      "to": "federal",
+      "label": "yes"
+    },
+    {
+      "id": "e_conf_no",
+      "from": "confid",
+      "to": "not_priv",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_fed_yes",
+      "from": "federal",
+      "to": "noncrim",
+      "label": "yes"
+    },
+    {
+      "id": "e_fed_no",
+      "from": "federal",
+      "to": "not_priv",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_nc_yes",
+      "from": "noncrim",
+      "to": "shelter",
+      "label": "yes"
+    },
+    {
+      "id": "e_nc_no",
+      "from": "noncrim",
+      "to": "not_priv",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_sh_no",
+      "from": "shelter",
+      "to": "privileged",
+      "label": "no"
+    },
+    {
+      "id": "e_sh_yes",
+      "from": "shelter",
+      "to": "not_priv",
+      "label": "yes",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Every condition must hold",
+      "items": [
+        "A federally authorized practitioner, acting as one.",
+        "Tax advice, given and kept in confidence.",
+        "Used in a noncriminal federal tax matter before the IRS or a federal court.",
+        "Not a written communication promoting a tax shelter.",
+        "Fail any one and the communication can be compelled."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Confidentiality is a different rule",
+      "items": [
+        "§ 7216 and professional codes, such as the AICPA Code and state board rules, limit what a preparer may share on their own.",
+        "§ 7525 decides what the IRS or a federal court can force the client or practitioner to reveal.",
+        "Writing \"confidential\" on a letter satisfies neither test."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Compared with an attorney",
+      "items": [
+        "The attorney-client privilege also works in criminal, state and private cases.",
+        "§ 7525 gives a CPA or enrolled agent that protection only in noncriminal federal tax matters.",
+        "Information gathered to prepare a return is not privileged, whoever gathers it."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Not drawn here",
+      "items": [
+        "The work-product doctrine, and a CPA hired by an attorney to help give legal advice (the Kovel arrangement).",
+        "The crime-fraud exception and the details of waiver.",
+        "Unenrolled preparers with limited representation rights, whose status under § 7525 is unsettled.",
+        "State-law accountant privileges."
+      ]
+    }
+  ]
+}

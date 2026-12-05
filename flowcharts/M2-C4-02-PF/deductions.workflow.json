@@ -1,0 +1,256 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Where Does This Deduction Go?",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M2-C4-02-PF.native.html",
+    "legend": {
+      "entries": {
+        "database": { "label": "Decision (yes / no)" },
+        "frontend": { "label": "Apply the limit" },
+        "backend": { "label": "Form 1040 line" },
+        "cloud": { "label": "Result" },
+        "security": { "label": "Not deductible" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "above", "label": "Above the line" },
+    { "id": "s1a", "label": "Schedule 1-A" },
+    { "id": "qbi", "label": "QBI" },
+    { "id": "item", "label": "Standard or itemized" },
+    { "id": "none", "label": "Not deductible", "variant": "exception" }
+  ],
+  "nodes": [
+    {
+      "id": "adj",
+      "lane": "above",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "Start: a § 62 adjustment?",
+      "sublabel": "deducted to reach AGI",
+      "tag": "§ 62(a)",
+      "explanation": "Start with one cost you might deduct. Adjustments are the deductions listed in IRC § 62(a); they come off total income to reach AGI, so they help whether or not you itemize. A sole proprietor's or landlord's expenses are netted on Schedule C or E first (§ 62(a)(1), (4)). Schedule 1, Part II lists the rest: educator expenses ($300 for 2025); the HSA deduction (§§ 62(a)(19), 223); moving expenses for Armed Forces members (§§ 62(a)(15), 217); the deductible half of self-employment tax (§ 164(f)); self-employed retirement plans and health insurance; the penalty on early withdrawal of savings; alimony under agreements made before 2019; the traditional IRA deduction (§§ 62(a)(7), 219); and student loan interest up to $2,500 (§§ 62(a)(17), 221). An amount deducted here can't be deducted again below the line."
+    },
+    {
+      "id": "sch1",
+      "lane": "above",
+      "col": 1,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Subtract from total income",
+      "sublabel": "Schedule 1, Part II",
+      "tag": "Sch. 1, line 26",
+      "explanation": "The adjustments are totaled on Schedule 1, line 26 and carried to Form 1040, line 10. Line 11a subtracts them from total income on line 9. Several adjustments have their own caps and income phase-outs, which this chart doesn't draw."
+    },
+    {
+      "id": "agi",
+      "lane": "above",
+      "col": 2,
+      "type": "cloud",
+      "icon": "success",
+      "label": "Adjusted gross income",
+      "sublabel": "Form 1040, line 11a",
+      "tag": "§ 62(a)",
+      "explanation": "AGI is the dividing line on the return. Many limits are measured from it: the 7.5% floor on medical expenses, the charitable percentage limits and many credit phase-outs. The Schedule 1-A phase-outs and the state and local tax cap use modified AGI, which for most people equals AGI (it adds back excluded foreign and territorial income). So every adjustment also lowers MAGI and can restore part of a phased-out deduction."
+    },
+    {
+      "id": "s1a_q",
+      "lane": "s1a",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "A Schedule 1-A deduction?",
+      "sublabel": "tips, overtime, car, seniors",
+      "tag": "P.L. 119-21",
+      "explanation": "P.L. 119-21 created four deductions for 2025 through 2028, claimed on Schedule 1-A whether you itemize or not. Qualified tips earned in an occupation on the IRS list of jobs that customarily and regularly received tips before 2025, up to $25,000 per return, even on a joint return (§ 224). The premium part of overtime pay required by the Fair Labor Standards Act, up to $12,500, or $25,000 on a joint return (§ 225). Interest on a loan taken out after 2024 to buy a new car, van, SUV, pickup or motorcycle under 14,000 pounds for personal use, assembled in the United States and securing the loan, up to $10,000 (§ 163(h)(4)). Leases don't count, and you enter the vehicle's VIN on Schedule 1-A. The seniors deduction, $6,000 for each taxpayer who is 65 or older by year end (§ 151(d)(5)(C)). The tips, overtime and seniors deductions need a valid Social Security number, and a married couple must file jointly to claim them."
+    },
+    {
+      "id": "phase",
+      "lane": "s1a",
+      "col": 1,
+      "type": "frontend",
+      "icon": "flag",
+      "label": "Apply the MAGI phase-out",
+      "sublabel": "each deduction its own",
+      "tag": "Sch. 1-A, Part I",
+      "explanation": "Each deduction phases out on its own schedule, measured from MAGI on Schedule 1-A, Part I. Tips and overtime: reduced by $100 for each full $1,000 of MAGI over $150,000 ($300,000 joint). Vehicle loan interest: reduced by $200 for each $1,000, or part of $1,000, of MAGI over $100,000 ($200,000 joint). Seniors: each person's $6,000 is reduced by 6% of MAGI over $75,000 ($150,000 joint). On a joint return where both spouses are 65, the reduction comes off each $6,000. A single filer age 66 with MAGI of $90,000 keeps $6,000 minus 6% of $15,000, which is $5,100."
+    },
+    {
+      "id": "s1a_out",
+      "lane": "s1a",
+      "col": 2,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Schedule 1-A total",
+      "sublabel": "Form 1040, line 13b",
+      "tag": "Sch. 1-A, line 38",
+      "explanation": "Schedule 1-A, line 38 totals the four deductions and carries to Form 1040, line 13b. They come after AGI, so they lower taxable income and leave AGI unchanged."
+    },
+    {
+      "id": "qbi_q",
+      "lane": "qbi",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "Qualified business income?",
+      "sublabel": "from a pass-through business",
+      "tag": "§ 199A",
+      "explanation": "An owner of a sole proprietorship, a partnership interest or S corporation stock may deduct up to 20% of qualified business income (IRC § 199A). QBI is the net income of a U.S. trade or business. It leaves out capital gains, most dividends and interest, wages earned as an employee, and a partner's guaranteed payments. A separate 20% applies to qualified REIT dividends and publicly traded partnership income. The deduction is taken after AGI, whether or not you itemize (§ 63(b), (d))."
+    },
+    {
+      "id": "qbi_lim",
+      "lane": "qbi",
+      "col": 1,
+      "type": "frontend",
+      "icon": "flag",
+      "label": "Apply the QBI limits",
+      "sublabel": "taxable income, wages, SSTB",
+      "tag": "Form 8995 / 8995-A",
+      "explanation": "The deduction is the smaller of 20% of QBI and 20% of taxable income after you take out net capital gain, which includes qualified dividends. That taxable income is figured before this deduction but after the standard or itemized deduction and the Schedule 1-A deductions (Form 8995, line 11). Above the 2025 threshold of $197,300 of taxable income ($394,600 joint), a limit based on W-2 wages and property phases in, and income from a specified service business, such as law, accounting, health or consulting, phases out over the next $50,000 ($100,000 joint) (Rev. Proc. 2024-40). Form 8995 is the short form for taxable income at or below the threshold; Form 8995-A applies the limits. The QBI Deduction tool works the full computation."
+    },
+    {
+      "id": "qbi_out",
+      "lane": "qbi",
+      "col": 2,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "QBI deduction",
+      "sublabel": "Form 1040, line 13a",
+      "tag": "§ 199A",
+      "explanation": "The deduction goes on Form 1040, line 13a. It lowers taxable income and leaves AGI unchanged, so it does nothing for any limit measured from AGI."
+    },
+    {
+      "id": "item_q",
+      "lane": "item",
+      "col": 0,
+      "type": "database",
+      "icon": "decision",
+      "label": "An itemized deduction?",
+      "sublabel": "a Schedule A category",
+      "tag": "§ 63(d); Sch. A",
+      "explanation": "Itemized deductions are the personal costs Congress allows on Schedule A. Medical and dental costs above 7.5% of AGI (§ 213). State and local income or sales tax plus property taxes, capped for 2025 at $40,000 ($20,000 married filing separately); the cap drops by 30% of MAGI over $500,000 ($250,000), to no less than $10,000 ($5,000) (§ 164(b)(6), (7), as amended by P.L. 119-21). Home mortgage interest (§ 163(h)(3)). Gifts to charity (§ 170). Casualty losses from a federally declared disaster (§ 165(h)). A few others, such as gambling losses up to gambling winnings."
+    },
+    {
+      "id": "beat",
+      "lane": "item",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "Itemized over standard?",
+      "sublabel": "compare the two totals",
+      "tag": "§ 63(b), (c), (e)",
+      "explanation": "Itemizing pays only when the Schedule A total is larger than your standard deduction (§ 63(b), (e)). For 2025 the standard deduction is $15,750 single or married filing separately, $31,500 married filing jointly or qualifying surviving spouse, and $23,625 head of household (§ 63(c)(7), as amended by P.L. 119-21). Add $2,000 for an unmarried taxpayer, or $1,600 for each married taxpayer, who is 65 or older, and the same again for blindness (Rev. Proc. 2024-40). If one spouse itemizes on a separate return, the other must itemize too (§ 63(c)(6)(A))."
+    },
+    {
+      "id": "sch_a",
+      "lane": "item",
+      "col": 2,
+      "yOffset": -55,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Itemize on Schedule A",
+      "sublabel": "Form 1040, line 12e",
+      "tag": "Sch. A, line 17",
+      "explanation": "The Schedule A total goes on Form 1040, line 12e in place of the standard deduction. Every itemized amount now lowers taxable income."
+    },
+    {
+      "id": "std",
+      "lane": "item",
+      "col": 2,
+      "yOffset": 55,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Standard deduction",
+      "sublabel": "the item adds nothing",
+      "tag": "§ 63(c); line 12e",
+      "explanation": "The standard deduction goes on line 12e. The itemized amount gives no benefit this year. The same cost may help in a year when the Schedule A total is higher, which is why some taxpayers bunch several years of charitable gifts into one year."
+    },
+    {
+      "id": "not_ded",
+      "lane": "none",
+      "col": 0,
+      "type": "security",
+      "icon": "failure",
+      "label": "Not deductible",
+      "sublabel": "a personal expense",
+      "tag": "§ 262",
+      "explanation": "Personal, living and family costs aren't deductible unless a Code section allows them (IRC § 262). Commuting, rent on your own home, credit card interest and interest on a car loan that fails the § 163(h)(4) tests all land here. Most unreimbursed employee expenses land here too: the 2017 act suspended them, and P.L. 119-21 made the suspension permanent (§ 67(g))."
+    },
+    {
+      "id": "ti",
+      "lane": "qbi",
+      "col": 3,
+      "type": "cloud",
+      "icon": "success",
+      "label": "Taxable income",
+      "sublabel": "Form 1040, line 15",
+      "tag": "§ 63(a), (b)",
+      "explanation": "Taxable income is AGI (line 11b) minus the standard or itemized deduction (line 12e), the QBI deduction (line 13a) and the Schedule 1-A deductions (line 13b), never less than zero (Form 1040, lines 14 and 15). The tax rates apply to this figure."
+    }
+  ],
+  "edges": [
+    { "id": "e_adj_yes", "from": "adj", "to": "sch1", "label": "yes" },
+    { "id": "e_adj_no", "from": "adj", "to": "s1a_q", "label": "no" },
+    { "id": "e_sch1", "from": "sch1", "to": "agi" },
+    { "id": "e_agi", "from": "agi", "to": "ti" },
+    { "id": "e_s1a_yes", "from": "s1a_q", "to": "phase", "label": "yes" },
+    { "id": "e_s1a_no", "from": "s1a_q", "to": "qbi_q", "label": "no" },
+    { "id": "e_phase", "from": "phase", "to": "s1a_out" },
+    { "id": "e_s1a_ti", "from": "s1a_out", "to": "ti" },
+    { "id": "e_qbi_yes", "from": "qbi_q", "to": "qbi_lim", "label": "yes" },
+    { "id": "e_qbi_no", "from": "qbi_q", "to": "item_q", "label": "no" },
+    { "id": "e_qlim", "from": "qbi_lim", "to": "qbi_out" },
+    { "id": "e_qbi_ti", "from": "qbi_out", "to": "ti" },
+    { "id": "e_item_yes", "from": "item_q", "to": "beat", "label": "yes" },
+    { "id": "e_item_no", "from": "item_q", "to": "not_ded", "label": "no", "variant": "dashed" },
+    { "id": "e_beat_yes", "from": "beat", "to": "sch_a", "label": "yes" },
+    { "id": "e_beat_no", "from": "beat", "to": "std", "label": "no", "variant": "dashed" },
+    { "id": "e_scha_ti", "from": "sch_a", "to": "ti" },
+    { "id": "e_std_ti", "from": "std", "to": "ti" }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Order on Form 1040",
+      "items": [
+        "Total income, less the adjustments, gives AGI (line 11a).",
+        "From AGI subtract the standard or itemized deduction (line 12e).",
+        "Then the QBI deduction (line 13a) and the Schedule 1-A deductions (line 13b).",
+        "What is left is taxable income (line 15)."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Why above the line is worth more",
+      "items": [
+        "An adjustment helps whether or not you itemize.",
+        "It lowers AGI, which raises the room under AGI-based limits such as the medical floor.",
+        "It lowers MAGI, which shrinks every Schedule 1-A phase-out."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Taken with either choice",
+      "items": [
+        "The QBI deduction.",
+        "All four Schedule 1-A deductions, including the seniors deduction.",
+        "Both apply whether you take the standard deduction or itemize."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Not drawn here",
+      "items": [
+        "Caps and phase-outs inside each adjustment, such as the IRA and student loan interest limits.",
+        "Charitable percentage limits and the full QBI computation, which have their own tools.",
+        "Rules that start in 2026: the non-itemizer charitable deduction, the 0.5% charitable floor and the cap on the value of itemized deductions.",
+        "A dependent's limited standard deduction and nonresident aliens."
+      ]
+    }
+  ]
+}

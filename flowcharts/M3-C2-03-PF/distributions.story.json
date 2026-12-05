@@ -1,0 +1,193 @@
+{
+  "version": 2,
+  "title": "Is This Distribution Taxable? Penalized?",
+  "intro": "Money taken out of a retirement account raises two questions. Is it taxable income? And is it hit with the 10% additional tax on early distributions? The chart answers the first question in the top two lanes and the second in the penalty lane. A separate lane covers required minimum distributions. Watch each step, then click any box to read its rule.",
+  "outro": "First ask whether the money was rolled over. If not, the account type decides what is taxable: everything but basis from a pre-tax account, and only the earnings of a nonqualified Roth distribution. Then the penalty question runs on the taxable part alone: under 59½ and no exception means 10% more. Owners past the RMD age must also take a minimum amount each year or pay an excise tax on the shortfall.",
+  "scenes": [
+    {
+      "title": "1 · Rolled over?",
+      "points": [
+        {
+          "anchor": "rollover",
+          "title": "A rollover is not income",
+          "text": "Money moved directly to another account of the same kind, or redeposited within 60 days, is neither taxed nor penalized. A move from a pre-tax account into a Roth IRA is a conversion: taxable, but not penalized. IRC §§ 402(c), 408(d)(3), 408A(d)(3).",
+          "caption": "Start by asking whether the money stayed in a retirement account."
+        }
+      ]
+    },
+    {
+      "title": "2 · Tax-free and penalty-free",
+      "points": [
+        {
+          "anchor": "tax_free",
+          "via": "e_roll_yes",
+          "title": "Reported, with nothing taxable",
+          "text": "The rollover still appears on the return, with a taxable amount of zero. An employer plan withholds 20% from a check paid to the owner, so a full rollover needs that amount from other money.",
+          "caption": "A completed rollover ends here."
+        }
+      ]
+    },
+    {
+      "title": "3 · Which kind of account?",
+      "points": [
+        {
+          "anchor": "is_roth",
+          "via": "e_roll_no",
+          "title": "Roth or pre-tax",
+          "text": "Roth IRAs and designated Roth accounts hold after-tax money. Traditional, SEP and SIMPLE IRAs and the pre-tax part of an employer plan follow the pre-tax rules.",
+          "caption": "The account type decides what is taxable."
+        }
+      ]
+    },
+    {
+      "title": "4 · Pre-tax account",
+      "points": [
+        {
+          "anchor": "pretax",
+          "via": "e_roth_no",
+          "title": "Taxable except basis",
+          "text": "The whole distribution is ordinary income, except any basis from nondeductible or after-tax contributions, which comes out pro rata. IRC §§ 72, 402(a), 408(d)(1).",
+          "caption": "Pre-tax money is taxed when it comes out."
+        }
+      ]
+    },
+    {
+      "title": "5 · Roth: qualified?",
+      "points": [
+        {
+          "anchor": "qualified",
+          "via": "e_roth_yes",
+          "title": "Five years and a trigger",
+          "text": "Five taxable years from the first tax year for which a Roth IRA contribution or conversion was made, plus age 59½, death, disability or a first-time home purchase (Roth IRA only). IRC § 408A(d)(2).",
+          "caption": "A Roth distribution must pass two tests to be qualified."
+        }
+      ]
+    },
+    {
+      "title": "6 · Qualified Roth",
+      "points": [
+        {
+          "anchor": "tax_free",
+          "via": "e_q_yes",
+          "title": "Nothing taxed, nothing penalized",
+          "text": "A qualified distribution is tax-free, earnings included, at any amount.",
+          "caption": "Pass both tests and the whole distribution is tax-free."
+        }
+      ]
+    },
+    {
+      "title": "7 · Nonqualified Roth",
+      "points": [
+        {
+          "anchor": "roth_nonq",
+          "via": "e_q_no",
+          "title": "Contributions come out first",
+          "text": "From a Roth IRA, contributions come out first and tax-free, then conversions, then earnings. Only the earnings are taxable. A designated Roth account splits each payment pro rata instead. IRC §§ 408A(d)(4), 72(e)(8).",
+          "caption": "Only the earnings of a nonqualified distribution are taxed."
+        }
+      ]
+    },
+    {
+      "title": "8 · The second question: age",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "under59",
+          "via": "e_pre_age",
+          "title": "Under 59½?",
+          "text": "The 10% additional tax applies only before age 59½, and only to the taxable part. The taxed part of a Roth conversion taken out within five years is the one tax-free amount that can be penalized. IRC § 72(t)(1).",
+          "caption": "Only the taxable part goes on to the penalty question."
+        },
+        {
+          "anchor": "roth_nonq",
+          "via": "e_nq_age",
+          "title": "Roth earnings too",
+          "text": "Taxable Roth earnings, and the taxed part of a conversion less than five years old, face the same age test.",
+          "caption": "Both account types meet here."
+        }
+      ]
+    },
+    {
+      "title": "9 · 59½ or older",
+      "points": [
+        {
+          "anchor": "no_pen",
+          "via": "e_age_no",
+          "title": "No 10% additional tax",
+          "text": "A distribution at 59½ or older carries no 10% tax. Its taxable part is still ordinary income.",
+          "caption": "Taxable is not the same as penalized."
+        }
+      ]
+    },
+    {
+      "title": "10 · Under 59½: an exception?",
+      "points": [
+        {
+          "anchor": "exception",
+          "via": "e_age_yes",
+          "title": "The § 72(t)(2) list",
+          "text": "Some exceptions cover IRAs and most plans: death, disability, periodic payments (from a plan, only after leaving the job), large medical costs, birth or adoption, terminal illness, disaster, emergency expense, domestic abuse. Others depend on the account: leaving a job at 55 or later works only for an employer plan, and education and a first home work only for an IRA.",
+          "caption": "Check the exception against the account the money came from."
+        }
+      ]
+    },
+    {
+      "title": "11 · Penalized or not",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "no_pen",
+          "via": "e_exc_yes",
+          "title": "Exception applies",
+          "text": "The amount the exception covers carries no 10% tax.",
+          "caption": "An exception removes the penalty, never the income tax."
+        },
+        {
+          "anchor": "add_tax",
+          "via": "e_exc_no",
+          "title": "10% additional tax",
+          "text": "The rest pays 10% on top of regular tax, or 25% from a SIMPLE IRA in its first two years. It is figured on Form 5329. IRC § 72(t)(1), (6).",
+          "caption": "No exception: 10% more."
+        }
+      ]
+    },
+    {
+      "title": "12 · Required minimum distributions",
+      "points": [
+        {
+          "anchor": "rmd_age",
+          "title": "Age 73, or 75",
+          "text": "Owners born 1951 through 1959 start at 73; those born in 1960 or later start at 75. The first RMD is due April 1 of the next year. Roth IRA owners, and from 2024 designated Roth account owners, have no lifetime RMD. IRC § 401(a)(9)(C).",
+          "caption": "Past the RMD age, a minimum must come out every year."
+        }
+      ]
+    },
+    {
+      "title": "13 · Did the full RMD come out?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "rmd_taken",
+          "via": "e_rmd_yes",
+          "title": "Balance ÷ life expectancy",
+          "text": "Last year-end balance divided by the Uniform Lifetime Table factor. The RMD is taxed like any other distribution and can't be rolled over.",
+          "caption": "The minimum is a formula."
+        },
+        {
+          "anchor": "rmd_ok",
+          "via": "e_take_yes",
+          "title": "No excise tax",
+          "text": "Taken in full and on time, or not yet due.",
+          "caption": "Met: no excise tax."
+        },
+        {
+          "anchor": "rmd_pen",
+          "via": "e_take_no",
+          "title": "25% of the shortfall",
+          "text": "Cut to 10% if corrected within the correction window, and the IRS can waive it for a reasonable error. IRC § 4974.",
+          "caption": "Missed: an excise tax on what stayed in."
+        }
+      ]
+    }
+  ]
+}

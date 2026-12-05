@@ -1,0 +1,163 @@
+{
+  "version": 2,
+  "title": "Worked Example: Three Founders Form Harbor Tools",
+  "intro": "Ana, Ben and Carla form Harbor Tools Inc., which issues one class of voting common stock at $10 a share. Ana transfers land she has held as an investment for six years (basis $50,000, value $100,000) and receives 9,000 shares worth $90,000 plus $10,000 cash. Ben transfers a parcel he has held as an investment for three years (basis $20,000, value $80,000) subject to a $50,000 mortgage he took out years ago for his business; the corporation assumes the mortgage, and Ben receives 3,000 shares worth $30,000. Carla receives 2,000 shares worth $20,000 for designing the company's products and contributes no property. All amounts are made up for practice. Before you start, make a prediction: do Carla's shares break the 80% control test, and how much gain do Ana and Ben each recognize?",
+  "outro": "Carla's shares do not break the control test: Ana and Ben hold 12,000 of 14,000 shares, or 85.7%. Ana recognizes $10,000 of gain and defers $40,000, and Ben recognizes $30,000 under § 357(c). Ana's stock basis is $50,000 and Ben's is zero, and the corporation's basis is $60,000 in Ana's land and $50,000 in Ben's. Had Carla received 4,000 shares for $40,000 of work, Ana and Ben would hold 12,000 of 16,000 shares, 75%, and both would be taxed on their full gains. Nothing is forgiven: Ana's deferred $40,000 is the gap between her stock's $90,000 value and its $50,000 basis.",
+  "scenes": [
+    {
+      "title": "1 · Who transferred property?",
+      "points": [
+        {
+          "anchor": "property",
+          "title": "Ana and Ben, not Carla",
+          "text": "Ana's land and Ben's parcel are property. Carla contributed only services, so she is not a transferor of property.",
+          "caption": "Step 1: two transferors of property."
+        }
+      ]
+    },
+    {
+      "title": "2 · Carla's shares",
+      "points": [
+        {
+          "anchor": "services",
+          "via": "e_prop_no",
+          "title": "Pay for her work",
+          "text": "Carla reports $20,000 of ordinary income, the value of her 2,000 shares, and her stock basis is $20,000 (IRC § 83(a)).",
+          "caption": "Step 2: Carla has $20,000 of ordinary income."
+        }
+      ]
+    },
+    {
+      "title": "3 · The control test",
+      "points": [
+        {
+          "anchor": "control",
+          "via": "e_prop_yes",
+          "title": "12,000 of 14,000 shares",
+          "text": "Ana holds 9,000 shares and Ben 3,000, so the transferors of property own 12,000 of the 14,000 shares outstanding, 85.7%. Carla's 2,000 shares count in the total but not for the group.",
+          "caption": "Step 3: 85.7% passes the 80% test."
+        }
+      ]
+    },
+    {
+      "title": "4 · Ben's mortgage: purpose",
+      "points": [
+        {
+          "anchor": "liab_b",
+          "via": "e_ctrl_yes",
+          "title": "A business loan",
+          "text": "Ben borrowed years ago for his business, so the assumption has no tax-avoidance purpose. The mortgage is not boot under § 357(b).",
+          "caption": "Step 4: Ben's liability passes § 357(b)."
+        }
+      ]
+    },
+    {
+      "title": "5 · Ben's mortgage: over basis",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "liab_c",
+          "via": "e_lb_no",
+          "title": "$50,000 against $20,000",
+          "text": "The corporation assumes $50,000 of liabilities from Ben, and his parcel's basis is $20,000.",
+          "caption": "Step 5: Ben's liabilities exceed his basis."
+        },
+        {
+          "anchor": "excess_gain",
+          "via": "e_lc_yes",
+          "title": "Gain of $30,000",
+          "text": "Ben recognizes $50,000 − $20,000 = $30,000 of gain (IRC § 357(c)). He held the parcel for three years as a capital asset, so it is long-term capital gain. Ben received no boot, so his gain stops here.",
+          "caption": "Step 5: Ben recognizes $30,000."
+        }
+      ]
+    },
+    {
+      "title": "6 · Ana's cash",
+      "points": [
+        {
+          "anchor": "boot",
+          "via": "e_lc_no",
+          "title": "$10,000 of boot",
+          "text": "The corporation assumed no liabilities from Ana. Her $10,000 of cash is boot.",
+          "caption": "Step 6: Ana received boot."
+        }
+      ]
+    },
+    {
+      "title": "7 · Ana's realized gain",
+      "points": [
+        {
+          "anchor": "realized",
+          "via": "e_boot_yes",
+          "title": "$50,000 realized",
+          "text": "Ana receives $90,000 of stock and $10,000 of cash for land with a $50,000 basis: $100,000 − $50,000 = $50,000 realized.",
+          "caption": "Step 7: Ana realized a gain."
+        }
+      ]
+    },
+    {
+      "title": "8 · Ana's recognized gain",
+      "points": [
+        {
+          "anchor": "boot_gain",
+          "via": "e_real_yes",
+          "title": "$10,000 now, $40,000 later",
+          "text": "Ana recognizes the lesser of $50,000 realized or $10,000 boot: $10,000 of long-term capital gain. The other $40,000 is deferred.",
+          "caption": "Step 8: Ana recognizes $10,000."
+        }
+      ]
+    },
+    {
+      "title": "9 · Stock basis",
+      "points": [
+        {
+          "anchor": "stock_basis",
+          "via": "e_bg_basis",
+          "title": "Ana $50,000, Ben zero",
+          "text": "Ana: $50,000 basis − $10,000 cash + $10,000 gain = $50,000, which matches $90,000 value − $40,000 deferred gain. Ben: $20,000 basis − $50,000 liabilities + $30,000 gain = $0, which matches $30,000 value − $30,000 deferred gain. Both holding periods include the time they held the land.",
+          "caption": "Step 9: the deferred gain is in the stock basis."
+        }
+      ]
+    },
+    {
+      "title": "10 · Harbor Tools: no gain, carryover basis",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "nogain_corp",
+          "via": "e_basis_corp",
+          "title": "No gain on issuing stock",
+          "text": "Harbor Tools recognizes nothing on issuing 14,000 shares or on paying Ana $10,000 cash (IRC § 1032(a)).",
+          "caption": "Step 10: no gain for the corporation."
+        },
+        {
+          "anchor": "corp_basis",
+          "via": "e_corp_basis",
+          "title": "$60,000 and $50,000",
+          "text": "Ana's land: $50,000 + $10,000 gain = $60,000. Ben's parcel: $20,000 + $30,000 gain = $50,000, which is below its $80,000 value (IRC § 362(a), (d)(1)).",
+          "caption": "Step 10: carryover basis plus the gain."
+        }
+      ]
+    },
+    {
+      "title": "11 · Built-in loss and holding period",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "builtin",
+          "via": "e_cb_test",
+          "title": "No built-in loss",
+          "text": "Both parcels are worth more than their bases, so § 362(e)(2) does not apply.",
+          "caption": "Step 11: no step-down."
+        },
+        {
+          "anchor": "holding",
+          "via": "e_bi_no",
+          "title": "Six years and three years",
+          "text": "Harbor Tools' holding period includes Ana's six years and Ben's three (IRC § 1223(2)). A sale of either parcel soon after would still be long-term.",
+          "caption": "Step 11: the holding periods carry over."
+        }
+      ]
+    }
+  ]
+}

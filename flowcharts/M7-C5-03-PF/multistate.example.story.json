@@ -1,0 +1,193 @@
+{
+  "version": 2,
+  "title": "Worked Example: One Sale, Two States",
+  "intro": "Pinecrest Consulting Inc. is a C corporation with its office and all of its employees in the made-up state of Alder. It performs one consulting engagement, in Alder, for a customer located in the made-up state of Birch, and bills $1,000,000. Pinecrest's net income from the engagement is $400,000. Alder sources services by cost of performance and Birch by market. Both use a single sales factor, charge no other tax, and give a C corporation no credit for tax paid to another state. Alder's rate is 5 percent and Birch's is 6 percent. Birch's economic nexus threshold is lower than $1,000,000 of sales. All facts and rates are made up. Before you start, make a prediction: what percentages of the income will Alder and Birch each tax, and what do they add to?",
+  "outro": "Alder assigns the sale to itself and Birch assigns it to itself, so each state taxes 100 percent of the $400,000. The percentages add to 200 percent. Alder's tax is $20,000 and Birch's is $24,000, a total of $44,000. Had the two states split the income evenly, the total would have been $22,000. The states do not coordinate, and a C corporation has no credit, so the mismatch costs Pinecrest the difference.",
+  "scenes": [
+    {
+      "title": "1 · Alder: nexus",
+      "points": [
+        {
+          "anchor": "n_phys",
+          "title": "Alder has physical presence",
+          "text": "Pinecrest's office and employees are in Alder, so Alder has nexus.",
+          "caption": "Step 1: nexus in Alder."
+        }
+      ]
+    },
+    {
+      "title": "2 · Alder: P.L. 86-272",
+      "points": [
+        {
+          "anchor": "n_272",
+          "via": "e_phys_yes",
+          "title": "No protection",
+          "text": "Pinecrest sells consulting services, not tangible goods, and its staff does the work in Alder. P.L. 86-272 does not apply.",
+          "caption": "Step 2: Pinecrest is not protected."
+        }
+      ]
+    },
+    {
+      "title": "3 · Alder: source the sale",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "s_goods",
+          "via": "e_272_no",
+          "title": "Not goods",
+          "text": "The engagement is a service, so the tangible goods rule does not apply.",
+          "caption": "Step 3: a service."
+        },
+        {
+          "anchor": "s_mkt",
+          "via": "e_goods_no",
+          "title": "Alder is not market-based",
+          "text": "Alder uses cost of performance. The work is done in Alder, so Alder assigns the full $1,000,000 sale to itself.",
+          "caption": "Alder counts the sale."
+        },
+        {
+          "anchor": "s_num",
+          "via": "e_mkt_no",
+          "title": "Assigned to Alder",
+          "text": "Alder's rule assigns the sale to Alder, and it enters Alder's sales factor.",
+          "caption": "The sale is in Alder's factor."
+        }
+      ]
+    },
+    {
+      "title": "4 · Alder: the percentage",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "a_form",
+          "via": "e_num_form",
+          "title": "Single sales factor",
+          "text": "Alder uses sales only.",
+          "caption": "Step 4: the formula."
+        },
+        {
+          "anchor": "a_sales",
+          "via": "e_form_yes",
+          "title": "100 percent",
+          "text": "All of Pinecrest's sales are in Alder's factor, so Alder's share is 100 percent of $400,000.",
+          "caption": "Alder taxes all of the income."
+        }
+      ]
+    },
+    {
+      "title": "5 · Birch: nexus",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "n_phys",
+          "title": "No physical presence in Birch",
+          "text": "Pinecrest has no office, employees or property in Birch.",
+          "caption": "Step 5: no physical presence."
+        },
+        {
+          "anchor": "n_econ",
+          "via": "e_phys_no",
+          "title": "Economic nexus",
+          "text": "The $1,000,000 of sales into Birch is over its threshold, so Birch has nexus.",
+          "caption": "Birch has economic nexus."
+        }
+      ]
+    },
+    {
+      "title": "6 · Birch: P.L. 86-272",
+      "points": [
+        {
+          "anchor": "n_272",
+          "via": "e_econ_yes",
+          "title": "No protection",
+          "text": "The sale is a service, so P.L. 86-272 does not shield Pinecrest in Birch.",
+          "caption": "Step 6: not protected in Birch."
+        }
+      ]
+    },
+    {
+      "title": "7 · Birch: source the sale",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "s_goods",
+          "via": "e_272_no",
+          "title": "Not goods",
+          "text": "The engagement is a service, so Birch does not use its tangible goods rule.",
+          "caption": "Step 7: a service."
+        },
+        {
+          "anchor": "s_mkt",
+          "via": "e_goods_no",
+          "title": "Birch is market-based",
+          "text": "Birch assigns a service to the customer's location. The customer is in Birch, so Birch assigns the full $1,000,000 sale to itself.",
+          "caption": "Birch counts the same sale."
+        }
+      ]
+    },
+    {
+      "title": "8 · Counted again",
+      "points": [
+        {
+          "anchor": "s_num",
+          "via": "e_mkt_yes",
+          "title": "Counted again",
+          "text": "The same sale is now in the factor of two states.",
+          "caption": "Two states claim one sale."
+        }
+      ]
+    },
+    {
+      "title": "9 · Birch: the percentage",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "a_sales",
+          "via": "e_form_yes",
+          "title": "Also 100 percent",
+          "text": "Birch also uses a single sales factor and has all of Pinecrest's sales in its factor. Birch's share is 100 percent of $400,000, so the two percentages total 200 percent.",
+          "caption": "Birch taxes all of the income too."
+        },
+        {
+          "anchor": "a_pct",
+          "via": "e_sales_pct",
+          "title": "200 percent in all",
+          "text": "Nothing in either state's law makes the shares add to 100 percent.",
+          "caption": "The states do not coordinate."
+        }
+      ]
+    },
+    {
+      "title": "10 · The tax",
+      "points": [
+        {
+          "anchor": "x_tax",
+          "via": "e_pct_tax",
+          "title": "Each state applies its rate",
+          "text": "Alder: 5 percent of $400,000 is $20,000. Birch: 6 percent of $400,000 is $24,000. The total is $44,000.",
+          "caption": "Step 10: two state taxes."
+        }
+      ]
+    },
+    {
+      "title": "11 · Relief",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "x_cred",
+          "via": "e_tax_cred",
+          "title": "Credit for the other state's tax?",
+          "text": "Both states tax the same $400,000. A C corporation usually has no credit for tax paid to another state, and these states give none, so the answer is no.",
+          "caption": "Step 11: the same income, taxed twice."
+        },
+        {
+          "anchor": "x_pay",
+          "via": "e_cred_no",
+          "title": "Pinecrest pays both",
+          "text": "With a 50-50 split the tax would have been 5 percent of $200,000 plus 6 percent of $200,000, which is $22,000. The mismatch adds $22,000.",
+          "caption": "No credit applies, so Pinecrest bears the mismatch."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "version": 2,
+  "title": "The Individual Tax Formula",
+  "intro": "Every individual return runs the same program: income, then deductions, then tax, then credits and payments. Each step uses the result of the step before it, so the order decides what a deduction or credit is worth. Watch each step, then click any box to read its rule and its Code section.",
+  "outro": "Gross income minus adjustments is AGI. AGI minus the standard or itemized deduction and the QBI and Schedule 1-A deductions is taxable income. The rates turn taxable income into tax; nonrefundable credits reduce it to no less than zero, and other taxes are added to reach total tax. Payments and refundable credits are then compared with total tax to find the refund or the balance due. A deduction saves its amount times the marginal rate, while a credit saves its full amount.",
+  "scenes": [
+    {
+      "title": "1 · Amounts received",
+      "points": [
+        {
+          "anchor": "recv",
+          "title": "Everything of value",
+          "text": "Wages, tips, interest, dividends, business receipts, gains, rents and prizes all start here, whether received as cash, property or services. Gross income means all income from whatever source derived. IRC § 61(a).",
+          "caption": "The formula starts with all amounts received."
+        }
+      ]
+    },
+    {
+      "title": "2 · Excluded by law?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "excl",
+          "via": "e_recv_excl",
+          "title": "Only a specific section excludes",
+          "text": "Gifts, inheritances, life insurance paid at death, municipal bond interest and qualified scholarships are common exclusions. If no section excludes an amount, it is gross income. IRC §§ 101–140.",
+          "caption": "Ask whether a specific section excludes the amount."
+        },
+        {
+          "anchor": "excl_out",
+          "via": "e_excl_yes",
+          "title": "Left out of the formula",
+          "text": "An excluded amount never enters gross income, so no later step taxes it. Tips and overtime pay are not excluded; their 2025 deductions come later, after AGI.",
+          "caption": "Excluded amounts drop out here."
+        }
+      ]
+    },
+    {
+      "title": "3 · Gross income",
+      "points": [
+        {
+          "anchor": "gi",
+          "via": "e_excl_no",
+          "title": "The total of everything not excluded",
+          "text": "Form 1040 calls this total income. A business or rental enters as its net profit or loss from its own schedule. IRC § 61.",
+          "caption": "Gross income collects every item that is not excluded."
+        }
+      ]
+    },
+    {
+      "title": "4 · Adjustments",
+      "points": [
+        {
+          "anchor": "adj",
+          "via": "e_gi_adj",
+          "title": "Above-the-line deductions",
+          "text": "Student loan interest, HSA contributions, deductible IRA contributions, half of self-employment tax and self-employed health insurance come off here. They are allowed whether or not the taxpayer itemizes. IRC § 62(a).",
+          "caption": "Adjustments come off before AGI."
+        }
+      ]
+    },
+    {
+      "title": "5 · Adjusted gross income",
+      "points": [
+        {
+          "anchor": "agi",
+          "via": "e_adj_agi",
+          "title": "The benchmark for later limits",
+          "text": "The medical expense floor, the charitable limits, most credit phase-outs and the new 2025 deductions are all measured against AGI or a modified AGI. IRC § 62.",
+          "caption": "AGI sets many later limits."
+        }
+      ]
+    },
+    {
+      "title": "6 · Can someone claim you?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "dep",
+          "via": "e_agi_dep",
+          "title": "The dependent limit",
+          "text": "If another taxpayer can claim you as a dependent, your standard deduction is limited, even if they don't claim you. IRC § 63(c)(5).",
+          "caption": "First ask whether someone can claim you."
+        },
+        {
+          "anchor": "sd_lim",
+          "via": "e_dep_yes",
+          "title": "Limited amount",
+          "text": "For 2025, the greater of $1,350 or earned income plus $450, capped at the regular amount (Rev. Proc. 2024-40).",
+          "caption": "A dependent's amount follows earned income."
+        },
+        {
+          "anchor": "sd_full",
+          "via": "e_dep_no",
+          "title": "Full amount",
+          "text": "For 2025, $15,750 single, $31,500 married filing jointly and $23,625 head of household, under P.L. 119-21, plus extra amounts for age 65 or blindness.",
+          "caption": "Everyone else gets the amount for their filing status."
+        }
+      ]
+    },
+    {
+      "title": "7 · Standard or itemized",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "itm",
+          "via": "e_full_itm",
+          "title": "Take the larger",
+          "text": "Itemized deductions are medical expenses over 7.5% of AGI, state and local taxes up to the cap, mortgage interest and charitable gifts. You take one or the other, never both. IRC § 63(b), (e).",
+          "caption": "Compare Schedule A with the standard deduction."
+        },
+        {
+          "anchor": "take_itm",
+          "via": "e_itm_yes",
+          "title": "Itemize",
+          "text": "The Schedule A total replaces the standard deduction.",
+          "caption": "A larger Schedule A total wins."
+        },
+        {
+          "anchor": "take_std",
+          "via": "e_itm_no",
+          "title": "Standard",
+          "text": "Most taxpayers take the standard deduction because their itemized total is smaller.",
+          "caption": "Otherwise, take the standard amount."
+        }
+      ]
+    },
+    {
+      "title": "8 · QBI and Schedule 1-A",
+      "points": [
+        {
+          "anchor": "extra",
+          "via": "e_std_extra",
+          "title": "Allowed with either choice",
+          "text": "The QBI deduction (§ 199A) and the 2025 Schedule 1-A deductions for qualified tips, qualified overtime, new-car loan interest and taxpayers 65 or older come after AGI. They are allowed whether or not the taxpayer itemizes. They lower taxable income but not AGI.",
+          "caption": "These deductions don't require itemizing."
+        }
+      ]
+    },
+    {
+      "title": "9 · Taxable income",
+      "points": [
+        {
+          "anchor": "ti",
+          "via": "e_extra_ti",
+          "title": "The base for the rates",
+          "text": "AGI minus all of the deductions after AGI. If the deductions are larger than AGI, taxable income is zero, and the unused standard deduction is lost. IRC § 63.",
+          "caption": "Taxable income never goes below zero."
+        }
+      ]
+    },
+    {
+      "title": "10 · Tax on taxable income",
+      "points": [
+        {
+          "anchor": "tent",
+          "via": "e_ti_tent",
+          "title": "Rates in layers",
+          "text": "Each layer of taxable income is taxed at its own rate, from 10% up to 37%. For 2025 a single filer pays 10% on the first $11,925 and 12% on the next layer up to $48,475. Long-term gains and qualified dividends have lower rates. IRC § 1.",
+          "caption": "The rates turn taxable income into tax."
+        }
+      ]
+    },
+    {
+      "title": "11 · Nonrefundable credits",
+      "points": [
+        {
+          "anchor": "nref",
+          "via": "e_tent_nref",
+          "title": "Dollar for dollar, down to zero",
+          "text": "The child tax credit, the credit for other dependents and the education and child care credits reduce the tax itself. They stop at zero, and any excess is lost unless that credit carries forward. IRC § 26(a).",
+          "caption": "Credits come off the tax, not off income."
+        }
+      ]
+    },
+    {
+      "title": "12 · Other taxes and total tax",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "other",
+          "via": "e_nref_other",
+          "title": "Added after the credits",
+          "text": "Self-employment tax, the 10% additional tax on early retirement withdrawals and the net investment income tax are added here, from Schedule 2.",
+          "caption": "Other taxes come after nonrefundable credits."
+        },
+        {
+          "anchor": "total",
+          "via": "e_other_total",
+          "title": "The year's liability",
+          "text": "Total tax is what the taxpayer owes for the year, before counting what was already paid.",
+          "caption": "This is total tax."
+        }
+      ]
+    },
+    {
+      "title": "13 · Payments and refundable credits",
+      "points": [
+        {
+          "anchor": "paid",
+          "via": "e_total_paid",
+          "title": "Tax already paid",
+          "text": "Withholding, estimated payments and refundable credits such as the earned income credit and the additional child tax credit. Refundable credits act like payments, so they can create a refund. IRC §§ 31, 32.",
+          "caption": "Subtract what was already paid."
+        }
+      ]
+    },
+    {
+      "title": "14 · Refund or balance due",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "settle",
+          "via": "e_paid_settle",
+          "title": "Compare the two",
+          "text": "If payments are larger than total tax, the difference is an overpayment. If total tax is larger, the difference is owed.",
+          "caption": "Payments are compared with total tax."
+        },
+        {
+          "anchor": "refund",
+          "via": "e_settle_yes",
+          "title": "Refund",
+          "text": "The overpayment is refunded or applied to next year's estimated tax. IRC § 6402.",
+          "caption": "Overpaid: a refund."
+        },
+        {
+          "anchor": "due",
+          "via": "e_settle_no",
+          "title": "Balance due",
+          "text": "The amount owed is due by the original due date of the return. IRC § 6151.",
+          "caption": "Underpaid: a balance due."
+        }
+      ]
+    }
+  ]
+}

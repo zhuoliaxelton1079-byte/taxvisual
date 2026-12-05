@@ -1,0 +1,215 @@
+{
+  "version": 2,
+  "title": "Distribution or Exit",
+  "intro": "A partner can leave a partnership by selling the interest or by taking property and money out of the partnership. The two routes are taxed under different rules. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch the sale first, then the distribution, and click any box to read its rule.",
+  "outro": "A sale is taxed on the difference between the amount realized and outside basis, with the share of hot-asset gain taxed as ordinary income and the rest as capital. A distribution is taxed only when money is more than outside basis. In a current distribution, the property takes the partnership's basis up to a cap, and the leftover outside basis stays in the interest. In a liquidation, all of the outside basis is forced into what comes out, and a loss is allowed only when nothing but cash, receivables and inventory is distributed.",
+  "scenes": [
+    {
+      "title": "1 · Sale or distribution?",
+      "points": [
+        {
+          "anchor": "exit",
+          "title": "Two ways out",
+          "text": "A sale of the interest is taxed under § 741. A distribution is not taxed unless money is more than outside basis.",
+          "caption": "Start by naming the route."
+        }
+      ]
+    },
+    {
+      "title": "2 · The sale: total gain or loss",
+      "points": [
+        {
+          "anchor": "s_tot",
+          "via": "e_exit_yes",
+          "title": "Amount realized less outside basis",
+          "text": "The amount realized includes cash, other property at fair market value and the seller's share of partnership liabilities he is relieved of. The partner updates outside basis for income through the sale date first.",
+          "caption": "Start with the total."
+        }
+      ]
+    },
+    {
+      "title": "3 · Hot assets?",
+      "points": [
+        {
+          "anchor": "s_hot",
+          "via": "e_tot_hot",
+          "title": "Unrealized receivables and inventory",
+          "text": "If the partnership holds receivables or inventory with built-in gain or loss, part of the price is treated as paid for those assets, not for the interest (§ 751(a)).",
+          "caption": "Split the gain by character."
+        }
+      ]
+    },
+    {
+      "title": "4 · Ordinary first, then capital",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "s_ord",
+          "via": "e_hot_yes",
+          "title": "The ordinary part",
+          "text": "It equals the partner's share of the gain or loss on a hypothetical sale of the hot assets at fair market value.",
+          "caption": "Hot assets are ordinary."
+        },
+        {
+          "anchor": "s_cap",
+          "via": "e_ord_cap",
+          "title": "The rest is capital",
+          "text": "The capital part is the total less the ordinary part. It can be a loss, even when the total is a gain.",
+          "caption": "Everything else is capital."
+        }
+      ]
+    },
+    {
+      "title": "5 · The buyer's election",
+      "points": [
+        {
+          "anchor": "b_754",
+          "via": "e_tot_buyer",
+          "title": "Does a § 754 election apply?",
+          "text": "The buyer's outside basis is the price, but inside basis does not change on a sale. An election lets the partnership adjust it for that buyer.",
+          "caption": "The buyer's side of the sale."
+        }
+      ]
+    },
+    {
+      "title": "6 · With and without the election",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "b_adj",
+          "via": "e_b_yes",
+          "title": "A § 743(b) adjustment",
+          "text": "The adjustment is the buyer's outside basis less the buyer's share of inside basis. It applies to that buyer only.",
+          "caption": "With the election, inside basis matches the price."
+        },
+        {
+          "anchor": "b_cost",
+          "via": "e_b_no",
+          "title": "Cost basis only",
+          "text": "Without it, the buyer can be taxed again on gain that the price already covered.",
+          "caption": "Without it, the two bases differ."
+        }
+      ]
+    },
+    {
+      "title": "7 · The distribution: money over basis?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "d_cash",
+          "via": "e_exit_no",
+          "title": "The § 731(a)(1) test",
+          "text": "Money includes cash, marketable securities and a net decrease in the partner's share of liabilities. Gain arises only when it exceeds outside basis.",
+          "caption": "Gain only above basis."
+        },
+        {
+          "anchor": "d_gain",
+          "via": "e_cash_yes",
+          "title": "Gain recognized",
+          "text": "The partner recognizes the excess as gain, generally capital, and outside basis becomes zero. Any property that also comes out takes a basis of zero.",
+          "caption": "The excess is taxed."
+        }
+      ]
+    },
+    {
+      "title": "8 · Does the whole interest end?",
+      "points": [
+        {
+          "anchor": "d_liq",
+          "via": "e_cash_no",
+          "title": "Current or liquidating",
+          "text": "A distribution that ends the partner's entire interest is liquidating (§ 761(d)). Any other distribution is current. The basis rules differ.",
+          "caption": "Split the two cases here."
+        }
+      ]
+    },
+    {
+      "title": "9 · Current distribution: the cap",
+      "points": [
+        {
+          "anchor": "d_cap",
+          "via": "e_liq_no",
+          "title": "Outside basis less money",
+          "text": "The property takes the partnership's basis, unless that is more than outside basis less the money received.",
+          "caption": "Compare the property basis with the cap."
+        }
+      ]
+    },
+    {
+      "title": "10 · Which basis the property takes",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "d_carry",
+          "via": "e_cap_no",
+          "title": "Under the cap",
+          "text": "The property keeps the partnership's basis.",
+          "caption": "No change."
+        },
+        {
+          "anchor": "d_lim",
+          "via": "e_cap_yes",
+          "title": "Over the cap",
+          "text": "The property takes the cap, and the partner's outside basis is then zero.",
+          "caption": "The cap limits the basis."
+        }
+      ]
+    },
+    {
+      "title": "11 · What stays behind",
+      "points": [
+        {
+          "anchor": "d_stay",
+          "via": "e_carry_stay",
+          "title": "Leftover basis stays in the interest",
+          "text": "Outside basis is reduced by the money and by the basis taken in the property. Whatever is left stays in the interest (§ 733). It does not move into the property.",
+          "caption": "A current distribution leaves basis behind."
+        }
+      ]
+    },
+    {
+      "title": "12 · Liquidation: only cash and hot assets?",
+      "points": [
+        {
+          "anchor": "l_only",
+          "via": "e_liq_yes",
+          "title": "The only case with a loss",
+          "text": "A loss is allowed only when the partner receives nothing but money, receivables and inventory, and the basis of what comes out is less than outside basis (§ 731(a)(2)).",
+          "caption": "Look at what is distributed."
+        }
+      ]
+    },
+    {
+      "title": "13 · Loss, or all of the basis moves",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "l_loss",
+          "via": "e_only_yes",
+          "title": "A capital loss",
+          "text": "Receivables and inventory take the partnership's basis, and the unused outside basis is a capital loss.",
+          "caption": "Cash and hot assets only: loss."
+        },
+        {
+          "anchor": "l_alloc",
+          "via": "e_only_no",
+          "title": "Outside basis moves in",
+          "text": "If other property comes out, no loss is recognized. All outside basis less money is allocated to the property, hot assets first, then the rest.",
+          "caption": "Other property absorbs the basis."
+        }
+      ]
+    },
+    {
+      "title": "14 · Character after the distribution",
+      "points": [
+        {
+          "anchor": "char",
+          "via": "e_alloc_char",
+          "title": "Receivables and inventory",
+          "text": "Distributed receivables stay ordinary. Inventory is ordinary if sold within five years of the distribution. The partner also takes the partnership's holding period.",
+          "caption": "Receivables stay ordinary for good; inventory for five years."
+        }
+      ]
+    }
+  ]
+}

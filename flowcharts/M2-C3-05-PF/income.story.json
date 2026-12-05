@@ -1,0 +1,163 @@
+{
+  "version": 2,
+  "title": "Is It Taxed, and In Which Year?",
+  "intro": "Every receipt raises two questions: is it gross income at all, and if so, in which year? The chart asks them in order: realized, excluded, a recovery, deferred, and then the year. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "outro": "An item is income only once it is realized, and only if no statute excludes it. A recovery of an earlier deduction counts only to the extent that deduction cut your tax. A nonrecognition rule can push a realized gain into the basis of new property. Whatever is left is taxed in the year it was yours to take, actually or constructively, even if you might have to give it back.",
+  "scenes": [
+    {
+      "title": "1 · Realized?",
+      "points": [
+        {
+          "anchor": "realized",
+          "title": "A realization event",
+          "text": "A sale, an exchange, or a payment for work or property fixes the income. Stock that rose in value while you still hold it is not income yet. IRC §§ 61(a), 1001(a).",
+          "caption": "No event, no income yet."
+        }
+      ]
+    },
+    {
+      "title": "2 · Appreciation only",
+      "points": [
+        {
+          "anchor": "not_realized",
+          "via": "e_real_no",
+          "title": "Not income yet",
+          "text": "The gain waits in the property until a sale or exchange measures it against basis.",
+          "caption": "A paper gain isn't taxed."
+        }
+      ]
+    },
+    {
+      "title": "3 · Excluded by statute?",
+      "points": [
+        {
+          "anchor": "excluded",
+          "via": "e_real_yes",
+          "title": "Only a Code section can exclude",
+          "text": "Gifts and inheritances (§ 102), life insurance paid at death (§ 101), municipal bond interest (§ 103), damages for physical injury (§ 104) and qualified scholarships (§ 117) are common exclusions. Without a statute, the item is income.",
+          "caption": "Gross income is the default."
+        }
+      ]
+    },
+    {
+      "title": "4 · Excluded",
+      "points": [
+        {
+          "anchor": "excl_out",
+          "via": "e_excl_yes",
+          "title": "Never taxed",
+          "text": "An excluded item stays out of gross income, though a few exclusions affect other figures.",
+          "caption": "Excluded items aren't taxed."
+        }
+      ]
+    },
+    {
+      "title": "5 · A recovery?",
+      "points": [
+        {
+          "anchor": "recovery",
+          "via": "e_excl_no",
+          "title": "Money back for a deducted cost",
+          "text": "A state income tax refund, an insurance reimbursement of deducted medical costs, or payment on a bad debt you wrote off. IRC § 111.",
+          "caption": "Recoveries get their own test."
+        }
+      ]
+    },
+    {
+      "title": "6 · The tax-benefit rule",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "tbr",
+          "via": "e_rec_yes",
+          "title": "Did the deduction help?",
+          "text": "A recovery is income only to the extent the earlier deduction lowered your tax. A state refund is not income to someone who took the standard deduction that year. IRC § 111(a).",
+          "caption": "Taxed only to the extent it helped."
+        },
+        {
+          "anchor": "excl_out",
+          "via": "e_tbr_no",
+          "title": "No benefit, no income",
+          "text": "The part of the recovery that gave no tax benefit is left out of gross income.",
+          "caption": "No earlier benefit: not taxed."
+        }
+      ]
+    },
+    {
+      "title": "7 · Deferred by statute?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "nonrec",
+          "via": "e_rec_no",
+          "title": "Nonrecognition rules",
+          "text": "A like-kind exchange of real property (§ 1031), replacement of property lost in a casualty or condemnation (§ 1033), and transfers between spouses (§ 1041) defer a realized gain.",
+          "caption": "Some realized gains are put off."
+        },
+        {
+          "anchor": "deferred",
+          "via": "e_non_yes",
+          "title": "Deferred to a later sale",
+          "text": "The new property's basis carries the deferred gain, so a later sale picks it up. Any boot received is taxed now.",
+          "caption": "Deferred gain waits in basis."
+        }
+      ]
+    },
+    {
+      "title": "8 · Which year?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "receipt",
+          "via": "e_non_no",
+          "title": "Actual or constructive receipt",
+          "text": "A cash-method taxpayer reports income when it is received or made available without substantial limits. An accrual-method taxpayer reports it when earned instead. A paycheck you could pick up on December 30 is that year's income, even if you deposit it in January. Reg. § 1.451-2(a).",
+          "caption": "Available is the same as received."
+        },
+        {
+          "anchor": "receipt",
+          "via": "e_tbr_yes",
+          "title": "The taxable part of a recovery",
+          "text": "The part of a recovery that is income goes through the same timing question.",
+          "caption": "Recoveries take the same path."
+        }
+      ]
+    },
+    {
+      "title": "9 · Not yet available",
+      "points": [
+        {
+          "anchor": "later",
+          "via": "e_rcpt_no",
+          "title": "Income in a later year",
+          "text": "A year-end bonus the employer pays in January was never available in December, so it is next year's income.",
+          "caption": "Not available: a later year."
+        }
+      ]
+    },
+    {
+      "title": "10 · Claim of right",
+      "points": [
+        {
+          "anchor": "claim",
+          "via": "e_rcpt_yes",
+          "title": "Taxed now, even if disputed",
+          "text": "Money you control without restriction is income when received, even if a customer may demand some of it back. A later repayment of business income is deducted in the year repaid. Repaid wages count only if the repayment is over $3,000. North American Oil Consolidated v. Burnet (1932); IRC § 1341.",
+          "caption": "A possible repayment doesn't delay the tax."
+        }
+      ]
+    },
+    {
+      "title": "11 · Income this year",
+      "points": [
+        {
+          "anchor": "this_year",
+          "via": "e_claim",
+          "title": "Report it",
+          "text": "The item is gross income on this year's return, on the line or schedule for its type.",
+          "caption": "Realized, not excluded, not deferred, and yours: taxed this year."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "version": 2,
+  "title": "Worked Example: Brightwater's First S Year",
+  "intro": "Brightwater Corp. is a calendar-year C corporation. In Year 1 its shareholders are Rosa and Valley Partners, a partnership that owns shares until it sells them all to Rosa on February 1. Brightwater files Form 2553 on March 1 of Year 1, with every person's consent, and it has no other eligibility problem. In Year 2, Rosa is the only shareholder. She sells her entire interest to Lena on June 30 of Year 2, after Brightwater has earned $120,000 of ordinary income, all of it before the sale and none after. Year 2 has 365 days. All amounts are made up for practice. Before you start, make a prediction: does the election start in Year 1 or Year 2, and how much income does Rosa report for Year 2 under the default rule?",
+  "outro": "The election starts January 1 of Year 2, because Brightwater was ineligible for part of Year 1, even though the form was filed on time. Under the default per-day rule, Rosa reports $59,507 and Lena $60,493, even though Lena was not an owner when the income was earned. If Rosa, Lena and Brightwater all agree to close the books, Rosa reports $120,000 and Lena reports none. The calendar of eligibility, not the filing date, sets the first S year.",
+  "scenes": [
+    {
+      "title": "1 · Eligibility on each day",
+      "points": [
+        {
+          "anchor": "e3",
+          "title": "The partnership holder",
+          "text": "Brightwater is a calendar-year C corporation. Valley Partners, a partnership, holds shares from January 1 to January 31, so Brightwater fails the permitted-holder test for 31 days of Year 1.",
+          "caption": "Step 1: a partnership is not a permitted holder."
+        }
+      ]
+    },
+    {
+      "title": "2 · The tests as of February 1",
+      "points": [
+        {
+          "anchor": "e4",
+          "via": "e3_y",
+          "title": "Eligible from February 1",
+          "text": "From February 1, Rosa is the only shareholder, and there is one class of stock. Brightwater is eligible, but only from that date.",
+          "caption": "Step 2: eligible from February 1."
+        }
+      ]
+    },
+    {
+      "title": "3 · Filing on March 1",
+      "points": [
+        {
+          "anchor": "f1",
+          "via": "e4_y",
+          "title": "On time",
+          "text": "Brightwater files Form 2553 on March 1 of Year 1, before the March 15 deadline.",
+          "caption": "Step 3: filed before the deadline."
+        }
+      ]
+    },
+    {
+      "title": "4 · The earlier-day test",
+      "points": [
+        {
+          "anchor": "f2",
+          "via": "f1_y",
+          "title": "Eligible on every earlier day?",
+          "text": "Brightwater was not eligible on January 1 through 31, so the election cannot take effect for Year 1, no matter when it was filed.",
+          "caption": "Step 4: the January days fail the test."
+        }
+      ]
+    },
+    {
+      "title": "5 · The result",
+      "points": [
+        {
+          "anchor": "s_next",
+          "via": "f2_n",
+          "title": "S starts January 1 of Year 2",
+          "text": "The election is treated as made for Year 2. Year 1 stays a C corporation year.",
+          "caption": "Step 5: S status starts in Year 2."
+        }
+      ]
+    },
+    {
+      "title": "6 · Year 2: the election stays in effect",
+      "points": [
+        {
+          "anchor": "s_now",
+          "via": "next_now",
+          "title": "S from January 1 of Year 2",
+          "text": "The pushed election takes effect on January 1 of Year 2.",
+          "caption": "S status in effect."
+        },
+        {
+          "anchor": "t1",
+          "via": "now_t1",
+          "title": "No revocation",
+          "text": "Rosa does not revoke the election.",
+          "caption": "Step 6: no revocation."
+        },
+        {
+          "anchor": "t2",
+          "via": "t1_n",
+          "title": "Still qualifies",
+          "text": "Rosa is the only holder and there is one class of stock, so Brightwater keeps qualifying.",
+          "caption": "No failed test."
+        },
+        {
+          "anchor": "t3",
+          "via": "t2_n",
+          "title": "No passive income problem",
+          "text": "Brightwater has no three-year run of high passive income.",
+          "caption": "No passive income termination."
+        },
+        {
+          "anchor": "s_cont",
+          "via": "t3_n",
+          "title": "No termination event",
+          "text": "The election continues through Year 2.",
+          "caption": "S status continues."
+        }
+      ]
+    },
+    {
+      "title": "7 · The sale",
+      "points": [
+        {
+          "anchor": "m1",
+          "via": "cont_m1",
+          "title": "Rosa sells everything",
+          "text": "Rosa sells her entire interest to Lena on June 30 of Year 2. Brightwater earned $120,000 of ordinary income from January through June and nothing after. Year 2 has 365 days.",
+          "caption": "Step 7: a complete sale."
+        }
+      ]
+    },
+    {
+      "title": "8 · The election to close the books",
+      "points": [
+        {
+          "anchor": "m2",
+          "via": "m1_y",
+          "title": "Do all affected agree?",
+          "text": "Rosa sold her whole interest, so Brightwater may close its books on June 30, but only if Rosa, Lena and Brightwater all agree.",
+          "caption": "Step 8: everyone must agree."
+        }
+      ]
+    },
+    {
+      "title": "9 · Two possible results",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "m_day",
+          "via": "m2_n",
+          "title": "No agreement: per-day",
+          "text": "Rosa is treated as owning the stock through June 30, which is 181 days: she reports 181/365 of $120,000, or $59,507. Lena reports the rest, $60,493, even though Brightwater earned nothing after Rosa sold.",
+          "caption": "Step 9: by the day."
+        },
+        {
+          "anchor": "m_close",
+          "via": "m2_y",
+          "title": "Agreement: closing of the books",
+          "text": "Rosa reports all $120,000 and Lena reports none, matching when the income was earned.",
+          "caption": "The actual results are reported."
+        }
+      ]
+    }
+  ]
+}

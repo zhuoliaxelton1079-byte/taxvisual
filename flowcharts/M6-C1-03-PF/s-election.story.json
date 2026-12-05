@@ -1,0 +1,207 @@
+{
+  "version": 2,
+  "title": "The S Election: Eligibility, Start and End",
+  "intro": "An S election has a calendar rule and a set of ways to lose it. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "outro": "Check four eligibility tests on every day. File Form 2553 by month 3, day 15, with eligibility on every earlier day of the year, or S status starts the next year. Once in effect, the election ends by revocation, by ceasing to qualify, or after three years of high passive income with C-year earnings and profits, and a five-year wait follows. When a shareholder sells the whole interest mid-year, items follow the days owned unless everyone affected agrees to close the books.",
+  "scenes": [
+    {
+      "title": "1 · Domestic and an eligible type",
+      "points": [
+        {
+          "anchor": "e1",
+          "title": "Domestic corporation",
+          "text": "The corporation must be domestic and not a bank using the reserve method, an insurance company, a section 936 corporation or a DISC. IRC § 1361(b).",
+          "caption": "Start with the entity itself."
+        }
+      ]
+    },
+    {
+      "title": "2 · The 100-shareholder limit",
+      "points": [
+        {
+          "anchor": "e2",
+          "via": "e1_y",
+          "title": "100 or fewer",
+          "text": "Family members and spouses count as one shareholder. IRC § 1361(b)(1)(A), (c)(1).",
+          "caption": "Count the holders."
+        }
+      ]
+    },
+    {
+      "title": "3 · Permitted shareholders",
+      "points": [
+        {
+          "anchor": "e3",
+          "via": "e2_y",
+          "title": "Who may own the stock",
+          "text": "Individuals who are citizens or residents, estates, certain trusts, and some exempt organizations. Partnerships, corporations and nonresident aliens may not. IRC § 1361(b)(1)(B).",
+          "caption": "Check each holder."
+        }
+      ]
+    },
+    {
+      "title": "4 · One class of stock",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "e4",
+          "via": "e3_y",
+          "title": "Equal economic rights",
+          "text": "Shares must have the same rights to distributions and liquidation proceeds. Voting rights may differ. IRC § 1361(b)(1)(D).",
+          "caption": "One class only."
+        },
+        {
+          "anchor": "x_c",
+          "via": "e4_n",
+          "title": "Any failure",
+          "text": "Failing any test means no valid S election, and the corporation stays a C corporation.",
+          "caption": "Fail one and it is a C corporation."
+        }
+      ]
+    },
+    {
+      "title": "5 · Filing the election",
+      "points": [
+        {
+          "anchor": "f1",
+          "via": "e4_y",
+          "title": "Form 2553 by month 3, day 15",
+          "text": "The form must be filed in the year before, or by the 15th day of the third month of the year the election is to begin. IRC § 1362(b)(1).",
+          "caption": "File by the deadline."
+        }
+      ]
+    },
+    {
+      "title": "6 · Every earlier day",
+      "points": [
+        {
+          "anchor": "f2",
+          "via": "f1_y",
+          "title": "Eligible and consented",
+          "text": "The corporation must have been eligible on every day of the year before the filing, and every person who held stock before the filing must have consented. IRC § 1362(b)(2).",
+          "caption": "Check the calendar."
+        }
+      ]
+    },
+    {
+      "title": "7 · When it starts",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "s_now",
+          "via": "f2_y",
+          "title": "This year",
+          "text": "All tests passed: S status runs from the first day of this tax year.",
+          "caption": "Passed: S this year."
+        },
+        {
+          "anchor": "s_next",
+          "via": "f2_n",
+          "title": "Next year",
+          "text": "A late filing, an ineligible earlier day or a missing consent from an earlier holder who has left pushes the start to the first day of the next year. IRC § 1362(b)(2), (3).",
+          "caption": "Failed: S next year."
+        }
+      ]
+    },
+    {
+      "title": "8 · Revocation",
+      "points": [
+        {
+          "anchor": "t1",
+          "via": "now_t1",
+          "title": "More than half of the shares",
+          "text": "Holders of more than half of all shares, voting and nonvoting, can revoke. By month 3, day 15 it takes effect on the first day of the year. Later, it takes effect the next year. The statement can name any later date instead. IRC § 1362(d)(1).",
+          "caption": "The majority can end it."
+        }
+      ]
+    },
+    {
+      "title": "9 · Ceasing to qualify",
+      "points": [
+        {
+          "anchor": "t2",
+          "via": "t1_n",
+          "title": "Effective the same day",
+          "text": "A 101st shareholder, an ineligible holder or a second class of stock ends the election on that day. The year is split into an S short year and a C short year. IRC § 1362(d)(2), (e).",
+          "caption": "A failed test ends it at once."
+        }
+      ]
+    },
+    {
+      "title": "10 · Passive investment income",
+      "points": [
+        {
+          "anchor": "t3",
+          "via": "t2_n",
+          "title": "Three years in a row",
+          "text": "With C-year earnings and profits, passive income over 25% of gross receipts for three consecutive years ends the election on the first day of the fourth year. IRC § 1362(d)(3).",
+          "caption": "Watch passive income."
+        }
+      ]
+    },
+    {
+      "title": "11 · The result",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "t_end",
+          "via": "t3_y",
+          "title": "S ends",
+          "text": "Any yes ends the election. The corporation is a C corporation and generally waits five tax years to re-elect. IRC § 1362(g).",
+          "caption": "A yes ends S status."
+        },
+        {
+          "anchor": "s_cont",
+          "via": "t3_n",
+          "title": "S continues",
+          "text": "Three no answers mean the election continues until revoked or terminated. IRC § 1362(c).",
+          "caption": "Three no answers keep it."
+        }
+      ]
+    },
+    {
+      "title": "12 · A mid-year sale",
+      "points": [
+        {
+          "anchor": "m1",
+          "via": "cont_m1",
+          "title": "Whole interest sold?",
+          "text": "When a shareholder sells during the year, the question is whether the entire interest ended. IRC § 1377(a).",
+          "caption": "A sale raises an allocation question."
+        }
+      ]
+    },
+    {
+      "title": "13 · The election to close the books",
+      "points": [
+        {
+          "anchor": "m2",
+          "via": "m1_y",
+          "title": "Everyone affected agrees",
+          "text": "The corporation, the seller and the buyer must all agree. IRC § 1377(a)(2).",
+          "caption": "Unanimous agreement needed."
+        }
+      ]
+    },
+    {
+      "title": "14 · Two ways to allocate",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "m_close",
+          "via": "m2_y",
+          "title": "Closing of the books",
+          "text": "Actual results for each period go to the holder at that time.",
+          "caption": "Actual books."
+        },
+        {
+          "anchor": "m_day",
+          "via": "m2_n",
+          "title": "Per-day",
+          "text": "Each day gets an equal slice, shared by the shares held that day.",
+          "caption": "The default."
+        }
+      ]
+    }
+  ]
+}

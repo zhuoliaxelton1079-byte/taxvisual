@@ -1,0 +1,175 @@
+{
+  "version": 2,
+  "title": "Imputed Interest: Loan or Sale?",
+  "intro": "When a loan or a sale on credit carries too little interest, the tax law supplies the missing interest. Loans of money go through § 7872 in the top row. Sales of property paid over time go through § 1274 or § 483 in the bottom row. Each decision box asks one yes/no question. Watch each step, then click any box to read its rule.",
+  "outro": "For a loan, ask whether the rate is below the AFR, whether the loan is a gift, employer or shareholder loan, and whether a de minimis rule removes it. If not, the forgone interest is treated as passed from lender to borrower and paid back as interest, and the relationship decides whether the first transfer is a gift, wages or a dividend. For a sale, test the stated interest at the AFR for the note's term; if it falls short, § 1274 imputes it as accruing OID, or § 483 recasts part of each payment for the sales it excepts.",
+  "scenes": [
+    {
+      "title": "1 · Loan or sale?",
+      "points": [
+        {
+          "anchor": "kind",
+          "title": "Two regimes",
+          "text": "Money lent goes to § 7872. Property sold for deferred payments goes to § 1274 or § 483.",
+          "caption": "Start with what changed hands."
+        }
+      ]
+    },
+    {
+      "title": "2 · Below the AFR?",
+      "points": [
+        {
+          "anchor": "below",
+          "via": "e_kind_loan",
+          "title": "The benchmark rate",
+          "text": "A demand loan is compared with the short-term AFR; a term loan with the AFR for its term. The IRS publishes the rates every month. IRC § 7872(e)(1), (f)(2).",
+          "caption": "The AFR is the benchmark."
+        }
+      ]
+    },
+    {
+      "title": "3 · A covered loan?",
+      "points": [
+        {
+          "anchor": "type",
+          "via": "e_below_yes",
+          "title": "Gift, pay or shareholder",
+          "text": "Gift loans, employer loans, corporation-shareholder loans and tax-avoidance loans are covered. IRC § 7872(c)(1).",
+          "caption": "The relationship brings the loan in."
+        }
+      ]
+    },
+    {
+      "title": "4 · The de minimis rule",
+      "points": [
+        {
+          "anchor": "demin",
+          "via": "e_type_yes",
+          "title": "Small balances",
+          "text": "If all loans between the two parties total $10,000 or less, nothing is imputed, unless a gift loan funds investments or an employer or shareholder loan is meant to avoid tax. IRC § 7872(c)(2), (3).",
+          "caption": "Small loans are ignored."
+        }
+      ]
+    },
+    {
+      "title": "5 · No interest imputed",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "none",
+          "via": "e_below_no",
+          "title": "At or above the AFR",
+          "text": "A loan at the AFR or higher is reported as written.",
+          "caption": "Adequate interest ends the inquiry."
+        },
+        {
+          "anchor": "none",
+          "via": "e_demin_yes",
+          "title": "Within the de minimis rule",
+          "text": "A small enough balance also ends here.",
+          "caption": "So does a small balance."
+        }
+      ]
+    },
+    {
+      "title": "6 · Forgone interest",
+      "points": [
+        {
+          "anchor": "forgone",
+          "via": "e_demin_no",
+          "title": "Two deemed transfers",
+          "text": "Forgone interest is AFR interest less interest actually payable. The lender is treated as handing it to the borrower, who hands it back as interest, each December 31 for demand and gift loans. IRC § 7872(a), (e)(2).",
+          "caption": "The missing interest is treated as paid."
+        }
+      ]
+    },
+    {
+      "title": "7 · Gift loans",
+      "points": [
+        {
+          "anchor": "gift_res",
+          "via": "e_gift",
+          "title": "Gift, then interest",
+          "text": "The lender makes a gift and reports interest income. For gift loans up to $100,000, the interest income is capped at the borrower's net investment income, and is zero if that is $1,000 or less. IRC § 7872(d)(1).",
+          "caption": "Family loans: a gift plus interest income."
+        }
+      ]
+    },
+    {
+      "title": "8 · Employer and shareholder loans",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "comp_res",
+          "via": "e_comp",
+          "title": "Wages, then interest",
+          "text": "The employee has wages and interest expense; the employer has a wage deduction and interest income.",
+          "caption": "Employer loans: compensation."
+        },
+        {
+          "anchor": "corp_res",
+          "via": "e_corp",
+          "title": "Dividend, then interest",
+          "text": "The shareholder has a dividend and interest expense; the corporation has interest income with no deduction to offset it.",
+          "caption": "Shareholder loans: a dividend."
+        }
+      ]
+    },
+    {
+      "title": "9 · Sales: enough stated interest?",
+      "points": [
+        {
+          "anchor": "adequate",
+          "via": "e_kind_sale",
+          "title": "Present value at the test rate",
+          "text": "Discount every payment at the lowest AFR for the note's term in the three months ending with the sale month. If the result is at least the stated principal, interest is adequate. IRC §§ 1274(c)(2), (d)(2), 483(b).",
+          "caption": "A sale is tested the same way, with present values."
+        }
+      ]
+    },
+    {
+      "title": "10 · Adequate interest",
+      "points": [
+        {
+          "anchor": "none",
+          "via": "e_adeq_yes",
+          "title": "Nothing recast",
+          "text": "The sale price and interest stand as stated.",
+          "caption": "Adequate interest: no change."
+        }
+      ]
+    },
+    {
+      "title": "11 · Which section?",
+      "points": [
+        {
+          "anchor": "exc1274",
+          "via": "e_adeq_no",
+          "title": "§ 1274 or its exceptions",
+          "text": "Section 1274 covers most seller financing. Sales with total payments of $250,000 or less, a principal residence, small farms and family land go to § 483 instead. IRC § 1274(c)(3).",
+          "caption": "Size and type of sale pick the section."
+        }
+      ]
+    },
+    {
+      "title": "12 · Two ways to recast",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "oid",
+          "via": "e_exc_no",
+          "title": "§ 1274: OID",
+          "text": "The price drops to the present value of the payments, and the difference accrues as interest each year for both parties. IRC §§ 1274, 1272.",
+          "caption": "Larger sales: interest accrues."
+        },
+        {
+          "anchor": "s483",
+          "via": "e_exc_yes",
+          "title": "§ 483: unstated interest",
+          "text": "Part of each payment is interest, reported under each party's method, and the selling price shrinks by the same total. IRC § 483.",
+          "caption": "Excepted sales: interest as paid."
+        }
+      ]
+    }
+  ]
+}

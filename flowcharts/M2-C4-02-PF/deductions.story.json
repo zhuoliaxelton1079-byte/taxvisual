@@ -1,0 +1,178 @@
+{
+  "version": 2,
+  "title": "Where Does This Deduction Go?",
+  "intro": "A deduction's place on the return decides how much it is worth. The chart sorts one cost at a time: an adjustment above the line, a Schedule 1-A deduction, the QBI deduction, an itemized deduction, or nothing at all. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "outro": "Ask first whether the cost is a § 62 adjustment, because an adjustment lowers AGI and MAGI and helps every taxpayer. Next come the four Schedule 1-A deductions and the QBI deduction, which apply whether or not you itemize. An itemized deduction helps only when the Schedule A total beats the standard deduction. Everything else is a personal cost and is not deductible. Taxable income is AGI less the deductions on lines 12e, 13a and 13b.",
+  "scenes": [
+    {
+      "title": "1 · An adjustment?",
+      "points": [
+        {
+          "anchor": "adj",
+          "title": "The § 62 list",
+          "text": "Business expenses on Schedule C or E, the deductible half of self-employment tax, HSA and traditional IRA contributions, student loan interest up to $2,500 and educator expenses up to $300 are adjustments. IRC § 62(a).",
+          "caption": "Check the above-the-line list first."
+        }
+      ]
+    },
+    {
+      "title": "2 · Above the line",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "sch1",
+          "via": "e_adj_yes",
+          "title": "Schedule 1, Part II",
+          "text": "The adjustments total on Schedule 1, line 26 and carry to Form 1040, line 10.",
+          "caption": "Adjustments are subtracted from total income."
+        },
+        {
+          "anchor": "agi",
+          "via": "e_sch1",
+          "title": "Adjusted gross income",
+          "text": "AGI on line 11a is the base for the medical floor, the charitable limits and many phase-outs. MAGI for Schedule 1-A is usually the same number.",
+          "caption": "Every adjustment lowers AGI and MAGI."
+        }
+      ]
+    },
+    {
+      "title": "3 · A Schedule 1-A deduction?",
+      "points": [
+        {
+          "anchor": "s1a_q",
+          "via": "e_adj_no",
+          "title": "Four new deductions",
+          "text": "For 2025 through 2028: qualified tips up to $25,000 per return, the overtime premium up to $12,500 ($25,000 joint), new-car loan interest up to $10,000, and $6,000 for each taxpayer 65 or older. P.L. 119-21.",
+          "caption": "Four deductions for 2025 through 2028."
+        }
+      ]
+    },
+    {
+      "title": "4 · The MAGI phase-outs",
+      "points": [
+        {
+          "anchor": "phase",
+          "via": "e_s1a_yes",
+          "title": "One schedule per deduction",
+          "text": "Tips and overtime shrink by $100 per full $1,000 of MAGI over $150,000. Car loan interest shrinks by $200 per $1,000, or part of $1,000, over $100,000. Each person's $6,000 seniors deduction shrinks by 6% of MAGI over $75,000. Joint thresholds are double.",
+          "caption": "MAGI decides how much survives."
+        }
+      ]
+    },
+    {
+      "title": "5 · Line 13b",
+      "points": [
+        {
+          "anchor": "s1a_out",
+          "via": "e_phase",
+          "title": "Below the line, for everyone",
+          "text": "Schedule 1-A, line 38 goes to Form 1040, line 13b. Itemizers and non-itemizers both take it.",
+          "caption": "Schedule 1-A works with either choice."
+        }
+      ]
+    },
+    {
+      "title": "6 · Business income?",
+      "points": [
+        {
+          "anchor": "qbi_q",
+          "via": "e_s1a_no",
+          "title": "Qualified business income",
+          "text": "An owner of a sole proprietorship, partnership or S corporation may deduct up to 20% of qualified business income. Employee wages and investment income are not QBI. IRC § 199A.",
+          "caption": "Pass-through owners get one more deduction."
+        }
+      ]
+    },
+    {
+      "title": "7 · The QBI deduction",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "qbi_lim",
+          "via": "e_qbi_yes",
+          "title": "The limits",
+          "text": "Never more than 20% of taxable income after taking out net capital gain. Above $197,300 of taxable income ($394,600 joint) for 2025, the wage and property limit and the service-business rule start to apply.",
+          "caption": "Limits apply at higher incomes."
+        },
+        {
+          "anchor": "qbi_out",
+          "via": "e_qlim",
+          "title": "Line 13a",
+          "text": "The deduction goes on line 13a. It lowers taxable income, not AGI.",
+          "caption": "QBI comes after AGI."
+        }
+      ]
+    },
+    {
+      "title": "8 · An itemized deduction?",
+      "points": [
+        {
+          "anchor": "item_q",
+          "via": "e_qbi_no",
+          "title": "Schedule A",
+          "text": "Medical costs over 7.5% of AGI, state and local taxes up to the 2025 cap of $40,000 ($20,000 married filing separately), which shrinks at higher incomes, mortgage interest, charitable gifts and disaster casualty losses.",
+          "caption": "Personal costs that Congress allows."
+        }
+      ]
+    },
+    {
+      "title": "9 · Itemize or not?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "beat",
+          "via": "e_item_yes",
+          "title": "Compare the totals",
+          "text": "The 2025 standard deduction is $15,750 single, $31,500 joint and $23,625 head of household, plus an extra amount at 65 or for blindness.",
+          "caption": "Take the larger of the two."
+        },
+        {
+          "anchor": "sch_a",
+          "via": "e_beat_yes",
+          "title": "Itemize",
+          "text": "Schedule A, line 17 goes to Form 1040, line 12e.",
+          "caption": "A bigger Schedule A: itemize."
+        },
+        {
+          "anchor": "std",
+          "via": "e_beat_no",
+          "title": "Standard deduction",
+          "text": "The itemized cost gives no benefit this year.",
+          "caption": "A smaller Schedule A: the item adds nothing."
+        }
+      ]
+    },
+    {
+      "title": "10 · Not deductible",
+      "points": [
+        {
+          "anchor": "not_ded",
+          "via": "e_item_no",
+          "title": "Personal costs",
+          "text": "Commuting, rent on your home, credit card interest and most employee expenses fall here. IRC §§ 262, 67(g).",
+          "caption": "Nothing allows it: no deduction."
+        }
+      ]
+    },
+    {
+      "title": "11 · Taxable income",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "ti",
+          "via": "e_agi",
+          "title": "Start from AGI",
+          "text": "Line 11b repeats AGI at the top of page 2.",
+          "caption": "AGI is the starting point."
+        },
+        {
+          "anchor": "ti",
+          "via": "e_std_ti",
+          "title": "Subtract lines 12e, 13a and 13b",
+          "text": "Taxable income on line 15 is AGI minus the standard or itemized deduction, the QBI deduction and the Schedule 1-A deductions, never below zero.",
+          "caption": "Line 15: taxable income."
+        }
+      ]
+    }
+  ]
+}

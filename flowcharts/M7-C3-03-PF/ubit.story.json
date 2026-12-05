@@ -1,0 +1,147 @@
+{
+  "version": 2,
+  "title": "Is This Income Taxed? The UBIT Test",
+  "intro": "A tax-exempt organization pays tax on income from an unrelated trade or business. The test looks at the activity, not at the organization. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "outro": "Income is taxed as unrelated business income when the activity is a trade or business, regularly carried on, and not substantially related to the exempt purpose, and no statutory exclusion or passive-income modification takes it out. Debt-financed property pulls passive income back in. Form 990-T is required when gross income from the unrelated business reaches the limit.",
+  "scenes": [
+    {
+      "title": "1 · Trade or business",
+      "points": [
+        {
+          "anchor": "tob",
+          "title": "Selling goods or services",
+          "text": "An activity carried on to earn income from selling goods or performing services is a trade or business. IRC § 513(c). Investment income, such as an endowment's dividends, skips ahead to the passive-income test.",
+          "caption": "Start with the activity."
+        }
+      ]
+    },
+    {
+      "title": "2 · Regularly carried on",
+      "points": [
+        {
+          "anchor": "reg",
+          "via": "e_tob_y",
+          "title": "Frequency and continuity",
+          "text": "The activity is compared with how a commercial business runs. A hospital auxiliary's two-week stand at a state fair is not regular. A weekly business is. IRC § 512(a)(1); Reg. § 1.513-1(c).",
+          "caption": "Occasional activity is not taxed."
+        }
+      ]
+    },
+    {
+      "title": "3 · Substantially related",
+      "points": [
+        {
+          "anchor": "rel",
+          "via": "e_reg_y",
+          "title": "Does the activity serve the exempt purpose?",
+          "text": "If the activity contributes importantly to the exempt purpose, it is related and not taxed, however much it earns. The need for the money does not count. IRC § 513(a).",
+          "caption": "Related income is not taxed."
+        }
+      ]
+    },
+    {
+      "title": "4 · Statutory exclusions",
+      "points": [
+        {
+          "anchor": "excl",
+          "via": "e_rel_n",
+          "title": "Volunteers, convenience, gifts",
+          "text": "Substantially all work by volunteers, a business run for the convenience of members, students, patients or employees (charities and state colleges only), and sales of goods that were substantially all donated are excluded. IRC § 513(a)(1)–(3).",
+          "caption": "Three exclusions to check."
+        }
+      ]
+    },
+    {
+      "title": "5 · Passive income",
+      "points": [
+        {
+          "anchor": "pas",
+          "via": "e_ex_n",
+          "title": "Dividends, interest, royalties, rents, gains",
+          "text": "These are modified out of the computation. IRC § 512(b).",
+          "caption": "Passive income is usually excluded."
+        }
+      ]
+    },
+    {
+      "title": "6 · Investment income",
+      "points": [
+        {
+          "anchor": "pas",
+          "via": "e_tob_inv",
+          "title": "Investments skip the business tests",
+          "text": "Dividends, interest and rent from investments are not a trade or business, so they go straight to the passive-income test. Debt financing can still make them taxable. IRC §§ 512(b), 514.",
+          "caption": "Investments take a shortcut."
+        }
+      ]
+    },
+    {
+      "title": "7 · Debt-financed property",
+      "points": [
+        {
+          "anchor": "debt",
+          "via": "e_pas_y",
+          "title": "Borrowing brings it back",
+          "text": "Income from property bought or improved with borrowed money is taxed in proportion to the debt. IRC § 514.",
+          "caption": "No borrowing, no tax on passive income."
+        }
+      ]
+    },
+    {
+      "title": "8 · Compute UBTI",
+      "points": [
+        {
+          "anchor": "ubi",
+          "via": "e_pas_n",
+          "title": "Gross income less direct deductions",
+          "text": "Then the modifications: the net operating loss, a limited charitable deduction and a $1,000 specific deduction. Each business is computed separately. IRC § 512.",
+          "caption": "UBTI is the taxed amount."
+        }
+      ]
+    },
+    {
+      "title": "9 · Form 990-T",
+      "points": [
+        {
+          "anchor": "form",
+          "via": "e_ubi_f",
+          "title": "Gross income of $1,000 or more",
+          "text": "The test counts gross income from the unrelated business, which is receipts less cost of goods sold, before other deductions. IRC § 6012(a)(2), (4); Reg. §§ 1.6012-2(e), 1.6012-3(a)(5).",
+          "caption": "The filing test uses gross income."
+        }
+      ]
+    },
+    {
+      "title": "10 · The result",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "file",
+          "via": "e_f_y",
+          "title": "File Form 990-T",
+          "text": "Filed in addition to the annual return, not instead of it.",
+          "caption": "990-T is an addition."
+        },
+        {
+          "anchor": "nofile",
+          "via": "e_f_n",
+          "title": "No Form 990-T",
+          "text": "Gross income under the limit means no 990-T is required.",
+          "caption": "No return required."
+        }
+      ]
+    },
+    {
+      "title": "11 · The exits",
+      "points": [
+        {
+          "anchor": "o_rel",
+          "via": "e_rel_y",
+          "title": "Related: not taxed",
+          "text": "An activity that is not a trade or business, not regular, or substantially related is outside the tax, and so is income that is excluded or passive.",
+          "caption": "Most activities exit here."
+        }
+      ]
+    }
+  ]
+}

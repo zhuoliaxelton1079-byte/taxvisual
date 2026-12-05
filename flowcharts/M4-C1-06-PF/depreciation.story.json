@@ -1,0 +1,217 @@
+{
+  "version": 2,
+  "title": "Depreciating an Asset, Step by Step",
+  "intro": "Follow one business asset from the day it is placed in service to the year's deduction. Each yes/no box asks one question, and its answer picks the next arrow. The order never changes: basis, listed property, section 179, the special allowance, then MACRS. Click any box to read its rule.",
+  "outro": "Basis, then section 179, then the special allowance on what is left, then MACRS on what is left after that, with listed property tested before any of them. The 2025 dollar limits and bonus rates come from P.L. 119-21 and change with the law, so check them each year.",
+  "scenes": [
+    {
+      "title": "1 · Is it depreciable?",
+      "points": [
+        {
+          "anchor": "depq",
+          "via": "e_a_dep",
+          "title": "Used in business, and it wears out",
+          "text": "Depreciation needs both: business or income-producing use, and a limited life that can be determined.",
+          "caption": "Decision: depreciable?"
+        },
+        {
+          "anchor": "notdep",
+          "via": "e_dep_no",
+          "title": "No: nothing to depreciate",
+          "text": "Land, inventory and personal-use property stop here.",
+          "caption": "Land never wears out."
+        }
+      ]
+    },
+    {
+      "title": "2 · Tangible or not",
+      "points": [
+        {
+          "anchor": "tang",
+          "via": "e_dep_yes",
+          "title": "Tangible property uses MACRS",
+          "text": "Machinery, vehicles, furniture and buildings go on.",
+          "caption": "Decision: tangible?"
+        },
+        {
+          "anchor": "amort",
+          "via": "e_tang_no",
+          "title": "No: amortize instead",
+          "text": "Goodwill and other § 197 intangibles: 15 years straight line. Off-the-shelf software: 36 months.",
+          "caption": "Intangibles leave the chart."
+        }
+      ]
+    },
+    {
+      "title": "3 · Basis",
+      "points": [
+        {
+          "anchor": "basis",
+          "via": "e_tang_yes",
+          "title": "Cost, times business use",
+          "text": "Price plus sales tax, freight and installation, without the land under a building. Partly personal use? Multiply by the business and investment use percentage.",
+          "caption": "Every later step works on what is left of this."
+        }
+      ]
+    },
+    {
+      "title": "4 · Listed property",
+      "points": [
+        {
+          "anchor": "listed",
+          "via": "e_basis_listed",
+          "title": "Property that invites personal use",
+          "text": "Passenger automobiles, other transportation property and entertainment property are listed property. Computers are not.",
+          "caption": "Decision: listed property?"
+        },
+        {
+          "anchor": "bus50",
+          "via": "e_listed_yes",
+          "title": "The 50% test",
+          "text": "Only use in a trade or business counts. Investment use does not.",
+          "caption": "Decision: business use more than 50%?"
+        },
+        {
+          "anchor": "adsonly",
+          "via": "e_bus_no",
+          "title": "50% or less: ADS only",
+          "text": "Straight line over the ADS period. No section 179 and no special allowance.",
+          "caption": "Low business use loses both write-offs."
+        }
+      ]
+    },
+    {
+      "title": "5 · Section 179",
+      "points": [
+        {
+          "anchor": "e179",
+          "via": [
+            "e_listed_no",
+            "e_bus_yes"
+          ],
+          "title": "An election, asset by asset",
+          "text": "Machinery, equipment, off-the-shelf software and some building improvements qualify. A building itself does not.",
+          "caption": "Decision: elect section 179?"
+        },
+        {
+          "anchor": "s179",
+          "via": "e_179_yes",
+          "title": "Deduct the elected cost",
+          "text": "Up to $2,500,000 for 2025, reduced once section 179 property placed in service tops $4,000,000, and never more than business income. Any excess carries forward.",
+          "caption": "Two limits: dollars and business income."
+        }
+      ]
+    },
+    {
+      "title": "6 · The special allowance",
+      "points": [
+        {
+          "anchor": "bonq",
+          "via": [
+            "e_179_no",
+            "e_s179_bonq"
+          ],
+          "title": "Qualified property?",
+          "text": "Recovery period of 20 years or less, and not required to use ADS. Used property counts if it is new to you.",
+          "caption": "Decision: qualified for bonus?"
+        },
+        {
+          "anchor": "bonus",
+          "via": "e_bonq_yes",
+          "title": "100% or 40%",
+          "text": "Acquired after January 19, 2025: 100%. Acquired before January 20, 2025 and placed in service in 2025: 40%. It applies to the basis left after section 179.",
+          "caption": "The binding contract date sets the rate."
+        }
+      ]
+    },
+    {
+      "title": "7 · Basis left",
+      "points": [
+        {
+          "anchor": "rest",
+          "via": [
+            "e_bonus_rest",
+            "e_bonq_no"
+          ],
+          "title": "What MACRS recovers",
+          "text": "Basis minus section 179 minus the special allowance. After 100% bonus, nothing is left.",
+          "caption": "Only what is left goes to MACRS."
+        }
+      ]
+    },
+    {
+      "title": "8 · GDS or ADS",
+      "points": [
+        {
+          "anchor": "adsq",
+          "via": "e_rest_adsq",
+          "title": "ADS required or elected?",
+          "text": "Required for property used mostly abroad, tax-exempt use or bond-financed property, some electing real property and farming businesses, and listed property used 50% or less.",
+          "caption": "Decision: ADS required?"
+        },
+        {
+          "anchor": "gds",
+          "via": "e_ads_no",
+          "title": "No: GDS",
+          "text": "5-year for cars and computers, 7-year for furniture and most machinery, 27.5 and 39 years for buildings.",
+          "caption": "Most property uses GDS."
+        },
+        {
+          "anchor": "ads",
+          "via": "e_ads_yes",
+          "title": "Yes: ADS",
+          "text": "Straight line over a longer period, such as 10 years for furniture and 40 years for a commercial building.",
+          "caption": "ADS is slower."
+        }
+      ]
+    },
+    {
+      "title": "9 · Buildings",
+      "points": [
+        {
+          "anchor": "realq",
+          "via": [
+            "e_gds_real",
+            "e_ads_real"
+          ],
+          "title": "Real property?",
+          "text": "Residential rental and nonresidential buildings answer yes.",
+          "caption": "Decision: real property?"
+        },
+        {
+          "anchor": "mm",
+          "via": "e_real_yes",
+          "title": "Mid-month",
+          "text": "The building is treated as placed in service mid-month. July on a 39-year building: 1.177% the first year.",
+          "caption": "Buildings always use mid-month."
+        }
+      ]
+    },
+    {
+      "title": "10 · The 40% test",
+      "points": [
+        {
+          "anchor": "q4",
+          "via": "e_real_no",
+          "title": "All of the year's personal property",
+          "text": "Compare the bases placed in service in the last three months with the year's total. Leave out buildings. Use bases after section 179 but before the special allowance.",
+          "caption": "Decision: fourth quarter more than 40%?"
+        },
+        {
+          "anchor": "hy",
+          "via": "e_q4_no",
+          "title": "40% or less: half-year",
+          "text": "Every asset gets half a year: 20% for 5-year property, 14.29% for 7-year property.",
+          "caption": "The usual result."
+        },
+        {
+          "anchor": "mq",
+          "via": "e_q4_yes",
+          "title": "More than 40%: mid-quarter",
+          "text": "Each asset gets the middle of its quarter: 35% for 5-year property in the first quarter, 5% in the fourth.",
+          "caption": "A December buying spree costs depreciation."
+        }
+      ]
+    }
+  ]
+}

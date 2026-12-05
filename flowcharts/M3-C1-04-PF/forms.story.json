@@ -1,0 +1,147 @@
+{
+  "version": 2,
+  "title": "On the Forms: Priya's Three Awards",
+  "intro": "Priya had three equity events in one year. She exercised 500 nonqualified options at $10 when the stock was worth $40, and later sold those shares for $45 each. She exercised 1,000 incentive stock options at $20 when the stock was worth $50, and still held the shares at year end. And she sold 200 shares from her company's § 423 plan six months after buying them at $25.50; the stock was worth $30 at the start of the offering, $40 at purchase and $42 when she sold. Each step follows one number from the form where it appears to the line where it lands. Line numbers are from the 2025 forms, and every amount is made up for practice.",
+  "outro": "Priya's equity income reaches Form 1040 three ways. The option spread and the ESPP income are wages on line 1a, through her W-2. The two sales are short-term gains on line 7a, through Form 8949 and Schedule D, after code B adjustments that stop the wages from being taxed twice. The incentive stock option spread never touches the regular tax this year; it goes only to Form 6251, line 2i, where it may or may not produce AMT. The IRS renumbers lines from time to time, so check the current year's forms before relying on a line number.",
+  "scenes": [
+    {
+      "title": "1 · The forms Priya receives",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "w2",
+          "title": "Form W-2",
+          "text": "Box 1 includes the $15,000 nonqualified option spread (500 shares times $30) and the $2,900 ESPP income. Box 12 shows code V, $15,000. Boxes 3 and 5 include the $15,000 but not the $2,900, which is free of Social Security and Medicare tax.",
+          "caption": "Wages from equity awards land on the W-2."
+        },
+        {
+          "anchor": "f3921",
+          "title": "Form 3921",
+          "text": "Box 3 shows the $20 exercise price, box 4 the $50 value at exercise and box 5 the 1,000 shares.",
+          "caption": "The ISO exercise is reported on Form 3921."
+        },
+        {
+          "anchor": "f3922",
+          "title": "Form 3922",
+          "text": "Box 3 shows $30 (value at grant), box 4 $40 (value at purchase), box 5 $25.50 (price paid) and box 6 the 200 shares.",
+          "caption": "The ESPP purchase is reported on Form 3922."
+        }
+      ]
+    },
+    {
+      "title": "2 · W-2 wages to Form 1040",
+      "points": [
+        {
+          "anchor": "f1040",
+          "via": "e_w2_1040",
+          "title": "Box 1 to line 1a",
+          "text": "Box 1, including $17,900 of equity income, goes to Form 1040, line 1a.",
+          "caption": "Compensation income is wages on line 1a."
+        }
+      ]
+    },
+    {
+      "title": "3 · The broker's report",
+      "points": [
+        {
+          "anchor": "f1099b",
+          "title": "Basis too low",
+          "text": "For the option shares, box 1d shows $22,500 of proceeds and box 1e a $5,000 basis, the exercise price only. For the ESPP shares, $8,400 and $5,100. Neither basis includes the income already on the W-2.",
+          "caption": "The 1099-B basis leaves out the wages."
+        }
+      ]
+    },
+    {
+      "title": "4 · Fixing the basis on Form 8949",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "f8949",
+          "via": "e_1099_8949",
+          "title": "Option shares: code B",
+          "text": "Part I (held one year or less), Box A. Column (d) $22,500, column (e) $5,000 as reported, code B in column (f), column (g) minus $15,000. Column (h): a $2,500 gain.",
+          "caption": "Add back the option spread with code B."
+        },
+        {
+          "anchor": "f3922",
+          "via": "e_3922_8949",
+          "title": "ESPP shares: the disqualifying income",
+          "text": "Sold six months after purchase, so the sale is disqualifying. Box 4 minus box 5 is $14.50 a share, or $2,900 of ordinary income on 200 shares. On Form 8949: $8,400 minus $5,100 minus $2,900 is a $400 short-term gain.",
+          "caption": "Form 3922 supplies the ESPP adjustment."
+        }
+      ]
+    },
+    {
+      "title": "5 · Schedule D to Form 1040",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "schd",
+          "via": "e_8949_d",
+          "title": "Line 1b",
+          "text": "The Box A total, $2,900 of gain, goes to Schedule D, line 1b. With nothing else, line 7 and line 16 are $2,900.",
+          "caption": "Short-term gains total $2,900."
+        },
+        {
+          "anchor": "f1040",
+          "via": "e_d_1040",
+          "title": "Line 7a",
+          "text": "Schedule D, line 16 goes to Form 1040, line 7a: $2,900. Without the code B adjustments, it would have been $20,800, with $17,900 of it taxed a second time.",
+          "caption": "The adjustment prevents double taxation."
+        }
+      ]
+    },
+    {
+      "title": "6 · The ISO spread on Form 6251",
+      "points": [
+        {
+          "anchor": "f6251",
+          "via": "e_3921_6251",
+          "title": "Line 2i: $30,000",
+          "text": "Box 4 minus box 3, times box 5: ($50 minus $20) times 1,000 is $30,000 on line 2i. Nothing goes on the W-2 or line 1a, because there is no regular tax at exercise.",
+          "caption": "The ISO spread goes only to the AMT."
+        }
+      ]
+    },
+    {
+      "title": "7 · AMT, if any",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "sch2",
+          "via": "e_6251_s2",
+          "title": "Schedule 2, line 2",
+          "text": "If Priya's tentative minimum tax exceeds her regular tax, the difference on Form 6251, line 11 goes to Schedule 2, line 2.",
+          "caption": "AMT, if any, goes to Schedule 2."
+        },
+        {
+          "anchor": "f1040",
+          "via": "e_s2_1040",
+          "title": "Line 17",
+          "text": "Schedule 2, line 3 goes to Form 1040, line 17.",
+          "caption": "Then to line 17."
+        }
+      ]
+    },
+    {
+      "title": "8 · Getting the AMT back later",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "f8801",
+          "via": "e_6251_8801",
+          "title": "Minimum tax credit",
+          "text": "AMT caused by the ISO spread becomes a credit that carries forward. In a later year, Form 8801 figures how much can be used. IRC § 53.",
+          "caption": "ISO-driven AMT can come back as a credit."
+        },
+        {
+          "anchor": "f1040",
+          "via": "e_8801_1040",
+          "title": "Line 20",
+          "text": "The credit goes to Schedule 3, line 6b, and through Schedule 3, line 8 to Form 1040, line 20. When Priya sells the ISO shares, Form 6251, line 2k reverses the spread for the AMT.",
+          "caption": "The credit reaches line 20 in a later year."
+        }
+      ]
+    }
+  ]
+}

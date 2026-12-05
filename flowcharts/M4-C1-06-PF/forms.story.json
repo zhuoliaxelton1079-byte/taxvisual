@@ -1,0 +1,143 @@
+{
+  "version": 2,
+  "title": "On the Form: Riley's 2025 Form 4562",
+  "intro": "The worked example again, this time on the 2025 Form 4562. Riley owns a wholesale bakery as a sole proprietor and placed five assets in service in 2025. Each step follows one asset, or one total, from the line where it is figured to the line where it lands. All amounts are made up for practice. Click any box to read what that part of the form holds.",
+  "outro": "Riley's Form 4562, line 22 is $75,334, and it reaches the return as Schedule C, line 13. The building's land is on no line at all. The IRS renumbers lines from time to time, so check the current year's forms before relying on a line number.",
+  "scenes": [
+    {
+      "title": "1 · Sort the assets",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "p5",
+          "via": "e_to_p5",
+          "title": "The car: Part V",
+          "text": "Listed property goes to Part V, never Parts II and III.",
+          "caption": "Listed property first."
+        },
+        {
+          "anchor": "p1",
+          "via": "e_to_p1",
+          "title": "The furniture: Part I",
+          "text": "Riley elects section 179 on the furniture.",
+          "caption": "The section 179 election."
+        },
+        {
+          "anchor": "p2",
+          "via": "e_to_p2",
+          "title": "The oven and computers: Part II",
+          "text": "Both take the special allowance.",
+          "caption": "The special allowance."
+        },
+        {
+          "anchor": "p3",
+          "via": "e_to_p3",
+          "title": "The oven and building: Part III",
+          "text": "The oven's basis left after the allowance, and the building, go to MACRS.",
+          "caption": "MACRS."
+        }
+      ]
+    },
+    {
+      "title": "2 · Part V comes first",
+      "points": [
+        {
+          "anchor": "p5",
+          "title": "Line 27: the car",
+          "text": "Used 50% or less for business, so line 27: cost $40,000, business use 40%, basis $16,000, 5 years, S/L-HY, depreciation $1,600 in column (h). Line 28 totals $1,600; line 29 (elected section 179) is $0.",
+          "caption": "The car: $1,600."
+        },
+        {
+          "anchor": "p1",
+          "via": "e_29_7",
+          "title": "Line 29 to line 7: $0",
+          "text": "Listed property can carry a section 179 election into Part I through line 29 and line 7. The car can't take section 179, so line 7 is $0.",
+          "caption": "Nothing elected on the car."
+        }
+      ]
+    },
+    {
+      "title": "3 · Part I: section 179",
+      "points": [
+        {
+          "anchor": "p1",
+          "title": "Lines 1 to 13",
+          "text": "Line 1 is $2,500,000. Line 2 is $100,000: the furniture, oven and computers are all section 179 property, elected or not. Line 3 is $4,000,000, so line 4 is $0 and line 5 is $2,500,000. Line 6 lists the furniture, $30,000 elected. Lines 8 and 9 are $30,000. Line 11 is the business income limit, $104,666. Line 12 is $30,000, and line 13 carries nothing to 2026.",
+          "caption": "Section 179: $30,000."
+        }
+      ]
+    },
+    {
+      "title": "4 · Parts II and III",
+      "points": [
+        {
+          "anchor": "p2",
+          "title": "Line 14: $34,000",
+          "text": "The oven's $24,000 at 40% plus the computers' $10,000 at 100%.",
+          "caption": "Special allowance: $34,000."
+        },
+        {
+          "anchor": "p3",
+          "title": "Lines 19c and 19j: $9,734",
+          "text": "Line 19c, 7-year property: the oven's $36,000 basis, HY, 200 DB, $5,144. Line 19j, nonresidential real property: the building, July 2025, $390,000, 39 years, MM, S/L, $4,590. Line 17 is $0, because Riley has no assets from earlier years (and no section 179 carryover, so Part I, line 10 is $0 too).",
+          "caption": "MACRS: $9,734."
+        }
+      ]
+    },
+    {
+      "title": "5 · Part IV totals it",
+      "points": [
+        {
+          "anchor": "p4",
+          "via": [
+            "e_28_21",
+            "e_12",
+            "e_14",
+            "e_19"
+          ],
+          "title": "Line 22: $75,334",
+          "text": "Line 21 takes $1,600 from line 28. Line 22 adds line 12 ($30,000), line 14 ($34,000), lines 19c and 19j ($9,734) and line 21 ($1,600).",
+          "caption": "The year's total: $75,334."
+        }
+      ]
+    },
+    {
+      "title": "6 · Onto the return",
+      "points": [
+        {
+          "anchor": "schc",
+          "via": "e_22",
+          "title": "Schedule C, line 13",
+          "text": "Line 22 goes to Schedule C, line 13, Depreciation and section 179 expense deduction.",
+          "caption": "$75,334 on Schedule C."
+        },
+        {
+          "anchor": "sch1",
+          "via": "e_31",
+          "title": "Schedule 1, line 3",
+          "text": "The deduction lowers Schedule C's net profit on line 31, which goes to Schedule 1, line 3 and to Schedule SE.",
+          "caption": "A smaller profit."
+        },
+        {
+          "anchor": "f1040",
+          "via": "e_10",
+          "title": "Form 1040, line 8",
+          "text": "Schedule 1, line 10 goes to Form 1040, line 8.",
+          "caption": "Into total income."
+        }
+      ]
+    },
+    {
+      "title": "7 · Amortization stays separate",
+      "points": [
+        {
+          "anchor": "p6",
+          "via": "e_44",
+          "title": "Part VI, line 44",
+          "text": "Riley has none. If Riley had bought goodwill, its amortization would be on line 42 and line 44, then on Schedule C's other expenses (line 48, then line 27b), not in line 22.",
+          "caption": "Not part of line 22."
+        }
+      ]
+    }
+  ]
+}

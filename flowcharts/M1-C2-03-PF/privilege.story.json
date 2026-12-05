@@ -1,0 +1,129 @@
+{
+  "version": 2,
+  "title": "Is This Communication Privileged?",
+  "intro": "IRC § 7525 lets a CPA or enrolled agent protect some client communications the way an attorney can. The protection is narrow. A communication is privileged only if every condition in the chart holds, and failing any one means the IRS or a court can compel it. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "outro": "A communication is privileged under § 7525 only when a federally authorized practitioner gives tax advice in confidence, the matter is a noncriminal federal tax matter, and the communication is not a written shelter promotion. The word \"confidential\" on a letter decides nothing. The kind of work and the forum decide.",
+  "scenes": [
+    {
+      "title": "1 · Who gave the advice?",
+      "points": [
+        {
+          "anchor": "practitioner",
+          "title": "A federally authorized practitioner",
+          "text": "A CPA, an enrolled agent or an attorney authorized to practice before the IRS, acting as a tax adviser. A friend or an uncredentialed bookkeeper is not one. IRC § 7525(a)(3)(A).",
+          "caption": "The privilege starts with the adviser's credential."
+        }
+      ]
+    },
+    {
+      "title": "2 · What kind of work?",
+      "points": [
+        {
+          "anchor": "advice",
+          "via": "e_prac_yes",
+          "title": "Tax advice",
+          "text": "Advice on how the tax law applies is covered. Information gathered to prepare a return, the client's records and bookkeeping are not, because return information is meant to go to the IRS. IRC § 7525(a)(3)(B).",
+          "caption": "Information gathered to prepare a return is not privileged."
+        }
+      ]
+    },
+    {
+      "title": "3 · Made in confidence",
+      "points": [
+        {
+          "anchor": "confid",
+          "via": "e_adv_yes",
+          "title": "The attorney-client conditions",
+          "text": "The communication must be made in confidence to get advice, and the client must not have shared it with outsiders. Forwarding the advice to a third party can waive the privilege. IRC § 7525(a)(1).",
+          "caption": "Sharing it with outsiders can waive it."
+        }
+      ]
+    },
+    {
+      "title": "4 · A federal tax matter",
+      "points": [
+        {
+          "anchor": "federal",
+          "via": "e_conf_yes",
+          "title": "Before the IRS or a federal court",
+          "text": "The privilege works only in a tax matter before the IRS or a tax case in federal court brought by or against the United States. A state audit, an SEC inquiry or a divorce case is outside it. IRC § 7525(a)(2).",
+          "caption": "The forum must be federal and about tax."
+        }
+      ]
+    },
+    {
+      "title": "5 · A noncriminal matter",
+      "points": [
+        {
+          "anchor": "noncrim",
+          "via": "e_fed_yes",
+          "title": "Civil only",
+          "text": "A civil examination, an Appeals case or a Tax Court case qualifies. Once the matter is criminal, § 7525 offers no protection. The attorney-client privilege has no such limit.",
+          "caption": "A criminal case ends the protection."
+        }
+      ]
+    },
+    {
+      "title": "6 · The shelter exclusion",
+      "points": [
+        {
+          "anchor": "shelter",
+          "via": "e_nc_yes",
+          "title": "Written shelter promotion",
+          "text": "A written communication with any person in connection with promoting that person's participation in a tax shelter is not privileged. A tax shelter is any plan or arrangement with a significant purpose of avoiding federal income tax. IRC § 7525(b).",
+          "caption": "Written shelter promotion is carved out."
+        }
+      ]
+    },
+    {
+      "title": "7 · Privileged",
+      "points": [
+        {
+          "anchor": "privileged",
+          "via": "e_sh_no",
+          "title": "The IRS can't compel it",
+          "text": "The client and practitioner can refuse to produce the communication, for example in response to an IRS summons. The underlying facts and records are not protected.",
+          "caption": "Pass every test and the advice is protected."
+        }
+      ]
+    },
+    {
+      "title": "8 · Every path to not privileged",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "not_priv",
+          "via": "e_adv_no",
+          "title": "Any failed condition",
+          "text": "No credential, return preparation instead of advice, advice shared with outsiders, a state or private forum, a criminal matter, or a written shelter promotion: any one of these makes the communication open to compulsion.",
+          "caption": "Fail any test and it can be compelled."
+        },
+        {
+          "anchor": "federal",
+          "via": "e_fed_no",
+          "title": "Wrong forum",
+          "text": "The same advice can be privileged in an IRS audit and unprotected in a state audit of the same return.",
+          "caption": "The forum can flip the answer."
+        },
+        {
+          "anchor": "noncrim",
+          "via": "e_nc_no",
+          "title": "Criminal matter",
+          "text": "Advice that was privileged during a civil audit loses that protection if the case becomes criminal.",
+          "caption": "So can a criminal referral."
+        }
+      ]
+    },
+    {
+      "title": "9 · Confidentiality is a separate duty",
+      "points": [
+        {
+          "anchor": "not_priv",
+          "title": "§ 7216 still applies",
+          "text": "Even when a communication is not privileged, a preparer may not disclose return information on their own without authorization. IRC § 7216 makes that a crime. That duty limits the preparer, not the IRS or a court.",
+          "caption": "Not privileged does not mean free to share."
+        }
+      ]
+    }
+  ]
+}

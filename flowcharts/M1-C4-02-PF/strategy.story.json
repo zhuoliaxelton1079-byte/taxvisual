@@ -1,0 +1,163 @@
+{
+  "version": 2,
+  "title": "Will This Tax Strategy Survive?",
+  "intro": "Tax planning uses three levers: timing, shifting and conversion. Each lever has its own rule that can defeat it, and every strategy that gets past that rule faces two more tests. Each decision box asks one yes/no question. Watch each step, then click any box to read its rule and its source.",
+  "outro": "Name the lever first. Timing fails if the income was already available. Shifting fails if the taxpayer keeps the work or the property, and the Kiddie Tax taxes a child's unearned income over $2,700 at the parent's rate. Conversion fails if the asset is sold after one year or less. Every surviving strategy must then have economic substance and be reported truthfully. A strategy that passes is legal avoidance, still judged over several years because the law and rates change.",
+  "scenes": [
+    {
+      "title": "1 · Choose a lever",
+      "points": [
+        {
+          "anchor": "lever",
+          "title": "Three levers, one goal",
+          "text": "The goal is the lowest total tax over several years, within the law. Timing moves income or deductions between years, shifting moves income between taxpayers, and conversion changes the kind of income.",
+          "caption": "Start by naming the lever."
+        }
+      ]
+    },
+    {
+      "title": "2 · Timing: constructive receipt",
+      "points": [
+        {
+          "anchor": "t_gate",
+          "via": "e_lev_tim",
+          "title": "Was the money available?",
+          "text": "Income credited, set apart or made available to the taxpayer is taxed when it becomes available, even if the taxpayer doesn't take it. Deferral works only when the right to the money really comes later. Reg. § 1.451-2(a).",
+          "caption": "Deferral needs income that isn't yet available."
+        }
+      ]
+    },
+    {
+      "title": "3 · Timing fails",
+      "points": [
+        {
+          "anchor": "t_fail",
+          "via": "e_t_no",
+          "title": "Taxed this year anyway",
+          "text": "Turning down a payment that is already available doesn't move the income to next year. Accelerated deductions face similar limits, such as economic performance and, for prepaid state and local taxes, the SALT cap.",
+          "caption": "Available income is taxed now."
+        }
+      ]
+    },
+    {
+      "title": "4 · Shifting: assignment of income",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "s_gate",
+          "via": "e_lev_shf",
+          "title": "Who earns it, who owns it?",
+          "text": "Income is taxed to the person who does the work or owns the property. Shifting works only if the other person really does the work for reasonable pay, or receives the property itself. Lucas v. Earl; Helvering v. Horst.",
+          "caption": "The work or the property must really move."
+        },
+        {
+          "anchor": "s_fail",
+          "via": "e_s_no",
+          "title": "Still taxed to you",
+          "text": "Handing over a paycheck, or the interest from a bond you keep, doesn't shift the income.",
+          "caption": "Assigning only the income fails."
+        }
+      ]
+    },
+    {
+      "title": "5 · The Kiddie Tax",
+      "points": [
+        {
+          "anchor": "s_kid",
+          "via": "e_s_yes",
+          "title": "A child's unearned income",
+          "text": "Interest, dividends and gains fall under the Kiddie Tax for a child under 18, or an 18-year-old or a full-time student under 24 whose earned income doesn't cover half of their own support. A child's wages never do. IRC § 1(g).",
+          "caption": "Shifting investment income to a child meets the Kiddie Tax."
+        }
+      ]
+    },
+    {
+      "title": "6 · Taxed at the parent's rate",
+      "points": [
+        {
+          "anchor": "k_fail",
+          "via": "e_k_yes",
+          "title": "Above the threshold",
+          "text": "For 2025, the child's first $1,350 of unearned income is covered by the standard deduction and the next $1,350 is taxed at the child's rate. Anything over $2,700 is taxed at the parent's rate (Rev. Proc. 2024-40).",
+          "caption": "The shift works only for the first $2,700."
+        }
+      ]
+    },
+    {
+      "title": "7 · Conversion: the holding period",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "c_gate",
+          "via": "e_lev_cnv",
+          "title": "More than one year?",
+          "text": "A capital asset held more than one year produces long-term gain, taxed at 0%, 15% or 20%. Qualified dividends have their own holding period. IRC §§ 1222, 1(h).",
+          "caption": "Long-term treatment needs the holding period."
+        },
+        {
+          "anchor": "c_fail",
+          "via": "e_c_no",
+          "title": "Short-term gain",
+          "text": "Sold after one year or less, the gain is taxed at ordinary rates, the same as wages.",
+          "caption": "Selling too soon keeps the ordinary rate."
+        }
+      ]
+    },
+    {
+      "title": "8 · Economic substance",
+      "points": [
+        {
+          "anchor": "subst",
+          "via": "e_k_no",
+          "title": "A real change and a real purpose",
+          "text": "A transaction must change the taxpayer's economic position in a meaningful way and have a substantial purpose apart from federal income tax. Under substance over form, it is taxed by what it really is. IRC § 7701(o).",
+          "caption": "Every strategy faces the substance test."
+        }
+      ]
+    },
+    {
+      "title": "9 · No substance",
+      "points": [
+        {
+          "anchor": "sub_fail",
+          "via": "e_sub_no",
+          "title": "Benefit disallowed",
+          "text": "The tax benefit is disregarded, and a 20% penalty applies, 40% if the facts weren't disclosed, with no reasonable cause defense. IRC § 6662(b)(6), (i).",
+          "caption": "A paper-only arrangement loses its benefit."
+        }
+      ]
+    },
+    {
+      "title": "10 · Avoidance or evasion",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "honest",
+          "via": "e_sub_yes",
+          "title": "Are the facts true?",
+          "text": "Avoidance arranges real transactions to owe less tax and is legal. Evasion hides income or misstates facts and is a crime. IRC § 7201.",
+          "caption": "The facts reported draw the line."
+        },
+        {
+          "anchor": "ev_fail",
+          "via": "e_hon_no",
+          "title": "Tax evasion",
+          "text": "A felony with fines and prison, a 75% civil fraud penalty, and no time limit on assessment. IRC §§ 7201, 6663, 6501(c)(1).",
+          "caption": "Misstated facts make it evasion."
+        }
+      ]
+    },
+    {
+      "title": "11 · The strategy survives",
+      "points": [
+        {
+          "anchor": "survive",
+          "via": "e_hon_yes",
+          "title": "Legal tax avoidance",
+          "text": "The strategy holds under current law. It is still judged over several years, because rates and rules change, and records of the facts and the business purpose are what defend it in an audit.",
+          "caption": "Passing every test makes it legal avoidance."
+        }
+      ]
+    }
+  ]
+}
