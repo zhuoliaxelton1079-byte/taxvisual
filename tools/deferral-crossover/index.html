@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defer or Not? Two-Year Crossover | TaxVisual</title>
+<meta name="description" content="Drag this year's income, next year's income and the amount deferred, and watch the deferred dollars leave one year's top bracket and land in the other's. Deferral pays only while next year's bracket is lower.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+  /* Theme: the site's tool palette, plus the shared fact (blue) and answer
+     (purple) roles from docs/explorable-design.md. Bracket bands get lighter
+     to darker with the rate. */
+  :root{
+    color-scheme: light;
+    --tool-surface:#fcfcfb; --page:#f9f9f7; --tool-ink:#0b0b0b;
+    --ink-soft:#52514e; --ink-muted:#6b6964; --gridline:#e1e0d9; --baseline:#8f8e86;
+    --border:rgba(11,11,11,0.12); --tool-accent:#2771c9; --fact-ink:#1c579e;
+    --answer:#6d28d9; --answer-wash:#f4f0ff;
+    --b1:#eef4fb; --b2:#e0ebf7; --b3:#cddff2; --b4:#b8d1ec; --b5:#a3c3e6; --b6:#8db4df; --b7:#79a6d8;
+    --income:#1c579e; --zone-mid:#9a978e; --zone-ink:#2b2a27;
+    --warn:#8a5a0b; --warn-bg:#fbf0dc;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      color-scheme: dark;
+      --tool-surface:#1a1a19; --page:#0d0d0d; --tool-ink:#ffffff;
+      --ink-soft:#c3c2b7; --ink-muted:#a3a19a; --gridline:#2c2c2a; --baseline:#6d6c66;
+      --border:rgba(255,255,255,0.14); --tool-accent:#3987e5; --fact-ink:#8bbcf3;
+      --answer:#c4b5fd; --answer-wash:#252033;
+      --b1:#17222e; --b2:#1a2836; --b3:#1d2f40; --b4:#21364b; --b5:#253d56; --b6:#2a4562; --b7:#2f4d6e;
+      --income:#8bbcf3; --zone-mid:#8f8c84; --zone-ink:#ecebe6;
+      --warn:#e8b864; --warn-bg:#33270f;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --tool-surface:#1a1a19; --page:#0d0d0d; --tool-ink:#ffffff;
+    --ink-soft:#c3c2b7; --ink-muted:#a3a19a; --gridline:#2c2c2a; --baseline:#6d6c66;
+    --border:rgba(255,255,255,0.14); --tool-accent:#3987e5; --fact-ink:#8bbcf3;
+    --answer:#c4b5fd; --answer-wash:#252033;
+    --b1:#17222e; --b2:#1a2836; --b3:#1d2f40; --b4:#21364b; --b5:#253d56; --b6:#2a4562; --b7:#2f4d6e;
+    --income:#8bbcf3; --zone-mid:#8f8c84; --zone-ink:#ecebe6;
+    --warn:#e8b864; --warn-bg:#33270f;
+  }
+
+  * { box-sizing:border-box; }
+  body{ margin:0; background:var(--page); }
+  .app{ background:var(--page); color:var(--tool-ink); font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; padding:28px 16px 40px; }
+  .wrap{ max-width:900px; margin:0 auto; }
+  .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+  body.embed .topbar, body.embed .site-footer, body.embed .skip-link{ display:none; }
+  body.embed .app{ padding-top:12px; }
+  .fullscreen{ display:none; font-size:13px; margin:0 0 10px; text-align:right; }
+  body.embed .fullscreen{ display:block; }
+  body.embed details{ display:none; }
+  .fullscreen a{ color:var(--fact-ink); }
+
+  .masthead{ display:flex; flex-direction:column; gap:8px; padding-bottom:18px; margin-bottom:20px; border-bottom:1px solid var(--border); }
+  .kicker{ font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; color:var(--ink-muted); }
+  .app h1{ font-family:"IBM Plex Serif",Georgia,serif; font-weight:600; font-size:clamp(24px,3.4vw,32px); margin:2px 0 0; color:var(--tool-ink); }
+  .standfirst{ font-family:"IBM Plex Serif",Georgia,serif; font-size:16px; color:var(--ink-soft); margin:0; line-height:1.55; max-width:68ch; }
+  .scope{ font-size:13px; color:var(--ink-muted); margin:0; line-height:1.5; max-width:72ch; }
+
+  .workspace{ background:var(--tool-surface); border:1px solid var(--border); border-radius:10px; padding:20px; margin-bottom:20px; }
+  .workspace h2{ font-family:"IBM Plex Serif",Georgia,serif; font-size:18px; font-weight:600; margin:0 0 8px; }
+  .step{ padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid var(--border); }
+  .step p{ margin:0 0 10px; line-height:1.55; font-size:15px; }
+  .seg{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+  .seg button, .plain{ font:inherit; font-size:14px; min-height:40px; padding:8px 14px; background:transparent; color:var(--ink-soft); border:1px solid var(--border); border-radius:6px; cursor:pointer; }
+  .seg button[aria-pressed="true"]{ background:#1c579e; color:#fff; border-color:#1c579e; }
+  .seg button:hover, .plain:hover{ border-color:var(--tool-accent); color:var(--tool-ink); }
+  .seg button[aria-pressed="true"]:hover{ color:#fff; }
+  @media (max-width:420px){
+    .app{ padding:16px 8px 28px; }
+    .workspace{ padding:14px 10px; }
+    .fact{ grid-template-columns:minmax(0,1fr) 104px; }
+  }
+  .plain.link{ border:none; min-height:0; padding:4px 0; text-decoration:underline; color:var(--fact-ink); }
+  button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible{ outline:2px solid var(--tool-accent); outline-offset:2px; }
+  .feedback{ font-size:14px; line-height:1.5; padding:10px 12px; border-radius:6px; background:var(--answer-wash); border-left:3px solid var(--answer); }
+  .feedback:empty{ display:none; }
+
+  .facts{ display:grid; gap:12px; margin:0 0 6px; }
+  .fact{ display:grid; grid-template-columns:minmax(0,1fr) 128px; gap:4px 12px; align-items:center; }
+  .fact label{ grid-column:1 / -1; font-size:13px; color:var(--fact-ink); font-weight:600; }
+  .fact .tag{ font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; font-weight:500; color:var(--ink-muted); margin-right:6px; }
+  .fact input[type="range"]{ width:100%; margin:0; accent-color:var(--tool-accent); min-height:32px; }
+  .fact input[type="number"]{ width:100%; font:500 15px "IBM Plex Mono",ui-monospace,monospace; color:var(--tool-ink); background:var(--page); border:1px solid var(--border); border-radius:6px; padding:7px 9px; }
+  .locked #model{ display:none; }
+  .locked-note{ display:none; font-size:14px; color:var(--ink-muted); margin:0; }
+  .locked .locked-note{ display:block; }
+
+  #chart{ margin:10px 0 0; touch-action:none; min-height:236px; }
+  #chart svg{ display:block; overflow:visible; }
+  .band-1{ fill:var(--b1); } .band-2{ fill:var(--b2); } .band-3{ fill:var(--b3); } .band-4{ fill:var(--b4); }
+  .band-5{ fill:var(--b5); } .band-6{ fill:var(--b6); } .band-7{ fill:var(--b7); }
+  .band-label{ font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:11.5px; font-weight:500; fill:var(--zone-ink); }
+  .row-label{ font-family:"IBM Plex Sans",sans-serif; font-size:12.5px; font-weight:600; fill:var(--tool-ink); }
+  .income{ fill:var(--income); opacity:.9; }
+  .deferred-out{ fill:none; stroke:var(--answer); stroke-width:2; stroke-dasharray:5 3; }
+  .deferred-in{ fill:var(--answer); opacity:.9; }
+  .arrow{ fill:none; stroke:var(--answer); stroke-width:1.5; }
+  .arrow-head{ fill:var(--answer); }
+  .h-label, .d-label{ font-family:"IBM Plex Sans",sans-serif; font-size:12px; font-weight:600; }
+  .h-label{ fill:var(--fact-ink); }
+  .d-label{ fill:var(--answer); }
+  .h-label, .d-label, .row-label, .band-label{ paint-order:stroke; stroke:var(--tool-surface); stroke-width:4px; stroke-linejoin:round; }
+  .h-label, .d-label, .row-label, .band-label, .tick, .grid, .axis, .arrow, .arrow-head, .deferred-out, .deferred-in, .income, .h-guide{ pointer-events:none; }
+  .axis{ stroke:var(--baseline); stroke-width:1; }
+  .tick{ font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:11px; fill:var(--ink-muted); }
+  .handle{ fill:var(--tool-accent); stroke:var(--tool-surface); stroke-width:2; cursor:grab; }
+  .handle-d{ fill:var(--answer); stroke:var(--tool-surface); stroke-width:2; cursor:grab; }
+  .handle-hit{ fill:transparent; cursor:grab; }
+  .h-guide{ stroke:var(--tool-accent); stroke-width:1; stroke-dasharray:3 3; }
+
+  .answer{ background:var(--answer-wash); border-left:3px solid var(--answer); border-radius:6px; padding:14px 16px; margin:14px 0 0; }
+  .answer-label{ font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; color:var(--answer); font-weight:600; }
+  .answer-value{ font-size:clamp(20px,3.6vw,28px); font-weight:600; color:var(--answer); margin:2px 0 6px; font-variant-numeric:tabular-nums; }
+  .answer p{ margin:0 0 6px; font-size:15px; line-height:1.5; }
+  .answer .note{ color:var(--ink-soft); font-size:14px; }
+  .answer .note:empty{ display:none; }
+  .answer table{ border-collapse:collapse; font-size:14px; margin:8px 0 4px; font-variant-numeric:tabular-nums; }
+  .answer th, .answer td{ padding:4px 12px 4px 0; text-align:right; border-bottom:1px solid var(--border); }
+  .answer th:first-child{ text-align:left; }
+  .toolbar{ display:flex; justify-content:flex-end; margin-top:10px; }
+
+  .try ol{ margin:0; padding-left:22px; }
+  .try li{ margin:0 0 8px; line-height:1.5; font-size:15px; }
+  .try li.done::marker{ color:var(--answer); }
+  .try li .done-tag{ font-size:13px; font-weight:600; color:var(--answer); margin-left:6px; }
+  .insight{ font-family:"IBM Plex Serif",Georgia,serif; font-size:17px; line-height:1.5; margin:14px 0 0; padding:12px 14px; border-left:3px solid var(--answer); background:var(--answer-wash); border-radius:6px; }
+
+  details{ border-top:1px solid var(--border); padding:12px 0; }
+  details summary{ cursor:pointer; font-weight:600; font-size:14px; }
+  details p, details li{ font-size:14px; line-height:1.55; color:var(--ink-soft); max-width:72ch; }
+  details table{ border-collapse:collapse; font-size:13.5px; margin:8px 0; }
+  details th, details td{ border:1px solid var(--border); padding:6px 8px; text-align:left; vertical-align:top; }
+  details a{ color:var(--fact-ink); }
+  .noscript{ padding:12px; background:var(--warn-bg); color:var(--warn); border-radius:6px; }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
+</style>
+  <link rel="stylesheet" href="../../assets/css/ui.css">
+  <script defer src="../../assets/js/ui.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-start">
+        <button class="book-nav-toggle" type="button" aria-controls="book-nav" aria-expanded="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Contents
+        </button>
+        <a class="brand brand--wordmark" href="../../index.html" aria-label="TaxVisual home">
+          <img class="brand-logo brand-logo--light" src="../../assets/img/taxvisual-logo-deep-teal-648.png" alt="TaxVisual" width="648" height="216" decoding="async">
+          <img class="brand-logo brand-logo--dark" src="../../assets/img/taxvisual-logo-dark-648.png" alt="TaxVisual" width="648" height="216" loading="lazy" decoding="async">
+        </a>
+        <span class="topbar-title">Interactive companion to <cite>Fundamentals of Federal Taxation</cite></span>
+      </div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a class="topbar-book" href="https://wisconsin.pressbooks.pub/taxation/" target="_blank" rel="noopener">Read the textbook</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <nav id="book-nav" class="book-nav" aria-label="Book contents" data-root="../../" hidden></nav>
+  <script src="../../assets/js/nav-data.js"></script>
+  <script src="../../assets/js/book-nav.js"></script>
+
+  <!-- Tool markup starts here. -->
+
+  <main id="main" class="app">
+  <div class="wrap">
+    <p class="fullscreen"><a href="./" target="_blank" rel="noopener">Open full screen</a></p>
+
+    <header class="masthead">
+      <span class="kicker">Tax planning · IRC § 1(j); Rev. Proc. 2024-40</span>
+      <h1>Defer or Not? Two-Year Crossover</h1>
+      <p class="standfirst">Moving income from this year to next takes dollars off the top of this year’s brackets and puts them on top of next year’s. Whether that saves tax depends on both years, not just this one. Drag the incomes and the deferral to find where it stops paying.</p>
+      <p class="scope">Scope: a single filer’s federal income tax on ordinary taxable income (income after deductions), under the 2025 brackets in Rev. Proc. 2024-40, applied to both years as if they did not change. Not modelled: the time value of money, inflation adjustments to next year’s brackets, other filing statuses, capital gain rates, self-employment and net investment income tax, credits and phase-outs, state tax, and whether a given deferral is allowed at all. Last scope review: December 2026.</p>
+    </header>
+
+    <noscript><p class="noscript">This tool needs JavaScript. The rule it shows: deferring income removes it from the top of this year’s taxable income and adds it to the top of next year’s. It saves tax only when those dollars are taxed at a lower rate next year than this year. When the dollars are taxed at the same rate in both years, it changes nothing; when they land in a higher bracket next year, it costs tax.</p></noscript>
+
+    <section class="workspace locked" id="workspace" aria-labelledby="ws-title">
+      <h2 id="ws-title" class="sr-only">Deferral model</h2>
+
+      <div class="step" id="predict">
+        <h2>First, predict</h2>
+        <p>Maya, a single filer, expects $120,000 of taxable income this year. Her employer’s bonus plan, set up before she earned the bonus, can pay her $20,000 bonus next January instead of this December.</p>
+        <p>As next year’s income rises, at what point does deferring the $20,000 stop saving her tax?</p>
+        <div class="seg" role="group" aria-label="Your prediction">
+          <button type="button" data-predict="sixty" aria-pressed="false">Next year’s income of $60,000</button>
+          <button type="button" data-predict="hundred" aria-pressed="false">Next year’s income of $100,000</button>
+          <button type="button" data-predict="onetwenty" aria-pressed="false">Next year’s income of $120,000</button>
+        </div>
+        <p class="feedback" id="predict-fb" role="status"></p>
+        <button type="button" class="plain link" id="skip">Skip the question</button>
+      </div>
+
+      <p class="locked-note">The model opens once you answer.</p>
+      <div id="model">
+      <div class="facts">
+        <div class="fact">
+          <label for="in-Y1-range"><span class="tag">Fact</span>This year’s taxable income, before deferring</label>
+          <input type="range" id="in-Y1-range" disabled>
+          <input type="number" id="in-Y1-num" disabled>
+        </div>
+        <div class="fact">
+          <label for="in-Y2-range"><span class="tag">Fact</span>Next year’s taxable income, before the deferred amount</label>
+          <input type="range" id="in-Y2-range" disabled>
+          <input type="number" id="in-Y2-num" disabled>
+        </div>
+        <div class="fact">
+          <label for="in-D-range"><span class="tag">Choice</span>Amount deferred to next year</label>
+          <input type="range" id="in-D-range" disabled>
+          <input type="number" id="in-D-num" disabled>
+        </div>
+      </div>
+
+      <div id="chart" aria-hidden="true"></div>
+      <p class="sr-only" id="diagram-desc"></p>
+
+      <div class="answer" id="answer">
+        <span class="answer-label">Answer</span>
+        <p class="answer-value" id="ans-value"></p>
+        <p id="ans-text"></p>
+        <table aria-label="Two-year tax with and without the deferral">
+          <thead><tr><th scope="col"></th><th scope="col">This year</th><th scope="col">Next year</th><th scope="col">Two years</th></tr></thead>
+          <tbody id="ans-rows"></tbody>
+        </table>
+        <p class="note" id="ans-note"></p>
+      </div>
+      <p class="sr-only" aria-live="polite" id="announce"></p>
+      <div class="toolbar"><button type="button" class="plain" id="reset">Reset the example</button></div>
+      </div>
+    </section>
+
+    <section class="workspace try" aria-labelledby="try-title">
+      <h2 id="try-title">Try this</h2>
+      <ol>
+        <li id="try-1">Drag next year’s income up until the deferral stops saving tax. Where is that?</li>
+        <li id="try-2">Keep the deferred dollars inside one bracket in both years. What does deferring save?</li>
+        <li id="try-3">Find a case where deferring costs tax.</li>
+      </ol>
+      <p class="insight" id="insight" hidden>Progressive brackets reward spreading income evenly across years, not making one year as small as possible. Deferral pays only while the deferred dollars are taxed at lower rates, overall, next year than this year. The biggest step, from 12% to 22%, is where spreading income matters most.</p>
+    </section>
+
+    <details>
+      <summary>How the model works</summary>
+      <p>Tax for each year comes from the 2025 single brackets. The deferred amount comes off the top of this year’s income and goes on top of next year’s. The saving is the two-year tax without the deferral less the two-year tax with it.</p>
+      <table>
+        <thead><tr><th>Taxable income over</th><th>But not over</th><th>Rate</th></tr></thead>
+        <tbody>
+          <tr><td>$0</td><td>$11,925</td><td>10%</td></tr>
+          <tr><td>$11,925</td><td>$48,475</td><td>12%</td></tr>
+          <tr><td>$48,475</td><td>$103,350</td><td>22%</td></tr>
+          <tr><td>$103,350</td><td>$197,300</td><td>24%</td></tr>
+          <tr><td>$197,300</td><td>$250,525</td><td>32%</td></tr>
+          <tr><td>$250,525</td><td>$626,350</td><td>35%</td></tr>
+          <tr><td>$626,350</td><td></td><td>37%</td></tr>
+        </tbody>
+      </table>
+      <p>In real planning, next year’s brackets usually rise with inflation, which slightly favours deferral. Timing has a value of its own: paying tax a year later is worth something, but so is getting the money a year sooner. And a deferral has to be one the law allows, such as a bonus the employer pays next year under terms set in advance. A bonus made available this year is taxed this year, even if the employee waits to collect it (constructive receipt, Treas. Reg. § 1.451-2(a)). This model leaves all of that out so that the bracket effect shows on its own.</p>
+      <p>The model also won’t defer more than this year’s taxable income: below zero there is no tax left to save, only deductions wasted.</p>
+    </details>
+    <details>
+      <summary>Sources</summary>
+      <ul>
+        <li><a href="https://www.law.cornell.edu/uscode/text/26/1">IRC § 1(j)</a>, the rate brackets for individuals.</li>
+        <li><a href="https://www.irs.gov/pub/irs-drop/rp-24-40.pdf">Rev. Proc. 2024-40</a>, § 3.01, the 2025 inflation-adjusted brackets (Table 3, unmarried individuals).</li>
+        <li><a href="https://www.law.cornell.edu/cfr/text/26/1.451-2">Treas. Reg. § 1.451-2(a)</a>, constructive receipt: income made available is taxed when it is available, not when it is collected.</li>
+      </ul>
+      <p>Links retrieved December 2026. Check the current text before relying on it.</p>
+    </details>
+  </div>
+  </main>
+
+  <!-- Tool markup ends here. -->
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-base">
+        <p class="footer-note">The tools on TaxVisual accompany the open textbook <cite>Fundamentals of Federal Taxation</cite>, chapter by chapter. They are educational simulations and are not tax advice.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tool-specific script starts here. -->
+  <script>
+  /* ---- Model: IRC § 1(j), 2025 single brackets (Rev. Proc. 2024-40 § 3.01,
+     Table 3). Pure functions; tests/verify-deferral-crossover.mjs extracts them
+     from this file by name. The bracket table is the only annual figure. ---- */
+
+  /* [upper limit of the bracket, rate]; the last bracket has no limit. */
+  function brackets2025Single() {
+    return [[11925, 0.10], [48475, 0.12], [103350, 0.22], [197300, 0.24],
+            [250525, 0.32], [626350, 0.35], [Infinity, 0.37]];
+  }
+
+  /* Tax on ordinary taxable income, in dollars and cents. */
+  function taxOn(income) {
+    var tax = 0, lower = 0, b = brackets2025Single();
+    for (var i = 0; i < b.length && income > lower; i++) {
+      tax += (Math.min(income, b[i][0]) - lower) * b[i][1];
+      lower = b[i][0];
+    }
+    return Math.round(tax * 100) / 100;
+  }
+
+  /* The marginal rate on the next dollar above `income`. */
+  function marginalRate(income) {
+    var b = brackets2025Single();
+    for (var i = 0; i < b.length; i++) if (income < b[i][0]) return b[i][1];
+    return b[b.length - 1][1];
+  }
+
+  /* Two-year comparison. Deferring d takes it off the top of this year (y1)
+     and puts it on top of next year (y2). saving > 0 means deferral saves tax.
+     A deferral larger than this year's income is rejected. */
+  function deferralResult(y1, y2, d) {
+    if (d < 0 || d > y1) return { rejected: true };
+    var r = {
+      rejected: false,
+      without: [taxOn(y1), taxOn(y2)],
+      withDeferral: [taxOn(y1 - d), taxOn(y2 + d)]
+    };
+    r.removedTax = Math.round((r.without[0] - r.withDeferral[0]) * 100) / 100;
+    r.addedTax = Math.round((r.withDeferral[1] - r.without[1]) * 100) / 100;
+    r.saving = Math.round((r.removedTax - r.addedTax) * 100) / 100;
+    return r;
+  }
+
+  /* The lowest next-year income, in whole dollars, at which deferring d out of
+     y1 stops saving tax. The tax added next year never falls as next year's
+     income rises, and at y1 - d the deferred dollars land in exactly the
+     brackets they left, so the answer is at or below y1 - d. */
+  function crossover(y1, d) {
+    if (d <= 0 || d > y1) return null;
+    var lo = 0, hi = y1 - d;
+    if (deferralResult(y1, lo, d).saving <= 0) return 0;
+    while (hi - lo > 1) {
+      var mid = Math.floor((lo + hi) / 2);
+      if (deferralResult(y1, mid, d).saving <= 0) hi = mid; else lo = mid;
+    }
+    return hi;
+  }
+
+  /* ---- Page ---------------------------------------------------------------- */
+  (function () {
+    var EMBED = new URLSearchParams(location.search).get('embed') === '1';
+    if (EMBED) document.body.classList.add('embed');
+
+    var LIMITS = { Y1: [0, 200000], Y2: [0, 200000], D: [0, 60000] };
+    var STEP = 1000;
+    var START = { Y1: 120000, Y2: 60000, D: 20000, locked: true };
+    var NAMES = { Y1: 'This year’s income', Y2: 'Next year’s income', D: 'Amount deferred' };
+    var money = function (n) {
+      var cents = Math.round(Math.abs(n) * 100) % 100 !== 0;
+      return '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 });
+    };
+    var pctTxt = function (r) { return Math.round(r * 100) + '%'; };
+    function clean(s) {
+      var fit = function (v, lo, hi) { v = Math.round((+v || 0) / STEP) * STEP; return Math.min(hi, Math.max(lo, v)); };
+      s.Y1 = fit(s.Y1, LIMITS.Y1[0], LIMITS.Y1[1]);
+      s.Y2 = fit(s.Y2, LIMITS.Y2[0], LIMITS.Y2[1]);
+      s.D = fit(s.D, 0, Math.min(LIMITS.D[1], s.Y1));   /* never more than this year's income */
+      return s;
+    }
+    /* "22%" or "22% and 24%": the rates on the dollars between lo and hi. */
+    function ratesBetween(lo, hi) {
+      if (hi <= lo) return '';
+      var seen = [], b = brackets2025Single(), lower = 0;
+      for (var i = 0; i < b.length; i++) {
+        if (hi > lower && lo < b[i][0]) seen.push(pctTxt(b[i][1]));
+        lower = b[i][0];
+      }
+      return seen.length === 1 ? seen[0] : seen.slice(0, -1).join(', ') + ' and ' + seen[seen.length - 1];
+    }
+
+    var PREDICT_FB = {
+      sixty: 'Not quite. At $60,000 next year the $20,000 lands at 22%, below the 22% and 24% it leaves this year, so deferral still saves tax. Drag next year’s income up: the saving holds at $333 until the deferred dollars start reaching 24%, then shrinks to zero at $100,000.',
+      hundred: 'Right. With the deferral, this year’s income is $100,000. Once next year’s income reaches that, the $20,000 lands in exactly the brackets it left, and the saving is gone. Beyond it, deferral costs tax.',
+      onetwenty: 'Not quite. Long before next year reaches $120,000, the deferred $20,000 is landing in brackets as high as the ones it left. The saving is gone at $100,000. Drag next year’s income and watch.'
+    };
+
+    function describe(s) {
+      var r = deferralResult(s.Y1, s.Y2, s.D);
+      var out = { value: '', text: '', note: '', rows: [] };
+      out.rows = [
+        ['Without deferral', r.without[0], r.without[1]],
+        ['With deferral', r.withDeferral[0], r.withDeferral[1]]
+      ];
+      if (s.D === 0) {
+        out.value = 'Nothing deferred';
+        out.text = 'Drag the purple handle or set an amount to defer.';
+        return out;
+      }
+      var leaves = ratesBetween(s.Y1 - s.D, s.Y1), lands = ratesBetween(s.Y2, s.Y2 + s.D);
+      out.value = r.saving > 0 ? 'Deferral saves ' + money(r.saving)
+        : r.saving < 0 ? 'Deferral costs ' + money(-r.saving) : 'No change';
+      out.text = 'Deferring ' + money(s.D) + ' takes it off the top of this year, where it is taxed at ' + leaves +
+        ' (' + money(r.removedTax) + '). Next year it lands on top of ' + money(s.Y2) + ', taxed at ' + lands +
+        ' (' + money(r.addedTax) + ').';
+      if (r.saving === 0) out.note = 'The deferred dollars are taxed at the same rates in both years, so moving them changes nothing.';
+      else if (r.saving < 0) out.note = 'Next year the deferred dollars are taxed at more, overall, than they would have been this year.';
+      else out.note = 'This deferral stops saving tax once next year’s income reaches ' + money(crossover(s.Y1, s.D)) + '.';
+      return out;
+    }
+
+    function diagramText(s) {
+      return 'Two income bars on the 2025 single brackets. This year: ' + money(s.Y1 - s.D) + ' kept, ' + money(s.D) +
+        ' moved off the top. Next year: ' + money(s.Y2) + ' plus the ' + money(s.D) + ' deferred, ' + money(s.Y2 + s.D) + '.';
+    }
+
+    /* ---- State, listeners, and the bridge the chart bundle uses ------------ */
+    var state = clean(Object.assign({}, START));
+    var listeners = [];
+    var tried = { 1: false, 2: false, 3: false };
+    var $ = function (id) { return document.getElementById(id); };
+
+    function setInputs(s) {
+      var lim = { Y1: LIMITS.Y1, Y2: LIMITS.Y2, D: [0, Math.min(LIMITS.D[1], s.Y1)] };
+      ['Y1', 'Y2', 'D'].forEach(function (k) {
+        [$('in-' + k + '-range'), $('in-' + k + '-num')].forEach(function (el) {
+          el.min = lim[k][0]; el.max = lim[k][1]; el.step = STEP; el.value = s[k];
+        });
+        $('in-' + k + '-range').setAttribute('aria-valuetext', NAMES[k] + ', ' + money(s[k]));
+      });
+    }
+
+    function paint(s, announce) {
+      var d = describe(s);
+      $('ans-value').textContent = d.value;
+      $('ans-text').textContent = d.text;
+      $('ans-note').textContent = d.note;
+      var tb = $('ans-rows'); tb.textContent = '';
+      d.rows.forEach(function (row) {
+        var tr = document.createElement('tr');
+        [row[0], money(row[1]), money(row[2]), money(row[1] + row[2])].forEach(function (t, j) {
+          var c = document.createElement(j === 0 ? 'th' : 'td');
+          if (j === 0) c.scope = 'row';
+          c.textContent = t; tr.appendChild(c);
+        });
+        tb.appendChild(tr);
+      });
+      $('diagram-desc').textContent = diagramText(s);
+      setInputs(s);
+      if (announce) $('announce').textContent = d.value + '. ' + d.text;
+    }
+
+    function commit(next, opts) {
+      state = clean(Object.assign({}, state, next));
+      paint(state, !(opts && opts.quiet));
+      trackTries();
+      listeners.forEach(function (fn) { fn(state); });
+    }
+
+    window.DeferralModel = {
+      get: function () { return state; },
+      limits: LIMITS, step: STEP,
+      brackets: brackets2025Single, taxOn: taxOn, marginalRate: marginalRate, deferralResult: deferralResult, crossover: crossover,
+      money: money,
+      preview: function (s) { paint(clean(Object.assign({}, state, s)), false); },
+      commit: function (s) { commit(s); },
+      subscribe: function (fn) { listeners.push(fn); return function () { listeners = listeners.filter(function (f) { return f !== fn; }); }; }
+    };
+
+    function trackTries() {
+      if (state.locked) return;
+      var r = deferralResult(state.Y1, state.Y2, state.D);
+      if (state.D > 0 && r.saving <= 0 && state.Y2 !== START.Y2) tried[1] = true;
+      if (state.D > 0 && r.saving === 0 && marginalRate(state.Y1 - state.D) === marginalRate(state.Y2)) tried[2] = true;
+      if (state.D > 0 && r.saving < 0) tried[3] = true;
+      [1, 2, 3].forEach(function (i) {
+        var li = $('try-' + i);
+        if (tried[i] && !li.classList.contains('done')) {
+          li.classList.add('done');
+          var tag = document.createElement('span');
+          tag.className = 'done-tag'; tag.textContent = 'Done';
+          li.appendChild(tag);
+        }
+      });
+      if (tried[1] && tried[2] && tried[3]) $('insight').hidden = false;
+    }
+
+    /* ---- Wiring --------------------------------------------------------------- */
+    ['Y1', 'Y2', 'D'].forEach(function (k) { $('in-' + k + '-num').setAttribute('aria-label', NAMES[k] + ', exact amount'); });
+    if (EMBED) $('skip').hidden = true;
+
+    function unlock() {
+      if (!state.locked) return;
+      $('workspace').classList.remove('locked');
+      document.querySelectorAll('.facts input').forEach(function (el) { el.disabled = false; });
+      commit({ locked: false }, { quiet: true });
+    }
+    document.querySelectorAll('[data-predict]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('[data-predict]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        $('predict-fb').textContent = PREDICT_FB[btn.getAttribute('data-predict')];
+        unlock();
+      });
+    });
+    $('skip').addEventListener('click', function () { $('skip').hidden = true; unlock(); });
+
+    ['Y1', 'Y2', 'D'].forEach(function (k) {
+      var range = $('in-' + k + '-range'), num = $('in-' + k + '-num');
+      range.addEventListener('input', function () {
+        var o = {}; o[k] = +range.value;
+        state = clean(Object.assign({}, state, o));
+        paint(state, false);
+        listeners.forEach(function (fn) { fn(state); });
+      });
+      range.addEventListener('change', function () { var o = {}; o[k] = +range.value; commit(o); });
+      range.addEventListener('keydown', function (e) {
+        if (e.key !== 'PageUp' && e.key !== 'PageDown') return;
+        e.preventDefault();
+        var o = {}; o[k] = state[k] + (e.key === 'PageUp' ? 10000 : -10000); commit(o);
+      });
+      num.addEventListener('change', function () { var o = {}; o[k] = +num.value; commit(o); });
+    });
+
+    $('reset').addEventListener('click', function () { commit({ Y1: START.Y1, Y2: START.Y2, D: START.D }); });
+
+    paint(state, false);
+  })();
+  </script>
+  <!-- Chart: prebuilt from Dragology + React. Source and build:
+       Pressbook repo, 3_Develop/1_Foundation/concept_models/deferral-crossover/. Do not edit by hand. -->
+  <script src="deferral-crossover.js" defer></script>
+  <!-- Tool-specific script ends here. -->
+</body>
+</html>

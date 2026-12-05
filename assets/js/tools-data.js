@@ -238,6 +238,40 @@ window.TOOLS = [
     ]
   },
   {
+    slug: 'distribution-waterfall',
+    taxYear: 'Structural rule - no annual figures',
+    title: 'Dividend, Return of Capital, or Gain?',
+    description: 'Drag the distribution, the corporation\'s E&P and the shareholder\'s stock basis to see a corporate distribution fill three layers in order: dividend up to E&P, return of capital up to basis, then capital gain. Covers the four current and accumulated E&P cases and the corporation\'s gain on distributed property.',
+    category: 'corporate-tax',
+    status: 'live',
+    url: 'tools/distribution-waterfall/index.html',
+    order: 48,
+    featured: false,
+    facts: [
+      { label: 'Authority', value: 'IRC §§301, 311, 316; Treas. Reg. §1.316-2' },
+      { label: 'Jurisdiction', value: 'US federal' },
+      { label: 'Model', value: 'Structural; no annual figures' },
+      { label: 'Not modelled', value: 'Several distributions in a year, redemptions, stock distributions' }
+    ]
+  },
+  {
+    slug: 'deferral-crossover',
+    taxYear: '2025 single brackets (Rev. Proc. 2024-40)',
+    title: 'Defer or Not? Two-Year Crossover',
+    description: 'Drag this year\'s income, next year\'s income and the amount deferred, and watch the deferred dollars leave the top of one year\'s brackets and land on top of the other\'s. Deferral saves tax only while next year\'s bracket is lower.',
+    category: 'individual-income-tax',
+    status: 'live',
+    url: 'tools/deferral-crossover/index.html',
+    order: 47,
+    featured: false,
+    facts: [
+      { label: 'Authority', value: 'IRC §1(j); Rev. Proc. 2024-40 §3.01' },
+      { label: 'Jurisdiction', value: 'US federal' },
+      { label: 'Years', value: '2025 single brackets, both years' },
+      { label: 'Not modelled', value: 'Time value of money, inflation indexing, other filing statuses' }
+    ]
+  },
+  {
     slug: 'mid-quarter-convention',
     taxYear: 'Structural rule - fixed MACRS table rates only',
     title: 'The Mid-Quarter Test',
