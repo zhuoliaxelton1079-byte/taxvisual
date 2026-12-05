@@ -20,6 +20,7 @@
   /* Modular, ~1.25 ratio above the base. Two fluid steps for display type. */
   --text-2xs: 0.6875rem;  /* 11px — chips, axis labels */
   --text-xs: 0.75rem;     /* 12px — eyebrows, metadata */
+  --text-label: 0.8125rem; /* 13px — the floor for site chrome: topbar, contents, footer */
   --text-sm: 0.875rem;    /* 14px — secondary prose, captions */
   --text-base: 1rem;      /* 16px — body */
   --text-md: 1.125rem;    /* 18px — lead paragraphs */

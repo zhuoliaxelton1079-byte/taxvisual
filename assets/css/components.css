@@ -14,8 +14,9 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(8px);
+  /* Opaque: a blurred, see-through bar made text under it flicker as the
+     page scrolled and cost a repaint on every frame. */
+  background: var(--paper);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -42,7 +43,8 @@
 .brand:hover { color: var(--ink); }
 
 /* The deep-teal wordmark artwork, used in every page's topbar.
-   Source: assets/img/taxvisual-logo-deep-teal.png. */
+   Pages load assets/img/taxvisual-logo-deep-teal-648.png, a 648px copy
+   (3x the 13.5rem it is drawn at) of the 2172px master beside it. */
 .brand--wordmark {
   flex: none;
   gap: 0;
@@ -57,7 +59,8 @@
 /* Two artworks, one shown per theme. The dark one
    (assets/img/taxvisual-logo-dark.png) is the same drawing recoloured to the
    dark-theme tokens: mark --accent #4fb3a1, wordmark --ink #f2f0ea. Two
-   <img>s rather than <picture>, so data-theme="light"/"dark" overrides work. */
+   <img>s rather than <picture>, so data-theme="light"/"dark" overrides work.
+   The dark one is loading="lazy", so a light-mode reader never downloads it. */
 .brand--wordmark .brand-logo--dark { display: none; }
 
 @media (prefers-color-scheme: dark) {
@@ -197,13 +200,12 @@
   line-height: 1.35;
 }
 
+/* Chrome labels are 13px, sentence case and untracked: tracked capitals at
+   11px were the hardest text on the site to read. */
 .book-nav-book-label {
   display: block;
   margin-bottom: var(--space-1);
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
+  font-size: var(--text-label);
   color: var(--muted);
 }
 
@@ -225,11 +227,9 @@
 
 .book-nav-part-label {
   margin: 0 0 var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
   font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -274,10 +274,7 @@
 }
 
 .book-nav-module-num {
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
+  font-size: var(--text-label);
   color: var(--muted);
 }
 
@@ -292,7 +289,7 @@
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: var(--text-2xs);
+  font-size: var(--text-label);
   font-weight: var(--weight-medium);
   text-align: center;
 }
@@ -444,10 +441,7 @@
 }
 
 .chapter-bar-module {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
+  font-size: var(--text-label);
   color: var(--muted);
 }
 
@@ -540,11 +534,9 @@ body.embed .book-nav-backdrop { display: none; }
 
 .footer-col h2 {
   margin-bottom: var(--space-3);
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
   font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
   color: var(--muted);
 }
 

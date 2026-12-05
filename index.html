@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TaxVisual | See the logic. Run the law.</title>
   <meta name="description" content="See the logic. Run the law. Learn taxation through programmatic thinking, with interactive tools that go with the open textbook Fundamentals of Federal Taxation.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TaxVisual: interactive tools for Fundamentals of Federal Taxation">
+  <meta property="og:description" content="Rule flowcharts and calculators that follow the open textbook chapter by chapter. Free, no sign-in.">
+  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,26 +56,6 @@
       gap: var(--space-7);
     }
 
-    .hero-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-2);
-      margin: 0 0 var(--space-4);
-      font-family: var(--font-mono);
-      font-size: var(--text-sm);
-      font-weight: var(--weight-medium);
-      letter-spacing: var(--tracking-wide);
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .hero-brand::before {
-      content: "";
-      width: var(--space-6);
-      height: 2px;
-      background: var(--accent);
-    }
-
     .hero-title {
       margin: 0 0 var(--space-5);
       font-family: var(--font-serif);
@@ -81,20 +66,8 @@
       color: var(--ink);
     }
 
-    .hero-accent {
-      color: var(--accent);
-      /* A highlighter stroke under the second line, drawn once on load. */
-      background-image: linear-gradient(color-mix(in srgb, var(--accent) 18%, transparent), color-mix(in srgb, var(--accent) 18%, transparent));
-      background-repeat: no-repeat;
-      background-position: 0 88%;
-      background-size: 100% 0.28em;
-      animation: hero-underline 900ms 250ms ease-out both;
-    }
-
-    @keyframes hero-underline {
-      from { background-size: 0 0.28em; }
-      to   { background-size: 100% 0.28em; }
-    }
+    /* The one place on the page with colour inside a heading. */
+    .hero-accent { color: var(--accent); }
 
     .hero-lede {
       max-width: 34em;
@@ -111,8 +84,6 @@
       gap: var(--space-3);
       margin-bottom: var(--space-5);
     }
-
-    .hero-book::after { content: " \2197"; }
 
     .hero-note {
       margin: 0;
@@ -131,13 +102,11 @@
       box-shadow: var(--shadow-md);
       color: var(--ink);
       text-decoration: none;
-      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      transition: border-color var(--transition);
     }
 
     .hero-run:hover {
-      transform: translateY(-3px);
       border-color: var(--accent);
-      box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 18%, transparent);
       color: var(--ink);
     }
 
@@ -149,7 +118,7 @@
       border-bottom: 1px solid var(--rule);
       background: var(--paper);
       font-family: var(--font-mono);
-      font-size: var(--text-xs);
+      font-size: var(--text-label);
       color: var(--muted);
     }
 
@@ -201,12 +170,11 @@
     }
 
     .hero-run-label {
-      font-size: var(--text-2xs);
+      font-family: var(--font-sans);
+      font-size: var(--text-label);
       font-weight: var(--weight-medium);
-      letter-spacing: var(--tracking-wide);
-      text-transform: uppercase;
       color: var(--accent);
-      padding-top: 2px;
+      padding-top: 1px;
     }
 
     .hero-run-body { overflow-wrap: anywhere; }
@@ -235,7 +203,7 @@
       border-radius: var(--radius-full);
       background: color-mix(in srgb, var(--accent) 14%, transparent);
       color: var(--accent);
-      font-size: var(--text-xs);
+      font-size: var(--text-label);
       vertical-align: middle;
     }
 
@@ -295,15 +263,6 @@
 
     .home-section-head { margin-bottom: var(--space-6); }
 
-    .home-kicker {
-      margin: 0 0 var(--space-2);
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
-      letter-spacing: var(--tracking-wide);
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
     .home-section-head h2 { margin: 0; }
 
     .home-steps {
@@ -336,14 +295,13 @@
       font-size: var(--text-lg);
     }
 
+    /* Text people read is set in ink; --muted is for labels and notes. */
     .home-step p,
     .home-way p {
       margin: 0;
-      color: var(--muted);
+      color: var(--ink);
       line-height: var(--leading-normal);
     }
-
-    .home-step strong { color: var(--ink); }
 
     .home-ways {
       display: grid;
@@ -380,15 +338,14 @@
     }
 
     .home-way-link {
-      display: inline-block;
-      min-height: 24px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       margin-top: auto;
       padding-top: var(--space-4);
       font-size: var(--text-sm);
       font-weight: var(--weight-medium);
     }
-
-    .home-way-link::after { content: " \2192"; }
 
     .home-cta {
       display: flex;
@@ -413,7 +370,7 @@
     .home-cta p {
       margin: 0;
       max-width: 36em;
-      color: var(--muted);
+      color: var(--ink);
     }
 
     .home-cta-actions {
@@ -444,13 +401,15 @@
       .home-stats dd { font-size: var(--text-lg); }
       .home-cta { padding: var(--space-5); }
       .home-cta-actions .btn { flex: 1 1 auto; }
+      /* Keep h3 a clear step under the h2, which shrinks to 24px here. */
+      .home-step h3,
+      .home-way h3 { font-size: var(--text-md); }
+      .site-footer { margin-top: var(--space-8); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-accent,
       .hero-run-steps li { animation: none; }
-      .hero-run,
-      .hero-run:hover { transition: none; transform: none; }
+      .hero-run { transition: none; }
     }
   </style>
   <link rel="stylesheet" href="assets/css/ui.css">
@@ -467,8 +426,8 @@
           Contents
         </button>
         <a class="brand brand--wordmark" href="index.html" aria-label="TaxVisual home">
-          <img class="brand-logo brand-logo--light" src="assets/img/taxvisual-logo-deep-teal.png" alt="TaxVisual" width="2172" height="724" decoding="async">
-          <img class="brand-logo brand-logo--dark" src="assets/img/taxvisual-logo-dark.png" alt="TaxVisual" width="2172" height="724" decoding="async">
+          <img class="brand-logo brand-logo--light" src="assets/img/taxvisual-logo-deep-teal-648.png" alt="TaxVisual" width="648" height="216" decoding="async">
+          <img class="brand-logo brand-logo--dark" src="assets/img/taxvisual-logo-dark-648.png" alt="TaxVisual" width="648" height="216" loading="lazy" decoding="async">
         </a>
         <span class="topbar-title">Interactive companion to <cite>Fundamentals of Federal Taxation</cite></span>
       </div>
@@ -488,12 +447,11 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="hero-brand">TaxVisual</p>
           <h1 id="hero-title" class="hero-title">See the logic.<br><span class="hero-accent">Run the law.</span></h1>
           <p class="hero-lede">Learn taxation through programmatic thinking: every rule becomes a flowchart, every flowchart becomes a function, and every return becomes a result you can test.</p>
           <div class="hero-actions">
             <button class="btn btn-primary" type="button" data-open-contents>Open the contents</button>
-            <a class="btn btn-outline hero-book" href="https://wisconsin.pressbooks.pub/taxation/" target="_blank" rel="noopener">Read the textbook</a>
+            <a class="btn btn-outline hero-tools" href="tools/index.html">Browse all tools</a>
           </div>
           <p class="hero-note">Built to go with the open textbook <cite>Fundamentals of Federal Taxation</cite>, chapter by chapter.</p>
         </div>
@@ -519,22 +477,21 @@
 
     <div class="container home-body">
       <section class="home-section" aria-labelledby="use-title">
-        <div class="home-section-head reveal">
-          <p class="home-kicker">How it works</p>
+        <div class="home-section-head">
           <h2 id="use-title">How to use this site</h2>
         </div>
         <ol class="home-steps">
-          <li class="home-step reveal">
+          <li class="home-step">
             <span class="home-step-num" aria-hidden="true">01</span>
             <h3>Read the chapter</h3>
             <p>Read the chapter in the textbook first.</p>
           </li>
-          <li class="home-step reveal">
+          <li class="home-step">
             <span class="home-step-num" aria-hidden="true">02</span>
             <h3>Find its tools</h3>
             <p>Select <strong>Contents</strong> at the top left. It follows the textbook's modules and chapters, and each chapter lists the tools that go with it. Chapters in grey don't have a tool yet.</p>
           </li>
-          <li class="home-step reveal">
+          <li class="home-step">
             <span class="home-step-num" aria-hidden="true">03</span>
             <h3>Run the rule</h3>
             <p>Change the inputs and watch the result move. Every tool cites its sources and says what it leaves out.</p>
@@ -543,24 +500,23 @@
       </section>
 
       <section class="home-section" aria-labelledby="ways-title">
-        <div class="home-section-head reveal">
-          <p class="home-kicker">Three ways to learn</p>
+        <div class="home-section-head">
           <h2 id="ways-title">From one rule to a whole return</h2>
         </div>
         <div class="home-ways">
-          <article class="home-way reveal">
+          <article class="home-way">
             <svg class="home-way-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="13" y="3" width="14" height="9" rx="2"/><path d="M20 12v6M20 18l-9 7M20 18l9 7"/><rect x="3" y="25" width="16" height="9" rx="2"/><rect x="21" y="25" width="16" height="9" rx="2"/></svg>
             <h3>Rule flowcharts</h3>
             <p>Each yes/no box asks one question, and its answer picks the next step, until the rule gives its result.</p>
             <a class="home-way-link" href="tools/netting-gains-losses/index.html">Example: Netting Gains and Losses</a>
           </article>
-          <article class="home-way reveal">
+          <article class="home-way">
             <svg class="home-way-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M4 34h32"/><rect x="7" y="22" width="5" height="12"/><rect x="15" y="16" width="5" height="18"/><rect x="23" y="10" width="5" height="24"/><path d="M6 14l9-6 8 4 11-8"/></svg>
             <h3>Interactive models</h3>
             <p>Change an input and every figure that depends on it recalculates, so you can see where a limit starts to bite.</p>
             <a class="home-way-link" href="tools/tax-bracket-ledger/index.html">Example: Income Tax Ledger</a>
           </article>
-          <article class="home-way reveal">
+          <article class="home-way">
             <svg class="home-way-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M9 4h16l7 7v25H9z"/><path d="M25 4v7h7M14 17h13M14 23h13M14 29h8"/></svg>
             <h3>Whole-return practice</h3>
             <p>Follow a sample return from Form 1040 down through its schedules to the documents behind each line.</p>
@@ -569,7 +525,7 @@
         </div>
       </section>
 
-      <section class="home-cta reveal" aria-labelledby="cta-title">
+      <section class="home-cta" aria-labelledby="cta-title">
         <div>
           <h2 id="cta-title">Start with the chapter you're reading.</h2>
           <p>The contents follow the textbook, so a chapter's tools are always one click away.</p>
@@ -639,6 +595,5 @@
       }
     })();
   </script>
-  <script src="assets/js/reveal.js"></script>
 </body>
 </html>

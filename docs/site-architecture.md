@@ -411,8 +411,11 @@ page the whole site is set on. The wordmark is pinned to its measured width with
 rather than running the word past the end of the rule.
 
 The topbar on every page now uses the deep-teal wordmark artwork instead,
-`assets/img/taxvisual-logo-deep-teal.png`, as an `<img class="brand-logo">`
-inside `.brand--wordmark` (styled in `components.css`). The artwork has fixed
+as an `<img class="brand-logo">` inside `.brand--wordmark` (styled in
+`components.css`). Pages load the 648px copies,
+`assets/img/taxvisual-logo-deep-teal-648.png` and `taxvisual-logo-dark-648.png`
+(3x the width they are drawn at); the 2172px masters stay beside them as the
+source. The artwork has fixed
 teal and charcoal colors, so in dark mode it sits on a light paper tile rather
 than following the theme. The SVG symbol and lockup above remain for the
 favicon and anywhere else that needs vector art.
