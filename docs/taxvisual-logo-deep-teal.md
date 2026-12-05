@@ -8,6 +8,7 @@ Selected by the user on October 17, 2026 by attaching the exact preferred logo.
 - Design: deep-teal stepped TV monogram with a charcoal serif TaxVisual wordmark.
 - Format: transparent RGBA PNG, 2172 x 724 pixels.
 - The restored file is byte-for-byte identical to the original generated image matching the user's attachment. It has not been regenerated or recolored.
+- Pages load `taxvisual-logo-deep-teal-648.png`, a 648 x 216 Lanczos resize of this master (3x the 216px it is drawn at), because the 417 KB master was the heaviest file on every page. Remake the copy from the master if the artwork ever changes.
 - This selection supersedes the mistakenly retained navy sans-serif wordmark. Its discarded PNGs and notes have been removed from the project.
 
 ## Homepage preview
