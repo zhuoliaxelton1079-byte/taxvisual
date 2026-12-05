@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>S Corporation Basis and Distributions | TaxVisual</title>
-<meta name="description" content="Shows the yearly order of S shareholder basis adjustments (increases, distributions, nondeductible expenses, then losses), the stock-then-debt loss limit with suspension, and the AAA, E&amp;P, basis and gain tiers for distributions. The worked example shows how the order decides the deduction.">
+<meta name="description" content="Shows the yearly order of S shareholder basis adjustments (increases, distributions, nondeductible expenses, then losses), the stock-then-debt loss limit with suspension, and the AAA, E&amp;P, basis and gain tiers for distributions. The worked example shows how the order decides the deduction, and the calculator carries one shareholder&#39;s basis through up to five years.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +92,76 @@
   }
   @media (max-width: 900px){ .embed-frame{ height: 2200px; } }
   @media (max-width: 600px){ .embed-frame{ height: 1800px; } }
+
+  /* ----------------------------------------------------------------------
+     Calculator tab: a year-by-year basis ledger. Every figure comes from
+     assets/js/basis-ledger.js (BasisLedger.sCorp); this page only collects
+     inputs and lays out the result.
+     ---------------------------------------------------------------------- */
+  .calc{ max-width: 72rem; }
+  .calc p{ max-width: var(--measure); }
+  .calc-predict{
+    margin: var(--space-4) 0 var(--space-5);
+    padding: var(--space-4) var(--space-5);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    max-width: var(--measure);
+  }
+  .calc-predict p{ margin: 0 0 var(--space-3); }
+  .calc button, .calc select{
+    font: inherit; font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit; cursor: pointer;
+  }
+  .calc button:hover{ border-color: var(--accent); }
+  .calc button:focus-visible, .calc select:focus-visible, .calc input:focus-visible{
+    outline: 2px solid var(--accent); outline-offset: 1px;
+  }
+  .calc-bar{ display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-5); }
+  .calc-bar label{ display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; font-size: var(--text-sm); max-width: 100%; }
+  .calc select{ max-width: 100%; }
+  .calc{ min-width: 0; }
+  .calc-scroll{ max-width: 100%; }
+  .calc fieldset{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin: 0 0 var(--space-5);
+  }
+  .calc legend{ font-weight: var(--weight-semibold); padding: 0 var(--space-2); }
+  .calc-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--space-3) var(--space-5); }
+  .calc-grid label{ display: grid; gap: var(--space-1); font-size: var(--text-sm); }
+  .calc-grid .hint{ color: var(--muted); font-size: var(--text-xs, 0.8rem); }
+  .calc input[type="text"]{
+    font-family: var(--font-mono); font-size: var(--text-sm);
+    padding: var(--space-2); width: 100%; box-sizing: border-box; text-align: right;
+    border: 1px solid var(--rule); border-radius: var(--radius-control, 6px);
+    background: transparent; color: inherit;
+  }
+  .calc-choices{ display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-top: var(--space-4); font-size: var(--text-sm); }
+  .calc-choices label{ display: flex; gap: var(--space-2); align-items: baseline; }
+  .calc-scroll{ overflow-x: auto; margin-bottom: var(--space-5); }
+  .calc table{ border-collapse: collapse; font-size: var(--text-sm); min-width: 34rem; width: 100%; }
+  .calc th, .calc td{ padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  .calc thead th{ text-align: right; white-space: nowrap; }
+  .calc thead th:first-child, .calc tbody th{ text-align: left; font-weight: normal; }
+  .calc td{ text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+  .calc #calcIn td{ min-width: 7.5rem; }
+  .calc tr.sect th{ font-weight: var(--weight-semibold); padding-top: var(--space-4); border-bottom: 2px solid var(--rule); }
+  .calc tr.sub th{ padding-left: var(--space-5); color: var(--muted); }
+  .calc tr.key th, .calc tr.key td{ font-weight: var(--weight-semibold); }
+  .calc tr.flagrow td.nz{ color: var(--accent); font-weight: var(--weight-semibold); }
+  .calc .th-year{ display: inline-flex; gap: var(--space-2); align-items: center; }
+  .calc .th-year button{ padding: 0 var(--space-2); line-height: 1.4; }
+  .calc-msgs{ list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+  .calc-msgs li{ padding: var(--space-2) var(--space-3); border-left: 3px solid #b3261e; margin-bottom: var(--space-2); }
+  .calc-summary{
+    border: 1px solid var(--rule); border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5); margin-bottom: var(--space-5);
+  }
+  .calc-summary ul{ margin: var(--space-2) 0 0; padding-left: var(--space-5); }
+  .calc-scope{ color: var(--muted); font-size: var(--text-sm); }
+  .calc-h{ font-size: var(--text-lg); margin: var(--space-6) 0 var(--space-2); }
 </style>
   <link rel="stylesheet" href="../../assets/css/ui.css">
   <script defer src="../../assets/js/ui.js"></script>
@@ -128,8 +198,8 @@
     <div class="container page-header">
       <p class="eyebrow reveal"><a href="../index.html">Tools</a> &middot; Rule Flowcharts</p>
       <h1 class="reveal">S Corporation Basis and Distributions</h1>
-      <p class="reveal">Each year a shareholder's stock basis is adjusted in a fixed order, and the order decides how much of a loss is deductible. The chart also shows how each distribution is taxed in tiers. Click any box to read the rule.</p>
-      <p class="scope-line reveal">Scope: the order of annual basis adjustments, the stock and debt basis loss limit, loss suspension, and the AAA, E&amp;P, basis and gain distribution tiers. Not modelled: the multi-year ledger, at-risk and passive limits, property distributions, loan repayment gain, liquidating distributions. There are no annual figures. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
+      <p class="reveal">Each year a shareholder's stock basis is adjusted in a fixed order, and the order decides how much of a loss is deductible. The chart also shows how each distribution is taxed in tiers. Click any box to read the rule, or open the calculator to carry a shareholder's basis through several years.</p>
+      <p class="scope-line reveal">Scope: the order of annual basis adjustments, the stock and debt basis loss limit, loss suspension, restoring debt basis, gain on repaying a loan, and the AAA, E&amp;P, basis and gain distribution tiers. The calculator follows one shareholder who owns all the stock and has one loan. Not modelled: several shareholders, at-risk and passive limits, property distributions, liquidating distributions. There are no annual figures. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
     </div>
 
     <div class="container page-body">
@@ -139,6 +209,8 @@
                 aria-controls="panel-rule" aria-selected="true">The rule</button>
         <button role="tab" type="button" id="tab-example"
                 aria-controls="panel-example" aria-selected="false" tabindex="-1">Worked example</button>
+        <button role="tab" type="button" id="tab-calculator"
+                aria-controls="panel-calculator" aria-selected="false" tabindex="-1">Calculator</button>
       </div>
 
       <section class="panel" role="tabpanel" id="panel-rule" aria-labelledby="tab-rule" tabindex="0">
@@ -157,6 +229,77 @@
         </p>
         <iframe class="embed-frame" data-src="flowchart/example.html"
                 title="Flowchart worked example: Tomas&#x27;s loss and distribution"></iframe>
+      </section>
+
+      <section class="panel" role="tabpanel" id="panel-calculator" aria-labelledby="tab-calculator" tabindex="0" hidden>
+        <div class="calc">
+          <p>Follow one shareholder's basis for up to five years. Each year runs in the order the rules set: increases, then distributions, then nondeductible expenses, then losses. Change any amount and the ledger updates.</p>
+
+          <div class="calc-predict">
+            <p><strong>Predict first.</strong> Stock basis is $10,000 and there is no shareholder loan. This year the corporation distributes $8,000 and passes through an $8,000 loss. How much of the loss can the shareholder deduct?</p>
+            <button type="button" id="calcPredict">Load this case and check</button>
+          </div>
+
+          <div class="calc-bar">
+            <label for="calcExample">Start from an example
+              <select id="calcExample">
+                <option value="">Choose…</option>
+                <option value="tomas">Tomas: the worked example, plus a second year</option>
+                <option value="x40">Shareholder X (chapter 6.2): $40,000 distribution</option>
+                <option value="x50">Shareholder X: $50,000 distribution</option>
+                <option value="x55">Shareholder X: $55,000 distribution</option>
+                <option value="restore">Debt basis used, restored, then repaid</option>
+                <option value="elect">Losses before nondeductible expenses (election)</option>
+              </select>
+            </label>
+            <button type="button" id="calcClear">Clear all</button>
+          </div>
+
+          <fieldset>
+            <legend>At the start of year 1</legend>
+            <div class="calc-grid">
+              <label>Stock basis <input type="text" inputmode="numeric" data-open="stock"></label>
+              <label>Loan balance <span class="hint">what the corporation owes the shareholder</span><input type="text" inputmode="numeric" data-open="loanFace"></label>
+              <label>Basis in the loan <span class="hint">lower than the balance only if earlier losses used it</span><input type="text" inputmode="numeric" data-open="loanBasis"></label>
+              <label>Suspended loss carried in <input type="text" inputmode="numeric" data-open="suspended"></label>
+              <label>Accumulated adjustments account (AAA) <span class="hint">can be negative</span><input type="text" inputmode="text" data-open="aaa"></label>
+              <label>Earnings and profits (E&amp;P) <span class="hint">from C corporation years</span><input type="text" inputmode="numeric" data-open="ep"></label>
+              <label id="ndCarryWrap" hidden>Nondeductible expenses carried in <input type="text" inputmode="numeric" data-open="ndCarry"></label>
+            </div>
+            <div class="calc-choices">
+              <span>The loan is
+                <label><input type="radio" name="loanType" value="note" checked> a written note</label>
+                <label><input type="radio" name="loanType" value="open"> open account</label>
+              </span>
+              <label><input type="checkbox" id="calcLossesFirst"> Shareholder elects to take losses before nondeductible expenses (Reg. § 1.1367-1(g))</label>
+              <label><input type="checkbox" id="calcEPFirst"> Corporation elects to distribute E&amp;P before AAA (§ 1368(e)(3))</label>
+            </div>
+          </fieldset>
+
+          <h2 class="calc-h">Each year's amounts</h2>
+          <p class="calc-scope">Enter the shareholder's share of each item. A new loan counts from the start of the year. A repayment is applied after any restoration from the year's income and before the year's losses, as the regulations require. On an open account, the year's advances and repayments are netted.</p>
+          <div class="calc-scroll">
+            <table id="calcIn">
+              <thead><tr><th scope="col">Item</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p><button type="button" id="calcAddYear">Add a year</button></p>
+
+          <ul class="calc-msgs" id="calcMsgs" role="alert"></ul>
+
+          <div class="calc-summary" id="calcSummary" aria-live="polite"></div>
+
+          <h2 class="calc-h">The ledger</h2>
+          <div class="calc-scroll">
+            <table id="calcOut">
+              <thead><tr><th scope="col">Step</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <p class="calc-scope">The calculator assumes one shareholder who owns all the stock and has made one loan, so the corporation's AAA and E&amp;P are entirely that shareholder's. Nondeductible expenses are assumed to be unrelated to tax-exempt income, so they all reduce AAA. Gain on a distribution or on a note repayment is capital gain if the stock or note is a capital asset; whether it is long term depends on how long it was held. Not modelled: several shareholders or loans, property distributions, the other adjustments account, the post-termination period, liquidating distributions and the character of losses. A loss deductible by basis still has to pass the at-risk, passive activity and excess business loss limits; the Loss Limitation Order tool covers those.</p>
+        </div>
       </section>
 
     </div>
@@ -179,7 +322,7 @@
      attribute). Each panel hosts a whole generated page in an iframe.
      ========================================================================== */
   (function(){
-    var TABS = ["rule", "example"];
+    var TABS = ["rule", "example", "calculator"];
     var state = { tab: "rule" };
 
     /* Each chart waits in data-src until its tab is first opened, so nobody
@@ -264,6 +407,255 @@
 
     wireTabs();
     renderTabs();
+  })();
+  </script>
+
+  <script src="../../assets/js/basis-ledger.js"></script>
+  <script>
+  /* ==========================================================================
+     Calculator tab. Collects the inputs, calls BasisLedger.sCorp and lays out
+     its result. No tax arithmetic happens here: every figure on screen is a
+     field of the engine's result, which tests/verify-basis-ledger.mjs checks.
+     ========================================================================== */
+  (function(){
+    var BL = window.BasisLedger;
+    var MAX_YEARS = 5;
+    var usd = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+    function money(v){ return (v < -0.5 ? "−$" : "$") + usd.format(Math.abs(Math.round(v))); }
+    function cell(v){ return Math.abs(v) < 0.5 ? "—" : money(v); }
+    function parse(s, allowNeg){
+      var t = String(s == null ? "" : s).trim();
+      var neg = allowNeg && /^[−-]/.test(t);
+      t = t.replace(/[^0-9.]/g, "");
+      if (t === "") return 0;
+      return neg ? -t : +t;
+    }
+
+    var IN_ROWS = [
+      ["income", "Income items (ordinary and separately stated)"],
+      ["taxExempt", "Tax-exempt income"],
+      ["contributions", "Contributions to capital"],
+      ["distributions", "Distributions"],
+      ["nondeductible", "Nondeductible expenses (fines, penalties, disallowed meals)"],
+      ["losses", "Losses and deductions"],
+      ["newLoans", "New loans to the corporation"],
+      ["repayments", "Loan repayments received"]
+    ];
+
+    var EXAMPLES = {
+      predict: { open: { stock: 10000 }, years: [{ distributions: 8000, losses: 8000 }] },
+      tomas: { open: { stock: 10000, loanFace: 3000, loanBasis: 3000, aaa: 20000 },
+               years: [{ distributions: 8000, losses: 8000 }, { income: 6000 }] },
+      x40: { open: { stock: 30000, aaa: 25000, ep: 20000 }, years: [{ distributions: 40000 }] },
+      x50: { open: { stock: 30000, aaa: 25000, ep: 20000 }, years: [{ distributions: 50000 }] },
+      x55: { open: { stock: 30000, aaa: 25000, ep: 20000 }, years: [{ distributions: 55000 }] },
+      restore: { open: { stock: 5000, loanFace: 20000, loanBasis: 20000 },
+                 years: [{ losses: 15000 }, { income: 4000, distributions: 1000 }, { income: 2000, repayments: 20000 }] },
+      elect: { open: { stock: 5000 }, electLossesFirst: true,
+               years: [{ nondeductible: 3000, losses: 4000 }, { income: 5000 }] }
+    };
+
+    var state = blank();
+    function blank(){ return { open: {}, years: [{}], loanType: "note", electLossesFirst: false, electEPFirst: false }; }
+
+    var $ = function(id){ return document.getElementById(id); };
+    var openInputs = Array.prototype.slice.call(document.querySelectorAll("[data-open]"));
+
+    function show(v){ return v ? usd.format(v).replace("-", "−") : ""; }
+
+    /* --- inputs -------------------------------------------------------- */
+    function drawInputs(){
+      openInputs.forEach(function(el){ el.value = show(state.open[el.getAttribute("data-open")] || 0); });
+      document.querySelector('input[name="loanType"][value="' + state.loanType + '"]').checked = true;
+      $("calcLossesFirst").checked = state.electLossesFirst;
+      $("calcEPFirst").checked = state.electEPFirst;
+      $("ndCarryWrap").hidden = !state.electLossesFirst;
+
+      var head = $("calcIn").tHead.rows[0];
+      while (head.cells.length > 1) head.deleteCell(1);
+      state.years.forEach(function(_, i){
+        var th = document.createElement("th"); th.scope = "col";
+        var wrap = document.createElement("span"); wrap.className = "th-year";
+        wrap.appendChild(document.createTextNode("Year " + (i + 1)));
+        if (state.years.length > 1) {
+          var b = document.createElement("button"); b.type = "button";
+          b.textContent = "×"; b.setAttribute("aria-label", "Remove year " + (i + 1));
+          b.addEventListener("click", function(){ state.years.splice(i, 1); drawInputs(); compute(); });
+          wrap.appendChild(b);
+        }
+        th.appendChild(wrap); head.appendChild(th);
+      });
+
+      var body = $("calcIn").tBodies[0]; body.innerHTML = "";
+      IN_ROWS.forEach(function(row){
+        var tr = document.createElement("tr");
+        var th = document.createElement("th"); th.scope = "row"; th.textContent = row[1]; tr.appendChild(th);
+        state.years.forEach(function(y, i){
+          var td = document.createElement("td");
+          var inp = document.createElement("input");
+          inp.type = "text"; inp.inputMode = "numeric";
+          inp.setAttribute("aria-label", "Year " + (i + 1) + ": " + row[1]);
+          inp.value = show(y[row[0]] || 0);
+          inp.addEventListener("input", function(){ y[row[0]] = parse(inp.value); compute(); });
+          inp.addEventListener("blur", function(){ inp.value = show(y[row[0]] || 0); });
+          td.appendChild(inp); tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      $("calcAddYear").disabled = state.years.length >= MAX_YEARS;
+    }
+
+    openInputs.forEach(function(el){
+      var k = el.getAttribute("data-open");
+      el.addEventListener("input", function(){ state.open[k] = parse(el.value, k === "aaa"); compute(); });
+      el.addEventListener("blur", function(){ el.value = show(state.open[k] || 0); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="loanType"]'), function(r){
+      r.addEventListener("change", function(){ state.loanType = r.value; compute(); });
+    });
+    $("calcLossesFirst").addEventListener("change", function(e){
+      state.electLossesFirst = e.target.checked;
+      if (!state.electLossesFirst) state.open.ndCarry = 0;
+      drawInputs(); compute();
+    });
+    $("calcEPFirst").addEventListener("change", function(e){ state.electEPFirst = e.target.checked; compute(); });
+    $("calcAddYear").addEventListener("click", function(){
+      if (state.years.length < MAX_YEARS) { state.years.push({}); drawInputs(); compute(); }
+    });
+    $("calcClear").addEventListener("click", function(){ state = blank(); $("calcExample").value = ""; drawInputs(); compute(); });
+    $("calcExample").addEventListener("change", function(e){ if (e.target.value) load(e.target.value); });
+    $("calcPredict").addEventListener("click", function(){
+      load("predict"); $("calcExample").value = "";
+      $("calcSummary").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    function load(name){
+      var ex = JSON.parse(JSON.stringify(EXAMPLES[name]));
+      state = blank();
+      state.open = ex.open; state.years = ex.years;
+      state.electLossesFirst = !!ex.electLossesFirst; state.electEPFirst = !!ex.electEPFirst;
+      if (ex.loanType) state.loanType = ex.loanType;
+      drawInputs(); compute();
+    }
+
+    /* --- output -------------------------------------------------------- */
+    function rowsFor(res){
+      var anyND = res.years.some(function(r){ return r.nd.total > 0; });
+      var anyDebt = res.years.some(function(r){ return r.open.face > 0 || r.close.face > 0 || r.input.newLoans > 0; });
+      var R = [
+        ["sect", "Stock basis"],
+        ["", "Opening stock basis", function(r){ return r.open.stock; }],
+        ["sub", "+ Income items, including tax-exempt", function(r){ return r.input.income + r.input.taxExempt; }],
+        ["sub", "+ Contributions", function(r){ return r.input.contributions; }],
+        ["sub", "− Net increase used to restore debt basis", function(r){ return r.restore; }],
+        ["", "Stock basis before distributions", function(r){ return r.stockBeforeDist; }],
+        ["sub", "− Distributions, tax-free part", function(r){ return r.dist.taxFree; }],
+        ["sub", "− Nondeductible expenses", function(r){ return r.nd.fromStock; }],
+        ["sub", "− Losses and deductions", function(r){ return r.loss.fromStock; }],
+        ["key", "Closing stock basis", function(r){ return r.close.stock; }],
+
+        ["sect", "How the distribution is taxed"],
+        ["", "Distribution", function(r){ return r.input.distributions; }],
+        ["sub", "From AAA: tax-free, reduces basis", function(r){ return r.dist.aaaFree; }],
+        ["sub", "From E&P: dividend, basis unchanged", function(r){ return r.dist.dividend; }],
+        ["sub", "Beyond AAA and E&P: return of capital", function(r){ return r.dist.roc; }],
+        ["flagrow sub", "More than stock basis: capital gain", function(r){ return r.dist.gain; }],
+
+        ["sect", "Losses and deductions"],
+        ["", "This year's loss", function(r){ return r.loss.current; }],
+        ["sub", "+ Suspended loss carried in", function(r){ return r.loss.carriedIn; }],
+        ["sub", "Allowed against stock basis", function(r){ return r.loss.fromStock; }],
+        ["sub", "Allowed against debt basis", function(r){ return r.loss.fromDebt; }],
+        ["key", "Deductible as far as basis goes", function(r){ return r.loss.allowed; }],
+        ["flagrow sub", "Suspended to next year", function(r){ return r.loss.suspended; }]
+      ];
+      if (anyND) R = R.concat([
+        ["sect", "Nondeductible expenses"],
+        ["", "This year's, plus any carried in", function(r){ return r.nd.total; }],
+        ["sub", "From stock basis", function(r){ return r.nd.fromStock; }],
+        ["sub", "From debt basis", function(r){ return r.nd.fromDebt; }],
+        ["sub", "More than basis: dropped", function(r){ return r.nd.dropped; }],
+        ["sub", "More than basis: carried to next year (election)", function(r){ return r.nd.carried; }]
+      ]);
+      if (anyDebt) R = R.concat([
+        ["sect", "Debt basis (the shareholder's loan)"],
+        ["", "Opening debt basis", function(r){ return r.open.debt; }],
+        ["sub", "+ New loans (net of repayments on open account)", function(r){ return r.loan.advance; }],
+        ["sub", "+ Restored by a net increase", function(r){ return r.restore; }],
+        ["sub", "− Nondeductible expenses", function(r){ return r.nd.fromDebt; }],
+        ["sub", "− Losses and deductions", function(r){ return r.loss.fromDebt; }],
+        ["sub", "− Basis returned by a repayment", function(r){ return r.repay.basisBack; }],
+        ["key", "Closing debt basis", function(r){ return r.close.debt; }],
+        ["sub", "Loan balance at year end", function(r){ return r.close.face; }],
+        ["flagrow sub", "Gain on the repayment", function(r){ return r.repay.gain; }, function(r){ return r.repay.gain > 0.5 ? " (" + (r.repay.character === "unsettled" ? "character unsettled" : r.repay.character) + ")" : ""; }]
+      ]);
+      R = R.concat([
+        ["sect", "The corporation's accounts"],
+        ["", "AAA at year end", function(r){ return r.close.aaa; }],
+        ["", "E&P at year end", function(r){ return r.close.ep; }]
+      ]);
+      return R;
+    }
+
+    function drawLedger(res){
+      var head = $("calcOut").tHead.rows[0];
+      while (head.cells.length > 1) head.deleteCell(1);
+      res.years.forEach(function(r){ var th = document.createElement("th"); th.scope = "col"; th.textContent = r.label; head.appendChild(th); });
+      var body = $("calcOut").tBodies[0]; body.innerHTML = "";
+      rowsFor(res).forEach(function(row){
+        var tr = document.createElement("tr"); tr.className = row[0];
+        var th = document.createElement("th"); th.scope = row[0] === "sect" ? "colgroup" : "row"; th.textContent = row[1];
+        tr.appendChild(th);
+        if (row[0] === "sect") { th.colSpan = res.years.length + 1; body.appendChild(tr); return; }
+        res.years.forEach(function(r){
+          var v = row[2](r), td = document.createElement("td");
+          td.textContent = cell(v) + (row[3] ? row[3](r) : "");
+          if (Math.abs(v) >= 0.5) td.className = "nz";
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+
+    function drawSummary(res){
+      var t = res.totals, n = res.years.length, box = $("calcSummary");
+      var items = [];
+      var anyLoss = res.years.some(function(r){ return r.loss.total > 0; });
+      if (anyLoss) items.push(money(t.lossAllowed) + " of loss is deductible as far as basis goes" +
+        (t.suspendedEnd > 0.5 ? ", and " + money(t.suspendedEnd) + " is still suspended at the end." : "."));
+      if (t.taxFree + t.dividend + t.distGain > 0.5)
+        items.push("Distributions: " + money(t.taxFree) + " tax-free, " + money(t.dividend) + " dividend, " + money(t.distGain) + " capital gain.");
+      if (t.repayGain > 0.5) items.push("Loan repayments produced " + money(t.repayGain) + " of gain.");
+      res.years.forEach(function(r){
+        if (r.loan.convertedToNote) items.push("The open account was over $25,000 at the end of " + r.label +
+          ", so from then on it is treated as a written note (Reg. § 1.1367-2(a)(2)(iii)). Whether later repayment gain is ordinary or capital is not settled.");
+      });
+      var last = res.years[n - 1].close;
+      items.push("Basis at the end: " + money(last.stock) + " stock" + (last.face > 0.5 || last.debt > 0.5 ? " and " + money(last.debt) + " debt." : "."));
+      box.innerHTML = "";
+      var p = document.createElement("p"); p.style.margin = "0";
+      var b = document.createElement("strong"); b.textContent = n === 1 ? "This year" : "Over " + n + " years";
+      p.appendChild(b); box.appendChild(p);
+      var ul = document.createElement("ul");
+      items.forEach(function(s){ var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+      box.appendChild(ul);
+    }
+
+    function compute(){
+      var msgs = $("calcMsgs"); msgs.innerHTML = "";
+      var res;
+      try {
+        res = BL.sCorp({ open: state.open, years: state.years, loanType: state.loanType,
+                         electLossesFirst: state.electLossesFirst, electEPFirst: state.electEPFirst });
+      } catch (e) {
+        (e.problems || [e.message]).forEach(function(m){ var li = document.createElement("li"); li.textContent = m; msgs.appendChild(li); });
+        $("calcSummary").innerHTML = ""; $("calcOut").tBodies[0].innerHTML = "";
+        return;
+      }
+      drawSummary(res); drawLedger(res);
+    }
+
+    drawInputs(); compute();
   })();
   </script>
 </body>

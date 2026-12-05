@@ -45,6 +45,7 @@ node tests/verify-return-review.mjs             review/1040/index.html
 node tests/verify-return-flow-map.mjs           review/flow-map/index.html
 node tests/verify-real-marginal-rate.mjs        samples/real-marginal-rate/index.html
 node tests/verify-workpaper-kit.mjs            # the shared kit, run from repo root
+node tests/verify-basis-ledger.mjs             # the shared basis engine (docs/basis-ledger.md), run from repo root
 node tests/verify-links.mjs                     # whole site, run from repo root
 ```
 
