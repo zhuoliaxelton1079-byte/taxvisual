@@ -220,7 +220,12 @@ for (const section of win.BOOK_NAV) {
   for (const mod of section.modules || [])
     for (const ch of mod.chapters) for (const l of ch.links) navUrls.push(l.url);
 }
-const navMissing = navUrls.filter(u => !pages.includes(u));
+// Outside sites (Additional Resources) are not pages here; they must be https.
+const navExternal = navUrls.filter(u => /^[a-z]+:/.test(u));
+const navInsecure = navExternal.filter(u => !u.startsWith('https://'));
+const navMissing = navUrls.filter(u => !navExternal.includes(u) && !pages.includes(u));
+for (const u of navInsecure) console.log('             not https: ' + u);
+ok(navInsecure.length === 0, navExternal.length + ' outside links in the contents are https', navInsecure.length + ' not https', 0);
 const liveTools = win.TOOLS.filter(t => t.status === 'live' && t.url).map(t => t.url);
 const toolUnlisted = liveTools.filter(u => !navUrls.includes(u));
 const navHidden = navUrls.filter(u => HIDDEN.has(u));

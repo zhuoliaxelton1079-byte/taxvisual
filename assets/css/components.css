@@ -389,6 +389,20 @@
   font-weight: var(--weight-semibold);
 }
 
+/* A collapsible links section (nav-data collapse: true) hangs its links on
+   the same rule as a module's chapter list. */
+.book-nav-module > .book-nav-links {
+  margin: var(--space-1) 0 var(--space-3) var(--space-1);
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--rule);
+}
+
+/* An outside site: the same north-east arrow the topbar's textbook link uses. */
+.book-nav-ext::after {
+  content: " \2197";
+  color: var(--muted);
+}
+
 .book-nav-backdrop { display: none; }
 
 .book-nav-open .book-nav-backdrop {

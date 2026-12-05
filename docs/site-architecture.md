@@ -59,7 +59,7 @@ material: see `_source/` below.
     /_starter               copy this folder to start a new tool
     /<tool-slug>            one folder per live/in-progress tool
 
-  /dashboard                the IRS data report — sits UNDER Resources
+  /dashboard                the IRS data report, linked from /resources/
     index.html              one page: the IRS SOI explorer, hosted in a
                             same-origin iframe, sized to its content by script
                             and falling back to a CSS height under file://,
@@ -94,7 +94,7 @@ material: see `_source/` below.
   /samples                  HIDDEN: the portfolio hub and its sample memo
 
   /review                   the sample return walkthrough — one link,
-                            "Whole-return practice", under Resources in the
+                            "Whole-return practice", under Additional Resources in the
                             left table of contents
     index.html              overview of the sample and the pages below
     /1040                   the walkthrough itself. Also embedded as the "1040
@@ -105,9 +105,9 @@ material: see `_source/` below.
     /how-it-works           what it reads and what it cannot
     /privacy                data handling for the public sample
 
-  /resources                reference hub: dashboard, methodology, and links
-                            out for tax policy
-  /learn                    listed under Resources in the table of contents
+  /resources                "Additional Resources": dashboard, methodology,
+                            and links out for tax policy
+  /learn                    linked from /resources/ pages
     /guides                 concept guides — to be built
     /glossary               to be built
 
@@ -157,8 +157,11 @@ LEFT:    the book's table of contents (assets/js/nav-data.js), a drawer
   Start here            Home
   Individual Taxation   Module 1–4 → chapters 1.1–4.4 → the tools for each chapter
   Business Taxation     Module 5–7 → chapters 5.1–7.5 → the tools for each chapter
-  Resources             /tools/, Whole-return practice (/review/), /resources/,
-                        /dashboard/, /learn/*, /methodology/, /updates/, /sitemap/
+  Additional Resources  one collapsible row, like a module (collapse: true in
+                        nav-data.js): Whole-return practice (/review/), then outside sites
+                        in a new tab: IRS Statistics of Income, CBO, Tax Policy
+                        Center, Tax Foundation, Penn Wharton Budget Model,
+                        PolicyEngine
 
 FOOTER:  one note, no links. The sidebar is the only navigation.
 
@@ -166,12 +169,12 @@ FOOTER:  one note, no links. The sidebar is the only navigation.
 /tools/                    Catalog + the "1040 preview" tab
 /tools/<slug>/             One folder per tool, listed under its chapter(s)
 /review/                   Sample return overview — "Whole-return practice" in
-                           Resources; links on to the four pages below
+                           Additional Resources; links on to the four pages below
 /review/1040/              The sample walkthrough — also a Tools tab
 /review/flow-map/          The sample return as a flow map
 /review/how-it-works/      What it reads, what it cannot
 /review/privacy/           Data handling for the public sample
-/resources/                Reference hub
+/resources/                Additional Resources (reference hub)
 /dashboard/                The IRS SOI data report
 /learn/guides/             Concept guides            — to be built
 /learn/glossary/           Glossary                  — to be built
