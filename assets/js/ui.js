@@ -108,3 +108,20 @@
   if (document.readyState === 'complete') start();
   else window.addEventListener('load', start);
 })();
+
+// An embedded flowchart shows when focus is inside it. Once focus moves into
+// a frame's own document, no CSS selector on the parent page matches the
+// frame, so this marks it with .has-focus (styled in ui.css) while it holds
+// focus and clears the mark when focus comes back to the page.
+(function () {
+  window.addEventListener('blur', function () {
+    setTimeout(function () {
+      var el = document.activeElement;
+      if (el && el.tagName === 'IFRAME') el.classList.add('has-focus');
+    }, 0);
+  });
+  window.addEventListener('focus', function () {
+    var marked = document.querySelectorAll('iframe.has-focus');
+    for (var i = 0; i < marked.length; i++) marked[i].classList.remove('has-focus');
+  });
+})();

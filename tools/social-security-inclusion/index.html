@@ -36,11 +36,11 @@
     --page:           #f9f9f7;
     --tool-ink:       #0b0b0b;
     --ink-soft:       #52514e;
-    --ink-muted:      #75736e;  /* 4.6:1 on the light surface */
+    --ink-muted:      #73716c;  /* 4.6:1 on the light surface */
     --gridline:       #e1e0d9;
     --baseline:       #c3c2b7;
     --border:         rgba(11,11,11,0.10);
-    --tool-accent:    #2a78d6;
+    --tool-accent:    #2771c9;
     --fill-strong:    #2a78d6;
     --fill-soft:      #86b6ef;
     --fill-neutral:   #8a8a8a;
@@ -98,7 +98,7 @@
   }
   .kicker{
     font-family:"IBM Plex Mono", ui-monospace, monospace;
-    font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    font-size:13px;
     color: var(--ink-muted);
   }
   .app h1{
@@ -130,7 +130,7 @@
   }
   @media (max-width:860px){ .rail{ position:static; } }
   .rail h2{
-    font-size:11px; text-transform:uppercase; letter-spacing:.08em;
+    font-size:13px;
     color: var(--ink-muted); margin:0 0 10px; font-weight:600;
   }
 
@@ -147,7 +147,7 @@
   }
 
   .field{ margin-bottom: 20px; }
-  .field label{ display:block; font-size:12px; color: var(--ink-soft); margin-bottom:2px; }
+  .field label{ display:block; font-size:13px; color: var(--ink-soft); margin-bottom:2px; }
   .field .amount{
     font-family:"IBM Plex Mono", ui-monospace, monospace;
     font-size:24px; font-weight:500; color: var(--tool-ink);
@@ -157,7 +157,7 @@
   .range-ends{
     display:flex; justify-content:space-between;
     font-family:"IBM Plex Mono", ui-monospace, monospace;
-    font-size:10.5px; color: var(--ink-muted); margin-top:2px;
+    font-size:11px; color: var(--ink-muted); margin-top:2px;
   }
 
   .stats{
@@ -165,7 +165,7 @@
     display:grid; gap:16px;
   }
   .stat .label{
-    font-size:11px; text-transform:uppercase; letter-spacing:.07em;
+    font-size:13px;
     color: var(--ink-muted); margin-bottom:2px;
   }
   .stat .value{
@@ -174,7 +174,7 @@
   }
   .stat .value.accent{ color: var(--tool-accent); }
   .stat .value.small{ font-size:17px; font-weight:500; }
-  .stat .sub{ font-size:11.5px; color: var(--ink-muted); margin-top:3px; line-height:1.4; }
+  .stat .sub{ font-size:13px; color: var(--ink-muted); margin-top:3px; line-height:1.4; }
 
   /* ---- panel ---- */
   .panel{
@@ -198,10 +198,10 @@
   .chart-scroll:focus-visible{ outline:2px solid var(--tool-accent); outline-offset:2px; }
   .chart-shell{ min-width: 600px; }
   .chart-shell svg{ width:100%; height:auto; display:block; overflow:visible; }
-  .axis-text{ font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:10.5px; fill: var(--ink-muted); }
+  .axis-text{ font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:11px; fill: var(--ink-muted); }
   .band-text{ font-family:"IBM Plex Sans", sans-serif; font-size:11.5px; font-weight:600; fill: var(--ink-soft); }
   .axis-text.emph{ fill: var(--tool-ink); font-weight:500; }
-  .anno-text{ font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:10px; fill: var(--ink-muted); }
+  .anno-text{ font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:11px; fill: var(--ink-muted); }
   .marker-text{
     font-family:"IBM Plex Sans", sans-serif; font-size:12px; font-weight:600;
     fill: var(--tool-ink); paint-order: stroke; stroke: var(--tool-surface); stroke-width:3px;
@@ -213,7 +213,7 @@
     margin-bottom:24px; padding-bottom:20px; border-bottom:1px solid var(--gridline);
   }
   .split h3{
-    font-size:11px; text-transform:uppercase; letter-spacing:.07em;
+    font-size:13px;
     color: var(--ink-muted); margin:0 0 10px; font-weight:600;
   }
   .ptw-pie{ flex:none; width:132px; height:132px; display:block; }
@@ -221,7 +221,7 @@
   .split .legend{ flex-direction:column; gap:10px; margin-top:0; }
   .split .legend-item{ max-width:none; }
   .legend{ display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:14px; }
-  .legend-item{ display:flex; align-items:flex-start; gap:7px; font-size:12px; color: var(--ink-soft); max-width:30ch; }
+  .legend-item{ display:flex; align-items:flex-start; gap:7px; font-size:13px; color: var(--ink-soft); max-width:30ch; }
   .legend-swatch{ width:11px; height:11px; border-radius:3px; flex:none; margin-top:3px; }
   .legend-item b{
     display:block; color: var(--tool-ink); font-weight:600;
@@ -246,7 +246,7 @@
   .chart-context { display:flex; flex-wrap:wrap; align-items:baseline; gap:16px 28px; margin-bottom:20px; }
   .chart-context h2 { font:600 20px/1.35 var(--font-serif); margin:0; }
   .context-facts { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:13px; }
-  .fact-label, .answer-label { font:600 11px/1.5 var(--font-sans); letter-spacing:.045em; text-transform:uppercase; }
+  .fact-label, .answer-label { font:600 11px/1.5 var(--font-sans); }
   .fact-label { color:var(--fact-ink); }
   .inline-choice { display:inline-block; max-width:100%; border-bottom:2px solid var(--tool-accent); background:color-mix(in srgb,var(--tool-accent) 7%,var(--tool-surface)); border-radius:4px; }
   .inline-choice select { max-width:100%; min-height:38px; border:0; padding:4px 6px; font:500 13px var(--font-sans); color:var(--tool-ink); background:transparent; }
@@ -264,22 +264,22 @@
     .facts-panel { contain:none; overflow:visible; }
   }
   .facts-panel .calculation-detail { margin-top:22px; padding-top:16px; border-top:1px solid var(--gridline); }
-  .calculation-detail h3 { font:600 11px/1.5 var(--font-sans); letter-spacing:.045em; text-transform:uppercase; color:var(--ink-muted); margin:0 0 4px; }
+  .calculation-detail h3 { font:600 11px/1.5 var(--font-sans); color:var(--ink-muted); margin:0 0 4px; }
   /* ---- condensed facts ---- */
   .facts-panel .fact-grid { gap:14px; }
   .fact-pair { display:grid; grid-template-columns:84px minmax(0,1fr); gap:10px; }
-  .facts-panel .year-note { margin:-8px 0 0; font-size:11.5px; line-height:1.4; color:var(--ink-muted); }
+  .facts-panel .year-note { margin:-8px 0 0; font-size:13px; line-height:1.4; color:var(--ink-muted); }
   .facts-panel .fact-field > .inline-range { margin-top:6px !important; }
   .fact-more { border-top:1px solid var(--gridline); padding-top:10px; }
-  .fact-more > summary { list-style:none; cursor:pointer; display:flex; align-items:baseline; gap:8px; font:600 11px/1.5 var(--font-sans); letter-spacing:.045em; text-transform:uppercase; color:var(--fact-ink); }
+  .fact-more > summary { list-style:none; cursor:pointer; display:flex; align-items:baseline; gap:8px; font:600 11px/1.5 var(--font-sans); color:var(--fact-ink); }
   .fact-more > summary::-webkit-details-marker { display:none; }
   .fact-more > summary::before { content:'+'; width:12px; flex:none; font-weight:600; }
   .fact-more[open] > summary::before { content:'\2212'; }
   .fact-more > summary:focus-visible { outline:2px solid var(--tool-accent); outline-offset:3px; }
   .more-total { margin-left:auto; font:500 12px var(--font-mono); letter-spacing:0; text-transform:none; color:var(--tool-ink); }
   .mini-grid { display:grid; gap:10px; margin-top:10px; }
-  .mini-field { display:grid; gap:4px; font-size:12px; line-height:1.4; color:var(--ink-soft); }
-  .mini-field .cite, .analysis-table .cite { font-size:11px; color:var(--ink-muted); }
+  .mini-field { display:grid; gap:4px; font-size:13px; line-height:1.4; color:var(--ink-soft); }
+  .mini-field .cite, .analysis-table .cite { font-size:13px; color:var(--ink-muted); }
   .inline-amount.compact { width:100%; align-items:center; gap:4px; padding:1px 8px; }
   .inline-amount.compact .inline-number { font-size:14px; padding:6px 0; }
   /* Other income is the planning lever; benefits are a fixed fact. */
@@ -293,7 +293,7 @@
   .quick-step:disabled { opacity:.45; cursor:default; }
   .fact-field.plan .fact-label { color:var(--ink-soft); }
   .fact-field.lever .mini-note, .fact-field.plan .mini-note, .fact-field.fixed .mini-note { margin-top:6px; }
-  .mini-note { margin:8px 0 0; font-size:11.5px; line-height:1.45; color:var(--ink-muted); }
+  .mini-note { margin:8px 0 0; font-size:13px; line-height:1.45; color:var(--ink-muted); }
   .mini-clear { margin-top:8px; padding:4px 0; border:0; background:none; font:500 12px var(--font-sans); color:var(--tool-accent); text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
   .mini-clear:focus-visible { outline:2px solid var(--tool-accent); outline-offset:2px; }
 
@@ -330,19 +330,19 @@
   .point-row.tax .point-val { fill:var(--answer); }
   .point-row.plan .point-val { fill:var(--answer); }
   .plan-tick { font-style:italic; }
-  .headroom { margin:4px auto 0; max-width:62rem; font-size:12.5px; line-height:1.6; color:var(--ink-soft); text-align:center; }
+  .headroom { margin:4px auto 0; max-width:62rem; font-size:13px; line-height:1.6; color:var(--ink-soft); text-align:center; }
   .headroom b { color:var(--tool-ink); }
   .headroom .amt { font:600 12.5px var(--font-mono); color:var(--fact-ink); }
-  .plan-line { margin-top:2px; padding-top:8px; border-top:1px dashed var(--border); font-size:12px; color:var(--ink-soft); }
+  .plan-line { margin-top:2px; padding-top:8px; border-top:1px dashed var(--border); font-size:13px; color:var(--ink-soft); }
   .plan-line b { color:var(--answer); font-family:var(--font-mono); }
   .point-text { font:600 12px var(--font-mono); fill:var(--answer); paint-order:stroke; stroke:var(--tool-surface); stroke-width:4px; stroke-linejoin:round; }
   .chart-context { justify-content:space-between; align-items:center; }
-  .calc-open { display:inline; padding:0; border:0; background:none; font:inherit; font-size:12px; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+  .calc-open { display:inline; padding:0; border:0; background:none; font:inherit; font-size:13px; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
   .chart-pop { position:absolute; z-index:5; display:flex; flex-direction:column; max-height:min(72vh,560px); border:1px solid var(--border); border-radius:10px; background:var(--tool-surface); color:var(--tool-ink); box-shadow:0 12px 32px rgb(0 0 0 / .18); }
   .chart-pop[hidden] { display:none; }
   .chart-pop:focus { outline:none; }
   .chart-pop-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:12px 14px 8px; border-bottom:1px solid var(--gridline); }
-  .chart-pop-kicker { font:600 10.5px/1.4 var(--font-sans); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-muted); }
+  .chart-pop-kicker { font:600 10.5px/1.4 var(--font-sans); color:var(--ink-muted); }
   .chart-pop-head h3 { margin:2px 0 0; font:600 15px/1.35 var(--font-serif); color:var(--tool-ink); }
   .chart-pop-close { flex:none; width:32px; height:32px; border:1px solid var(--border); border-radius:6px; background:transparent; color:var(--tool-ink); font-size:18px; line-height:1; cursor:pointer; }
   .chart-pop-close:focus-visible { outline:2px solid var(--tool-accent); outline-offset:2px; }
@@ -352,18 +352,18 @@
   .chart-pop-body li { margin:4px 0; }
   .chart-pop-body b { color:var(--tool-ink); }
   .chart-pop-body a { color:var(--tool-accent); }
-  .pop-note { font-size:11.5px; color:var(--ink-muted); }
+  .pop-note { font-size:13px; color:var(--ink-muted); }
   .reading-layout[data-highlight="benefits"] .hot[data-linked~="benefits"],
   .reading-layout[data-highlight="agi"] .hot[data-linked~="agi"],
   .reading-layout[data-highlight="status"] .hot[data-linked~="status"] { color:var(--fact-ink); text-decoration-style:solid; }
   .analysis-table-wrap { overflow-x:auto; margin:8px 0; }
-  .analysis-table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  .analysis-table { width:100%; border-collapse:collapse; font-size:13px; }
   .analysis-table th, .analysis-table td { text-align:left; padding:6px 10px; border-bottom:1px solid var(--gridline); vertical-align:top; }
-  .analysis-table th { font:600 11px/1.4 var(--font-sans); letter-spacing:.04em; text-transform:uppercase; color:var(--ink-muted); }
+  .analysis-table th { font:600 11px/1.4 var(--font-sans); color:var(--ink-muted); }
   .analysis-table td.num { text-align:right; font-family:var(--font-mono); font-variant-numeric:tabular-nums; color:var(--tool-ink); white-space:nowrap; }
   .analysis-table tr.is-current td { background:var(--answer-wash); }
   .analysis-table tr.is-total td { font-weight:600; color:var(--answer); border-bottom:0; }
-  .analysis-table .cite { font-size:11.5px; color:var(--ink-muted); }
+  .analysis-table .cite { font-size:13px; color:var(--ink-muted); }
   .facts-panel { padding:24px; }
   .facts-panel h2 { font:600 20px/1.35 var(--font-serif); margin:0 0 16px; }
   .fact-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px 28px; align-items:start; }
