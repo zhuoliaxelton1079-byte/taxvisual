@@ -2,39 +2,43 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "S Corporation Basis and Distributions",
+    "title": "S Corporation Basis: How Are Distributions and Losses Treated?",
     "locale": "en",
     "quality_profile": "showcase",
     "feedback_links": false,
     "output": "flowcharts/_build/M6-C2-03-PF.native.html",
     "legend": {
       "entries": {
+        "external": {
+          "label": "Start: facts or question"
+        },
         "database": {
-          "label": "Decision (yes / no)"
-        },
-        "frontend": {
-          "label": "Basis step"
-        },
-        "cloud": {
-          "label": "Tax-free or allowed"
+          "label": "Test (yes / no)"
         },
         "backend": {
-          "label": "Taxed"
+          "label": "Computation or procedure"
         },
         "security": {
-          "label": "Loss suspended"
+          "label": "Tax effect now"
+        },
+        "frontend": {
+          "label": "No tax effect now"
         }
       }
     }
   },
   "lanes": [
     {
+      "id": "start",
+      "label": "S shareholder (§§ 1366–1368)"
+    },
+    {
       "id": "tier",
       "label": "Distribution tiers (§ 1368)"
     },
     {
       "id": "stock",
-      "label": "Stock basis, in order"
+      "label": "Stock basis, in order (§ 1367)"
     },
     {
       "id": "limits",
@@ -42,39 +46,49 @@
     },
     {
       "id": "none",
-      "label": "Suspended loss",
-      "variant": "exception"
+      "label": "Suspended loss (§ 1366(d)(2))"
     }
   ],
   "nodes": [
     {
+      "id": "start",
+      "lane": "start",
+      "col": 0,
+      "type": "external",
+      "icon": "external",
+      "label": "An S shareholder's year",
+      "sublabel": "income, losses, distributions",
+      "tag": "basis; what's taxed or allowed?",
+      "explanation": "Start with one shareholder's year in an S corporation: stock basis at the start of the year, any loans to the corporation, the shareholder's share of income, deductions and losses, and any distributions, plus the corporation's accumulated adjustments account and any C-year earnings and profits. The chart asks three questions. What is the shareholder's basis at year end (IRC § 1367)? How is each distribution taxed (§ 1368)? And how much loss can be deducted this year (§ 1366(d))?"
+    },
+    {
       "id": "s1",
       "lane": "stock",
       "col": 0,
-      "type": "frontend",
-      "icon": "success",
+      "type": "backend",
+      "icon": "neutral",
       "label": "1 · Add increases",
-      "sublabel": "income, tax-exempt, capital",
+      "sublabel": "income, tax-exempt, contributions",
       "tag": "§ 1367(a)(1)",
-      "explanation": "Basis starts the year at last year's ending amount. It first goes up by the shareholder's share of all income items: ordinary income, separately stated income and gain, tax-exempt income and excess depletion (IRC § 1367(a)(1); Reg. § 1.1367-1(f)). New contributions of cash or property also add basis, under the general basis rules (§§ 358, 1012). Increases come first so that this year's income supports this year's distributions and losses. Tax-exempt income and contributions raise stock basis but not the accumulated adjustments account."
+      "explanation": "Basis starts the year at last year's ending amount. It first goes up by the shareholder's share of all income items: ordinary income, separately stated income and gain, tax-exempt income and excess depletion (IRC § 1367(a)(1); Reg. § 1.1367-1(f)). New contributions of cash or property also add basis (§ 358 for stock received in a § 351 exchange; otherwise as a contribution to capital). Increases come first so that this year's income supports this year's distributions and losses. Tax-exempt income and contributions raise stock basis but not the accumulated adjustments account."
     },
     {
       "id": "s2",
       "lane": "stock",
       "col": 1,
-      "type": "frontend",
-      "icon": "success",
+      "type": "backend",
+      "icon": "neutral",
       "label": "2 · Distributions",
-      "sublabel": "reduce basis, not below zero",
+      "sublabel": "tax-free part; not below zero",
       "tag": "§ 1367(a)(2)(A)",
-      "explanation": "Distributions reduce stock basis next, but not below zero (IRC § 1367(a)(2)(A); Reg. § 1.1367-1(f)). How each dollar of a distribution is taxed follows the distribution tiers above. Because distributions come before losses, basis used by a distribution is not available to support the year's loss. Distributions never reduce debt basis."
+      "explanation": "The tax-free part of each distribution reduces stock basis next, but not below zero (IRC § 1367(a)(2)(A); Reg. § 1.1367-1(f)). A dividend from E&P does not reduce basis. How each dollar of a distribution is taxed follows the distribution tiers above. Because distributions come before losses, basis used by a distribution is not available to support the year's loss. Distributions never reduce debt basis."
     },
     {
       "id": "s3",
       "lane": "stock",
       "col": 2,
-      "type": "frontend",
-      "icon": "success",
+      "type": "backend",
+      "icon": "neutral",
       "label": "3 · Nondeductible expenses",
       "sublabel": "unless the (g) election",
       "tag": "§ 1367(a)(2)(D), (E)",
@@ -84,8 +98,8 @@
       "id": "s4",
       "lane": "stock",
       "col": 3,
-      "type": "frontend",
-      "icon": "success",
+      "type": "backend",
+      "icon": "neutral",
       "label": "4 · Losses and deductions",
       "sublabel": "the shareholder's share",
       "tag": "§ 1367(a)(2)(B), (C)",
@@ -98,78 +112,66 @@
       "yOffset": 55,
       "type": "database",
       "icon": "decision",
-      "label": "Distribution over AAA?",
+      "label": "Within AAA?",
       "sublabel": "tested before E&P",
       "tag": "§ 1368(c)(1)",
-      "explanation": "A distribution is first tested against the accumulated adjustments account (IRC § 1368(c)(1)). AAA starts at zero on the first day of S status and tracks taxable S income not yet distributed. The part within AAA is tax-free up to the shareholder's stock basis and reduces stock basis; any amount over basis is capital gain (§ 1368(b)). Distributions cannot reduce AAA below zero, and a net loss for the year does not reduce AAA before the distribution is tested (§ 1368(e)(1)(C)). A corporation with no earnings and profits skips the next tier: the distribution is tax-free to basis and then gain."
-    },
-    {
-      "id": "t_free",
-      "lane": "tier",
-      "col": 1,
-      "yOffset": -55,
-      "type": "cloud",
-      "icon": "success",
-      "label": "Tax-free, basis reduced",
-      "sublabel": "a return of taxed income",
-      "tag": "§ 1368(b)(1)",
-      "explanation": "The distribution within AAA is not taxed. It reduces stock basis dollar for dollar (IRC § 1368(b)(1)). Because the shareholder was already taxed on this income through the K-1, taxing it again would be double tax."
+      "explanation": "A distribution is first tested against the accumulated adjustments account (IRC § 1368(c)(1)). AAA starts at zero on the first day of S status and tracks S-year income, less losses, nondeductible expenses and distributions, that has been taxed to shareholders. The part within AAA, usually all of it, follows the basis test: tax-free up to the shareholder's stock basis, which it reduces, and any amount over basis is capital gain (§ 1368(c)(1), (b)). That can happen when a shareholder's basis is low, for example on gifted stock. Distributions cannot reduce AAA below zero, and a net loss for the year does not reduce AAA before the distribution is tested (§ 1368(e)(1)(C)). A corporation with no earnings and profits has nothing in the next tier: the whole distribution is tax-free to basis and then gain, so for it AAA does not change the tax."
     },
     {
       "id": "t_ep",
       "lane": "tier",
       "col": 2,
-      "yOffset": 55,
+      "yOffset": -55,
       "type": "database",
       "icon": "decision",
-      "label": "Excess over E&P?",
-      "sublabel": "earnings from C-corp years",
+      "label": "Within E&P?",
+      "sublabel": "C-year earnings, after AAA",
       "tag": "§ 1368(c)(2)",
-      "explanation": "If the corporation has accumulated earnings and profits, usually from C-corporation years, the excess over AAA is a dividend up to that amount (IRC § 1368(c)(2)). The corporation can elect, with the consent of all shareholders receiving distributions, to treat distributions as coming from E&P before AAA (§ 1368(e)(3)); the election is made with the return for that year."
+      "explanation": "If the corporation has accumulated earnings and profits, usually from C-corporation years, the excess over AAA is a dividend up to that amount (IRC § 1368(c)(2)). Any part over E&P goes on to the basis test. The corporation can elect, with the consent of all shareholders receiving distributions, to treat distributions as coming from E&P before AAA (§ 1368(e)(3)); the election is made with the return for that year. That election is not drawn here."
     },
     {
       "id": "t_div",
       "lane": "tier",
-      "col": 2,
+      "col": 3,
       "yOffset": -55,
-      "type": "backend",
-      "icon": "neutral",
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Dividend, basis unchanged",
       "sublabel": "taxed at dividend rates",
-      "tag": "§ 1368(c)(2)",
-      "explanation": "The shareholder reports a dividend. The dividend does not reduce stock basis, so basis is the same after it as before (IRC § 1368(c)(2))."
+      "tag": "§§ 1368(c)(2), 1367(a)(2)(A)",
+      "explanation": "The shareholder reports a dividend (IRC § 1368(c)(2)). It does not reduce stock basis, because only distributions that § 1368 makes tax-free reduce basis (§ 1367(a)(2)(A)). It reduces accumulated E&P, not AAA."
     },
     {
       "id": "t_bas",
       "lane": "tier",
-      "col": 3,
+      "col": 2,
       "yOffset": 55,
       "type": "database",
       "icon": "decision",
-      "label": "Excess over stock basis?",
-      "sublabel": "after AAA and E&P",
+      "label": "Within stock basis?",
+      "sublabel": "AAA part, or part over E&P",
       "tag": "§ 1368(c)(3), (b)",
-      "explanation": "What remains after AAA and E&P is applied against stock basis as a tax-free return of capital (IRC § 1368(c)(3), (b)(1)). Any amount that is more than the remaining basis is gain from the sale of stock (§ 1368(b)(2))."
+      "explanation": "The part within AAA and any part over E&P are applied against stock basis as a tax-free return of capital (IRC § 1368(c)(1), (c)(3), (b)(1)). Any amount that is more than the remaining basis is gain from the sale of stock (§ 1368(b)(2))."
     },
     {
       "id": "t_roc",
       "lane": "tier",
       "col": 3,
-      "yOffset": -55,
-      "type": "cloud",
-      "icon": "success",
+      "yOffset": 55,
+      "type": "frontend",
+      "icon": "ring",
       "label": "Tax-free, basis reduced",
-      "sublabel": "return of capital",
+      "sublabel": "AAA or return of capital",
       "tag": "§ 1368(b)(1)",
-      "explanation": "The amount is not taxed and reduces stock basis, to no lower than zero."
+      "explanation": "The amount is not taxed and reduces stock basis, to no lower than zero (IRC § 1368(b)(1)). Within AAA it is a return of income the shareholder was already taxed on through the K-1; past AAA and E&P it is a return of capital."
     },
     {
       "id": "t_gain",
       "lane": "tier",
       "col": 4,
-      "yOffset": -55,
-      "type": "backend",
-      "icon": "neutral",
+      "yOffset": 55,
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Capital gain",
       "sublabel": "long- or short-term by holding",
       "tag": "§ 1368(b)(2)",
@@ -182,10 +184,10 @@
       "yOffset": -55,
       "type": "database",
       "icon": "decision",
-      "label": "Loss over stock basis?",
+      "label": "Loss within stock basis?",
       "sublabel": "basis after steps 1 to 3",
       "tag": "§ 1366(d)(1)(A)",
-      "explanation": "A shareholder can deduct a share of the corporation's loss only up to the adjusted basis of stock plus the basis of loans made to the corporation (IRC § 1366(d)(1)). Stock basis is used first, after the increases, distributions and nondeductible expenses already taken this year. If the loss is within stock basis, it all comes out of stock basis."
+      "explanation": "A shareholder can deduct a share of the corporation's loss only up to the adjusted basis of stock plus the basis of loans made to the corporation (IRC § 1366(d)(1)). Stock basis is used first, after the increases, distributions and nondeductible expenses already taken this year. The part within stock basis comes out of stock basis; any excess goes to the debt basis test."
     },
     {
       "id": "l_debt",
@@ -194,7 +196,7 @@
       "yOffset": 55,
       "type": "database",
       "icon": "decision",
-      "label": "Excess over debt basis?",
+      "label": "Excess within debt basis?",
       "sublabel": "direct shareholder loans",
       "tag": "§ 1366(d)(1)(B)",
       "explanation": "A loss that is more than stock basis reduces the shareholder's basis in direct loans to the corporation (IRC §§ 1366(d)(1)(B), 1367(b)(2)(A)). Only a bona fide loan that runs directly from the shareholder to the corporation has basis (Reg. § 1.1366-2(a)(2)). A bank loan that the shareholder guarantees has none until the shareholder actually pays on the guarantee. The loss is deducted up to debt basis, and anything above it is suspended."
@@ -203,8 +205,8 @@
       "id": "l_ok",
       "lane": "limits",
       "col": 4,
-      "type": "cloud",
-      "icon": "success",
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Deduct, then other limits",
       "sublabel": "at-risk and passive rules",
       "tag": "§§ 1366(d)(1), 465, 469, 461(l)",
@@ -214,26 +216,42 @@
       "id": "l_susp",
       "lane": "none",
       "col": 3,
-      "type": "security",
-      "icon": "failure",
+      "type": "frontend",
+      "icon": "ring",
       "label": "Excess suspended",
       "sublabel": "carried forward",
       "tag": "§ 1366(d)(2)",
-      "explanation": "The loss that exceeds both stock basis and debt basis is suspended. It carries forward without a time limit and is deductible in a later year when the shareholder's basis rises (IRC § 1366(d)(2)(A)). It stays with the shareholder, so it is lost if the shareholder sells all the stock or dies. A transfer to a spouse or former spouse under § 1041 carries it to that person (§ 1366(d)(2)(B)). It carries forward only while the corporation is an S corporation, plus a post-termination transition period (§ 1366(d)(3))."
+      "explanation": "The loss that exceeds both stock basis and debt basis is suspended. It carries forward without a time limit and is deductible in a later year when the shareholder's basis rises (IRC § 1366(d)(2)(A)). It stays with the shareholder, so it is lost if the shareholder sells all the stock or dies. A transfer to a spouse or former spouse under § 1041 carries it to that person (§ 1366(d)(2)(B)). It carries forward only while the corporation is an S corporation, plus a post-termination transition period, when it can be deducted only up to stock basis (§ 1366(d)(3))."
     },
     {
       "id": "r_rest",
       "lane": "none",
       "col": 4,
-      "type": "frontend",
-      "icon": "success",
+      "type": "backend",
+      "icon": "neutral",
       "label": "Next year: restore",
       "sublabel": "debt basis first, then stock",
       "tag": "§ 1367(b)(2)(B)",
-      "explanation": "If debt basis was reduced by losses, a later net increase in basis restores it first, up to its original amount, before it increases stock basis (IRC § 1367(b)(2)(B); Reg. § 1.1367-2(c)(1)). The net increase is the year's increases minus the year's decreases, including distributions and any suspended loss now allowed (Reg. § 1.1367-2(c)(1)). Debt basis is adjusted as of the end of the year (Reg. § 1.1367-2(d)(1)). A loan repaid while its basis is reduced produces gain on the shortfall: capital gain if the debt is a formal note, ordinary income if it is open-account debt (Rev. Rul. 64-162; Rev. Rul. 68-537)."
+      "explanation": "If debt basis was reduced by losses or nondeductible expenses, a later net increase in basis restores it first, up to its original amount, before it increases stock basis (IRC § 1367(b)(2)(B); Reg. § 1.1367-2(c)(1)). A year with a net decrease restores nothing. The net increase is the year's increases minus the year's decreases, including distributions and any suspended loss now allowed (Reg. § 1.1367-2(c)(1)). Debt basis is adjusted as of the end of the year (Reg. § 1.1367-2(d)(1)). A loan repaid while its basis is reduced produces gain on the shortfall: capital gain if the debt is a formal note, ordinary income if it is open-account debt (Rev. Rul. 64-162; Rev. Rul. 68-537)."
+    },
+    {
+      "id": "b_end",
+      "lane": "stock",
+      "col": 4,
+      "type": "frontend",
+      "icon": "ring",
+      "label": "Year-end stock basis",
+      "sublabel": "starting basis for next year",
+      "tag": "§ 1367(a)",
+      "explanation": "What is left after the four steps is the shareholder's stock basis at year end, never below zero. It is the starting basis for next year, and it is the basis used if the shareholder sells the stock (IRC § 1367(a)). Debt basis is adjusted as of the same date."
     }
   ],
   "edges": [
+    {
+      "id": "e_start_s1",
+      "from": "start",
+      "to": "s1"
+    },
     {
       "id": "e_s1",
       "from": "s1",
@@ -261,38 +279,38 @@
     {
       "id": "e_aaa_n",
       "from": "t_aaa",
-      "to": "t_free",
-      "label": "no"
+      "to": "t_bas",
+      "label": "within AAA"
     },
     {
       "id": "e_aaa_y",
       "from": "t_aaa",
       "to": "t_ep",
-      "label": "yes"
+      "label": "excess"
     },
     {
       "id": "e_ep_n",
       "from": "t_ep",
       "to": "t_div",
-      "label": "no"
+      "label": "within E&P"
     },
     {
       "id": "e_ep_y",
       "from": "t_ep",
       "to": "t_bas",
-      "label": "yes"
+      "label": "excess"
     },
     {
       "id": "e_bas_n",
       "from": "t_bas",
       "to": "t_roc",
-      "label": "no"
+      "label": "up to basis"
     },
     {
       "id": "e_bas_y",
       "from": "t_bas",
       "to": "t_gain",
-      "label": "yes"
+      "label": "excess"
     },
     {
       "id": "e_s4",
@@ -304,25 +322,25 @@
       "id": "e_ls_n",
       "from": "l_stock",
       "to": "l_ok",
-      "label": "no"
+      "label": "within stock basis"
     },
     {
       "id": "e_ls_y",
       "from": "l_stock",
       "to": "l_debt",
-      "label": "yes"
+      "label": "excess"
     },
     {
       "id": "e_ld_n",
       "from": "l_debt",
       "to": "l_ok",
-      "label": "no"
+      "label": "up to debt basis"
     },
     {
       "id": "e_ld_y",
       "from": "l_debt",
       "to": "l_susp",
-      "label": "yes",
+      "label": "excess",
       "variant": "dashed"
     },
     {
@@ -330,6 +348,19 @@
       "from": "l_susp",
       "to": "r_rest",
       "label": "later year"
+    },
+    {
+      "id": "e_s4_end",
+      "from": "s4",
+      "to": "b_end",
+      "label": "year end"
+    },
+    {
+      "id": "e_ok_rest",
+      "from": "l_ok",
+      "to": "r_rest",
+      "label": "if debt basis used",
+      "variant": "dashed"
     }
   ],
   "cards": [
@@ -356,7 +387,7 @@
       "dot": "amber",
       "title": "Distribution tiers",
       "items": [
-        "AAA first, tax-free up to basis.",
+        "AAA first: tax-free up to basis, gain over basis.",
         "Then E&P from C years, a dividend.",
         "Then stock basis, tax-free.",
         "Then capital gain."
@@ -369,7 +400,8 @@
         "The year-by-year ledger calculator, which carries these steps across several years.",
         "At-risk (§ 465), passive activity (§ 469) and excess business loss (§ 461(l)) limits, covered by the loss-limitation-order tool.",
         "Property distributions (§ 311(b)), the other adjustments account, post-termination and liquidating distributions.",
-        "Computing gain on repayment of a loan, and the basis of contributed property."
+        "Computing gain on repayment of a loan, and the basis of contributed property.",
+        "The § 1368(e)(3) election to distribute E&P first, and pre-1983 previously taxed income."
       ]
     }
   ]

@@ -1,22 +1,34 @@
 {
   "version": 2,
-  "title": "The S Election: Eligibility, Start and End",
-  "intro": "An S election has a calendar rule and a set of ways to lose it. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
-  "outro": "Check four eligibility tests on every day. File Form 2553 by month 3, day 15, with eligibility on every earlier day of the year, or S status starts the next year. Once in effect, the election ends by revocation, by ceasing to qualify, or after three years of high passive income with C-year earnings and profits, and a five-year wait follows. When a shareholder sells the whole interest mid-year, items follow the days owned unless everyone affected agrees to close the books.",
+  "title": "The S Election: Is It Valid, When Does It Start, and What Ends It?",
+  "intro": "An S election has to be valid, it starts on the first day of a year, and it lasts until something ends it. The chart starts at the top left with one start box: the corporation, its owners and its election. The lanes run in the order a preparer asks: four eligibility tests on the day Form 2553 is filed (§ 1361(b)), the C corporation result if any test fails, the filing deadline and earlier-day test (§ 1362(b)), the three events that end the election (§ 1362(d)), the result when it ends, and last the allocation when a shareholder sells mid-year (§ 1377(a)). Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "outro": "Check four eligibility tests on the day Form 2553 is filed. File by month 3, day 15, with eligibility on every earlier day of the year and every earlier holder's consent, or S status starts the next year. Once in effect, the election ends by revocation, by ceasing to qualify, or after three years of high passive income with C-year earnings and profits, and a five-year wait follows. When a shareholder sells the whole interest mid-year, items follow the days owned unless everyone affected agrees to close the books.",
   "scenes": [
     {
-      "title": "1 · Domestic and an eligible type",
+      "title": "1 · The start",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Start with a corporation, its owners and its election. The chart asks when S status starts, whether it lasts, and when it ends.",
+          "caption": "Start, keep, or end?"
+        }
+      ]
+    },
+    {
+      "title": "2 · Domestic and an eligible type",
       "points": [
         {
           "anchor": "e1",
           "title": "Domestic corporation",
           "text": "The corporation must be domestic and not a bank using the reserve method, an insurance company, a section 936 corporation or a DISC. IRC § 1361(b).",
-          "caption": "Start with the entity itself."
+          "caption": "Start with the entity itself.",
+          "via": "e_start_e1"
         }
       ]
     },
     {
-      "title": "2 · The 100-shareholder limit",
+      "title": "3 · The 100-shareholder limit",
       "points": [
         {
           "anchor": "e2",
@@ -28,7 +40,7 @@
       ]
     },
     {
-      "title": "3 · Permitted shareholders",
+      "title": "4 · Permitted shareholders",
       "points": [
         {
           "anchor": "e3",
@@ -40,7 +52,7 @@
       ]
     },
     {
-      "title": "4 · One class of stock",
+      "title": "5 · One class of stock",
       "action": "parallel",
       "points": [
         {
@@ -60,7 +72,7 @@
       ]
     },
     {
-      "title": "5 · Filing the election",
+      "title": "6 · Filing the election",
       "points": [
         {
           "anchor": "f1",
@@ -72,19 +84,19 @@
       ]
     },
     {
-      "title": "6 · Every earlier day",
+      "title": "7 · Every earlier day",
       "points": [
         {
           "anchor": "f2",
           "via": "f1_y",
           "title": "Eligible and consented",
-          "text": "The corporation must have been eligible on every day of the year before the filing, and every person who held stock before the filing must have consented. IRC § 1362(b)(2).",
+          "text": "The corporation must have been eligible on every day of this tax year before the day Form 2553 was filed, and every person who held stock before the filing must have consented. IRC § 1362(b)(2).",
           "caption": "Check the calendar."
         }
       ]
     },
     {
-      "title": "7 · When it starts",
+      "title": "8 · When it starts",
       "action": "parallel",
       "points": [
         {
@@ -104,7 +116,7 @@
       ]
     },
     {
-      "title": "8 · Revocation",
+      "title": "9 · Revocation",
       "points": [
         {
           "anchor": "t1",
@@ -116,7 +128,7 @@
       ]
     },
     {
-      "title": "9 · Ceasing to qualify",
+      "title": "10 · Ceasing to qualify",
       "points": [
         {
           "anchor": "t2",
@@ -128,7 +140,7 @@
       ]
     },
     {
-      "title": "10 · Passive investment income",
+      "title": "11 · Passive investment income",
       "points": [
         {
           "anchor": "t3",
@@ -140,7 +152,7 @@
       ]
     },
     {
-      "title": "11 · The result",
+      "title": "12 · The result",
       "action": "parallel",
       "points": [
         {
@@ -160,7 +172,7 @@
       ]
     },
     {
-      "title": "12 · A mid-year sale",
+      "title": "13 · A mid-year sale",
       "points": [
         {
           "anchor": "m1",
@@ -172,19 +184,19 @@
       ]
     },
     {
-      "title": "13 · The election to close the books",
+      "title": "14 · The election to close the books",
       "points": [
         {
           "anchor": "m2",
           "via": "m1_y",
           "title": "Everyone affected agrees",
-          "text": "The corporation, the seller and the buyer must all agree. IRC § 1377(a)(2).",
+          "text": "The corporation, the seller and everyone who received the shares must agree; in a redemption, every shareholder of the year. IRC § 1377(a)(2).",
           "caption": "Unanimous agreement needed."
         }
       ]
     },
     {
-      "title": "14 · Two ways to allocate",
+      "title": "15 · Two ways to allocate",
       "action": "parallel",
       "points": [
         {

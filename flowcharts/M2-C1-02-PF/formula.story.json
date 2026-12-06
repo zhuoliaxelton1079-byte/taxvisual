@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "title": "The Individual Tax Formula",
-  "intro": "Every individual return runs the same program: income, then deductions, then tax, then credits and payments. Each step uses the result of the step before it, so the order decides what a deduction or credit is worth. Watch each step, then click any box to read its rule and its Code section.",
+  "title": "The Tax Formula: How Does Income Become a Refund or Balance Due?",
+  "intro": "Every individual return runs the same program: income, then deductions, then tax, then credits and payments. The chart starts at the top left with what the taxpayer received and asks where the year ends: a refund, or a balance due. The lanes run in the order of the formula: income to AGI (§§ 61, 62), with excluded amounts dropping to the lane below, then deductions to taxable income (§ 63), tax and credits (§§ 1, 26), and payments (§§ 31, 6402). Each step uses the result of the step before it, so the order decides what a deduction or credit is worth. Watch each step, then click any box to read its rule and its Code section.",
   "outro": "Gross income minus adjustments is AGI. AGI minus the standard or itemized deduction and the QBI and Schedule 1-A deductions is taxable income. The rates turn taxable income into tax; nonrefundable credits reduce it to no less than zero, and other taxes are added to reach total tax. Payments and refundable credits are then compared with total tax to find the refund or the balance due. A deduction saves its amount times the marginal rate, while a credit saves its full amount.",
   "scenes": [
     {
@@ -16,21 +16,21 @@
       ]
     },
     {
-      "title": "2 · Excluded by law?",
+      "title": "2 · In gross income?",
       "action": "parallel",
       "points": [
         {
           "anchor": "excl",
           "via": "e_recv_excl",
-          "title": "Only a specific section excludes",
-          "text": "Gifts, inheritances, life insurance paid at death, municipal bond interest and qualified scholarships are common exclusions. If no section excludes an amount, it is gross income. IRC §§ 101–140.",
+          "title": "Income unless a section excludes it",
+          "text": "Gifts, inheritances, life insurance paid at death, municipal bond interest and qualified scholarships are common exclusions. If no section excludes an amount, it is gross income. Tips and overtime pay are not excluded; their 2025 deductions come later, after AGI. IRC §§ 101–140.",
           "caption": "Ask whether a specific section excludes the amount."
         },
         {
           "anchor": "excl_out",
-          "via": "e_excl_yes",
+          "via": "e_excl_out",
           "title": "Left out of the formula",
-          "text": "An excluded amount never enters gross income, so no later step taxes it. Tips and overtime pay are not excluded; their 2025 deductions come later, after AGI.",
+          "text": "An excluded amount never enters gross income. Some exclusions are permanent (gifts, municipal bond interest); others only defer tax (401(k) deferrals).",
           "caption": "Excluded amounts drop out here."
         }
       ]
@@ -40,9 +40,9 @@
       "points": [
         {
           "anchor": "gi",
-          "via": "e_excl_no",
+          "via": "e_excl_gi",
           "title": "The total of everything not excluded",
-          "text": "Form 1040 calls this total income. A business or rental enters as its net profit or loss from its own schedule. IRC § 61.",
+          "text": "Every item that is not excluded. Form 1040, line 9 (total income) is the closest line; a business or rental enters as its net profit or loss from its own schedule. IRC § 61.",
           "caption": "Gross income collects every item that is not excluded."
         }
       ]
@@ -156,7 +156,7 @@
           "anchor": "tent",
           "via": "e_ti_tent",
           "title": "Rates in layers",
-          "text": "Each layer of taxable income is taxed at its own rate, from 10% up to 37%. For 2025 a single filer pays 10% on the first $11,925 and 12% on the next layer up to $48,475. Long-term gains and qualified dividends have lower rates. IRC § 1.",
+          "text": "Each layer of taxable income is taxed at its own rate, from 10% up to 37%. For 2025 a single filer pays 10% on the first $11,925 and 12% on the next layer up to $48,475. Long-term gains and qualified dividends have lower rates. IRC § 1. Any alternative minimum tax is added at this step.",
           "caption": "The rates turn taxable income into tax."
         }
       ]

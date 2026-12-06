@@ -2,7 +2,7 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "Netting Gains and Losses: Section 1231 and Capital",
+    "title": "Netting Gains and Losses: Ordinary or Capital, and at What Rate?",
     "locale": "en",
     "quality_profile": "showcase",
     "feedback_links": false,
@@ -10,64 +10,75 @@
     "legend": {
       "entries": {
         "external": {
-          "label": "Property type"
+          "label": "Start: facts or question"
         },
         "database": {
-          "label": "Decision (yes / no)"
-        },
-        "frontend": {
-          "label": "Section 1231 step"
+          "label": "Test (yes / no)"
         },
         "backend": {
-          "label": "Capital netting step"
-        },
-        "messagebus": {
-          "label": "Ordinary result"
-        },
-        "cloud": {
-          "label": "Capital gain result"
+          "label": "Computation or procedure"
         },
         "security": {
-          "label": "Capital loss result"
+          "label": "Tax effect now"
+        },
+        "frontend": {
+          "label": "No tax effect now"
+        },
+        "messagebus": {
+          "label": "Status or category"
         }
       }
     }
   },
   "lanes": [
     {
+      "id": "start",
+      "label": "Ordinary or capital, and at what rate?"
+    },
+    {
       "id": "ord",
-      "label": "Ordinary assets"
+      "label": "Ordinary assets (§ 1221(a))"
     },
     {
       "id": "s1231",
-      "label": "Section 1231 property"
+      "label": "Section 1231 property (§ 1231)"
     },
     {
       "id": "lt",
-      "label": "Long-term capital"
+      "label": "Long-term capital (§ 1(h))"
     },
     {
       "id": "mid",
-      "label": "Netting"
+      "label": "Netting (§ 1222)"
     },
     {
       "id": "st",
-      "label": "Short-term capital"
+      "label": "Short-term capital (§ 1222)"
     },
     {
       "id": "loss",
-      "label": "Net capital loss",
-      "variant": "exception"
+      "label": "Net capital loss (§§ 1211, 1212)"
     }
   ],
   "nodes": [
+    {
+      "id": "start",
+      "lane": "start",
+      "col": 0,
+      "type": "external",
+      "icon": "external",
+      "label": "Property sold or lost",
+      "sublabel": "by sale, exchange, theft or casualty",
+      "tag": "ordinary or capital; what rate?",
+      "explanation": "Start with the year's sales, exchanges, thefts and casualties of property, each with its gain or loss, holding period and type of property. Sort each item first. Inventory and receivables give ordinary income or loss, and a loss on small business stock is ordinary up to a limit. Both boxes sit in the Ordinary assets lane just below; go straight to them. Business property goes to the Section 1231 lane, and a capital asset to the Capital asset box, where its holding period is tested. Then ask, for each item: is the gain or loss ordinary or capital? After netting, what is taxed at which rate, and how much loss can be deducted this year (IRC §§ 1221, 1222, 1231, 1(h), 1211)?"
+    },
     {
       "id": "ordasset",
       "lane": "ord",
       "col": 0,
       "yOffset": -60,
       "type": "external",
-      "icon": "briefcase",
+      "icon": "external",
       "label": "Inventory, receivables",
       "sublabel": "never capital",
       "tag": "§ 1221(a)(1), (4)",
@@ -79,18 +90,18 @@
       "col": 0,
       "yOffset": 60,
       "type": "external",
-      "icon": "briefcase",
+      "icon": "external",
       "label": "Small business stock loss",
       "sublabel": "ordinary up to a limit",
       "tag": "§ 1244(a), (b)",
-      "explanation": "A loss on qualifying small business stock that you bought directly from the company is ordinary, not capital, up to $50,000 a year, or $100,000 on a joint return. Any loss above that is a capital loss and goes into capital netting. A gain on the same stock is still capital. Report the ordinary part on Form 4797, Part II. IRC § 1244."
+      "explanation": "A loss on qualifying small business stock that you bought directly from the company is ordinary, not capital, up to $50,000 a year, or $100,000 on a joint return. Any loss above that is a capital loss. No arrow is drawn for it: take it to the capital asset Held > 1 year? box and on into capital netting. A gain on the same stock is still capital. Report the ordinary part on Form 4797, Part II. IRC § 1244."
     },
     {
       "id": "ord_out",
       "lane": "ord",
       "col": 2,
       "type": "messagebus",
-      "icon": "neutral",
+      "icon": "ring-half",
       "label": "Ordinary income or loss",
       "sublabel": "no capital loss limit",
       "tag": "§§ 64, 65",
@@ -102,7 +113,7 @@
       "col": 0,
       "yOffset": -180,
       "type": "external",
-      "icon": "briefcase",
+      "icon": "external",
       "label": "Business property",
       "sublabel": "depreciable or land",
       "tag": "§§ 1221(a)(2), 1231(b)",
@@ -116,17 +127,17 @@
       "type": "database",
       "icon": "decision",
       "label": "Held > 1 year?",
-      "sublabel": "business property",
+      "sublabel": "livestock: 12 or 24 months",
       "tag": "§ 1231(b)(1), (3)",
-      "explanation": "Test the holding period first. Business property held more than one year is Section 1231 property and goes on to recapture. Held one year or less, its gain or loss is ordinary and skips every netting step. Livestock has longer periods: 24 months for cattle and horses, 12 months for other livestock. On the return: held one year or less, Form 4797, Part II. Held longer, Form 4797, Part I. A depreciable asset sold at a gain starts in Part III, and a casualty or theft starts on Form 4684. IRC § 1231(b)."
+      "explanation": "Test the holding period first. Business property held more than one year is Section 1231 property and goes on to recapture. Held one year or less, its gain or loss is ordinary and skips every netting step. Livestock has its own periods: 24 months or more for cattle and horses, 12 months or more for other livestock (§ 1231(b)(3)). On the return: held one year or less, Form 4797, Part II. Held longer, Form 4797, Part I. A depreciable asset sold at a gain starts in Part III, and a casualty or theft starts on Form 4684. IRC § 1231(b)."
     },
     {
       "id": "recapture",
       "lane": "s1231",
       "col": 2,
       "yOffset": -180,
-      "type": "frontend",
-      "icon": "flag",
+      "type": "backend",
+      "icon": "neutral",
       "label": "Recapture depreciation",
       "sublabel": "sale by sale, before netting",
       "tag": "§§ 1245(a), 1250(a)",
@@ -142,7 +153,7 @@
       "label": "Casualty losses > gains?",
       "sublabel": "casualty and theft items",
       "tag": "§ 1231(a)(4)(C)",
-      "explanation": "Only casualty and theft gains and losses go through this test: on business property, and on investment property held more than one year. Every other item passes straight on to the Section 1231 netting. Net the casualty and theft gains against those losses. If the losses are larger, all of those gains and losses stay out of Section 1231 and are ordinary. If the gains are equal or larger, they all join the Section 1231 netting. A condemnation is not a casualty, so it skips this test (§ 1231(a)(4)(C)). On the return, this test is done on Form 4684, Section B. If gains are equal or larger, the net goes to Form 4797, Part I. If losses are larger, business property losses go to Form 4797, Part II and investment property losses to Schedule A."
+      "explanation": "Only casualty and theft gains and losses go through this test: on business property, and on investment property held more than one year. Every other item takes the no arrow straight on to the Section 1231 netting, whatever the casualty answer. Net the casualty and theft gains against those losses. If the losses are larger, all of those gains and losses stay out of Section 1231 and are ordinary. If the gains are equal or larger, they all join the Section 1231 netting. A condemnation is not a casualty, so it skips this test (§ 1231(a)(4)(C)). On the return, this test is done on Form 4684, Section B. If gains are equal or larger, the net goes to Form 4797, Part I. If losses are larger, business property losses go to Form 4797, Part II and investment property losses to Schedule A."
     },
     {
       "id": "net1231",
@@ -163,7 +174,7 @@
       "col": 2,
       "yOffset": 180,
       "type": "database",
-      "icon": "clock",
+      "icon": "decision",
       "label": "Unrecaptured losses?",
       "sublabel": "past five years",
       "tag": "§ 1231(c)",
@@ -175,11 +186,11 @@
       "col": 3,
       "yOffset": -120,
       "type": "messagebus",
-      "icon": "neutral",
+      "icon": "ring-half",
       "label": "Ordinary income or loss",
       "sublabel": "recapture, casualty",
       "tag": "§§ 1231(a)(4)(C), 1245, 1250",
-      "explanation": "Two Section 1231 results land here: depreciation recapture, and casualty and theft items left out of Section 1231 because those losses were larger. They are reported on Form 4797 and never netted with capital gains or losses. Form 4797, Part II totals them, and the total goes to Schedule 1 and then Form 1040."
+      "explanation": "Two Section 1231 results land here: depreciation recapture, and casualty and theft items left out of Section 1231 because those losses were larger. They are reported on Form 4797, except casualty and theft losses on investment property, which go from Form 4684, Section B to Schedule A. None of them is netted with capital gains or losses. Form 4797, Part II totals them, and the total goes to Schedule 1 and then Form 1040."
     },
     {
       "id": "ordinary2",
@@ -187,7 +198,7 @@
       "col": 3,
       "yOffset": 120,
       "type": "messagebus",
-      "icon": "neutral",
+      "icon": "ring-half",
       "label": "Ordinary income or loss",
       "sublabel": "net loss, lookback",
       "tag": "§ 1231(a)(2), (c)",
@@ -198,8 +209,8 @@
       "lane": "s1231",
       "col": 4,
       "yOffset": 280,
-      "type": "frontend",
-      "icon": "success",
+      "type": "backend",
+      "icon": "neutral",
       "label": "Net § 1231 gain",
       "sublabel": "unrecaptured § 1250 gain split here",
       "tag": "§§ 1231(a), (c); 1(h)(6)",
@@ -212,30 +223,30 @@
       "yOffset": 125,
       "type": "database",
       "icon": "decision",
-      "label": "Collectible?",
-      "sublabel": "art, coins, metals",
+      "label": "Collectible or § 1202?",
+      "sublabel": "coins, art; § 1202 taxed part",
       "tag": "§ 1(h)(5)",
-      "explanation": "Collectibles (art, antiques, coins, stamps, gems, precious metals) are capital assets, but their long-term gain is taxed at up to 28%, so yes sends them to the 28% group. If § 1202 small business stock gets only a partial exclusion (50% or 75%), the part not excluded is taxed at up to 28% and joins that group too. Gain above the per-company cap goes to the 0/15/20% group. Every other long-term capital gain or loss, such as stock, bonds and investment land, answers no. On the return, each sale goes on Form 8949, Part II (long-term), and collectibles gain is also listed on the 28% Rate Gain Worksheet. IRC § 1(h)(4), (5), (7)."
+      "explanation": "Collectibles (art, antiques, coins, stamps, gems, precious metals) are capital assets, but their long-term gain is taxed at up to 28%, so yes sends them to the 28% group. Answer yes also for § 1202 small business stock that gets only a partial exclusion (50%, 60% or 75%): the part not excluded is taxed at up to 28% and joins that group. Gain above the per-company cap answers no and goes to the 0/15/20% group. Every other long-term capital gain or loss, such as stock, bonds and investment land, answers no. On the return, each sale goes on Form 8949, Part II (long-term), and collectibles gain and the taxable § 1202 part are also listed on the 28% Rate Gain Worksheet. IRC § 1(h)(4), (5), (7)."
     },
     {
       "id": "co_lt",
       "lane": "lt",
       "col": 2,
       "yOffset": -250,
-      "type": "security",
-      "icon": "calendar",
+      "type": "frontend",
+      "icon": "ring",
       "label": "Long-term carryover",
       "sublabel": "loops in from Carry forward",
       "tag": "§ 1212(b)(1)(B)",
-      "explanation": "This is the long-term part of last year's Carry forward box, coming back in. Next year it is treated as a long-term capital loss and joins the long-term netting. If it is not used up there, it comes off 28% gain first, then 25%, then 0/15/20%. The short-term part loops back by the dashed arrow into the short-term netting. On the return, this year's Capital Loss Carryover Worksheet, using last year's return, gives this amount, and it is entered in Schedule D, Part II. IRC § 1212(b)(1); Notice 97-59."
+      "explanation": "This is the long-term part of last year's Carry forward box, coming back in. Next year it is a long-term capital loss on Schedule D, Part II. For the rate groups it comes off 28% gain first (28% Rate Gain Worksheet), then 25% gain (Unrecaptured Section 1250 Gain Worksheet), then 0/15/20% gain. The short-term part loops back by the dashed arrow into the short-term netting. On the return, this year's Capital Loss Carryover Worksheet, using last year's return, gives this amount. IRC §§ 1212(b)(1)(B), 1(h)(4)(B)(iii); Notice 97-59."
     },
     {
       "id": "g28",
       "lane": "lt",
       "col": 2,
       "yOffset": -125,
-      "type": "cloud",
-      "icon": "flag",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "28% group",
       "sublabel": "offset 1st · collectibles",
       "tag": "§ 1(h)(4), (5), (7)",
@@ -246,8 +257,8 @@
       "lane": "lt",
       "col": 2,
       "yOffset": 0,
-      "type": "cloud",
-      "icon": "flag",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "25% group",
       "sublabel": "offset 2nd · § 1250 gain",
       "tag": "§ 1(h)(6)",
@@ -258,8 +269,8 @@
       "lane": "lt",
       "col": 2,
       "yOffset": 125,
-      "type": "cloud",
-      "icon": "success",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "0 / 15 / 20% group",
       "sublabel": "offset last · all other",
       "tag": "§ 1(h)(1)(B)-(D)",
@@ -270,7 +281,7 @@
       "lane": "mid",
       "col": 3,
       "type": "backend",
-      "icon": "decision",
+      "icon": "neutral",
       "emphasis": true,
       "label": "Net the two groups",
       "sublabel": "short-term against long-term",
@@ -281,8 +292,8 @@
       "id": "ltgain",
       "lane": "mid",
       "col": 5,
-      "type": "cloud",
-      "icon": "success",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Net capital gain",
       "sublabel": "each group at its own rate",
       "tag": "§§ 1(h), 1222(11)",
@@ -293,11 +304,11 @@
       "lane": "st",
       "col": 0,
       "type": "external",
-      "icon": "calendar",
+      "icon": "external",
       "label": "Capital asset",
       "sublabel": "investment or personal-use",
       "tag": "§§ 1221, 165(c)",
-      "explanation": "Most other property held for investment or personal use, such as stock, bonds, mutual funds, collectibles, investment land, your car or home. A gain on personal-use property counts unless an exclusion applies, such as the home-sale exclusion. A loss on it is not deductible, so it stays out; the exception is a casualty or theft loss allowed under § 165(h). On the return, each sale goes on Form 8949. Sales whose basis was reported to the IRS and need no adjustment can go straight on Schedule D as totals (collectibles excepted). IRC §§ 1221, 165(c)."
+      "explanation": "Most other property held for investment or personal use, such as stock, bonds, mutual funds, collectibles, investment land, your car or home. A gain on personal-use property counts unless an exclusion applies, such as the home-sale exclusion. A loss on personal-use property is not deductible and leaves the chart here, by the dashed arrow. The exception is a casualty or theft loss allowed under § 165(h). Those are netted on Form 4684, Section A, and are capital only if personal casualty gains exceed the losses; otherwise the net loss is an itemized deduction. On the return, each sale goes on Form 8949. Sales whose basis was reported to the IRS and need no adjustment can go straight on Schedule D as totals (collectibles excepted). IRC §§ 1221, 165(c), (h)."
     },
     {
       "id": "held_cap",
@@ -308,7 +319,7 @@
       "label": "Held > 1 year?",
       "sublabel": "capital asset",
       "tag": "§§ 1222, 1223",
-      "explanation": "Held more than one year, the gain or loss is long-term and goes on to the collectibles test. Held one year or less, it is short-term. Gifts (when the donor's basis carries over) and like-kind exchanges carry over the earlier holding period; inherited property is always long-term (§ 1223(9)). On the return: short-term sales go in Form 8949, Part I, and long-term sales in Part II. IRC §§ 1222, 1223."
+      "explanation": "Held more than one year, the gain or loss is long-term and goes on to the collectibles test. Held one year or less, it is short-term. Gifts (when the donor's basis carries over) and like-kind exchanges carry over the earlier holding period; inherited property is always long-term (§ 1223(9)). On the return: short-term sales go in Form 8949, Part I, and long-term sales in Part II. IRC §§ 1222, 1223. One exception has no arrow. Investment property held more than one year that is stolen or destroyed goes to the casualty test in the Section 1231 lane, and condemned investment property goes straight to the Section 1231 netting (§ 1231(a)(3)(A)(ii)(II))."
     },
     {
       "id": "stnet",
@@ -318,25 +329,37 @@
       "label": "Net short-term",
       "sublabel": "STCG minus STCL",
       "tag": "§ 1222(1), (2), (5), (6)",
-      "explanation": "Short-term capital gains minus short-term capital losses, plus any short-term loss carried over from last year. The result is a net short-term gain or a net short-term loss. Section 1231 never feeds this group, because Section 1231 property is always held more than one year. On the return, this is Schedule D, Part I, where last year's short-term carryover is also entered."
+      "explanation": "Short-term capital gains minus short-term capital losses, plus any short-term loss carried over from last year. The result is a net short-term gain or a net short-term loss. Section 1231 never feeds this group, because Section 1231 property is always held more than one year. On the return, this is Schedule D, Part I, where last year's short-term carryover is also entered.",
+      "icon": "neutral"
     },
     {
       "id": "stgain",
       "lane": "st",
       "col": 4,
-      "type": "cloud",
-      "icon": "success",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Net short-term gain",
       "sublabel": "taxed at ordinary rates",
       "tag": "§ 1(a)-(d), (j)",
       "explanation": "Net short-term capital gain is added to the rest of your ordinary income, such as wages, and taxed at your regular bracket rates. On the return, it moves from Schedule D, Part III to Form 1040."
     },
     {
+      "id": "persloss",
+      "lane": "loss",
+      "col": 1,
+      "type": "frontend",
+      "icon": "ring",
+      "label": "Personal-use loss",
+      "sublabel": "no deduction",
+      "tag": "§ 165(c), (h)",
+      "explanation": "A loss on property held for personal use, such as your car, your home or furniture, is not deductible (§ 165(c)). It never enters capital netting. A personal casualty or theft loss is the exception. Under § 165(h), personal casualty gains and losses are netted on Form 4684, Section A. If the gains are larger, all of them are capital gains and losses. If the losses are larger, the net loss is an itemized deduction on Schedule A, and for 2025 only a loss in a federally declared disaster qualifies (§ 165(h)(5))."
+    },
+    {
       "id": "netloss",
       "lane": "loss",
       "col": 3,
-      "type": "security",
-      "icon": "failure",
+      "type": "backend",
+      "icon": "neutral",
       "label": "Net capital loss",
       "sublabel": "short- and long-term parts",
       "tag": "§ 1222(10)",
@@ -347,7 +370,7 @@
       "lane": "loss",
       "col": 4,
       "type": "security",
-      "icon": "neutral",
+      "icon": "ring-dot",
       "label": "Deduct up to the limit",
       "sublabel": "short-term loss first",
       "tag": "§§ 1211(b), 1212(b)(2)",
@@ -357,8 +380,8 @@
       "id": "carry",
       "lane": "loss",
       "col": 5,
-      "type": "security",
-      "icon": "calendar",
+      "type": "frontend",
+      "icon": "ring",
       "label": "Carry forward",
       "sublabel": "keeps its character",
       "tag": "§ 1212(b)",
@@ -366,6 +389,16 @@
     }
   ],
   "edges": [
+    {
+      "id": "e_start_p1231",
+      "from": "start",
+      "to": "p1231"
+    },
+    {
+      "id": "e_start_capasset",
+      "from": "start",
+      "to": "capasset"
+    },
     {
       "id": "e_ord",
       "from": "ordasset",
@@ -432,7 +465,7 @@
       "id": "e_cas_no",
       "from": "casualty",
       "to": "net1231",
-      "label": "no",
+      "label": "no, and all other items",
       "fromSide": "bottom",
       "toSide": "top"
     },
@@ -466,7 +499,7 @@
       "id": "e_look_rest",
       "from": "lookback",
       "to": "lt1231",
-      "label": "the rest",
+      "label": "no, or the rest",
       "fromSide": "bottom",
       "toSide": "left",
       "variant": "emphasis"
@@ -492,6 +525,12 @@
       "id": "e_cap_held",
       "from": "capasset",
       "to": "held_cap"
+    },
+    {
+      "id": "e_cap_pers",
+      "from": "capasset",
+      "to": "persloss",
+      "variant": "dashed"
     },
     {
       "id": "e_held_no",
@@ -612,14 +651,14 @@
   ],
   "cards": [
     {
-      "dot": "violet",
-      "title": "Property types at a glance",
+      "dot": "cyan",
+      "title": "Order of the questions",
       "items": [
-        "Inventory and accounts receivable: ordinary, however long you hold them.",
-        "Business property (depreciable property, land used in the business): ordinary if held one year or less; Section 1231 if held longer.",
-        "Investment and personal-use property: capital, short-term or long-term by holding period. Personal-use losses are not deductible, except a casualty or theft loss allowed under § 165(h).",
-        "Holding period: gifts (when the donor's basis carries over) and like-kind exchanges carry over the earlier holding period; inherited property is always long-term (§ 1223(9)).",
-        "Small business stock (§ 1244): a loss is ordinary up to a yearly limit; the rest of the loss, and any gain, is capital."
+        "Sort each item by type first: inventory and receivables, small business stock, business property, or a capital asset.",
+        "Business property: holding period, recapture, the casualty test, Section 1231 netting, the lookback. Only then does Section 1231 gain join capital netting.",
+        "Capital assets: holding period, then the collectible test, then netting inside each rate group, then long-term against short-term.",
+        "A loss left after netting is deducted up to the limit, and the rest carries forward. Next year the short-term part re-enters the short-term netting (dashed arrow), and the long-term part re-enters at the Long-term carryover box.",
+        "The Forms flow tab follows one taxpayer's numbers through Form 4797, Form 4684, Form 8949, Schedule D and its worksheets."
       ]
     },
     {
@@ -633,38 +672,14 @@
       ]
     },
     {
-      "dot": "cyan",
-      "title": "Read it like a program",
+      "dot": "violet",
+      "title": "Property types at a glance",
       "items": [
-        "Each decision box asks one yes/no question, and its arrows are labeled with the answer. Follow one sale at a time.",
-        "The order never changes: holding period, recapture, the casualty test, Section 1231 netting, the lookback, and only then does Section 1231 gain join capital netting.",
-        "Carry forward loops back. Next year the short-term part re-enters the short-term netting (dashed arrow), and the long-term part re-enters at the Long-term carryover box.",
-        "If both capital groups end in gains, nothing offsets, so both results apply in the same year."
-      ]
-    },
-    {
-      "dot": "emerald",
-      "title": "Where it's reported",
-      "items": [
-        "Form 8949: each sale of a capital asset, short-term in Part I and long-term in Part II.",
-        "Schedule D: short-term totals in Part I, long-term totals in Part II, and the combination and loss limit in Part III.",
-        "Form 4797: recapture in Part III, Section 1231 netting and the lookback in Part I, ordinary gains and losses in Part II.",
-        "Form 4684, Section B: the casualty and theft test for business and investment property.",
-        "Worksheets in the Schedule D instructions: 28% Rate Gain, Unrecaptured Section 1250 Gain, Capital Loss Carryover, and the Schedule D Tax Worksheet.",
-        "The Forms flow tab follows one taxpayer's numbers through these forms line by line."
-      ]
-    },
-    {
-      "dot": "slate",
-      "title": "IRC quick reference",
-      "items": [
-        "§ 1(h): capital gain rates and the 28%, 25% and 0/15/20% groups · § 1(h)(11): qualified dividends",
-        "§§ 64, 65: ordinary income and loss · § 165(c): personal-use losses · § 165(g): worthless securities · § 121: home-sale exclusion",
-        "§ 1091: wash sales · § 1202: small business stock exclusion · § 1244: small business stock ordinary loss",
-        "§ 1211(b): loss limit · § 1212(b): carryforward · § 1221: capital asset · § 1222: netting terms · § 1223: holding period",
-        "§ 1231(a): business property netting · § 1231(c): lookback · § 1239: related-party ordinary gain",
-        "§ 1245, § 1250: depreciation recapture · § 291: corporate recapture",
-        "§ 453(i): recapture on installment sales · § 1411: net investment income tax · Notice 97-59: rate-group netting"
+        "Inventory and accounts receivable: ordinary, however long you hold them.",
+        "Business property (depreciable property, land used in the business): ordinary if held one year or less; Section 1231 if held longer.",
+        "Investment and personal-use property: capital, short-term or long-term by holding period. A loss on personal-use property is not deductible. Personal casualty and theft losses are netted on Form 4684, Section A under § 165(h) and are capital only if the gains are larger.",
+        "Holding period: gifts (when the donor's basis carries over) and like-kind exchanges carry over the earlier holding period; inherited property is always long-term (§ 1223(9)).",
+        "Small business stock (§ 1244): a loss is ordinary up to a yearly limit; the rest of the loss, and any gain, is capital."
       ]
     },
     {

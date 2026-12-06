@@ -1,22 +1,34 @@
 {
   "version": 2,
   "title": "Which Authority Controls?",
-  "intro": "Two sources give different answers to the same tax question. Which one do you follow? The answer depends on two things: what kind of source each one is, and, for a court decision, which court your case would go to. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
-  "outro": "Sort the sources first. A secondary source never beats a primary one. Among the rest, the Code beats a regulation, a regulation beats a ruling, and another taxpayer's private letter ruling gives you nothing to rely on. For a court decision, ask whose court it is: the Supreme Court binds everyone, a Court of Appeals binds the courts in its own circuit, and any other decision is persuasive only.",
+  "intro": "Two sources give different answers to the same tax question. Which one do you follow? The chart starts at the top left with one box: the two sources and that question. The next lane sorts the sources by kind: is one secondary, and is one a court decision? Below it, the Code and IRS guidance lane runs from the Code through regulations to private letter rulings and published guidance. The court decisions lane runs from the Supreme Court to your own circuit and the Tax Court's reported opinions. The bottom lane holds the sources that don't bind you. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "outro": "Sort the sources first. A secondary source never beats a primary one. Among the rest, the Code beats a regulation, a regulation beats a ruling, your own private letter ruling protects you, and another taxpayer's gives you nothing to rely on. For a court decision, ask whose court it is: the Supreme Court binds everyone, a Court of Appeals binds the courts in its own circuit, the Tax Court follows its own reported opinions, and any other decision is persuasive only.",
   "scenes": [
     {
-      "title": "1 · Two sources disagree",
+      "title": "1 · The start",
+      "points": [
+        {
+          "anchor": "facts",
+          "title": "Facts and question",
+          "text": "Two sources give different answers to the same question. The chart asks which one controls for you.",
+          "caption": "Two sources, one question."
+        }
+      ]
+    },
+    {
+      "title": "2 · Two sources disagree",
       "points": [
         {
           "anchor": "start",
           "title": "Primary or secondary?",
           "text": "Primary authority is the law and its official sources: the Code, treaties, regulations, IRS rulings and court decisions. Secondary authority explains the law: IRS publications, form instructions, the Internal Revenue Manual and journal articles.",
-          "caption": "First sort each source by kind."
+          "caption": "First sort each source by kind.",
+          "via": "e_facts_start"
         }
       ]
     },
     {
-      "title": "2 · A secondary source loses",
+      "title": "3 · A secondary source loses",
       "points": [
         {
           "anchor": "res_primary",
@@ -28,7 +40,7 @@
       ]
     },
     {
-      "title": "3 · Both are primary",
+      "title": "4 · Both are primary",
       "points": [
         {
           "anchor": "court",
@@ -40,7 +52,7 @@
       ]
     },
     {
-      "title": "4 · The Code",
+      "title": "5 · The Code",
       "action": "parallel",
       "points": [
         {
@@ -60,7 +72,7 @@
       ]
     },
     {
-      "title": "5 · Regulations",
+      "title": "6 · Regulations",
       "action": "parallel",
       "points": [
         {
@@ -80,19 +92,39 @@
       ]
     },
     {
-      "title": "6 · Another taxpayer's ruling",
+      "title": "7 · Private letter rulings",
       "action": "parallel",
       "points": [
         {
           "anchor": "plr",
           "via": "e_reg_no",
-          "title": "Someone else's PLR?",
-          "text": "A private letter ruling answers one taxpayer's question about that taxpayer's own transaction. The Code says it may not be used or cited as precedent (IRC § 6110(k)(3)).",
+          "title": "Is one a PLR?",
+          "text": "A private letter ruling answers one taxpayer's question about that taxpayer's own transaction. The Code says it may not be used or cited as precedent (IRC § 6110(k)(3)). So ask whose ruling it is.",
+          "caption": "Look for a private letter ruling."
+        },
+        {
+          "anchor": "own_plr",
+          "via": "e_plr_yes",
+          "title": "Issued to you?",
+          "text": "Only the taxpayer who asked for the ruling may rely on it.",
           "caption": "Check who the ruling was written for."
+        }
+      ]
+    },
+    {
+      "title": "8 · Yours or someone else's",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "res_ownplr",
+          "via": "e_own_yes",
+          "title": "Your ruling protects you",
+          "text": "If the facts you gave were complete and accurate, the IRS is generally bound by your ruling, even against a revenue ruling. A revocation generally applies only going forward.",
+          "caption": "Your own PLR binds the IRS for you."
         },
         {
           "anchor": "res_noplr",
-          "via": "e_plr_yes",
+          "via": "e_own_no",
           "title": "You can't rely on it",
           "text": "You may read another taxpayer's ruling to see how the IRS analyzed a similar question. The IRS is still free to treat you differently.",
           "caption": "A PLR protects only the taxpayer who asked."
@@ -100,7 +132,7 @@
       ]
     },
     {
-      "title": "7 · Published IRS guidance",
+      "title": "9 · Published IRS guidance",
       "points": [
         {
           "anchor": "res_ruling",
@@ -112,38 +144,38 @@
       ]
     },
     {
-      "title": "8 · Court decisions",
+      "title": "10 · Court decisions",
       "points": [
         {
           "anchor": "scotus",
           "via": "e_court_yes",
           "title": "Which court decided it?",
-          "text": "Tax cases start in the Tax Court, a District Court or the Court of Federal Claims. Appeals go to a Court of Appeals, and the Supreme Court sits above them all.",
+          "text": "Tax cases start in the Tax Court, a District Court or the Court of Federal Claims. Appeals go to a Court of Appeals, and the Supreme Court sits above them all. First ask: did the Supreme Court decide it?",
           "caption": "Start at the top of the court ladder."
         }
       ]
     },
     {
-      "title": "9 · The Supreme Court",
+      "title": "11 · The Supreme Court",
       "points": [
         {
           "anchor": "res_all",
           "via": "e_sc_yes",
           "title": "Binds every court",
-          "text": "A Supreme Court decision binds every lower federal court and the IRS, wherever the taxpayer lives. Only Congress can change the result, by amending the Code.",
+          "text": "A Supreme Court decision binds every lower federal court and the IRS, wherever the taxpayer lives. For a decision about what the Code means, Congress can change the result by amending the Code.",
           "caption": "The Supreme Court binds everyone."
         }
       ]
     },
     {
-      "title": "10 · Your own circuit",
+      "title": "12 · Your own circuit",
       "action": "parallel",
       "points": [
         {
           "anchor": "circuit",
           "via": "e_sc_no",
           "title": "Where would your appeal go?",
-          "text": "A Tax Court case is appealed to the Court of Appeals for the circuit where the individual taxpayer lives (IRC § 7482(b)(1)). A Wisconsin taxpayer appeals to the 7th Circuit.",
+          "text": "A Tax Court case is appealed to the Court of Appeals for the circuit where the individual taxpayer lived when the petition was filed (IRC § 7482(b)(1)). In a refund suit, it is the circuit over the trial court, or the Federal Circuit for the Court of Federal Claims. A Wisconsin taxpayer appeals to the 7th Circuit.",
           "caption": "Where the taxpayer lives decides the circuit."
         },
         {
@@ -156,13 +188,33 @@
       ]
     },
     {
-      "title": "11 · Everything else",
+      "title": "13 · Reported Tax Court opinions",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "tc_rep",
+          "via": "e_cir_no",
+          "title": "Reported Tax Court opinion?",
+          "text": "If your case is in the Tax Court, check whether the decision is a reported opinion or a memo.",
+          "caption": "Regular opinions are precedent; memos are not."
+        },
+        {
+          "anchor": "res_tc",
+          "via": "e_tcr_yes",
+          "title": "The Tax Court follows it",
+          "text": "The Tax Court follows its own reported opinions, unless the taxpayer's circuit has decided the other way.",
+          "caption": "The Tax Court follows its own precedent."
+        }
+      ]
+    },
+    {
+      "title": "14 · Everything else",
       "points": [
         {
           "anchor": "res_persuasive",
-          "via": "e_cir_no",
+          "via": "e_tcr_no",
           "title": "Persuasive only",
-          "text": "Another circuit's decision, a District Court decision or a Tax Court memorandum decision does not bind the court hearing your case. The court may follow its reasoning, or not. The Tax Court does follow its own reported opinions unless the taxpayer's circuit disagrees.",
+          "text": "Another circuit's decision, a District Court decision or a Tax Court memorandum decision does not bind the court hearing your case. The court may follow its reasoning, or not. The other source still stands, so compare it on the Code and IRS guidance path.",
           "caption": "Another court's view can persuade but not bind."
         }
       ]

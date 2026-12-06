@@ -9,66 +9,74 @@
     "output": "flowcharts/_build/M1-C1-06-PF.native.html",
     "legend": {
       "entries": {
-        "database": {
-          "label": "Decision (yes / no)"
-        },
-        "cloud": {
-          "label": "This source controls"
-        },
-        "backend": {
-          "label": "Weighed, not controlling"
-        },
         "external": {
-          "label": "Persuasive only"
+          "label": "Start: facts or question"
         },
-        "security": {
-          "label": "No weight for you"
+        "database": {
+          "label": "Test (yes / no)"
+        },
+        "messagebus": {
+          "label": "Status or category"
         }
       }
     }
   },
   "lanes": [
     {
+      "id": "start",
+      "label": "Which authority controls?"
+    },
+    {
       "id": "kind",
       "label": "Kind of source"
     },
     {
       "id": "admin",
-      "label": "Code and IRS guidance"
+      "label": "Code and IRS guidance (§ 7805)"
     },
     {
       "id": "courts",
-      "label": "Court decisions"
+      "label": "Court decisions (§ 7482)"
     },
     {
       "id": "none",
-      "label": "Not binding on you",
-      "variant": "exception"
+      "label": "Not binding on you"
     }
   ],
   "nodes": [
+    {
+      "id": "facts",
+      "lane": "start",
+      "col": 0,
+      "type": "external",
+      "icon": "external",
+      "label": "Two sources disagree",
+      "sublabel": "on the same tax question",
+      "tag": "which one controls?",
+      "explanation": "Start with two sources that give different answers to the same tax question: a Code section, a regulation, an IRS ruling or publication, a court decision, or an article. The chart asks one question: which source controls for this taxpayer? The answer depends on what kind of source each one is and, for a court decision, which court the taxpayer's case would go to."
+    },
     {
       "id": "start",
       "lane": "kind",
       "col": 0,
       "type": "database",
       "icon": "decision",
-      "label": "Start: is one secondary?",
+      "label": "Is one secondary?",
       "sublabel": "a publication, IRM, article",
       "tag": "primary vs. secondary",
-      "explanation": "Start with two sources that give different answers to the same question. Primary authority is the law itself and the official sources that make or interpret it: the Internal Revenue Code, treaties, Treasury regulations, IRS rulings and procedures, and court decisions. Secondary authority explains the law without being the law: IRS publications, form instructions, the Internal Revenue Manual, audit technique guides, and articles in tax journals. If one of the two sources is secondary, it loses."
+      "explanation": "Primary authority is the law itself and the official sources that make or interpret it: the Internal Revenue Code, treaties, Treasury regulations, IRS rulings and procedures, and court decisions. Secondary authority explains the law without being the law: IRS publications, form instructions, the Internal Revenue Manual, audit technique guides, and articles in tax journals. If one of the two sources is secondary, it loses."
     },
     {
       "id": "res_primary",
       "lane": "kind",
       "col": 1,
       "yOffset": -55,
-      "type": "cloud",
-      "icon": "success",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Follow the primary source",
       "sublabel": "secondary has no legal weight",
       "tag": "primary authority",
-      "explanation": "A secondary source has no legal weight in a dispute. An IRS publication is the IRS's own plain-language summary, and the IRS is not bound by it; a taxpayer who relied on a publication still owes the tax the Code requires. Use secondary sources to find and understand the primary authority, then cite the primary authority. If both sources are secondary, neither controls: go find the primary authority behind them."
+      "explanation": "A secondary source has no legal weight in a dispute. An IRS publication is the IRS's own plain-language summary, and the IRS is not bound by it; a taxpayer who relied on a publication still owes the tax the Code requires. Use secondary sources to find and understand the primary authority, then cite the primary authority. If both sources are secondary, neither controls: go find the primary authority behind them. Good-faith reliance on a publication may still help show reasonable cause against a penalty (§ 6664(c)), but publications are not authority for the substantial-authority test (Reg. § 1.6662-4(d)(3)(iii))."
     },
     {
       "id": "court",
@@ -80,7 +88,7 @@
       "label": "Is one a court decision?",
       "sublabel": "both sources are primary",
       "tag": "judicial authority",
-      "explanation": "Primary authority comes from three branches: Congress writes the Code, Treasury and the IRS issue regulations and rulings, and the courts decide disputes. When a court decision conflicts with a regulation or a ruling, the question becomes whether that decision binds the court that would hear your case. A binding decision on what the statute means usually controls over a contrary regulation or ruling. Courts decide for themselves what a statute means and no longer defer to the agency's reading (Loper Bright Enterprises v. Raimondo, 603 U.S. 369 (2024)). Earlier decisions that relied on Chevron deference still stand. Where the Code expressly delegates a question to Treasury, a court checks only that the regulation stays within the delegation."
+      "explanation": "Primary authority comes from three branches: Congress writes the Code, Treasury and the IRS issue regulations and rulings, and the courts decide disputes. When a court decision conflicts with a regulation or a ruling, the question becomes whether that decision binds the court that would hear your case. A binding decision on what the statute means usually controls over a contrary regulation or ruling. Courts decide for themselves what a statute means and no longer defer to the agency's reading (Loper Bright Enterprises v. Raimondo, 603 U.S. 369 (2024)). Earlier decisions that relied on Chevron deference still stand. Where the Code expressly delegates a question to Treasury, a court checks that the regulation stays within the delegation and was reasonably made. If Congress amended the Code section after the decision, the amended statute controls and the decision no longer governs that point: answer no and go to the Code test."
     },
     {
       "id": "code",
@@ -92,17 +100,17 @@
       "label": "Code or treaty involved?",
       "sublabel": "a statute or a treaty",
       "tag": "26 U.S.C.; treaties",
-      "explanation": "The Internal Revenue Code is Title 26 of the United States Code, enacted by Congress under its taxing power. A tax treaty is made by the President with the consent of the Senate. Every regulation and ruling exists to carry out the Code and the treaties. If the other source is a regulation, a revenue ruling or a publication, ask whether it can be read consistently with the statute or treaty."
+      "explanation": "The Internal Revenue Code is Title 26 of the United States Code, enacted by Congress under its taxing power. A tax treaty is made by the President with the consent of the Senate. Every regulation and ruling exists to carry out the Code and the treaties. If the other source is a regulation or a piece of IRS guidance, ask whether it can be read consistently with the statute or treaty."
     },
     {
       "id": "res_code",
       "lane": "admin",
       "col": 2,
       "yOffset": 55,
-      "type": "cloud",
-      "icon": "success",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Statute or treaty controls",
-      "sublabel": "a conflicting rule is invalid",
+      "sublabel": "a contrary reg or ruling fails",
       "tag": "§§ 7805(a), 7852(d)",
       "explanation": "A regulation or ruling that contradicts the Code or a treaty is invalid, and a court will not apply it. Treasury's power to write regulations comes from the Code (IRC § 7805(a)), so a regulation cannot change what the statute says. Only Congress can change the Code, and when it does, the newer statute controls. A treaty and the Code have equal rank (IRC § 7852(d)(1)). Courts first try to read them together. If they truly conflict, the one adopted later generally controls (Whitney v. Robertson, 124 U.S. 190 (1888))."
     },
@@ -123,8 +131,8 @@
       "lane": "admin",
       "col": 3,
       "yOffset": 55,
-      "type": "cloud",
-      "icon": "success",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "The regulation controls",
       "sublabel": "over a ruling or procedure",
       "tag": "Treas. Reg.",
@@ -137,18 +145,18 @@
       "yOffset": -55,
       "type": "database",
       "icon": "decision",
-      "label": "Someone else's PLR?",
+      "label": "Is one a PLR?",
       "sublabel": "a private letter ruling",
       "tag": "§ 6110(k)(3)",
-      "explanation": "A private letter ruling is the IRS's written answer to one taxpayer's request about that taxpayer's own transaction. It is primary authority, but the Code limits who may use it: a written determination may not be used or cited as precedent (IRC § 6110(k)(3)). Only the taxpayer who asked for it may rely on it, and only if the facts were stated fully and accurately. A technical advice memorandum works the same way."
+      "explanation": "A private letter ruling is the IRS's written answer to one taxpayer's request about that taxpayer's own transaction. It is primary authority, but the Code limits who may use it: a written determination may not be used or cited as precedent (IRC § 6110(k)(3)). A technical advice memorandum works the same way. If one source is a private letter ruling, answer yes and ask next whose ruling it is."
     },
     {
       "id": "res_ruling",
       "lane": "admin",
       "col": 4,
       "yOffset": 55,
-      "type": "backend",
-      "icon": "neutral",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Published IRS guidance",
       "sublabel": "the IRS follows it",
       "tag": "Rev. Rul., Rev. Proc.",
@@ -157,9 +165,9 @@
     {
       "id": "res_noplr",
       "lane": "none",
-      "col": 4,
-      "type": "security",
-      "icon": "failure",
+      "col": 5,
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "You can't rely on it",
       "sublabel": "it binds one taxpayer only",
       "tag": "§ 6110(k)(3)",
@@ -182,12 +190,12 @@
       "lane": "courts",
       "col": 2,
       "yOffset": 55,
-      "type": "cloud",
-      "icon": "success",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Binds every court",
-      "sublabel": "for every taxpayer",
+      "sublabel": "unless the Code is later changed",
       "tag": "U.S. Supreme Court",
-      "explanation": "A Supreme Court decision binds every lower federal court, whatever circuit the taxpayer lives in. The IRS must follow it too. Only Congress can change the result, by amending the Code."
+      "explanation": "A Supreme Court decision binds every lower federal court, whatever circuit the taxpayer lives in. The IRS must follow it too. For a decision about what the Code means, Congress can change the result by amending the Code; otherwise only the Supreme Court itself can overrule it."
     },
     {
       "id": "circuit",
@@ -199,15 +207,15 @@
       "label": "From your own circuit?",
       "sublabel": "where your appeal would go",
       "tag": "§ 7482(b)",
-      "explanation": "A Tax Court decision is appealed to the Court of Appeals for the circuit where the individual taxpayer lives, or where a corporation has its principal place of business (IRC § 7482(b)(1)). There are eleven numbered circuits plus the D.C. Circuit. A taxpayer in Wisconsin appeals to the 7th Circuit; a taxpayer in California, to the 9th."
+      "explanation": "A Tax Court decision is appealed to the Court of Appeals for the circuit where the individual taxpayer had a legal residence when the Tax Court petition was filed, or where a corporation has its principal place of business or principal office (IRC § 7482(b)(1)(A), (B)). There are eleven numbered circuits plus the D.C. Circuit. A taxpayer in Wisconsin appeals to the 7th Circuit; a taxpayer in California, to the 9th. In a refund suit, the binding Court of Appeals is the one over the trial court: the circuit where the District Court sits, or the Federal Circuit for the Court of Federal Claims. Answer yes if the decision comes from that court."
     },
     {
       "id": "res_circuit",
       "lane": "courts",
       "col": 3,
       "yOffset": 55,
-      "type": "cloud",
-      "icon": "success",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Binds your trial courts",
       "sublabel": "Tax Court follows it",
       "tag": "Golsen, 54 T.C. 742",
@@ -216,16 +224,69 @@
     {
       "id": "res_persuasive",
       "lane": "none",
-      "col": 3,
-      "type": "external",
-      "icon": "neutral",
+      "col": 4,
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Persuasive only",
-      "sublabel": "except reported Tax Court",
+      "sublabel": "other circuits, trial courts, memos",
       "tag": "judicial authority",
-      "explanation": "A decision from another circuit, a District Court decision, or a Tax Court memorandum decision does not bind the court that hears your case. The court may find its reasoning convincing and follow it, or not. A reported (regular) Tax Court opinion is different: it binds the Tax Court itself, which follows its own reported opinions unless the taxpayer's circuit has decided the issue the other way. Memorandum decisions are not precedent."
+      "explanation": "A decision from another circuit, a District Court decision, or a Tax Court memorandum decision does not bind the court that hears your case. The court may find its reasoning convincing and follow it, or not. Memorandum decisions are not precedent. The other source still stands: if it is the Code, a regulation or a ruling, compare it on the Code and IRS guidance path. The IRS will follow its own guidance, and the court may adopt the decision's reasoning, but nothing obliges it to."
+    },
+    {
+      "id": "own_plr",
+      "lane": "admin",
+      "col": 5,
+      "yOffset": -55,
+      "type": "database",
+      "icon": "decision",
+      "label": "Issued to you?",
+      "sublabel": "your own private letter ruling",
+      "tag": "who asked for it",
+      "explanation": "Only the taxpayer who asked for a private letter ruling may rely on it. Answer yes if the ruling was issued to this taxpayer about this transaction. Answer no if it was issued to anyone else, however similar the facts."
+    },
+    {
+      "id": "res_ownplr",
+      "lane": "admin",
+      "col": 5,
+      "yOffset": 55,
+      "type": "messagebus",
+      "icon": "ring-half",
+      "label": "Your ruling protects you",
+      "sublabel": "if the facts were stated fully",
+      "tag": "Rev. Proc. 2026-1",
+      "explanation": "The IRS is generally bound by a private letter ruling for the taxpayer it was issued to, even where a revenue ruling or other published guidance says otherwise, as long as the facts in the request were complete and accurate and the transaction was carried out as described. The IRS may revoke or modify the ruling, for example after a change in the law, but a revocation generally applies only going forward for that taxpayer (Rev. Proc. 2026-1). A court is not bound by the ruling; it binds the IRS."
+    },
+    {
+      "id": "tc_rep",
+      "lane": "courts",
+      "col": 4,
+      "yOffset": -55,
+      "type": "database",
+      "icon": "decision",
+      "label": "Reported Tax Court opinion?",
+      "sublabel": "and your case is in Tax Court",
+      "tag": "regular, not memo",
+      "explanation": "The Tax Court issues regular (reported) opinions and memorandum decisions. Answer yes if the decision is a reported Tax Court opinion and your case would be heard in the Tax Court. Answer no for a memorandum decision, or if your case would go to a District Court or the Court of Federal Claims."
+    },
+    {
+      "id": "res_tc",
+      "lane": "courts",
+      "col": 4,
+      "yOffset": 55,
+      "type": "messagebus",
+      "icon": "ring-half",
+      "label": "The Tax Court follows it",
+      "sublabel": "unless your circuit disagrees",
+      "tag": "Tax Court precedent",
+      "explanation": "The Tax Court generally follows its own reported opinions, unless the Court of Appeals for the taxpayer's circuit has decided the issue the other way (Golsen v. Commissioner, 54 T.C. 742 (1970)). A reported Tax Court opinion does not bind a District Court or the Court of Federal Claims, and memorandum decisions are not precedent."
     }
   ],
   "edges": [
+    {
+      "id": "e_facts_start",
+      "from": "facts",
+      "to": "start"
+    },
     {
       "id": "e_start_yes",
       "from": "start",
@@ -283,9 +344,8 @@
     {
       "id": "e_plr_yes",
       "from": "plr",
-      "to": "res_noplr",
-      "label": "yes",
-      "variant": "dashed"
+      "to": "own_plr",
+      "label": "yes"
     },
     {
       "id": "e_sc_yes",
@@ -308,6 +368,31 @@
     {
       "id": "e_cir_no",
       "from": "circuit",
+      "to": "tc_rep",
+      "label": "no"
+    },
+    {
+      "id": "e_own_yes",
+      "from": "own_plr",
+      "to": "res_ownplr",
+      "label": "yes"
+    },
+    {
+      "id": "e_own_no",
+      "from": "own_plr",
+      "to": "res_noplr",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_tcr_yes",
+      "from": "tc_rep",
+      "to": "res_tc",
+      "label": "yes"
+    },
+    {
+      "id": "e_tcr_no",
+      "from": "tc_rep",
       "to": "res_persuasive",
       "label": "no",
       "variant": "dashed"

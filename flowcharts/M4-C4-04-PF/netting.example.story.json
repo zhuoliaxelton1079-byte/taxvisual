@@ -5,25 +5,49 @@
   "outro": "Year 1 ended with $58,000 of net capital gain taxed in three rate groups ($1,000 at up to 28%, $50,000 at up to 25%, $7,000 at 0/15/20%) and $35,000 of net ordinary income from the business property. Year 2 ended with a $3,000 deduction and $7,000 carried forward, which re-entered the netting in Year 3. Only regular income tax rates are shown; the 3.8% net investment income tax is left out.",
   "scenes": [
     {
-      "title": "Year 1 · 1 · Morgan's sales",
+      "title": "1 · The facts",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "The facts",
+          "text": "Morgan, a single filer, runs a small business and invests on the side. In Year 1 Morgan sells equipment, a building, business land, a delivery truck, gold coins and four stocks, and a machine is stolen. In Year 2 Morgan sells two stocks at a loss. Year 3 brings back what was not used.",
+          "caption": "Step 1: the facts."
+        }
+      ]
+    },
+    {
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "The question",
+          "text": "For each year: what is ordinary, what is capital, and at what rate? When losses win, how much can Morgan deduct, and what carries forward?",
+          "caption": "Step 2: the question."
+        }
+      ]
+    },
+    {
+      "title": "Year 1 · 3 · Morgan's sales",
       "action": "parallel",
       "points": [
         {
           "anchor": "p1231",
           "title": "Five business-property dispositions",
           "text": "Equipment: cost $50,000, depreciation $30,000, sold for $35,000, held three years. Building: held eight years, cost $300,000, straight-line depreciation $80,000, sold for $340,000. Land used in the business: held eight years, basis $60,000, sold for $40,000. A delivery truck held eight months, sold at a $4,000 loss. A machine held four years was stolen (adjusted basis $6,000, no insurance); the theft was discovered in Year 1 with no prospect of recovery. On the forms: the equipment and building go in Form 4797, Part III; the land in Part I, line 2; the truck in Part II, line 10; and the theft on Form 4684, Section B.",
-          "caption": "Year 1: four sales and one theft of business property."
+          "caption": "Year 1: four sales and one theft of business property.",
+          "via": "e_start_p1231"
         },
         {
           "anchor": "capasset",
           "title": "Five capital-asset sales",
           "text": "Gold coins held five years: $8,000 gain. Stock A held three years: $12,000 gain. Stock B held two years: $25,000 loss. Stock C held four months: $9,000 loss. Stock D held six months: $2,000 gain. On the forms: Stocks C and D go in Form 8949, Part I; the coins and Stocks A and B in Part II.",
-          "caption": "And five sales of investments."
+          "caption": "And five sales of investments.",
+          "via": "e_start_capasset"
         }
       ]
     },
     {
-      "title": "Year 1 · 2 · The truck fails the holding test",
+      "title": "Year 1 · 4 · The truck fails the holding test",
       "points": [
         {
           "anchor": "hold_bus",
@@ -42,7 +66,7 @@
       ]
     },
     {
-      "title": "Year 1 · 3 · Recapture",
+      "title": "Year 1 · 5 · Recapture",
       "points": [
         {
           "anchor": "recapture",
@@ -61,13 +85,13 @@
       ]
     },
     {
-      "title": "Year 1 · 4 · The casualty test",
+      "title": "Year 1 · 6 · The casualty test",
       "points": [
         {
           "anchor": "casualty",
           "via": "e_rec_cas",
           "title": "Only the stolen machine is tested",
-          "text": "The theft is the only casualty or theft item: a $6,000 loss against $0 of casualty gains. The building and land sales pass straight through. On the forms: Form 4684, Section B, line 20 is the $6,000 basis, line 21 the $0 of insurance, and line 28 the $6,000 loss.",
+          "text": "The theft is the only casualty or theft item: a $6,000 loss against $0 of casualty gains. The building and land sales pass straight through on the no arrow. On the forms: Form 4684, Section B, line 20 is the $6,000 basis, line 21 the $0 of insurance, and line 28 the $6,000 loss.",
           "caption": "Decision: casualty losses larger than gains?"
         },
         {
@@ -80,7 +104,7 @@
       ]
     },
     {
-      "title": "Year 1 · 5 · Net the Section 1231 items",
+      "title": "Year 1 · 7 · Net the Section 1231 items",
       "points": [
         {
           "anchor": "net1231",
@@ -92,7 +116,7 @@
       ]
     },
     {
-      "title": "Year 1 · 6 · The lookback",
+      "title": "Year 1 · 8 · The lookback",
       "points": [
         {
           "anchor": "lookback",
@@ -118,7 +142,7 @@
       ]
     },
     {
-      "title": "Year 1 · 7 · Split the $70,000 by rate",
+      "title": "Year 1 · 9 · Split the $70,000 by rate",
       "points": [
         {
           "anchor": "g25",
@@ -137,7 +161,7 @@
       ]
     },
     {
-      "title": "Year 1 · 8 · Sort the capital assets",
+      "title": "Year 1 · 10 · Sort the capital assets",
       "points": [
         {
           "anchor": "held_cap",
@@ -177,7 +201,7 @@
       ]
     },
     {
-      "title": "Year 1 · 9 · Net inside each group",
+      "title": "Year 1 · 11 · Net inside each group",
       "action": "parallel",
       "points": [
         {
@@ -207,7 +231,7 @@
       ]
     },
     {
-      "title": "Year 1 · 10 · Net long-term against short-term",
+      "title": "Year 1 · 12 · Net long-term against short-term",
       "points": [
         {
           "anchor": "combine",
@@ -222,7 +246,7 @@
       ]
     },
     {
-      "title": "Year 1 · 11 · The result",
+      "title": "Year 1 · 13 · The result",
       "points": [
         {
           "anchor": "ltgain",
@@ -234,24 +258,18 @@
       ]
     },
     {
-      "title": "Year 2 · 12 · A year of losses",
+      "title": "Year 2 · 14 · A year of losses",
       "points": [
         {
           "anchor": "stnet",
-          "via": [
-            "e_cap_held",
-            "e_held_no"
-          ],
+          "via": "e_held_no",
           "title": "Stock E: $6,000 short-term loss",
           "text": "In Year 2 Morgan sells only two stocks. Stock E, held three months, loses $6,000. On the forms: Form 8949, Part I, then Schedule D, lines 1b and 7.",
           "caption": "Year 2: a short-term loss."
         },
         {
           "anchor": "g15",
-          "via": [
-            "e_held_yes",
-            "e_coll_no"
-          ],
+          "via": "e_coll_no",
           "title": "Stock F: $4,000 long-term loss",
           "text": "Stock F, held two years, loses $4,000. It is not a collectible, so it lands in the 0/15/20% group. On the forms: Form 8949, Part II, then Schedule D, lines 8b and 15.",
           "caption": "And a long-term loss."
@@ -259,7 +277,7 @@
       ]
     },
     {
-      "title": "Year 2 · 13 · Deduct, then carry",
+      "title": "Year 2 · 15 · Deduct, then carry",
       "points": [
         {
           "anchor": "netloss",
@@ -285,7 +303,7 @@
       ]
     },
     {
-      "title": "Year 3 · 14 · The loop",
+      "title": "Year 3 · 16 · The loop",
       "points": [
         {
           "anchor": "stnet",

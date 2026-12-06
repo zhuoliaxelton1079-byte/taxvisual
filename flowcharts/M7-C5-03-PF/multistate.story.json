@@ -1,22 +1,34 @@
 {
   "version": 2,
-  "title": "A Business and a State Income Tax",
-  "intro": "A business that sells across state lines has to ask the same questions about each state: does the state have the power to tax it, does federal law protect it, and what share of its income belongs to that state. Each decision box asks one yes/no question. Watch the steps, then click any box to read its rule. States write their own rules, so the answers can differ from state to state.",
-  "outro": "A state can tax a business only if there is nexus, either physical presence or an economic threshold. P.L. 86-272 can still shield a seller of tangible goods from a net income tax. Each sale is then assigned to a state by that state's sourcing rule, and the state's formula turns those sales into a percentage of the business's income. States do not coordinate, so the percentages from different states can add to more or less than 100 percent.",
+  "title": "Multistate Business: Can This State Tax It, and How Much?",
+  "intro": "The chart starts with one start box at the top left: a business that operates in several states, and the question whether one state can tax it and how much. The lanes below follow the order a preparer works in: nexus and P.L. 86-272, then the states with no income tax power, then sourcing each sale, then the apportionment formula, and last the tax and any credit. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule. States write their own rules, so the answers can differ from state to state.",
+  "outro": "A state can tax a business only if there is nexus, either physical presence or an economic threshold. P.L. 86-272 can still shield a seller of tangible goods from a net income tax when its only activity in the state is soliciting orders. Each sale is then assigned to a state by that state's sourcing rule, and the state's formula turns those sales into a percentage of the business's income. States do not coordinate, so the percentages from different states can add to more or less than 100 percent. A partnership's or S corporation's apportioned income usually passes to the owners, and the owner's home state gives the resident credit.",
   "scenes": [
     {
-      "title": "1 · Physical presence",
+      "title": "1 · The start",
       "points": [
         {
-          "anchor": "n_phys",
-          "title": "The traditional test",
-          "text": "Owning or leasing property, having employees or agents, or keeping inventory in a state gives the business nexus there. Nexus is decided separately for each state.",
-          "caption": "Start with physical presence."
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "A business operates or sells in several states. Pick one state and ask whether it can tax the income, and how much.",
+          "caption": "Can this state tax it? How much?"
         }
       ]
     },
     {
-      "title": "2 · Economic nexus",
+      "title": "2 · Physical presence",
+      "points": [
+        {
+          "anchor": "n_phys",
+          "title": "The traditional test",
+          "text": "Owning or leasing property, having employees or agents, or keeping inventory in a state gives the business nexus there. Nexus is decided separately for each state. Being incorporated or commercially domiciled in the state also counts.",
+          "caption": "Start with physical presence.",
+          "via": "e_start_n_phys"
+        }
+      ]
+    },
+    {
+      "title": "3 · Economic nexus",
       "action": "parallel",
       "points": [
         {
@@ -36,7 +48,7 @@
       ]
     },
     {
-      "title": "3 · P.L. 86-272",
+      "title": "4 · P.L. 86-272",
       "action": "parallel",
       "points": [
         {
@@ -56,7 +68,7 @@
       ]
     },
     {
-      "title": "4 · Goods or services",
+      "title": "5 · Goods or services",
       "points": [
         {
           "anchor": "s_goods",
@@ -68,27 +80,27 @@
       ]
     },
     {
-      "title": "5 · Throwback",
+      "title": "6 · Throwback",
       "action": "parallel",
       "points": [
         {
           "anchor": "t_dest",
           "via": "e_goods_yes",
           "title": "Taxable where delivered?",
-          "text": "If the seller cannot be taxed in the delivery state, a state with a throwback rule counts the sale in its own sales factor. A few states remove the sale from the factor instead.",
+          "text": "Only the shipping state asks this. If the seller cannot be taxed in the delivery state, a throwback state counts the sale in its own factor.",
           "caption": "Throwback catches goods no state would otherwise tax."
         },
         {
           "anchor": "s_back",
           "via": "e_dest_no",
-          "title": "Thrown back to origin",
-          "text": "The shipping state adds the sale to its factor. Without a throwback rule the income can be taxed in no state.",
+          "title": "Throwback or throwout",
+          "text": "A throwback state adds the sale to its numerator. A throwout state drops it from the denominator. With neither rule the income is taxed nowhere.",
           "caption": "A state rule, not a federal one."
         }
       ]
     },
     {
-      "title": "6 · Services and intangibles",
+      "title": "7 · Services and intangibles",
       "points": [
         {
           "anchor": "s_mkt",
@@ -100,7 +112,7 @@
       ]
     },
     {
-      "title": "7 · The sale is assigned",
+      "title": "8 · The sale is assigned",
       "points": [
         {
           "anchor": "s_num",
@@ -112,7 +124,7 @@
       ]
     },
     {
-      "title": "8 · The formula",
+      "title": "9 · The formula",
       "points": [
         {
           "anchor": "a_form",
@@ -124,7 +136,7 @@
       ]
     },
     {
-      "title": "9 · The percentage",
+      "title": "10 · The percentage",
       "action": "parallel",
       "points": [
         {
@@ -144,7 +156,7 @@
       ]
     },
     {
-      "title": "10 · Apportioned income",
+      "title": "11 · Apportioned income",
       "points": [
         {
           "anchor": "a_pct",
@@ -156,13 +168,13 @@
       ]
     },
     {
-      "title": "11 · The tax and relief",
+      "title": "12 · The tax and relief",
       "points": [
         {
           "anchor": "x_tax",
           "via": "e_pct_tax",
           "title": "Rate times apportioned income",
-          "text": "The state applies its rate to the apportioned income. Rates and bases change often, so this page shows none.",
+          "text": "The state applies its rate to the apportioned income. Rates and bases change often, so this page shows none. For a partnership or most S corporations, the owners pay on their shares.",
           "caption": "The state's tax."
         },
         {
@@ -176,14 +188,14 @@
       "action": "parallel"
     },
     {
-      "title": "12 · The result",
+      "title": "13 · The result",
       "action": "parallel",
       "points": [
         {
           "anchor": "x_credit",
           "via": "e_cred_yes",
-          "title": "Credit, if allowed",
-          "text": "The credit is limited by the state's rules, such as the amount of its own tax on that income.",
+          "title": "Resident credit, home state",
+          "text": "This state's tax is still paid. The owner claims the credit on the home-state return, up to that state's own tax on the same income.",
           "caption": "A credit reduces the double tax."
         },
         {

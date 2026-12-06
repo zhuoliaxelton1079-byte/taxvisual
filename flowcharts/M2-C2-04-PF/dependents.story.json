@@ -1,22 +1,34 @@
 {
   "version": 2,
-  "title": "Dependents and Filing Status",
-  "intro": "Whether someone is your dependent is decided by a fixed set of tests, applied in a fixed order. The answer then feeds into your filing status. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "title": "Whom Can You Claim, and Which Filing Status Applies?",
+  "intro": "Whether someone is your dependent is decided by a fixed set of tests, applied in a fixed order, and the answer then feeds your filing status. The chart starts at the top left with one box: the household at year end and two questions. One arrow leads to the dependency tests: the general tests every dependent must pass, then qualifying child (§ 152(c)), then qualifying relative (§ 152(d)), with a lane for people who are not your dependent. The other arrow leads to the filing status lane at the bottom (§§ 2, 7703). Each decision box asks one yes/no question. Watch each step, then click any box to read its rule.",
   "outro": "Run the general tests first. Then ask whether the person is a qualifying child, and if two people could claim the child, use the tie-breakers. Only a person who is nobody's qualifying child can be a qualifying relative: related or living with you all year, gross income under the limit, and over half their support from you. Filing status comes last, and it starts with whether you were married on December 31.",
   "scenes": [
     {
-      "title": "1 · Tests for every dependent",
+      "title": "1 · The start",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Start with the household at year end: who lived with you, their ages, income and support, and whether you were married on December 31. Two questions follow: whom can you claim, and which filing status do you use?",
+          "caption": "Two questions, one household."
+        }
+      ]
+    },
+    {
+      "title": "2 · Tests for every dependent",
       "points": [
         {
           "anchor": "general",
           "title": "Three general tests",
           "text": "You can't claim a dependent if you are someone else's dependent. The person can't file a joint return, unless it is only to get a refund. And the person must be a U.S. citizen, national or resident, or a resident of Canada or Mexico. IRC § 152(b).",
-          "caption": "Every dependent passes three tests first."
+          "caption": "Every dependent passes three tests first.",
+          "via": "e_start_general"
         }
       ]
     },
     {
-      "title": "2 · Qualifying child",
+      "title": "3 · Qualifying child",
       "points": [
         {
           "anchor": "qc_tests",
@@ -28,7 +40,7 @@
       ]
     },
     {
-      "title": "3 · Can someone else claim the child?",
+      "title": "4 · Can someone else claim the child?",
       "points": [
         {
           "anchor": "multi",
@@ -40,7 +52,7 @@
       ]
     },
     {
-      "title": "4 · Tie-breakers",
+      "title": "5 · Tie-breakers",
       "points": [
         {
           "anchor": "tie",
@@ -52,7 +64,7 @@
       ]
     },
     {
-      "title": "5 · A qualifying child",
+      "title": "6 · A qualifying child",
       "action": "parallel",
       "points": [
         {
@@ -72,7 +84,7 @@
       ]
     },
     {
-      "title": "6 · Not a qualifying child",
+      "title": "7 · Not a qualifying child",
       "points": [
         {
           "anchor": "anyone_qc",
@@ -84,7 +96,7 @@
       ]
     },
     {
-      "title": "7 · Related, or in your household",
+      "title": "8 · Related, or in your household",
       "points": [
         {
           "anchor": "qr_rel",
@@ -96,19 +108,19 @@
       ]
     },
     {
-      "title": "8 · Gross income",
+      "title": "9 · Gross income",
       "points": [
         {
           "anchor": "qr_income",
           "via": "e_rel_yes",
           "title": "Under the exemption amount",
-          "text": "The person's taxable gross income must be under the exemption amount: $5,200 for 2025. Tax-exempt income and nontaxable Social Security benefits don't count. IRC § 152(d)(1)(B).",
+          "text": "The person's gross income (income that isn't exempt from tax) must be under the exemption amount: $5,200 for 2025. Tax-exempt income and nontaxable Social Security benefits don't count. IRC § 152(d)(1)(B).",
           "caption": "A qualifying relative has an income limit."
         }
       ]
     },
     {
-      "title": "9 · Support",
+      "title": "10 · Support",
       "points": [
         {
           "anchor": "qr_support",
@@ -120,7 +132,7 @@
       ]
     },
     {
-      "title": "10 · A qualifying relative",
+      "title": "11 · A qualifying relative",
       "points": [
         {
           "anchor": "qr_dep",
@@ -132,7 +144,7 @@
       ]
     },
     {
-      "title": "11 · Not a dependent",
+      "title": "12 · Not a dependent",
       "action": "parallel",
       "points": [
         {
@@ -143,14 +155,14 @@
           "caption": "Any failed test ends the claim."
         },
         {
-          "anchor": "qr_income",
+          "anchor": "not_dep",
           "via": "e_inc_no",
           "title": "Earned too much",
           "text": "Income at or above the limit ends the claim, even if you pay all of the person's support.",
           "caption": "Income at the limit or above fails."
         },
         {
-          "anchor": "qr_support",
+          "anchor": "not_dep",
           "via": "e_sup_no",
           "title": "Too little support",
           "text": "If you paid half or less, and there is no support agreement, the person isn't your dependent.",
@@ -159,25 +171,26 @@
       ]
     },
     {
-      "title": "12 · Filing status: married?",
+      "title": "13 · Filing status: married?",
       "points": [
         {
           "anchor": "married",
           "title": "December 31 decides",
-          "text": "Your marital status on the last day of the year applies to the whole year. A divorce or separate-maintenance decree final by then makes you unmarried. IRC § 7703(a).",
-          "caption": "Filing status starts with the last day of the year."
+          "text": "Your marital status on the last day of the year applies to the whole year. A divorce or separate-maintenance decree final by then makes you unmarried. IRC § 7703(a). If your spouse died during the year, you count as married and can file jointly.",
+          "caption": "Filing status starts with the last day of the year.",
+          "via": "e_start_married"
         }
       ]
     },
     {
-      "title": "13 · Married",
+      "title": "14 · Married",
       "action": "parallel",
       "points": [
         {
           "anchor": "apart",
           "via": "e_mar_yes",
           "title": "Considered unmarried",
-          "text": "A married person who lived apart from their spouse for the last six months of the year, files separately and pays over half the cost of a home for a dependent child is treated as unmarried. IRC § 7703(b).",
+          "text": "A married person who lived apart from their spouse for the last six months of the year, files separately and pays over half the cost of a home where their dependent child lived for more than half the year is treated as unmarried. IRC § 7703(b).",
           "caption": "Some married people count as unmarried."
         },
         {
@@ -190,14 +203,14 @@
       ]
     },
     {
-      "title": "14 · Unmarried: a surviving spouse?",
+      "title": "15 · Unmarried: a surviving spouse?",
       "action": "parallel",
       "points": [
         {
           "anchor": "qss",
           "via": "e_mar_no",
-          "title": "Spouse died in the last two years",
-          "text": "If your spouse died in either of the two years before this one, you haven't remarried and you keep up a home for your dependent child, you qualify. IRC § 2(a).",
+          "title": "Spouse died in the prior two years",
+          "text": "If your spouse died in either of the two years before this one, you haven't remarried and you keep up a home for your child, you qualify. The child must be your dependent, though a child with too much income still counts. IRC § 2(a).",
           "caption": "A recent widow or widower with a child keeps joint rates."
         },
         {
@@ -210,7 +223,7 @@
       ]
     },
     {
-      "title": "15 · Head of household or single",
+      "title": "16 · Head of household or single",
       "action": "parallel",
       "points": [
         {
@@ -224,7 +237,7 @@
           "anchor": "hoh_out",
           "via": "e_hoh_yes",
           "title": "Head of household",
-          "text": "Wider brackets and a bigger standard deduction than single.",
+          "text": "Wider 10% and 12% brackets and a bigger standard deduction than single.",
           "caption": "Pass it: head of household."
         },
         {

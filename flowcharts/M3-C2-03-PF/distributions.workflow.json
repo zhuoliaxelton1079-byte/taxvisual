@@ -2,38 +2,76 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "Is This Distribution Taxable? Penalized?",
+    "title": "Retirement Distributions: Is It Taxable, and Is It Penalized?",
     "locale": "en",
     "quality_profile": "showcase",
     "feedback_links": false,
     "output": "flowcharts/_build/M3-C2-03-PF.native.html",
     "legend": {
       "entries": {
-        "database": { "label": "Decision (yes / no)" },
-        "backend": { "label": "Taxable amount" },
-        "cloud": { "label": "No tax or no penalty" },
-        "security": { "label": "Extra tax" }
+        "external": {
+          "label": "Start: facts or question"
+        },
+        "database": {
+          "label": "Test (yes / no)"
+        },
+        "security": {
+          "label": "Tax effect now"
+        },
+        "frontend": {
+          "label": "No tax effect now"
+        }
       }
     }
   },
   "lanes": [
-    { "id": "start", "label": "Start · pre-tax account" },
-    { "id": "roth", "label": "Roth account" },
-    { "id": "penalty", "label": "10% additional tax" },
-    { "id": "none", "label": "No tax or no penalty", "variant": "exception" },
-    { "id": "rmd", "label": "Required distributions" }
+    {
+      "id": "facts",
+      "label": "Taxable? Penalized? (§§ 72, 4974)"
+    },
+    {
+      "id": "start",
+      "label": "Pre-tax account (§§ 72, 402, 408)"
+    },
+    {
+      "id": "roth",
+      "label": "Roth account (§ 408A)"
+    },
+    {
+      "id": "penalty",
+      "label": "10% additional tax (§ 72(t))"
+    },
+    {
+      "id": "none",
+      "label": "No tax or no penalty"
+    },
+    {
+      "id": "rmd",
+      "label": "Required distributions (§§ 401(a)(9), 4974)"
+    }
   ],
   "nodes": [
+    {
+      "id": "start",
+      "lane": "facts",
+      "col": 0,
+      "type": "external",
+      "icon": "external",
+      "label": "A retirement payout",
+      "sublabel": "from an IRA or employer plan",
+      "tag": "taxable? penalized?",
+      "explanation": "Money comes out of a retirement account: a traditional or Roth IRA, or a 401(k) or other employer plan. You know the account, the owner's age on the date of the payout, and what happened to the money. Is this distribution taxable, and does the 10% additional tax apply (IRC §§ 72, 402, 408, 408A)? And if the owner is past the RMD age, did the full required minimum distribution come out this year, or does the excise tax apply (§§ 401(a)(9), 4974)?"
+    },
     {
       "id": "rollover",
       "lane": "start",
       "col": 0,
       "type": "database",
       "icon": "decision",
-      "label": "Start: rolled over in time?",
+      "label": "Rolled over in time?",
       "sublabel": "into the same kind of account",
       "tag": "§§ 402(c), 408(d)(3)",
-      "explanation": "Money that moves into another account of the same kind, pre-tax to pre-tax or Roth to Roth, is neither taxed nor penalized (IRC §§ 402(c), 408(d)(3)). A direct rollover or trustee-to-trustee transfer moves it between accounts; in an indirect rollover the owner receives the money and has 60 days to deposit it. An employer plan withholds 20% of an eligible rollover distribution paid to the owner (§ 3405(c)), so rolling over the full amount means adding the withheld part from other money. Only one indirect IRA-to-IRA rollover is allowed in any 12-month period (§ 408(d)(3)(B)), and required minimum distributions, substantially equal periodic payments and hardship distributions can't be rolled over (§ 402(c)(4)). A rollover from a pre-tax account to a Roth IRA is a conversion: answer no here, because the amount is taxable as a pre-tax distribution, but the 10% additional tax does not apply to it (§ 408A(d)(3)(A))."
+      "explanation": "Money that moves into another account of the same kind, pre-tax to pre-tax or Roth to Roth, is neither taxed nor penalized (IRC §§ 402(c), 408(d)(3)). A direct rollover or trustee-to-trustee transfer moves it between accounts; in an indirect rollover the owner receives the money and has 60 days to deposit it. An employer plan withholds 20% of an eligible rollover distribution paid to the owner (§ 3405(c)), so rolling over the full amount means adding the withheld part from other money. Any part not rolled over, including withholding not made up, answers no and is a taxable distribution. In the first two years of participation, SIMPLE IRA money can go only to another SIMPLE IRA (§ 408(d)(3)(G)). Only one indirect IRA-to-IRA rollover is allowed in any 12-month period (§ 408(d)(3)(B)), and required minimum distributions, substantially equal periodic payments and hardship distributions can't be rolled over (§ 402(c)(4)). A rollover from a pre-tax account to a Roth IRA is a conversion: answer no here, because the amount is taxable as a pre-tax distribution, but the 10% additional tax does not apply to it (§ 408A(d)(3)(A))."
     },
     {
       "id": "is_roth",
@@ -50,8 +88,8 @@
       "id": "pretax",
       "lane": "start",
       "col": 2,
-      "type": "backend",
-      "icon": "neutral",
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Taxable except basis",
       "sublabel": "ordinary income",
       "tag": "§§ 72, 402(a), 408(d)(1)",
@@ -72,8 +110,8 @@
       "id": "roth_nonq",
       "lane": "roth",
       "col": 2,
-      "type": "backend",
-      "icon": "neutral",
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Earnings part is taxable",
       "sublabel": "contributions come out first",
       "tag": "§§ 408A(d)(4), 72(e)(8)",
@@ -88,7 +126,7 @@
       "label": "Under age 59½?",
       "sublabel": "on the distribution date",
       "tag": "§ 72(t)(1), (2)(A)(i)",
-      "explanation": "The 10% additional tax applies to a distribution received before age 59½ (IRC § 72(t)(1)). It is a second tax on top of regular income tax, and it applies only to the amount included in gross income. A tax-free return of basis or of Roth contributions is never penalized; the only tax-free amount that can be penalized is the taxed part of a Roth conversion taken out within five years. A conversion itself is never penalized (§ 408A(d)(3)(A)). At 59½ or older, no 10% tax applies to any account."
+      "explanation": "The 10% additional tax applies to a distribution received before age 59½ (IRC § 72(t)(1)). It is a second tax on top of regular income tax, and it applies only to the amount included in gross income. A tax-free return of basis or of Roth contributions is never penalized; the only tax-free amount that can be penalized is the taxed part of a Roth conversion taken out within five years. A conversion itself is never penalized (§ 408A(d)(3)(A)). At 59½ or older, no 10% tax applies to any account. A governmental 457(b) plan is outside the 10% tax, except for money rolled into it from another kind of plan or an IRA (§ 72(t)(9))."
     },
     {
       "id": "exception",
@@ -100,7 +138,7 @@
       "label": "An exception applies?",
       "sublabel": "depends on the account type",
       "tag": "§ 72(t)(2)",
-      "explanation": "Exceptions for both plans and IRAs (IRC § 72(t)(2)): death; total and permanent disability; substantially equal periodic payments, kept up for five years or until 59½, whichever is later, and from a plan only after leaving the job (§ 72(t)(3)(B)); unreimbursed medical expenses above 7.5% of AGI; an IRS levy; a reservist called to active duty; birth or adoption, up to $5,000 per child; terminal illness; and a qualified disaster recovery distribution, up to $22,000. SECURE 2.0 added two more for IRAs and defined contribution plans: one emergency personal expense distribution a year, up to $1,000 or the vested balance over $1,000 if less, and a domestic abuse victim distribution, up to the lesser of half the account or $10,300 for 2025. Employer plans only: leaving the employer in or after the year the employee turns 55 (50 for some public safety employees), and payments to an ex-spouse under a QDRO. IRAs only: qualified higher education expenses, a first-time home purchase up to $10,000 over a lifetime, and health insurance premiums paid while unemployed. A hardship withdrawal has no exception of its own."
+      "explanation": "A Roth conversion is taxable but never penalized (§ 408A(d)(3)(A)(ii)). Exceptions for both plans and IRAs (IRC § 72(t)(2)): death; total and permanent disability; substantially equal periodic payments, kept up for five years or until 59½, whichever is later, and from a plan only after leaving the job (§ 72(t)(3)(B)); unreimbursed medical expenses above 7.5% of AGI; an IRS levy; a reservist called to active duty; birth or adoption, up to $5,000 per child; terminal illness; and a qualified disaster recovery distribution, up to $22,000. SECURE 2.0 added two more for IRAs and defined contribution plans: one emergency personal expense distribution a year, up to $1,000 or the vested balance over $1,000 if less, and a domestic abuse victim distribution, up to the lesser of half the account or $10,300 for 2025. Employer plans only: leaving the employer in or after the year the employee turns 55 (50 for some public safety employees), and payments to an ex-spouse under a QDRO. IRAs only: qualified higher education expenses, a first-time home purchase up to $10,000 over a lifetime, and health insurance premiums paid while unemployed. A hardship withdrawal has no exception of its own."
     },
     {
       "id": "add_tax",
@@ -108,29 +146,29 @@
       "col": 4,
       "yOffset": 55,
       "type": "security",
-      "icon": "failure",
+      "icon": "ring-dot",
       "label": "10% additional tax",
       "sublabel": "on the taxable part",
       "tag": "§ 72(t); Form 5329",
-      "explanation": "The owner pays an extra 10% of the taxable amount that no exception covers, on top of regular income tax (IRC § 72(t)(1)). A SIMPLE IRA distribution in the first two years of participation is taxed at 25% instead (§ 72(t)(6)). The tax is figured on Form 5329 and carried to Schedule 2. The distribution stays ordinary income either way."
+      "explanation": "The owner pays an extra 10% of the taxable amount that no exception covers, on top of regular income tax (IRC § 72(t)(1)). A SIMPLE IRA distribution in the first two years of participation is taxed at 25% instead (§ 72(t)(6)). The tax is figured on Form 5329 and carried to Schedule 2. The distribution stays ordinary income either way. It also applies to the taxed part of a Roth IRA conversion withdrawn within five years of that conversion, even though that amount is not taxed again (§ 408A(d)(3)(F))."
     },
     {
       "id": "tax_free",
       "lane": "none",
       "col": 1,
-      "type": "cloud",
-      "icon": "success",
+      "type": "frontend",
+      "icon": "ring",
       "label": "Tax-free and penalty-free",
-      "sublabel": "rollover or qualified Roth",
+      "sublabel": "rollover, qualified Roth, basis",
       "tag": "§§ 402(c), 408A(d)(1)",
-      "explanation": "A completed rollover and a qualified Roth distribution are neither taxed nor penalized (IRC §§ 402(c), 408(d)(3), 408A(d)(1)). Both still go on the return: the owner reports the gross amount with a taxable amount of zero and identifies a rollover as one. A rollover from a pre-tax account into a Roth IRA does not end here: it is a conversion, taxable but not penalized (§ 408A(d)(3)(A))."
+      "explanation": "A completed rollover and a qualified Roth distribution are neither taxed nor penalized (IRC §§ 402(c), 408(d)(3), 408A(d)(1)). Both still go on the return: the owner reports the gross amount with a taxable amount of zero and identifies a rollover as one. A nonqualified Roth IRA withdrawal that doesn't exceed total regular contributions also ends here (§ 408A(d)(4)(B)). A rollover from a pre-tax account into a Roth IRA does not end here: it is a conversion, taxable but not penalized (§ 408A(d)(3)(A))."
     },
     {
       "id": "no_pen",
       "lane": "none",
       "col": 3,
-      "type": "cloud",
-      "icon": "success",
+      "type": "frontend",
+      "icon": "ring",
       "label": "No 10% additional tax",
       "sublabel": "regular tax still applies",
       "tag": "§ 72(t)(2)",
@@ -156,15 +194,15 @@
       "label": "Full RMD taken in time?",
       "sublabel": "balance ÷ IRS table factor",
       "tag": "§ 401(a)(9); Reg. 1.401(a)(9)-9",
-      "explanation": "The RMD is the account balance at the end of the prior year divided by the owner's factor from the Uniform Lifetime Table (Treas. Reg. § 1.401(a)(9)-9). An owner whose sole beneficiary is a spouse more than 10 years younger uses the Joint and Last Survivor Table instead. An IRA owner may total the RMDs of all traditional IRAs and take the sum from any of them; each employer plan's RMD comes from that plan. The RMD is taxed like any other distribution from the account, and it can't be rolled over (IRC § 402(c)(4)(B))."
+      "explanation": "The RMD is the account balance at the end of the prior year divided by the owner's factor from the Uniform Lifetime Table (Treas. Reg. § 1.401(a)(9)-9). An owner whose sole beneficiary is a spouse more than 10 years younger uses the Joint and Last Survivor Table instead. An IRA owner may total the RMDs of all traditional IRAs and take the sum from any of them; each employer plan's RMD comes from that plan. The RMD is taxed like any other distribution from the account, and it can't be rolled over (IRC §§ 402(c)(4)(B), 408(d)(3)(E))."
     },
     {
       "id": "rmd_ok",
       "lane": "rmd",
       "col": 2,
       "yOffset": -55,
-      "type": "cloud",
-      "icon": "success",
+      "type": "frontend",
+      "icon": "ring",
       "label": "No excise tax",
       "sublabel": "met, or not yet due",
       "tag": "§ 4974",
@@ -176,7 +214,7 @@
       "col": 2,
       "yOffset": 55,
       "type": "security",
-      "icon": "failure",
+      "icon": "ring-dot",
       "label": "Excise tax on the shortfall",
       "sublabel": "lower if corrected in time",
       "tag": "§ 4974; Form 5329",
@@ -184,41 +222,144 @@
     }
   ],
   "edges": [
-    { "id": "e_roll_yes", "from": "rollover", "to": "tax_free", "label": "yes" },
-    { "id": "e_roll_no", "from": "rollover", "to": "is_roth", "label": "no" },
-    { "id": "e_roth_yes", "from": "is_roth", "to": "qualified", "label": "yes" },
-    { "id": "e_roth_no", "from": "is_roth", "to": "pretax", "label": "no" },
-    { "id": "e_q_yes", "from": "qualified", "to": "tax_free", "label": "yes" },
-    { "id": "e_q_no", "from": "qualified", "to": "roth_nonq", "label": "no", "variant": "dashed" },
-    { "id": "e_pre_age", "from": "pretax", "to": "under59", "label": "taxable part" },
-    { "id": "e_nq_age", "from": "roth_nonq", "to": "under59", "label": "earnings or new conversion" },
-    { "id": "e_age_yes", "from": "under59", "to": "exception", "label": "yes" },
-    { "id": "e_age_no", "from": "under59", "to": "no_pen", "label": "no" },
-    { "id": "e_exc_yes", "from": "exception", "to": "no_pen", "label": "yes" },
-    { "id": "e_exc_no", "from": "exception", "to": "add_tax", "label": "no", "variant": "dashed" },
-    { "id": "e_rmd_yes", "from": "rmd_age", "to": "rmd_taken", "label": "yes" },
-    { "id": "e_rmd_no", "from": "rmd_age", "to": "rmd_ok", "label": "no" },
-    { "id": "e_take_yes", "from": "rmd_taken", "to": "rmd_ok", "label": "yes" },
-    { "id": "e_take_no", "from": "rmd_taken", "to": "rmd_pen", "label": "no", "variant": "dashed" }
+    {
+      "id": "e_start_rollover",
+      "from": "start",
+      "to": "rollover",
+      "label": "this payout"
+    },
+    {
+      "id": "e_start_rmd_age",
+      "from": "start",
+      "to": "rmd_age",
+      "label": "required payouts"
+    },
+    {
+      "id": "e_roll_yes",
+      "from": "rollover",
+      "to": "tax_free",
+      "label": "yes"
+    },
+    {
+      "id": "e_roll_no",
+      "from": "rollover",
+      "to": "is_roth",
+      "label": "no"
+    },
+    {
+      "id": "e_roth_yes",
+      "from": "is_roth",
+      "to": "qualified",
+      "label": "yes"
+    },
+    {
+      "id": "e_roth_no",
+      "from": "is_roth",
+      "to": "pretax",
+      "label": "no"
+    },
+    {
+      "id": "e_q_yes",
+      "from": "qualified",
+      "to": "tax_free",
+      "label": "yes"
+    },
+    {
+      "id": "e_q_no",
+      "from": "qualified",
+      "to": "roth_nonq",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_pre_age",
+      "from": "pretax",
+      "to": "under59",
+      "label": "taxable part"
+    },
+    {
+      "id": "e_nq_age",
+      "from": "roth_nonq",
+      "to": "under59",
+      "label": "earnings or new conversion"
+    },
+    {
+      "id": "e_age_yes",
+      "from": "under59",
+      "to": "exception",
+      "label": "yes"
+    },
+    {
+      "id": "e_age_no",
+      "from": "under59",
+      "to": "no_pen",
+      "label": "no"
+    },
+    {
+      "id": "e_exc_yes",
+      "from": "exception",
+      "to": "no_pen",
+      "label": "yes"
+    },
+    {
+      "id": "e_exc_no",
+      "from": "exception",
+      "to": "add_tax",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_rmd_yes",
+      "from": "rmd_age",
+      "to": "rmd_taken",
+      "label": "yes"
+    },
+    {
+      "id": "e_rmd_no",
+      "from": "rmd_age",
+      "to": "rmd_ok",
+      "label": "no"
+    },
+    {
+      "id": "e_take_yes",
+      "from": "rmd_taken",
+      "to": "rmd_ok",
+      "label": "yes"
+    },
+    {
+      "id": "e_take_no",
+      "from": "rmd_taken",
+      "to": "rmd_pen",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_nq_basis",
+      "from": "roth_nonq",
+      "to": "tax_free",
+      "label": "contributions only"
+    }
   ],
   "cards": [
     {
       "dot": "violet",
+      "title": "Order of the questions",
+      "items": [
+        "Rolled over in time? A completed rollover ends the route: nothing taxed, nothing penalized.",
+        "If not, the account type sets the taxable part: all but basis from a pre-tax account, only earnings from a nonqualified Roth.",
+        "Then the penalty test runs on the taxable part: under 59½, then an exception.",
+        "Required distributions run on their own route from the start box."
+      ]
+    },
+    {
+      "dot": "rose",
       "title": "Two separate questions",
       "items": [
         "Taxable? Pre-tax money and Roth earnings are. Basis, Roth contributions and completed rollovers are not.",
         "Penalized? Only the taxable part, only before 59½, and only when no exception covers it.",
         "A distribution at age 62 from a traditional IRA is taxable and carries no 10% tax.",
-        "The one tax-free amount that can be penalized is the taxed part of a Roth conversion taken out within five years."
-      ]
-    },
-    {
-      "dot": "rose",
-      "title": "Exceptions that depend on the account",
-      "items": [
-        "Employer plans only: leaving the job in or after the year you turn 55, and QDRO payments to an ex-spouse.",
-        "IRAs only: higher education expenses, a first-time home purchase, and health insurance premiums while unemployed.",
-        "Rolling plan money into an IRA before withdrawing it gives up the age-55 exception and opens the IRA-only ones."
+        "The one tax-free amount that can be penalized is the taxed part of a Roth conversion taken out within five years.",
+        "Some exceptions depend on the account: leaving a job at 55 or later works only for an employer plan; education, a first home and health premiums while unemployed only for an IRA. Rolling plan money into an IRA first trades one set for the other."
       ]
     },
     {
@@ -227,7 +368,8 @@
       "items": [
         "Qualified distribution: one clock for all of an owner's Roth IRAs, starting January 1 of the first tax year for which a contribution or conversion was made.",
         "Conversions: each conversion has its own five years for the 10% additional tax on its taxed part.",
-        "Designated Roth accounts: each plan counts its own years."
+        "Designated Roth accounts: each plan counts its own years.",
+        "A designated Roth account rolled into a Roth IRA takes on the Roth IRA's clock; its plan years don't carry over."
       ]
     },
     {

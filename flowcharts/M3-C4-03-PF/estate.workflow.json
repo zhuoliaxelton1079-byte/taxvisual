@@ -2,62 +2,82 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "What Is in the Gross Estate?",
+    "title": "Estate Tax: What Is in the Gross Estate, and Is Any Tax Due?",
     "locale": "en",
     "quality_profile": "showcase",
     "feedback_links": false,
     "output": "flowcharts/_build/M3-C4-03-PF.native.html",
     "legend": {
       "entries": {
+        "external": {
+          "label": "Start: facts or question"
+        },
         "database": {
-          "label": "Decision (yes / no)"
+          "label": "Test (yes / no)"
         },
         "backend": {
-          "label": "Step in the computation"
+          "label": "Computation or procedure"
         },
         "security": {
-          "label": "Left out / tax due"
+          "label": "Tax effect now"
         },
-        "cloud": {
-          "label": "No tax / carried to spouse"
+        "frontend": {
+          "label": "No tax effect now"
+        },
+        "messagebus": {
+          "label": "Status or category"
         }
       }
     }
   },
   "lanes": [
     {
+      "id": "start",
+      "label": "In the estate; tax due? (§ 2001)"
+    },
+    {
       "id": "incl",
-      "label": "Is the asset in the estate?"
+      "label": "Is the asset in the estate? (§§ 2033–2044)"
     },
     {
       "id": "out",
-      "label": "Not in the gross estate",
-      "variant": "exception"
+      "label": "Not in the gross estate"
     },
     {
       "id": "deduct",
-      "label": "Gross estate, less deductions"
+      "label": "Gross estate, less deductions (§§ 2053–2056)"
     },
     {
       "id": "tax",
-      "label": "Tax base and credit"
+      "label": "Tax base and credit (§§ 2001, 2010)"
     },
     {
       "id": "spouse",
-      "label": "Surviving spouse"
+      "label": "Surviving spouse (§ 2010(c))"
     }
   ],
   "nodes": [
+    {
+      "id": "start",
+      "lane": "start",
+      "col": 0,
+      "type": "external",
+      "icon": "external",
+      "label": "A decedent's assets",
+      "sublabel": "property, interests, transfers",
+      "tag": "in the estate; tax due?",
+      "explanation": "A person has died. At death they may own property outright, hold property jointly, have annuities, life insurance, trusts or powers of appointment, and may have made gifts during life. Which of these assets are in the gross estate (IRC §§ 2033 to 2044)? And after deductions, lifetime gifts and the exclusion, is any estate tax due (§§ 2001, 2010)? Take each asset through the top row in turn."
+    },
     {
       "id": "owned",
       "lane": "incl",
       "col": 0,
       "type": "database",
       "icon": "decision",
-      "label": "Start: owned at death?",
-      "sublabel": "in the decedent's own name",
+      "label": "Owned at death?",
+      "sublabel": "in the decedent's name alone",
       "tag": "§ 2033",
-      "explanation": "Ask the questions in this row for each asset. The gross estate starts with everything the decedent owned at death (IRC § 2033): real estate, bank and brokerage accounts, business interests and personal property. Passing outside probate, by beneficiary designation or joint title, does not by itself keep an asset out; the next boxes pull much of that property in. A partial interest the decedent owned, such as a share of a partnership, is included at its own value."
+      "explanation": "Ask the questions in this row for each asset. The gross estate starts with everything the decedent owned at death (IRC § 2033): real estate, bank and brokerage accounts, business interests and personal property. Passing outside probate, by beneficiary designation or joint title, does not by itself keep an asset out; the next boxes pull much of that property in. A partial interest the decedent owned, such as a share of a partnership, is included at its own value. Joint title with right of survivorship is a no here; the next box decides how much is in."
     },
     {
       "id": "other",
@@ -66,9 +86,9 @@
       "type": "database",
       "icon": "decision",
       "label": "Joint, annuity, power, QTIP?",
-      "sublabel": "survivorship, powers, QTIP",
+      "sublabel": "only the share these reach",
       "tag": "§§ 2039–2041, 2044",
-      "explanation": "Four sections reach property the decedent did not own outright. An annuity or retirement account paid to a survivor is included to the extent the decedent or the employer paid for it (IRC § 2039). Joint tenancy with right of survivorship: half of property held only with a spouse, and otherwise all of it except the part the survivor can show they paid for (§ 2040). A general power of appointment, a power to give the property to oneself, one's estate, or the creditors of either, pulls in the property it covers (§ 2041). Property for which a QTIP marital deduction was taken at an earlier spouse's death is included at the surviving spouse's death (§ 2044)."
+      "explanation": "Four sections reach property the decedent did not own outright. An annuity or retirement account paid to a survivor is included to the extent the decedent or the employer paid for it (IRC § 2039). Joint tenancy with right of survivorship: half of property held only with a spouse, and otherwise all of it except the part the survivor can show they paid for (§ 2040). A general power of appointment, a power to give the property to oneself, one's estate, or the creditors of either, pulls in the property it covers (§ 2041). Property for which a QTIP marital deduction was allowed, at an earlier spouse's death or on that spouse's lifetime gift, is included at the surviving spouse's death (§ 2044). Answer yes only for the share a section reaches. A single-life annuity that ends at death, a nonspouse joint asset the survivor paid for in full, and a power limited to an ascertainable standard (health, education, support, maintenance) are no."
     },
     {
       "id": "control",
@@ -79,7 +99,7 @@
       "label": "Kept control or benefit?",
       "sublabel": "income, revoke, reversion",
       "tag": "§§ 2036–2038",
-      "explanation": "Property the decedent transferred during life is pulled back in if the decedent kept, for life, the income or the use of it, or the right to decide who enjoys it (IRC § 2036). The same holds if the decedent kept the power to revoke, alter or amend the transfer, as in a revocable living trust (§ 2038), or kept a reversion worth more than 5% where the beneficiary can get the property only by outliving the decedent (§ 2037). The value included is the value at death, growth included. A sale for full value is never pulled back."
+      "explanation": "Property the decedent transferred during life is pulled back in if the decedent kept, for life, the income or the use of it, or the right to decide who enjoys it (IRC § 2036). The same holds if the decedent kept the power to revoke, alter or amend the transfer, as in a revocable living trust (§ 2038), or kept a reversion worth more than 5% where the beneficiary can get the property only by outliving the decedent (§ 2037). The value included is the value at death, growth included. A sale for full value is never pulled back. Test insurance on the decedent's own life at the next box (§ 2042), even if the decedent gave the policy away and kept the right to change the beneficiary."
     },
     {
       "id": "insure",
@@ -101,18 +121,18 @@
       "label": "Given up within 3 years?",
       "sublabel": "§§ 2036–2038, 2042 interests",
       "tag": "§ 2035",
-      "explanation": "A transfer within three years of death is pulled back only if the decedent gave up an interest that §§ 2036, 2037, 2038 or 2042 would have included, such as handing a life insurance policy to a child or releasing a retained life estate (IRC § 2035(a)). An outright gift of cash, stock or land is not pulled back, however recently it was made; it counts later, as an adjusted taxable gift, in the tax base. Gift tax paid on any gift made within three years of death is added to the gross estate (§ 2035(b))."
+      "explanation": "A transfer within three years of death is pulled back only if the decedent gave up an interest that §§ 2036, 2037, 2038 or 2042 would have included, such as handing a life insurance policy to a child or releasing a retained life estate (IRC § 2035(a)). An outright gift of cash, stock or land is not pulled back, however recently it was made; its taxable part (after the annual exclusion) counts later, as an adjusted taxable gift, in the tax base. Separately from the asset, gift tax the decedent paid on any gift within three years of death is added to the gross estate (§ 2035(b)); the gift itself follows the no arrow."
     },
     {
       "id": "out",
       "lane": "out",
       "col": 4,
-      "type": "security",
-      "icon": "failure",
+      "type": "frontend",
+      "icon": "ring",
       "label": "Not in the gross estate",
       "sublabel": "owned and controlled by others",
       "tag": "§§ 2033–2044",
-      "explanation": "Property the decedent neither owned nor controlled at death, and did not give up within three years in a way § 2035 reaches, stays out of the gross estate. Examples are an outright gift, insurance owned from the start by an irrevocable trust, and a nonspouse joint owner's proven share of joint property. A taxable outright gift still enters the estate tax computation as an adjusted taxable gift (IRC § 2001(b))."
+      "explanation": "Property the decedent neither owned nor controlled at death, and did not give up within three years in a way § 2035 reaches, stays out of the gross estate. Examples are an outright gift, insurance owned from the start by an irrevocable trust, and a nonspouse joint owner's proven share of joint property. A taxable outright gift still enters the estate tax computation, along the dashed arrow to the tax base, as an adjusted taxable gift (IRC § 2001(b))."
     },
     {
       "id": "in_estate",
@@ -175,30 +195,30 @@
       "col": 4,
       "yOffset": -55,
       "type": "security",
-      "icon": "failure",
+      "icon": "ring-dot",
       "label": "Estate tax due",
       "sublabel": "on the base above the exclusion",
       "tag": "§§ 2001(c), 2010; Form 706",
-      "explanation": "The tentative tax, less gift tax payable and the unified credit, is the estate tax, effectively 40% of the base above the exclusion. The executor files Form 706 and pays within nine months of death; an extension to file (Form 4768) does not extend the time to pay. Form 706 is required whenever the gross estate plus adjusted taxable gifts is more than the basic exclusion amount (§ 6018)."
+      "explanation": "The tentative tax, less gift tax payable and the unified credit, is the estate tax, effectively 40% of the base above the exclusion. The executor files Form 706 and pays within nine months of death; an extension to file (Form 4768) does not extend the time to pay; a separate request on the same form, for reasonable cause, can (§ 6161). Form 706 is required whenever the gross estate plus adjusted taxable gifts is more than the basic exclusion amount (§ 6018)."
     },
     {
       "id": "no_tax",
       "lane": "tax",
       "col": 4,
       "yOffset": 55,
-      "type": "cloud",
-      "icon": "success",
+      "type": "frontend",
+      "icon": "ring",
       "label": "No estate tax",
       "sublabel": "the credit covers it",
       "tag": "§ 2010",
-      "explanation": "The unified credit is at least as large as the tentative tax, so no estate tax is owed. Most estates end here. Whatever exclusion the decedent did not use is lost unless a surviving spouse claims it through portability."
+      "explanation": "The unified credit is at least as large as the tentative tax, so no estate tax is owed. Most estates end here. Whatever exclusion the decedent did not use is lost unless a surviving spouse claims it through portability. No tax does not always mean no return: Form 706 is still required if the gross estate plus adjusted taxable gifts is more than the basic exclusion, even when the marital or charitable deduction removes all the tax (§ 6018)."
     },
     {
       "id": "port",
       "lane": "spouse",
       "col": 4,
-      "type": "cloud",
-      "icon": "success",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Portability election",
       "sublabel": "timely Form 706 for the DSUE",
       "tag": "§ 2010(c)(4), (5)",
@@ -206,6 +226,11 @@
     }
   ],
   "edges": [
+    {
+      "id": "e_start_owned",
+      "from": "start",
+      "to": "owned"
+    },
     {
       "id": "e_own_yes",
       "from": "owned",
@@ -306,11 +331,27 @@
       "to": "port",
       "label": "spouse survives",
       "variant": "dashed"
+    },
+    {
+      "id": "e_out_base",
+      "from": "out",
+      "to": "base",
+      "variant": "dashed"
     }
   ],
   "cards": [
     {
       "dot": "violet",
+      "title": "Order of the questions",
+      "items": [
+        "Take each asset through the top row in order: owned, joint or similar interest, kept control, insurance, given up within three years. One yes puts it in at its value at death.",
+        "Five noes keep it out of the gross estate; a taxable gift still comes back in the tax base.",
+        "Subtract debts and expenses, then transfers to a spouse or charity, to reach the taxable estate.",
+        "Add adjusted taxable gifts and compare with the exclusion. File Form 706 if required, or to elect portability for a surviving spouse."
+      ]
+    },
+    {
+      "dot": "rose",
       "title": "Control decides, not title",
       "items": [
         "A policy someone else owns is in the estate if the decedent could change its beneficiary.",
@@ -320,21 +361,12 @@
       ]
     },
     {
-      "dot": "rose",
+      "dot": "amber",
       "title": "Gifts come back three ways",
       "items": [
         "As property: a §§ 2036–2038 or § 2042 interest given up within three years, at its value at death.",
         "As gift tax: any gift tax paid on gifts within three years of death.",
         "As adjusted taxable gifts: other taxable gifts are added to the tax base at their value when given, never to the gross estate."
-      ]
-    },
-    {
-      "dot": "amber",
-      "title": "Where it is reported",
-      "items": [
-        "Form 706, due nine months after death; required when the gross estate plus adjusted taxable gifts is more than the basic exclusion.",
-        "Filed also, at any size, to elect portability for a surviving spouse.",
-        "Lifetime gifts were reported on Form 709 in the year given."
       ]
     },
     {

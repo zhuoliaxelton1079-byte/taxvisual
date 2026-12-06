@@ -5,30 +5,53 @@
   "outro": "Without the election Jordan pays $12,000 in total; with it, $8,400. The election moved $18,000 of growth from ordinary income at 35% to long-term capital gain at 15%, saving $3,600, and it taxed only the $3,000 grant value up front. The price of that saving is risk: the $1,050 paid at grant is lost if Jordan forfeits the shares, and if the price falls, the election costs more than waiting would have. Each award has its own taxable moment, and the § 83(b) election moves restricted stock's moment from vesting to grant.",
   "scenes": [
     {
-      "title": "1 · The award",
+      "title": "1 · The facts",
+      "points": [
+        {
+          "anchor": "facts",
+          "title": "The facts",
+          "text": "Jordan joins a start-up and receives 1,000 shares of restricted stock, paying nothing. They are worth $3 a share at grant, vest two years later at $21, and Jordan sells them eighteen months after vesting for $52. Assume 35% on ordinary income and 15% on long-term capital gain.",
+          "caption": "Step 1: the facts."
+        }
+      ]
+    },
+    {
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "facts",
+          "title": "Elect § 83(b) or not?",
+          "text": "When is Jordan taxed, at which rates, and does the § 83(b) election raise or lower the total tax?",
+          "caption": "Step 2: the question."
+        }
+      ]
+    },
+    {
+      "title": "3 · The award",
       "points": [
         {
           "anchor": "start",
           "title": "Restricted stock",
           "text": "Jordan received actual shares, subject to forfeiture until they vest. That is a restricted stock award, taxed under IRC § 83.",
-          "caption": "Step 1: an RSA, so follow the top lane."
+          "caption": "Step 3: an RSA, so follow the top lane.",
+          "via": "e_facts_start"
         }
       ]
     },
     {
-      "title": "2 · The 30-day decision",
+      "title": "4 · The 30-day decision",
       "points": [
         {
           "anchor": "elect83b",
           "via": "e_start_rsa",
           "title": "Elect or not",
           "text": "Jordan has 30 days from the grant to file a § 83(b) election. Play out both answers before choosing.",
-          "caption": "Step 2: two paths to compare."
+          "caption": "Step 4: two paths to compare."
         }
       ]
     },
     {
-      "title": "3 · Path A, no election: vesting",
+      "title": "5 · Path A, no election: vesting",
       "points": [
         {
           "anchor": "rsa_vest",
@@ -40,7 +63,7 @@
       ]
     },
     {
-      "title": "4 · Path A: the sale",
+      "title": "6 · Path A: the sale",
       "points": [
         {
           "anchor": "rsa_sale",
@@ -52,7 +75,7 @@
       ]
     },
     {
-      "title": "5 · Path B, with the election: grant",
+      "title": "7 · Path B, with the election: grant",
       "points": [
         {
           "anchor": "rsa_grant",
@@ -64,7 +87,7 @@
       ]
     },
     {
-      "title": "6 · Path B: vesting and sale",
+      "title": "8 · Path B: vesting and sale",
       "points": [
         {
           "anchor": "rsa_sale",
@@ -76,7 +99,7 @@
       ]
     },
     {
-      "title": "7 · Comparing the paths",
+      "title": "9 · Comparing the paths",
       "action": "parallel",
       "points": [
         {
@@ -94,25 +117,26 @@
       ]
     },
     {
-      "title": "8 · The risks of electing",
+      "title": "10 · The risks of electing",
       "action": "parallel",
       "points": [
         {
-          "anchor": "rsa_grant",
+          "anchor": "rsa_forfeit",
           "title": "Forfeiture",
           "text": "If Jordan left before vesting and forfeited the shares, the $1,050 of tax paid at grant would not come back, and there would be no loss deduction because Jordan paid nothing for the shares. IRC § 83(b)(1).",
-          "caption": "A forfeiture loses the tax already paid."
+          "caption": "A forfeiture loses the tax already paid.",
+          "via": "e_grant_forfeit"
         },
         {
           "anchor": "rsa_vest",
           "title": "A falling price",
-          "text": "If the shares were worth only $2 at vesting, Path A would tax $2,000 at vesting, or $700, less than the $1,050 the election cost. The drop below $3 would show up later only as a capital loss.",
+          "text": "If the shares were worth only $2 at vesting, Path A would tax $2,000 at vesting, or $700, less than the $1,050 the election cost. Under the election, the drop below $3 would show up only later, as a capital loss at sale.",
           "caption": "If the price falls, the election costs more."
         }
       ]
     },
     {
-      "title": "9 · What if it were an RSU?",
+      "title": "11 · What if it were an RSU?",
       "points": [
         {
           "anchor": "rsu_vest",

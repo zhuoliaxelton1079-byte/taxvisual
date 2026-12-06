@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Penalty calculator engine (chapter 1.3, "From Notice to Court: The Audit
-   Path"). No dependencies, no build. Works in the browser (window.PenaltyCalc)
+   Penalty calculator engine (chapter 1.3, "The Audit Path"). No
+   dependencies, no build. Works in the browser (window.PenaltyCalc)
    and in Node (module.exports), so tests/verify-audit-path.mjs runs this
    exact file.
 

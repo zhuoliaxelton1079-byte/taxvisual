@@ -2,37 +2,43 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "A Business and a State Income Tax",
+    "title": "Multistate Business: Can This State Tax It, and How Much?",
     "locale": "en",
     "quality_profile": "showcase",
     "feedback_links": false,
     "output": "flowcharts/_build/M7-C5-03-PF.native.html",
     "legend": {
       "entries": {
+        "external": {
+          "label": "Start: facts or question"
+        },
         "database": {
-          "label": "Decision (yes / no)"
+          "label": "Test (yes / no)"
         },
         "backend": {
-          "label": "Step or result"
-        },
-        "cloud": {
-          "label": "State tax due"
+          "label": "Computation or procedure"
         },
         "security": {
-          "label": "No state income tax"
+          "label": "Tax effect now"
+        },
+        "frontend": {
+          "label": "No tax effect now"
         }
       }
     }
   },
   "lanes": [
     {
+      "id": "start",
+      "label": "Does this state tax it?"
+    },
+    {
       "id": "nex",
-      "label": "Nexus"
+      "label": "Nexus and P.L. 86-272"
     },
     {
       "id": "none",
-      "label": "No state net income tax",
-      "variant": "exception"
+      "label": "No state net income tax"
     },
     {
       "id": "sale",
@@ -49,15 +55,27 @@
   ],
   "nodes": [
     {
+      "id": "start",
+      "lane": "start",
+      "col": 0,
+      "type": "external",
+      "icon": "external",
+      "label": "A multistate business",
+      "sublabel": "its property, staff and sales",
+      "tag": "taxed here, and how much?",
+      "explanation": "A business operates or sells in more than one state. You know where its property, employees and inventory are, where it is incorporated, what it sells and where its customers are. Pick one state and ask two questions. Can this state tax the business's income at all (nexus, limited by P.L. 86-272, 15 U.S.C. § 381)? If it can, how much of the income is this state's share, and is a credit available for another state's tax on the same income?"
+    },
+    {
       "id": "n_phys",
       "lane": "nex",
       "col": 0,
       "type": "database",
       "icon": "decision",
       "label": "Physical presence?",
-      "sublabel": "property, staff or inventory",
+      "sublabel": "property, staff, inventory, charter",
       "tag": "Due process; Commerce Clause",
-      "explanation": "Nexus is the connection that lets a state tax a business. Traditionally the test was physical presence: owning or leasing property in the state, having employees or agents there, or keeping inventory there. A business with physical presence has nexus, so the next question is whether federal law still protects it. A business without physical presence is not finished yet, because many states also use an economic test."
+      "explanation": "Nexus is the connection that lets a state tax a business. Traditionally the test was physical presence: owning or leasing property in the state, having employees or agents there, or keeping inventory there. A business with physical presence has nexus, so the next question is whether federal law still protects it. A business without physical presence is not finished yet, because many states also use an economic test. A corporation incorporated or commercially domiciled in the state also has nexus there, so answer yes.",
+      "yOffset": 20
     },
     {
       "id": "n_econ",
@@ -86,8 +104,8 @@
       "id": "n_none",
       "lane": "none",
       "col": 1,
-      "type": "security",
-      "icon": "failure",
+      "type": "frontend",
+      "icon": "ring",
       "label": "No nexus",
       "sublabel": "no filing duty in this state",
       "tag": "State statute",
@@ -97,12 +115,12 @@
       "id": "n_prot",
       "lane": "none",
       "col": 2,
-      "type": "security",
-      "icon": "failure",
+      "type": "frontend",
+      "icon": "ring",
       "label": "Protected from income tax",
       "sublabel": "other state taxes may apply",
       "tag": "15 U.S.C. § 381",
-      "explanation": "The state cannot impose a net income tax on the business for this activity. Gross receipts taxes, franchise taxes not measured by net income and sales tax collection duties are outside P.L. 86-272, so the business may still owe or collect them. The protection is lost in any year in which the business does more in the state than solicit orders."
+      "explanation": "The state cannot impose a net income tax on the business for this activity. Gross receipts taxes, franchise taxes not measured by net income and sales tax collection duties are outside P.L. 86-272, so the business may still owe or collect them. The protection is lost in any year in which the business does more than trivial activity beyond soliciting orders (Wrigley)."
     },
     {
       "id": "s_goods",
@@ -125,7 +143,7 @@
       "label": "Taxable where delivered?",
       "sublabel": "else throwback may apply",
       "tag": "State throwback rules",
-      "explanation": "Some states have a throwback rule for goods shipped from the state to a buyer in another state where the seller is not taxable, for example because P.L. 86-272 protects it. The sale is then thrown back to the shipping state and counted in its sales factor. If the delivery state can tax the seller, the sale stays in the delivery state's factor. If the shipping state has no throwback rule, the sale is counted by no state, and the income can be taxed nowhere. A few states instead remove such a sale from the factor altogether, which is called throwout."
+      "explanation": "Some states have a throwback rule for goods shipped from the state to a buyer in another state where the seller is not taxable, for example because P.L. 86-272 protects it. The sale is then thrown back to the shipping state and counted in its sales factor. If the delivery state can tax the seller, the sale stays in the delivery state's factor. If the shipping state has no throwback rule, the sale is counted by no state, and the income can be taxed nowhere. A few states instead remove such a sale from the factor altogether, which is called throwout. Ask this only when this state is the one the goods were shipped from. A sale delivered into this state is already taxable here. Under UDITPA a seller is taxable in the delivery state if that state could impose a net income tax on it, even if it chooses not to."
     },
     {
       "id": "s_back",
@@ -134,10 +152,10 @@
       "yOffset": -30,
       "type": "backend",
       "icon": "neutral",
-      "label": "Thrown back to origin",
-      "sublabel": "if this state has the rule",
+      "label": "Throwback or throwout?",
+      "sublabel": "else the sale is nowhere income",
       "tag": "State throwback rules",
-      "explanation": "The shipping state adds the sale to its own sales factor, which raises its apportionment percentage. The sale is taxed once, by the shipping state, instead of by no state. Throwback is a state rule and not a federal one, so check whether the shipping state has it. Where the shipping state has no throwback rule, this box does not apply and the sale is nowhere income. Throwback can also add a second tax when two states both claim the sale under different rules."
+      "explanation": "This box belongs to the shipping state. Under a throwback rule the shipping state adds the sale to the numerator of its own sales factor, which raises its apportionment percentage, so the sale is taxed once instead of nowhere. Under a throwout rule the state removes the sale from the denominator of its sales factor instead. Where the shipping state has neither rule, the sale stays in the denominator, no state counts it in a numerator, and that part of the income is nowhere income. These are state rules, not federal ones (UDITPA § 16(b)). Throwback can also add a second tax when two states both claim the sale under different rules."
     },
     {
       "id": "s_mkt",
@@ -160,7 +178,7 @@
       "label": "Sale assigned to a state",
       "sublabel": "by this state's own rule",
       "tag": "State sourcing rules",
-      "explanation": "The sale is counted in the numerator of this state's sales factor if this state's rule assigns it here, and in the denominator of every state's factor. Two states that use different rules can each count the same sale in full, which makes their percentages add to more than 100 percent. If neither state counts it, the percentages add to less than 100 percent and part of the income is taxed nowhere."
+      "explanation": "The sale is counted in the numerator of this state's sales factor if this state's rule assigns it here, and in the denominator of every state's factor, unless a throwout state has removed it. Two states that use different rules can each count the same sale in full, which makes their percentages add to more than 100 percent. If neither state counts it, the percentages add to less than 100 percent and part of the income is taxed nowhere."
     },
     {
       "id": "a_form",
@@ -212,12 +230,12 @@
       "id": "x_tax",
       "lane": "tax",
       "col": 0,
-      "type": "backend",
-      "icon": "neutral",
+      "type": "security",
+      "icon": "ring-dot",
       "label": "State income tax",
       "sublabel": "rate times apportioned income",
       "tag": "State rate schedule",
-      "explanation": "The state's tax is its rate times the income apportioned to it, less the state's own credits. State rates, filing dates and the base itself change often, so the chart uses no rate. Some states also levy a franchise tax, a minimum fee or a gross receipts tax that applies whether or not the business has net income."
+      "explanation": "The state's tax is its rate times the income apportioned to it, less the state's own credits. State rates, filing dates and the base itself change often, so the chart uses no rate. Some states also levy a franchise tax, a minimum fee or a gross receipts tax that applies whether or not the business has net income. For a partnership, and for an S corporation in most states, the apportioned income passes to the owners, and nonresident owners pay this state's tax on their share. The owner's home state taxes a resident on all of the income and gives the credit in the next box."
     },
     {
       "id": "x_cred",
@@ -235,20 +253,20 @@
       "lane": "tax",
       "col": 2,
       "yOffset": -55,
-      "type": "cloud",
-      "icon": "success",
-      "label": "Credit, if allowed",
+      "type": "security",
+      "icon": "ring-dot",
+      "label": "Resident credit, home state",
       "sublabel": "limited by the state's rules",
       "tag": "State credit statutes",
-      "explanation": "The owner's home state allows a credit for the tax paid to the other state on the same income, up to the amount of its own tax on that income. The business or its owner claims it on the state return. Whether a credit is available at all depends on the state, the type of entity and the kind of tax."
+      "explanation": "The owner's home state allows a credit for the tax paid to the other state on the same income, up to the amount of its own tax on that income. This state's tax is still paid. The credit is claimed on the owner's home-state return. Whether a credit is available at all depends on the state, the type of entity and the kind of tax."
     },
     {
       "id": "x_pay",
       "lane": "tax",
       "col": 2,
       "yOffset": 55,
-      "type": "cloud",
-      "icon": "success",
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Pay this state's tax",
       "sublabel": "no credit applies",
       "tag": "State return",
@@ -256,6 +274,11 @@
     }
   ],
   "edges": [
+    {
+      "id": "e_start_n_phys",
+      "from": "start",
+      "to": "n_phys"
+    },
     {
       "id": "e_phys_yes",
       "from": "n_phys",
@@ -391,20 +414,20 @@
       "dot": "violet",
       "title": "Order of the questions",
       "items": [
-        "First nexus: physical presence, then economic nexus. No nexus means no state income tax.",
+        "First nexus: physical presence or incorporation in the state, then economic nexus. No nexus means no state income tax.",
         "Then P.L. 86-272, which can protect a seller of tangible goods even with nexus.",
-        "Then the sale is assigned to a state, and the state's formula turns that into a percentage.",
+        "Then each sale is assigned to a state, with throwback or throwout for goods, and the state's formula turns that into a percentage.",
         "The tax and any credit for another state's tax come last."
       ]
     },
     {
       "dot": "rose",
-      "title": "Where states differ",
+      "title": "The core computation",
       "items": [
-        "Economic nexus thresholds, and whether they apply to income tax.",
-        "Services and intangibles: market-based or cost of performance sourcing.",
-        "Single sales factor or a weighted three-factor formula.",
-        "Throwback rules and resident credits."
+        "Single sales factor: this state's sales divided by sales everywhere.",
+        "Three factors: the average of property, payroll and sales, with sales counted twice in a double-weighted state.",
+        "Apportionable income times the percentage, times the state's rate.",
+        "Each state computes its share alone, so the shares need not add to 100 percent."
       ]
     },
     {

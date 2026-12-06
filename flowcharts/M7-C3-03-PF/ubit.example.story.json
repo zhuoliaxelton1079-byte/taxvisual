@@ -1,90 +1,113 @@
 {
   "version": 2,
   "title": "Worked Example: Two Income Streams at a Nonprofit Theater",
-  "intro": "The Lakeside Arts Guild is a tax-exempt theater company. In 2025 it ran two income streams. First, a coffee shop on Main Street, open to the public every day whether or not there is a show and staffed by paid employees, earned $30,000 of gross income with $12,000 of direct costs. Second, an endowment owned outright with no debt paid $8,000 of dividends and interest. All amounts are made up for practice, using 2025 figures. Before you start, make a prediction: which stream is taxed as unrelated business income?",
+  "intro": "The Lakeside Arts Guild is a tax-exempt theater company. In 2025 it ran two income streams. First, a coffee shop on Main Street, open to the public every day whether or not there is a show and staffed by paid employees, earned $30,000 of gross income (sales less the cost of the coffee and food) and had $12,000 of other direct costs, such as wages. Second, an endowment owned outright with no debt paid $8,000 of dividends and interest. All amounts are made up for practice, using 2025 figures. Before you start, make a prediction: which stream is taxed as unrelated business income?",
   "outro": "The coffee shop is a trade or business, regularly carried on and not substantially related to staging plays, and no exclusion applies, so it produces UBTI: $30,000 less $12,000 is $18,000, and after the $1,000 specific deduction it is $17,000. Gross income of $30,000 is above the limit, so Form 990-T is required. The endowment income is passive and not debt-financed, so it is excluded. The activity decides, not the organization: the same theater earns taxed and untaxed income at once.",
   "scenes": [
     {
-      "title": "1 · The coffee shop is a business",
+      "title": "1 · The facts",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "The facts",
+          "text": "The Lakeside Arts Guild, a tax-exempt theater company, runs a coffee shop on Main Street, open to the public every day with paid staff. It had $30,000 of gross income and $12,000 of other direct costs. The Guild also holds an endowment with no debt that paid $8,000 of dividends and interest.",
+          "caption": "Step 1: the facts."
+        }
+      ]
+    },
+    {
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Taxed? File Form 990-T?",
+          "text": "For each income stream: is it taxed as unrelated business income, and must the Guild file Form 990-T?",
+          "caption": "Step 2: the question."
+        }
+      ]
+    },
+    {
+      "title": "3 · The coffee shop is a business",
       "points": [
         {
           "anchor": "tob",
           "title": "Yes",
           "text": "The coffee shop sells goods for a price, so it is a trade or business.",
-          "caption": "Step 1: a trade or business."
+          "caption": "Step 3: a trade or business.",
+          "via": "e_start_tob"
         }
       ]
     },
     {
-      "title": "2 · Regular",
+      "title": "4 · Regular",
       "points": [
         {
           "anchor": "reg",
           "via": "e_tob_y",
           "title": "Yes",
           "text": "It is open to the public every day, with paid staff. That is the frequency and continuity of a commercial coffee shop.",
-          "caption": "Step 2: regularly carried on."
+          "caption": "Step 4: regularly carried on."
         }
       ]
     },
     {
-      "title": "3 · Related?",
+      "title": "5 · Related?",
       "points": [
         {
           "anchor": "rel",
           "via": "e_reg_y",
           "title": "No",
           "text": "Staging plays is the exempt purpose. A coffee shop that serves the public every day, show or no show, does not contribute importantly to it, even though the profit funds the plays.",
-          "caption": "Step 3: not substantially related."
+          "caption": "Step 5: not substantially related."
         }
       ]
     },
     {
-      "title": "4 · Exclusions",
+      "title": "6 · Exclusions",
       "points": [
         {
           "anchor": "excl",
           "via": "e_rel_n",
           "title": "None apply",
           "text": "Paid employees do the work, the coffee is not donated, and the customers are the public, not only members or employees.",
-          "caption": "Step 4: no exclusion."
+          "caption": "Step 6: no exclusion."
         }
       ]
     },
     {
-      "title": "5 · Passive?",
+      "title": "7 · Passive?",
       "points": [
         {
           "anchor": "pas",
           "via": "e_ex_n",
           "title": "No, for the coffee shop",
           "text": "Coffee sales are not dividends, interest, rent or gains, so the income goes on to the computation.",
-          "caption": "Step 5: not passive."
+          "caption": "Step 7: not passive."
         }
       ]
     },
     {
-      "title": "6 · UBTI",
+      "title": "8 · UBTI",
       "points": [
         {
           "anchor": "ubi",
           "via": "e_pas_n",
           "title": "$17,000",
-          "text": "Gross income of $30,000, less $12,000 of direct costs, is $18,000. After the $1,000 specific deduction, UBTI is $17,000.",
-          "caption": "Step 6: UBTI is $17,000."
+          "text": "Gross income of $30,000, less $12,000 of other direct costs, is $18,000. After the $1,000 specific deduction, UBTI is $17,000.",
+          "caption": "Step 8: UBTI is $17,000."
         }
       ]
     },
     {
-      "title": "7 · Form 990-T",
+      "title": "9 · Form 990-T",
       "action": "parallel",
       "points": [
         {
           "anchor": "form",
           "via": "e_ubi_f",
           "title": "Gross income is $30,000",
-          "text": "That is above the $1,000 limit, so the guild files Form 990-T in addition to its annual return.",
-          "caption": "Step 7: above the limit."
+          "text": "That is above the $1,000 limit, so the Guild files Form 990-T, a separate return, in addition to its annual return.",
+          "caption": "Step 9: above the limit."
         },
         {
           "anchor": "file",
@@ -96,14 +119,15 @@
       ]
     },
     {
-      "title": "8 · The endowment income",
+      "title": "10 · The endowment income",
       "action": "parallel",
       "points": [
         {
           "anchor": "tob",
           "title": "An investment",
           "text": "Holding stocks and bonds in an endowment is investing, not a trade or business.",
-          "caption": "Not a business, but an investment."
+          "caption": "Not a business, but an investment.",
+          "via": "e_start_tob"
         },
         {
           "anchor": "pas",

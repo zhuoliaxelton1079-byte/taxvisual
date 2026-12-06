@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "title": "From Line 16 to Refund",
-  "intro": "Once taxable income is known, page 2 of Form 1040 runs in a fixed order: the tax on taxable income, the alternative minimum tax, nonrefundable credits, other taxes, then payments and refundable credits. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule and its line on the 2025 form.",
+  "title": "From Line 16 to Refund: Do You Get Money Back or Owe?",
+  "intro": "Once taxable income is known, page 2 of Form 1040 runs in a fixed order. The chart starts at the top left with taxable income from line 15 and asks how the year ends: a refund, or an amount owed. The lanes follow the page: the tax on taxable income (line 16, § 1), Schedule 2, Part I and the AMT (line 17, § 55), nonrefundable credits (lines 19 to 22, § 26), Schedule 2, Part II taxes (line 23), then payments and refundable credits (lines 25 to 38). Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule and its line on the 2025 form.",
   "outro": "Figure the regular tax first, with gains stacked on top of ordinary income and the kiddie tax for a child with unearned income. Add any AMT. Nonrefundable credits come off next and stop at zero. Self-employment tax, Additional Medicare Tax and the net investment income tax are added after the credits, so the credits never reach them. Withholding, estimated payments and refundable credits then decide whether the return ends in a refund or a balance due.",
   "scenes": [
     {
@@ -33,14 +33,14 @@
       "points": [
         {
           "anchor": "stack",
-          "via": "e_pref_yes",
+          "via": "e_pref_stack",
           "title": "Stacking",
           "text": "Ordinary income fills the brackets first. The gains and qualified dividends sit on top, and where they land decides the rate: 0%, 15% or 20%. For 2025 the 0% rate reaches taxable income of $48,350 for a single filer. Rev. Proc. 2024-40.",
           "caption": "Gains are taxed by where they land on top."
         },
         {
           "anchor": "ordinary",
-          "via": "e_pref_no",
+          "via": "e_pref_ord",
           "title": "Ordinary rates",
           "text": "With no preferential income, the Tax Table (under $100,000) or the Tax Computation Worksheet gives the tax at rates from 10% to 37%. Each rate applies only inside its bracket. IRC § 1(j).",
           "caption": "Otherwise, ordinary rates only."
@@ -54,7 +54,7 @@
           "anchor": "kid",
           "via": "e_ord_kid",
           "title": "The kiddie tax test",
-          "text": "It reaches a child under 18 at year end, or 18, or a full-time student under 24, whose earned income was not more than half of their support, when unearned income is over $2,700 for 2025. IRC § 1(g)(2).",
+          "text": "It reaches any child under 18 at year end, and a child who is 18 or a full-time student aged 19 to 23 whose earned income was not more than half of their support, when unearned income is over $2,700 for 2025. IRC § 1(g)(2).",
           "caption": "Check whether the kiddie tax applies."
         }
       ]
@@ -181,7 +181,7 @@
           "anchor": "payments",
           "via": "e_24_pay",
           "title": "Withholding and estimates",
-          "text": "Income tax withheld on Forms W-2 and 1099 (line 25d) and estimated tax payments (line 26) are credited against the total tax. IRC §§ 31, 6654.",
+          "text": "Income tax withheld on Forms W-2 and 1099 (line 25d) and estimated tax payments (line 26) are credited against the total tax. IRC §§ 31, 6315.",
           "caption": "Count what was already paid."
         }
       ]
@@ -220,7 +220,7 @@
           "anchor": "owe",
           "via": "e_cmp_no",
           "title": "Amount you owe",
-          "text": "Line 37 is the balance due. Line 38 adds a penalty unless the balance is under $1,000 or payments met a safe harbor: 90% of this year's tax or 100% of last year's (110% if last year's AGI was over $150,000). IRC § 6654.",
+          "text": "Line 37 is the balance due. Line 38 adds a penalty unless the tax after withholding and refundable credits is under $1,000, or payments met a safe harbor: 90% of this year's tax or 100% of last year's (110% if last year's AGI was over $150,000). IRC § 6654.",
           "caption": "Less paid than owed: a balance due."
         }
       ]

@@ -5,14 +5,37 @@
   "outro": "Two of the six items are 2025 income: the $2,400 paycheck, through constructive receipt, and the full $1,500 tutoring fee, under the claim of right doctrine. The bonus is 2026 income. The unsold shares, the gift and the state refund are not income for 2025. Alex deducts the $500 repayment in 2026.",
   "scenes": [
     {
-      "title": "1 · The shares",
+      "title": "1 · The facts",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "The facts",
+          "text": "Alex is single and on the cash method. Six items from 2025: a paycheck ready on December 30 and cashed on January 3, a bonus paid with the January 15 payroll, index fund shares that rose in value, a gift from a grandmother, a state income tax refund for 2024, and a tutoring fee partly refunded in 2026.",
+          "caption": "Step 1: the facts."
+        }
+      ]
+    },
+    {
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Which items are 2025 income?",
+          "text": "For each item, ask the chart's two questions: is it gross income, and in which year is it taxed?",
+          "caption": "Step 2: the question."
+        }
+      ]
+    },
+    {
+      "title": "3 · The shares",
       "action": "parallel",
       "points": [
         {
           "anchor": "realized",
           "title": "No sale",
           "text": "The shares rose by $3,000, and Alex still owns them.",
-          "caption": "Item 3: no realization event."
+          "caption": "Item 3: no realization event.",
+          "via": "e_start_realized"
         },
         {
           "anchor": "not_realized",
@@ -24,7 +47,7 @@
       ]
     },
     {
-      "title": "2 · The gift",
+      "title": "4 · The gift",
       "action": "parallel",
       "points": [
         {
@@ -44,7 +67,7 @@
       ]
     },
     {
-      "title": "3 · The state tax refund",
+      "title": "5 · The state tax refund",
       "action": "parallel",
       "points": [
         {
@@ -71,7 +94,7 @@
       ]
     },
     {
-      "title": "4 · The December 30 paycheck",
+      "title": "6 · The December 30 paycheck",
       "action": "parallel",
       "points": [
         {
@@ -89,30 +112,24 @@
           "caption": "Item 1: available in 2025."
         },
         {
-          "anchor": "claim",
-          "via": "e_rcpt_yes",
-          "title": "No strings attached",
-          "text": "The pay is Alex's outright, with no chance of having to return it.",
-          "caption": "Item 1: Alex's to keep."
-        },
-        {
           "anchor": "this_year",
-          "via": "e_claim",
+          "via": "e_rcpt_yes",
           "title": "2025 income",
-          "text": "The paycheck is 2025 income even though Alex cashed it in January. The employer also reports it on Alex's 2025 Form W-2.",
+          "text": "The pay is Alex's outright. It is 2025 income even though Alex cashed it in January, and the employer reports it on Alex's 2025 Form W-2.",
           "caption": "Item 1: taxed in 2025."
         }
       ]
     },
     {
-      "title": "5 · The year-end bonus",
+      "title": "7 · The year-end bonus",
       "action": "parallel",
       "points": [
         {
           "anchor": "receipt",
           "title": "Not available in 2025",
           "text": "The $1,000 bonus was approved in December, but Alex could not get it before the January 15 payroll.",
-          "caption": "Item 2: not yet Alex's to take."
+          "caption": "Item 2: not yet Alex's to take.",
+          "via": "e_non_no"
         },
         {
           "anchor": "later",
@@ -124,28 +141,22 @@
       ]
     },
     {
-      "title": "6 · The disputed tutoring fee",
+      "title": "8 · The disputed tutoring fee",
       "action": "parallel",
       "points": [
         {
           "anchor": "receipt",
           "title": "Received in November",
           "text": "Alex received the $1,500 in November 2025 and could spend it freely.",
-          "caption": "Item 6: received in 2025."
-        },
-        {
-          "anchor": "claim",
-          "via": "e_rcpt_yes",
-          "title": "Claim of right",
-          "text": "The later dispute doesn't change 2025. Alex reports all $1,500 on Schedule C for 2025. The $500 refund is deducted as a business expense on Alex's 2026 Schedule C. If this had been wage income, a $500 repayment would not be deductible at all. The refund is under $3,000, so the special § 1341 computation doesn't apply.",
-          "caption": "Item 6: taxed in full in 2025."
+          "caption": "Item 6: received in 2025.",
+          "via": "e_non_no"
         },
         {
           "anchor": "this_year",
-          "via": "e_claim",
-          "title": "2025 income",
-          "text": "Together with the paycheck, Alex has $3,900 of 2025 income from these six items.",
-          "caption": "Two items are 2025 income."
+          "via": "e_rcpt_yes",
+          "title": "2025 income, under a claim of right",
+          "text": "The later dispute doesn't change 2025. Alex reports all $1,500 on Schedule C for 2025, and deducts the $500 refund as a business expense on the 2026 Schedule C. Had it been wage income, a $500 repayment would not be deductible at all. Together with the paycheck, Alex has $3,900 of 2025 income from these six items.",
+          "caption": "Item 6: taxed in full in 2025."
         }
       ]
     }

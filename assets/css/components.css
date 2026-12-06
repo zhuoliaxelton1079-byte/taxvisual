@@ -868,8 +868,9 @@ body.embed .book-nav-backdrop { display: none; }
   color: var(--muted);
 }
 
+/* The title runs the full width of the page. */
 .page-header h1 {
-  max-width: 24ch;
+  max-width: none;
 }
 
 .page-header p {
@@ -878,11 +879,22 @@ body.embed .book-nav-backdrop { display: none; }
   font-family: var(--font-serif);
   font-size: var(--text-md);
   line-height: var(--leading-snug);
-  color: var(--ink);  /* the lede is read, so it is ink; .scope-line stays muted */
+  color: var(--ink);  /* the lede is read, so it is ink */
 }
 
 .page-body {
   padding-block: var(--space-7) var(--space-8);
+}
+
+/* A tool's scope note sits at the bottom of the page, after the tool. */
+.page-body > .scope-line {
+  margin: var(--space-7) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+  max-width: none;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 /* Long-form prose. */

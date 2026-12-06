@@ -1,22 +1,34 @@
 {
   "version": 2,
-  "title": "Imputed Interest: Loan or Sale?",
-  "intro": "When a loan or a sale on credit carries too little interest, the tax law supplies the missing interest. Loans of money go through § 7872 in the top row. Sales of property paid over time go through § 1274 or § 483 in the bottom row. Each decision box asks one yes/no question. Watch each step, then click any box to read its rule.",
+  "title": "Imputed Interest: Is Interest Imputed, and Who Reports What?",
+  "intro": "When a loan or a sale on credit carries too little interest, the tax law supplies the missing interest. The chart opens on one start box at the top left. The lane below it tests a loan of money under § 7872, the next lane collects every case where no interest is imputed, the fourth shows who reports what on a loan, and the bottom lane tests a sale on credit under § 1274 or § 483. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
   "outro": "For a loan, ask whether the rate is below the AFR, whether the loan is a gift, employer or shareholder loan, and whether a de minimis rule removes it. If not, the forgone interest is treated as passed from lender to borrower and paid back as interest, and the relationship decides whether the first transfer is a gift, wages or a dividend. For a sale, test the stated interest at the AFR for the note's term; if it falls short, § 1274 imputes it as accruing OID, or § 483 recasts part of each payment for the sales it excepts.",
   "scenes": [
     {
-      "title": "1 · Loan or sale?",
+      "title": "1 · The start",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Start with a loan of money or a sale paid over time. The chart asks whether the tax law supplies interest the parties left out.",
+          "caption": "One question: is interest imputed?"
+        }
+      ]
+    },
+    {
+      "title": "2 · Loan or sale?",
       "points": [
         {
           "anchor": "kind",
           "title": "Two regimes",
           "text": "Money lent goes to § 7872. Property sold for deferred payments goes to § 1274 or § 483.",
-          "caption": "Start with what changed hands."
+          "caption": "Start with what changed hands.",
+          "via": "e_start_kind"
         }
       ]
     },
     {
-      "title": "2 · Below the AFR?",
+      "title": "3 · Below the AFR?",
       "points": [
         {
           "anchor": "below",
@@ -28,19 +40,19 @@
       ]
     },
     {
-      "title": "3 · A covered loan?",
+      "title": "4 · A covered loan?",
       "points": [
         {
           "anchor": "type",
           "via": "e_below_yes",
           "title": "Gift, pay or shareholder",
-          "text": "Gift loans, employer loans, corporation-shareholder loans and tax-avoidance loans are covered. IRC § 7872(c)(1).",
+          "text": "Gift loans, employer loans and corporation-shareholder loans are drawn here; tax-avoidance loans are covered too but not drawn. IRC § 7872(c)(1).",
           "caption": "The relationship brings the loan in."
         }
       ]
     },
     {
-      "title": "4 · The de minimis rule",
+      "title": "5 · The de minimis rule",
       "points": [
         {
           "anchor": "demin",
@@ -52,7 +64,7 @@
       ]
     },
     {
-      "title": "5 · No interest imputed",
+      "title": "6 · No interest imputed",
       "action": "parallel",
       "points": [
         {
@@ -72,7 +84,7 @@
       ]
     },
     {
-      "title": "6 · Forgone interest",
+      "title": "7 · Forgone interest",
       "points": [
         {
           "anchor": "forgone",
@@ -84,7 +96,7 @@
       ]
     },
     {
-      "title": "7 · Gift loans",
+      "title": "8 · Gift loans",
       "points": [
         {
           "anchor": "gift_res",
@@ -96,39 +108,39 @@
       ]
     },
     {
-      "title": "8 · Employer and shareholder loans",
+      "title": "9 · Employer and shareholder loans",
       "action": "parallel",
       "points": [
         {
           "anchor": "comp_res",
           "via": "e_comp",
-          "title": "Wages, then interest",
-          "text": "The employee has wages and interest expense; the employer has a wage deduction and interest income.",
+          "title": "Compensation, then interest",
+          "text": "The borrower has compensation and interest expense; the employer has a deduction and interest income.",
           "caption": "Employer loans: compensation."
         },
         {
           "anchor": "corp_res",
           "via": "e_corp",
           "title": "Dividend, then interest",
-          "text": "The shareholder has a dividend and interest expense; the corporation has interest income with no deduction to offset it.",
+          "text": "The shareholder has a dividend and interest expense; the corporation has interest income with no deduction to offset it. A shareholder lending to the corporation makes a contribution to capital instead.",
           "caption": "Shareholder loans: a dividend."
         }
       ]
     },
     {
-      "title": "9 · Sales: enough stated interest?",
+      "title": "10 · Sales: enough stated interest?",
       "points": [
         {
           "anchor": "adequate",
           "via": "e_kind_sale",
           "title": "Present value at the test rate",
-          "text": "Discount every payment at the lowest AFR for the note's term in the three months ending with the sale month. If the result is at least the stated principal, interest is adequate. IRC §§ 1274(c)(2), (d)(2), 483(b).",
+          "text": "Discount every payment at the lowest AFR for the note's term in the three months ending with the month of the first binding written contract. If the result is at least the stated principal, interest is adequate. IRC §§ 1274(c)(2), (d)(2), 483(b).",
           "caption": "A sale is tested the same way, with present values."
         }
       ]
     },
     {
-      "title": "10 · Adequate interest",
+      "title": "11 · Adequate interest",
       "points": [
         {
           "anchor": "none",
@@ -140,7 +152,7 @@
       ]
     },
     {
-      "title": "11 · Which section?",
+      "title": "12 · Which section?",
       "points": [
         {
           "anchor": "exc1274",
@@ -152,7 +164,27 @@
       ]
     },
     {
-      "title": "12 · Two ways to recast",
+      "title": "13 · Does § 483 reach it?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "reach483",
+          "via": "e_exc_yes",
+          "title": "A payment after one year",
+          "text": "Section 483 applies only if a payment is due more than a year after the sale and the price is over $3,000. IRC § 483(c)(1), (d)(2).",
+          "caption": "Short or tiny sales escape both."
+        },
+        {
+          "anchor": "none",
+          "via": "e_reach_no",
+          "title": "Nothing imputed",
+          "text": "A sale that fails either test keeps its stated terms.",
+          "caption": "No interest is added."
+        }
+      ]
+    },
+    {
+      "title": "14 · Two ways to recast",
       "action": "parallel",
       "points": [
         {
@@ -164,7 +196,7 @@
         },
         {
           "anchor": "s483",
-          "via": "e_exc_yes",
+          "via": "e_reach_yes",
           "title": "§ 483: unstated interest",
           "text": "Part of each payment is interest, reported under each party's method, and the selling price shrinks by the same total. IRC § 483.",
           "caption": "Excepted sales: interest as paid."

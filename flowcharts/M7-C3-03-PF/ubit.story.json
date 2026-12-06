@@ -1,22 +1,34 @@
 {
   "version": 2,
-  "title": "Is This Income Taxed? The UBIT Test",
-  "intro": "A tax-exempt organization pays tax on income from an unrelated trade or business. The test looks at the activity, not at the organization. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
-  "outro": "Income is taxed as unrelated business income when the activity is a trade or business, regularly carried on, and not substantially related to the exempt purpose, and no statutory exclusion or passive-income modification takes it out. Debt-financed property pulls passive income back in. Form 990-T is required when gross income from the unrelated business reaches the limit.",
+  "title": "Unrelated Business Income: Is It Taxed, and Is Form 990-T Due?",
+  "intro": "A tax-exempt organization pays tax on income from an unrelated trade or business. The test looks at the activity, not at the organization. The chart starts with one start box at the top left: one income stream, and two questions, is it taxed and is Form 990-T due. The lanes follow the order of the tests: the business tests (§ 513), the exits where income is not taxed, the exclusions and passive-income modifications (§ 512(b)), the taxable computation with debt-financed property (§§ 512, 514), and last the filing test for Form 990-T. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "outro": "Income is taxed as unrelated business income when the activity is a trade or business, regularly carried on, and not substantially related to the exempt purpose, and no statutory exclusion or passive-income modification takes it out. Debt-financed property pulls passive income back in. Form 990-T is required when gross income from all unrelated businesses together reaches the limit.",
   "scenes": [
     {
-      "title": "1 · Trade or business",
+      "title": "1 · The start",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Start with one income stream of an exempt organization. The chart asks whether it is taxed, and whether a Form 990-T is due.",
+          "caption": "Taxed? File?"
+        }
+      ]
+    },
+    {
+      "title": "2 · Trade or business",
       "points": [
         {
           "anchor": "tob",
           "title": "Selling goods or services",
           "text": "An activity carried on to earn income from selling goods or performing services is a trade or business. IRC § 513(c). Investment income, such as an endowment's dividends, skips ahead to the passive-income test.",
-          "caption": "Start with the activity."
+          "caption": "Start with the activity.",
+          "via": "e_start_tob"
         }
       ]
     },
     {
-      "title": "2 · Regularly carried on",
+      "title": "3 · Regularly carried on",
       "points": [
         {
           "anchor": "reg",
@@ -28,7 +40,7 @@
       ]
     },
     {
-      "title": "3 · Substantially related",
+      "title": "4 · Substantially related",
       "points": [
         {
           "anchor": "rel",
@@ -40,7 +52,7 @@
       ]
     },
     {
-      "title": "4 · Statutory exclusions",
+      "title": "5 · Statutory exclusions",
       "points": [
         {
           "anchor": "excl",
@@ -52,7 +64,7 @@
       ]
     },
     {
-      "title": "5 · Passive income",
+      "title": "6 · Passive income",
       "points": [
         {
           "anchor": "pas",
@@ -64,7 +76,7 @@
       ]
     },
     {
-      "title": "6 · Investment income",
+      "title": "7 · Investment income",
       "points": [
         {
           "anchor": "pas",
@@ -76,7 +88,7 @@
       ]
     },
     {
-      "title": "7 · Debt-financed property",
+      "title": "8 · Debt-financed property",
       "points": [
         {
           "anchor": "debt",
@@ -88,7 +100,7 @@
       ]
     },
     {
-      "title": "8 · Compute UBTI",
+      "title": "9 · Compute UBTI",
       "points": [
         {
           "anchor": "ubi",
@@ -100,45 +112,45 @@
       ]
     },
     {
-      "title": "9 · Form 990-T",
+      "title": "10 · Form 990-T",
       "points": [
         {
           "anchor": "form",
           "via": "e_ubi_f",
           "title": "Gross income of $1,000 or more",
-          "text": "The test counts gross income from the unrelated business, which is receipts less cost of goods sold, before other deductions. IRC § 6012(a)(2), (4); Reg. §§ 1.6012-2(e), 1.6012-3(a)(5).",
+          "text": "The test adds up gross income from all of the organization's unrelated businesses, which is receipts less cost of goods sold, before other deductions. IRC § 6012(a)(2), (4); Reg. §§ 1.6012-2(e), 1.6012-3(a)(5).",
           "caption": "The filing test uses gross income."
         }
       ]
     },
     {
-      "title": "10 · The result",
+      "title": "11 · The result",
       "action": "parallel",
       "points": [
         {
           "anchor": "file",
           "via": "e_f_y",
           "title": "File Form 990-T",
-          "text": "Filed in addition to the annual return, not instead of it.",
-          "caption": "990-T is an addition."
+          "text": "A separate return, in addition to any annual information return.",
+          "caption": "990-T is a separate return."
         },
         {
           "anchor": "nofile",
           "via": "e_f_n",
           "title": "No Form 990-T",
-          "text": "Gross income under the limit means no 990-T is required.",
+          "text": "Gross income under the limit, counting all unrelated businesses together, means no 990-T is required.",
           "caption": "No return required."
         }
       ]
     },
     {
-      "title": "11 · The exits",
+      "title": "12 · The exits",
       "points": [
         {
           "anchor": "o_rel",
           "via": "e_rel_y",
           "title": "Related: not taxed",
-          "text": "An activity that is not a trade or business, not regular, or substantially related is outside the tax, and so is income that is excluded or passive.",
+          "text": "A substantially related activity is not taxed, however much it earns. The other exits work the same way: no business, not regular, excluded by statute, or passive with no borrowing.",
           "caption": "Most activities exit here."
         }
       ]

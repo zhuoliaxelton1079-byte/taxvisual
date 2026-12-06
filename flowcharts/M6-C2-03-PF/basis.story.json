@@ -1,22 +1,34 @@
 {
   "version": 2,
-  "title": "S Corporation Basis and Distributions",
-  "intro": "Each year, a shareholder's stock basis is adjusted in a fixed order, and the order decides how much of a loss is deductible. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "title": "S Corporation Basis: How Are Distributions and Losses Treated?",
+  "intro": "The chart starts at the top left with one start box: one shareholder's year in an S corporation. Below it, the distribution tiers lane taxes each distribution (§ 1368). The stock basis lane runs the four yearly adjustments in order (§ 1367), the loss limits lane tests a loss against stock basis and then debt basis (§ 1366(d)), and the bottom lane holds the suspended loss and next year's restoration. Each decision box asks one yes/no question, and where a box splits an amount, part follows each arrow. Watch each step, then click any box to read its rule.",
   "outro": "Basis is adjusted in order: increases, distributions, nondeductible expenses, then losses and deductions. Each distribution is taxed in tiers: AAA, then E&P, then basis, then capital gain. A loss is deductible up to stock basis plus debt basis, and any excess is suspended until basis rises.",
   "scenes": [
     {
-      "title": "1 · Increases come first",
+      "title": "1 · The start",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Start with one shareholder's year. The chart asks for year-end basis, how each distribution is taxed, and how much loss is allowed.",
+          "caption": "Basis first, then the rest."
+        }
+      ]
+    },
+    {
+      "title": "2 · Increases come first",
       "points": [
         {
           "anchor": "s1",
           "title": "Income raises basis",
           "text": "Basis rises by the shareholder's share of income, including tax-exempt income, and by new contributions. Reg. § 1.1367-1(f).",
-          "caption": "Step 1 of 4."
+          "caption": "Step 1 of 4.",
+          "via": "e_start_s1"
         }
       ]
     },
     {
-      "title": "2 · Distributions next",
+      "title": "3 · Distributions next",
       "points": [
         {
           "anchor": "s2",
@@ -28,52 +40,45 @@
       ]
     },
     {
-      "title": "3 · Tier one: AAA",
+      "title": "4 · Tier one: AAA",
       "points": [
         {
           "anchor": "t_aaa",
           "via": "e_s2t",
           "title": "Within AAA?",
-          "text": "The part of a distribution within the accumulated adjustments account is tax-free, up to stock basis. IRC § 1368(c)(1).",
+          "text": "The part of a distribution within the accumulated adjustments account goes to the basis test: tax-free up to stock basis. IRC § 1368(c)(1).",
           "caption": "The first tier."
         }
       ]
     },
     {
-      "title": "4 · Tier two: E&P",
+      "title": "5 · Tier two: E&P",
       "points": [
         {
           "anchor": "t_ep",
           "via": "e_aaa_y",
-          "title": "Excess over E&P?",
-          "text": "If AAA is exceeded and the corporation has C-year earnings and profits, the excess is a dividend up to that amount. IRC § 1368(c)(2).",
+          "title": "Within E&P?",
+          "text": "If a distribution is more than AAA and the corporation has C-year earnings and profits, the excess is a dividend up to that amount. IRC § 1368(c)(2).",
           "caption": "The second tier."
         }
       ]
     },
     {
-      "title": "5 · Tier three: basis",
+      "title": "6 · Tier three: basis",
       "points": [
         {
           "anchor": "t_bas",
           "via": "e_ep_y",
-          "title": "Excess over basis?",
-          "text": "What is left reduces stock basis tax-free. Anything above basis is capital gain. IRC § 1368(b), (c)(3).",
+          "title": "Within stock basis?",
+          "text": "The AAA part, and any part over E&P, reduce stock basis tax-free. Anything above basis is capital gain. IRC § 1368(b), (c)(3).",
           "caption": "The third tier."
         }
       ]
     },
     {
-      "title": "6 · Where each dollar lands",
+      "title": "7 · Where each dollar lands",
       "action": "parallel",
       "points": [
-        {
-          "anchor": "t_free",
-          "via": "e_aaa_n",
-          "title": "Within AAA",
-          "text": "Tax-free, and basis is reduced.",
-          "caption": "AAA: tax-free."
-        },
         {
           "anchor": "t_div",
           "via": "e_ep_n",
@@ -84,9 +89,9 @@
         {
           "anchor": "t_roc",
           "via": "e_bas_n",
-          "title": "Basis",
-          "text": "Tax-free return of capital.",
-          "caption": "Basis: tax-free."
+          "title": "Within basis",
+          "text": "Tax-free, and basis is reduced.",
+          "caption": "Within basis: tax-free."
         },
         {
           "anchor": "t_gain",
@@ -98,7 +103,7 @@
       ]
     },
     {
-      "title": "7 · Nondeductible expenses",
+      "title": "8 · Nondeductible expenses",
       "points": [
         {
           "anchor": "s3",
@@ -110,7 +115,7 @@
       ]
     },
     {
-      "title": "8 · Losses and deductions last",
+      "title": "9 · Losses and deductions last",
       "points": [
         {
           "anchor": "s4",
@@ -118,35 +123,43 @@
           "title": "The shareholder's share",
           "text": "Losses use whatever basis remains after the earlier steps. IRC § 1367(a)(2)(B).",
           "caption": "Step 4 of 4."
+        },
+        {
+          "anchor": "b_end",
+          "via": "e_s4_end",
+          "title": "Year-end basis",
+          "text": "What is left is stock basis at year end, never below zero. It starts next year.",
+          "caption": "Basis carries over."
         }
-      ]
+      ],
+      "action": "parallel"
     },
     {
-      "title": "9 · Stock basis first",
+      "title": "10 · Stock basis first",
       "points": [
         {
           "anchor": "l_stock",
           "via": "e_s4",
-          "title": "Over stock basis?",
+          "title": "Within stock basis?",
           "text": "The loss is deductible up to stock basis plus debt basis. Stock basis is used first. IRC § 1366(d)(1).",
           "caption": "Test stock basis."
         }
       ]
     },
     {
-      "title": "10 · Then debt basis",
+      "title": "11 · Then debt basis",
       "points": [
         {
           "anchor": "l_debt",
           "via": "e_ls_y",
-          "title": "Direct loans only",
+          "title": "Then direct loans",
           "text": "The excess reduces the basis of direct loans from the shareholder. A guaranteed bank loan has no basis. IRC § 1366(d)(1)(B).",
           "caption": "Test debt basis."
         }
       ]
     },
     {
-      "title": "11 · Deducted or suspended",
+      "title": "12 · Deducted or suspended",
       "action": "parallel",
       "points": [
         {
@@ -166,13 +179,13 @@
       ]
     },
     {
-      "title": "12 · A later year",
+      "title": "13 · A later year",
       "points": [
         {
           "anchor": "r_rest",
           "via": "e_susp",
           "title": "Debt basis restored first",
-          "text": "A later net increase in basis, after that year's distributions and any suspended loss now allowed, restores debt basis before stock basis. IRC § 1367(b)(2)(B); Reg. § 1.1367-2(c).",
+          "text": "If debt basis was used by a loss or by nondeductible expenses, a later net increase in basis, after that year's distributions and any suspended loss now allowed, restores debt basis before stock basis. A net decrease restores nothing. IRC § 1367(b)(2)(B).",
           "caption": "Basis comes back."
         }
       ]

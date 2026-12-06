@@ -1,22 +1,34 @@
 {
   "version": 2,
-  "title": "Liquidation: Section 331, 332 or 336?",
-  "intro": "A complete liquidation is taxed according to who owns the stock. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "title": "Corporate Liquidations: What Is Recognized, and What Basis Results?",
+  "intro": "A complete liquidation is taxed according to who owns the stock. The chart starts at the top left with one box that holds the facts and the question. The second lane is the 80% corporate parent's share (§§ 332, 337): the parent, then the subsidiary, then a check for minority holders. The third lane is every other share, taxed under § 331 for the shareholder and § 336 for the corporation, asked one asset at a time. The bottom lane holds the losses the corporation cannot fully deduct (§ 336(d)). Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
   "outro": "Start with the owner. An 80% corporate parent liquidating a subsidiary gets no gain or loss, and carries over basis and earnings and profits. Every other shareholder is taxed on the stock under section 331, and the corporation is taxed as if it sold its assets to that shareholder under section 336. The corporation's gains on those assets are taxed, but its losses face three bars: the section 332 bar, the related-person rule and the loss-stuffing rule.",
   "scenes": [
     {
-      "title": "1 · Who owns the stock?",
+      "title": "1 · The start",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Start with a corporation that distributes everything to its owners. The chart asks what each party recognizes and what basis each owner takes in the assets.",
+          "caption": "Who recognizes what?"
+        }
+      ]
+    },
+    {
+      "title": "2 · Who owns the stock?",
       "points": [
         {
           "anchor": "gate",
           "title": "An 80% corporate parent?",
           "text": "Section 332 applies only to a corporation that owns at least 80% of the vote and 80% of the value of the liquidating corporation, from the plan's adoption until the last distribution. IRC §§ 332(b), 1504(a)(2).",
-          "caption": "The owner decides the path."
+          "caption": "The owner decides the path.",
+          "via": "e_start_gate"
         }
       ]
     },
     {
-      "title": "2 · The parent's share",
+      "title": "3 · The parent's share",
       "action": "parallel",
       "points": [
         {
@@ -36,7 +48,7 @@
       ]
     },
     {
-      "title": "3 · Any minority holders?",
+      "title": "4 · Any minority holders?",
       "points": [
         {
           "anchor": "p_min",
@@ -56,7 +68,7 @@
       "action": "parallel"
     },
     {
-      "title": "4 · Everyone else: shareholder side",
+      "title": "5 · Everyone else: shareholder side",
       "points": [
         {
           "anchor": "c_sh",
@@ -68,19 +80,19 @@
       ]
     },
     {
-      "title": "5 · The corporation's side",
+      "title": "6 · The corporation's side",
       "points": [
         {
           "anchor": "c_corp",
           "via": "e_sh_corp",
           "title": "Treated as if it sold the assets",
-          "text": "The corporation recognizes gain or loss on each distributed asset as if it sold the asset at market value. That is the second layer of tax. IRC § 336(a).",
+          "text": "The corporation recognizes gain or loss on each distributed asset as if it sold the asset at market value. That is the second layer of tax. Run this test once for each asset. IRC § 336(a).",
           "caption": "The corporation is taxed too."
         }
       ]
     },
     {
-      "title": "6 · A gain",
+      "title": "7 · A gain",
       "points": [
         {
           "anchor": "c_gain",
@@ -92,7 +104,7 @@
       ]
     },
     {
-      "title": "7 · A loss in a section 332 case",
+      "title": "8 · A loss in a section 332 case",
       "action": "parallel",
       "points": [
         {
@@ -112,7 +124,7 @@
       ]
     },
     {
-      "title": "8 · Related persons",
+      "title": "9 · Related persons",
       "points": [
         {
           "anchor": "c_d1",
@@ -124,7 +136,7 @@
       ]
     },
     {
-      "title": "9 · Loss stuffing",
+      "title": "10 · Loss stuffing",
       "points": [
         {
           "anchor": "c_d2",
@@ -136,15 +148,15 @@
       ]
     },
     {
-      "title": "10 · Where the loss lands",
+      "title": "11 · Where the loss lands",
       "action": "parallel",
       "points": [
         {
           "anchor": "c_ok",
           "via": "e_d2_no",
           "title": "Loss allowed",
-          "text": "Property that really lost value while the corporation held it, and passes all three tests, produces a recognized loss.",
-          "caption": "A genuine loss is allowed."
+          "text": "Property that passes all three tests produces a recognized loss, measured as market value minus the corporation's adjusted basis.",
+          "caption": "A loss that passes is allowed."
         },
         {
           "anchor": "loss_cut",

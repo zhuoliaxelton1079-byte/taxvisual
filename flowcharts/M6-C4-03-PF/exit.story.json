@@ -1,34 +1,46 @@
 {
   "version": 2,
-  "title": "Distribution or Exit",
-  "intro": "A partner can leave a partnership by selling the interest or by taking property and money out of the partnership. The two routes are taxed under different rules. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch the sale first, then the distribution, and click any box to read its rule.",
+  "title": "Leaving a Partnership: What Is Recognized, and What Basis Results?",
+  "intro": "A partner can leave a partnership by selling the interest or by taking property and money out of it. The chart starts with one box at the top left, and the next lane asks which route applies. The lanes then run by party: the seller's sale of the interest (§§ 741, 751), the buyer's basis (§§ 742, 743), and for a distribution, the current-distribution rules (§§ 731 to 733), the liquidating rules (§ 732(b)) and the gain lane (§ 731(a)). Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
   "outro": "A sale is taxed on the difference between the amount realized and outside basis, with the share of hot-asset gain taxed as ordinary income and the rest as capital. A distribution is taxed only when money is more than outside basis. In a current distribution, the property takes the partnership's basis up to a cap, and the leftover outside basis stays in the interest. In a liquidation, all of the outside basis is forced into what comes out, and a loss is allowed only when nothing but cash, receivables and inventory is distributed.",
   "scenes": [
     {
-      "title": "1 · Sale or distribution?",
+      "title": "1 · The start",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Start with a partner who sells out or is paid a distribution. The chart asks what is recognized, and what basis results.",
+          "caption": "Gain or loss, then basis."
+        }
+      ]
+    },
+    {
+      "title": "2 · Sale or distribution?",
       "points": [
         {
           "anchor": "exit",
           "title": "Two ways out",
           "text": "A sale of the interest is taxed under § 741. A distribution is not taxed unless money is more than outside basis.",
-          "caption": "Start by naming the route."
+          "caption": "Start by naming the route.",
+          "via": "e_start_exit"
         }
       ]
     },
     {
-      "title": "2 · The sale: total gain or loss",
+      "title": "3 · The sale: total gain or loss",
       "points": [
         {
           "anchor": "s_tot",
           "via": "e_exit_yes",
           "title": "Amount realized less outside basis",
-          "text": "The amount realized includes cash, other property at fair market value and the seller's share of partnership liabilities he is relieved of. The partner updates outside basis for income through the sale date first.",
+          "text": "The amount realized includes cash, other property at fair market value and the seller's share of partnership liabilities from which the seller is relieved. The partner updates outside basis for income through the sale date first.",
           "caption": "Start with the total."
         }
       ]
     },
     {
-      "title": "3 · Hot assets?",
+      "title": "4 · Hot assets?",
       "points": [
         {
           "anchor": "s_hot",
@@ -40,7 +52,7 @@
       ]
     },
     {
-      "title": "4 · Ordinary first, then capital",
+      "title": "5 · Ordinary first, then capital",
       "action": "parallel",
       "points": [
         {
@@ -60,19 +72,19 @@
       ]
     },
     {
-      "title": "5 · The buyer's election",
+      "title": "6 · The buyer's basis adjustment",
       "points": [
         {
           "anchor": "b_754",
           "via": "e_tot_buyer",
-          "title": "Does a § 754 election apply?",
-          "text": "The buyer's outside basis is the price, but inside basis does not change on a sale. An election lets the partnership adjust it for that buyer.",
+          "title": "An election, or a built-in loss?",
+          "text": "The buyer's outside basis is the price plus a share of partnership liabilities, but inside basis does not change on a sale. A § 754 election lets the partnership adjust it for that buyer. A substantial built-in loss forces a step-down even without one.",
           "caption": "The buyer's side of the sale."
         }
       ]
     },
     {
-      "title": "6 · With and without the election",
+      "title": "7 · With and without the election",
       "action": "parallel",
       "points": [
         {
@@ -86,13 +98,13 @@
           "anchor": "b_cost",
           "via": "e_b_no",
           "title": "Cost basis only",
-          "text": "Without it, the buyer can be taxed again on gain that the price already covered.",
+          "text": "With neither, the buyer can be taxed again on gain that the price already covered.",
           "caption": "Without it, the two bases differ."
         }
       ]
     },
     {
-      "title": "7 · The distribution: money over basis?",
+      "title": "8 · The distribution: money over basis?",
       "action": "parallel",
       "points": [
         {
@@ -112,7 +124,7 @@
       ]
     },
     {
-      "title": "8 · Does the whole interest end?",
+      "title": "9 · Does the whole interest end?",
       "points": [
         {
           "anchor": "d_liq",
@@ -124,19 +136,19 @@
       ]
     },
     {
-      "title": "9 · Current distribution: the cap",
+      "title": "10 · Current distribution: the cap",
       "points": [
         {
           "anchor": "d_cap",
           "via": "e_liq_no",
           "title": "Outside basis less money",
-          "text": "The property takes the partnership's basis, unless that is more than outside basis less the money received.",
+          "text": "The property takes the partnership's basis, unless that is more than outside basis less the money received. If only money comes out, there is no property to test: go straight to the basis that stays behind.",
           "caption": "Compare the property basis with the cap."
         }
       ]
     },
     {
-      "title": "10 · Which basis the property takes",
+      "title": "11 · Which basis the property takes",
       "action": "parallel",
       "points": [
         {
@@ -156,7 +168,7 @@
       ]
     },
     {
-      "title": "11 · What stays behind",
+      "title": "12 · What stays behind",
       "points": [
         {
           "anchor": "d_stay",
@@ -168,19 +180,19 @@
       ]
     },
     {
-      "title": "12 · Liquidation: only cash and hot assets?",
+      "title": "13 · Liquidation: only cash and hot assets?",
       "points": [
         {
           "anchor": "l_only",
           "via": "e_liq_yes",
           "title": "The only case with a loss",
-          "text": "A loss is allowed only when the partner receives nothing but money, receivables and inventory, and the basis of what comes out is less than outside basis (§ 731(a)(2)).",
+          "text": "A loss is allowed only when the partner receives nothing but money, receivables and inventory, and the basis of what comes out is less than outside basis (§ 731(a)(2)). Marketable securities count as other property here, so they rule out a loss.",
           "caption": "Look at what is distributed."
         }
       ]
     },
     {
-      "title": "13 · Loss, or all of the basis moves",
+      "title": "14 · Loss, or all of the basis moves",
       "action": "parallel",
       "points": [
         {
@@ -200,7 +212,7 @@
       ]
     },
     {
-      "title": "14 · Character after the distribution",
+      "title": "15 · Character after the distribution",
       "points": [
         {
           "anchor": "char",

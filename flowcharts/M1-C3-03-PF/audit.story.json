@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "title": "From Notice to Court: The Audit Path",
-  "intro": "An IRS examination follows a set path, and at each fork the taxpayer's answer, or silence, picks the next step. Two letters carry deadlines: the 30-day letter and the 90-day letter. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule and the penalties and defenses that come up along the way.",
-  "outro": "A return is selected and examined. If the taxpayer agrees, the tax is assessed. If not, the 30-day letter offers Appeals, and most cases settle there. Without a settlement, the 90-day letter gives the taxpayer 90 days to petition the Tax Court without paying first. Miss that deadline and the tax is assessed; the main way left to contest it is to pay in full and sue for a refund.",
+  "title": "The Audit Path: Where Can You Dispute the Tax, and Must You Pay First?",
+  "intro": "An IRS examination follows a set path, and at each fork the taxpayer's answer, or silence, picks the next step. The chart starts with one box: a return is selected, and the question is where the taxpayer can dispute the result and when the tax must be paid first. The five lanes run in the order events happen, each named for the Code section that governs it: the examination, Appeals, the notice of deficiency, assessment without a hearing, and the courts. Two letters carry deadlines: the 30-day letter and the 90-day letter. Each decision box asks one yes/no question. Watch each step, then click any box to read its rule and the penalties and defenses that come up along the way.",
+  "outro": "A return is selected and examined. If nothing changes, the case closes. If the taxpayer agrees to the changes, the tax is assessed. If not, the 30-day letter offers Appeals, and most cases settle there. Without a request or a settlement, the 90-day letter gives the taxpayer 90 days to petition the Tax Court without paying first. Miss that deadline and the tax is assessed; the main way left to contest it is to pay in full and sue for a refund.",
   "scenes": [
     {
-      "title": "1 · Selection",
+      "title": "1 · The start",
       "points": [
         {
           "anchor": "select",
-          "title": "How a return is chosen",
-          "text": "Computer scores (DIF and UIDIF), mismatches with Forms W-2 and 1099, a related party's examination, and a few random research picks.",
+          "title": "Facts and question",
+          "text": "A return is chosen by computer score (DIF and UIDIF), a mismatch with Forms W-2 and 1099, a related party's examination, or a random research pick. The question: where can the taxpayer dispute the result, and must the tax be paid first?",
           "caption": "Most audits start with a score or a mismatch."
         }
       ]
@@ -28,26 +28,42 @@
       ]
     },
     {
-      "title": "3 · The findings",
+      "title": "3 · Changes proposed?",
+      "action": "parallel",
       "points": [
         {
-          "anchor": "agree",
+          "anchor": "changes",
           "via": "e_exam",
-          "title": "Agree or not?",
-          "text": "No change closes the case. If the examiner proposes changes, the taxpayer can sign Form 4549 to agree, or dispute some or all of them.",
-          "caption": "The first fork: agree or disagree."
+          "title": "The findings",
+          "text": "At the end of the examination the examiner explains what, if anything, should change.",
+          "caption": "The first fork."
+        },
+        {
+          "anchor": "nochange",
+          "via": "e_chg_no",
+          "title": "No change",
+          "text": "The IRS accepts the return as filed and sends a no-change letter. Nothing more is assessed.",
+          "caption": "The case closes."
         }
       ]
     },
     {
-      "title": "4 · Agreed",
+      "title": "4 · Agree or not?",
+      "action": "parallel",
       "points": [
+        {
+          "anchor": "agree",
+          "via": "e_chg_yes",
+          "title": "Sign Form 4549?",
+          "text": "The taxpayer can sign Form 4549 to agree, or dispute some or all of the changes. Disputed issues follow the \"no\" arrow.",
+          "caption": "Agree or disagree."
+        },
         {
           "anchor": "agreed",
           "via": "e_agree_yes",
           "title": "Tax assessed",
           "text": "Signing consents to assessment of the tax, any penalties and interest from the return's due date. The taxpayer pays or asks for an installment agreement.",
-          "caption": "Agreement ends the dispute."
+          "caption": "Agreement ends the Tax Court route."
         }
       ]
     },
@@ -130,7 +146,7 @@
           "anchor": "tax_court",
           "via": "e_pet_yes",
           "title": "No need to pay first",
-          "text": "The Tax Court is the main court that hears a tax dispute before the tax is paid. Disputes of $50,000 or less for a year can use the small tax case procedure (IRC § 7463). Appeals go to the taxpayer's own circuit.",
+          "text": "The Tax Court is the main court that hears a tax dispute before the tax is paid. Disputes of $50,000 or less for a year can use the small tax case procedure (IRC § 7463). A regular decision, not a small case, can be appealed to the taxpayer's own circuit.",
           "caption": "Petition on time and the dispute goes to court."
         }
       ]
@@ -156,8 +172,16 @@
           "title": "The refund route",
           "text": "Pay the full tax, file a refund claim, then sue in a District Court or the Court of Federal Claims after the claim is denied or six months pass (IRC §§ 7422(a), 6532(a)(1); Flora v. United States, 362 U.S. 145 (1960)).",
           "caption": "The last route costs the full tax up front."
+        },
+        {
+          "anchor": "refund",
+          "via": "e_agreed_refund",
+          "title": "Signed, then changed your mind",
+          "text": "A taxpayer who agreed on Form 4549 can still pay and claim a refund. A Form 870-AD settlement with Appeals usually closes this route.",
+          "caption": "Agreeing gives up the Tax Court, not the refund route."
         }
-      ]
+      ],
+      "action": "parallel"
     }
   ]
 }

@@ -9,42 +9,76 @@
     "output": "flowcharts/_build/M2-C3-05-PF.native.html",
     "legend": {
       "entries": {
-        "database": { "label": "Decision (yes / no)" },
-        "frontend": { "label": "Doctrine" },
-        "cloud": { "label": "Income this year" },
-        "backend": { "label": "Taxed later" },
-        "security": { "label": "Not taxed" }
+        "external": {
+          "label": "Start: facts or question"
+        },
+        "database": {
+          "label": "Test (yes / no)"
+        },
+        "security": {
+          "label": "Tax effect now"
+        },
+        "frontend": {
+          "label": "No tax effect now"
+        }
       }
     }
   },
   "lanes": [
-    { "id": "gi", "label": "Is it gross income?" },
-    { "id": "out", "label": "Not taxed now", "variant": "exception" },
-    { "id": "year", "label": "Which year?" },
-    { "id": "now", "label": "Taxed this year" }
+    {
+      "id": "start",
+      "label": "Is it taxed, and when? (§§ 61, 451)"
+    },
+    {
+      "id": "gi",
+      "label": "Is it gross income? (§ 61)"
+    },
+    {
+      "id": "out",
+      "label": "Not taxed now (§§ 101–139, 1001)"
+    },
+    {
+      "id": "year",
+      "label": "Which year? (§ 451)"
+    },
+    {
+      "id": "now",
+      "label": "Taxed this year (§§ 61, 451)"
+    }
   ],
   "nodes": [
+    {
+      "id": "start",
+      "lane": "start",
+      "col": 0,
+      "type": "external",
+      "icon": "external",
+      "label": "Something received",
+      "sublabel": "cash, property, or a gain in value",
+      "tag": "taxed, and in which year?",
+      "explanation": "Start with something the taxpayer received or gained: cash, property, services, a debt forgiven, or a rise in the value of something already owned. The chart asks two questions. Is it gross income (IRC § 61)? And if it is, in which year is it taxed (IRC § 451)? Gross income is income from whatever source derived, unless a Code section leaves it out."
+    },
     {
       "id": "realized",
       "lane": "gi",
       "col": 0,
       "type": "database",
       "icon": "decision",
-      "label": "Start: income realized?",
-      "sublabel": "a sale, payment or exchange",
+      "label": "A realized gain in wealth?",
+      "sublabel": "not a loan or return of basis",
       "tag": "§§ 61(a), 1001",
-      "explanation": "Gross income is all income from whatever source derived (IRC § 61(a)), and it is taxed only once it is realized. A realization event, such as a sale, an exchange, or a payment for work or for the use of property, fixes the gain (§ 1001(a)). Wages, a prize, rent received and a forgiven debt are all realized. A rise in the value of stock or land you still own is not. Income is also taxed to the right person: services income to the person who earns it, and property income to the person who owns the property (Lucas v. Earl, 281 U.S. 111 (1930); Helvering v. Horst, 311 U.S. 112 (1940)). Sending the payment to a relative leaves the tax with you."
+      "explanation": "Gross income is all income from whatever source derived (IRC § 61(a)): an undeniable gain in wealth, clearly realized, over which you have complete control (Commissioner v. Glenshaw Glass Co., 348 U.S. 426 (1955)). Payment for work or for the use of property is income when received (§ 61(a)(1), (5)). A sale or exchange of property fixes the gain, which is the amount realized over basis (§ 1001(a)). Wages, a prize, rent received and a forgiven debt are all realized gains. Three common receipts are not: borrowed money, because you owe it back; a deposit you must return (Commissioner v. Indianapolis Power & Light Co., 493 U.S. 203 (1990)); and the part of a sale price that only returns your basis. A rise in the value of stock or land you still own is not realized either. Income is also taxed to the right person: services income to the person who earns it, and property income to the person who owns the property (Lucas v. Earl, 281 U.S. 111 (1930); Helvering v. Horst, 311 U.S. 112 (1940)). Sending the payment to a relative leaves the tax with you."
     },
     {
       "id": "not_realized",
       "lane": "out",
       "col": 0,
-      "type": "security",
-      "icon": "failure",
-      "label": "Not income yet",
-      "sublabel": "appreciation only",
+      "type": "frontend",
+      "icon": "ring",
+      "label": "Not income (yet)",
+      "sublabel": "a loan, a deposit, or a paper gain",
       "tag": "§ 1001(a)",
-      "explanation": "Unrealized appreciation isn't taxed. The gain waits inside the property until a sale or exchange measures it against the property's basis. If the owner dies still holding the property, the heir's basis is usually its value at death (§ 1014), so that gain may never be taxed."
+      "explanation": "A loan, a deposit you must return and the part of a sale price that recovers your basis are not income at all: nothing was gained. A rise in the value of property you still own is a gain, but an unrealized one, so it isn't taxed. That gain waits inside the property until a sale or exchange measures it against the property's basis. If the owner dies still holding the property, the heir's basis is usually its value at death (§ 1014), so that gain may never be taxed. A loan that is later forgiven becomes income then (§ 61(a)(11))."
     },
     {
       "id": "excluded",
@@ -54,15 +88,15 @@
       "icon": "decision",
       "label": "Excluded by statute?",
       "sublabel": "a specific Code section",
-      "tag": "§§ 101–139",
-      "explanation": "An item is left out of gross income only if a statute says so; the default under § 61 is that it is income. Common exclusions: gifts and inheritances (§ 102); life insurance paid because of the insured's death (§ 101); interest on state and local bonds (§ 103); damages for a physical injury or physical sickness (§ 104(a)(2)); qualified scholarships a degree candidate uses for tuition, fees, and required books and supplies (§ 117); employer-paid health coverage (§ 106); qualified Roth IRA distributions (§ 408A(d)); and foreign earned income up to an annual limit (§ 911). Most exclusions have conditions or caps, which this chart doesn't draw."
+      "tag": "§§ 101–139 and others",
+      "explanation": "An item is left out of gross income only if a statute says so; the default under § 61 is that it is income. Common exclusions: gifts and inheritances (§ 102); life insurance paid because of the insured's death (§ 101); interest on state and local bonds (§ 103); damages for a physical injury or physical sickness, but not punitive damages (§ 104(a)(2)); qualified scholarships a degree candidate uses for tuition, fees, and required books and supplies (§ 117); employer-paid health coverage (§ 106); qualified Roth IRA distributions (§ 408A(d)); and foreign earned income up to an annual limit (§ 911). Most exclusions have conditions or caps, which this chart doesn't draw. A recovery of an amount deducted in an earlier year is not settled here: answer no and use the next box. When an exclusion covers only part of an item, the excluded part leaves here and the rest goes on."
     },
     {
       "id": "excl_out",
       "lane": "out",
       "col": 1,
-      "type": "security",
-      "icon": "failure",
+      "type": "frontend",
+      "icon": "ring",
       "label": "Excluded: not taxed",
       "sublabel": "left out of gross income",
       "tag": "§§ 101–139, 111",
@@ -105,8 +139,8 @@
       "id": "deferred",
       "lane": "out",
       "col": 4,
-      "type": "backend",
-      "icon": "neutral",
+      "type": "frontend",
+      "icon": "ring",
       "label": "Deferred to a later sale",
       "sublabel": "the gain waits in basis",
       "tag": "§§ 1031(b), (d)",
@@ -121,56 +155,114 @@
       "label": "Yours to take this year?",
       "sublabel": "cash method: when available",
       "tag": "§ 451(a); Reg. § 1.451-2",
-      "explanation": "Most individuals use the cash method: income is taxed in the year it is actually or constructively received (IRC § 451(a); Reg. § 1.451-1(a)). Constructive receipt means the amount was credited to you, set apart or made available so that you could draw on it at any time, without substantial limits (Reg. § 1.451-2(a)). A paycheck you could pick up on December 30 is that year's income, even if you deposit it in January. A check is income when you receive it, even if you cash it later. A bonus the employer won't pay until January isn't available in December, so it is next year's income. An accrual-method taxpayer doesn't use this box. Earned income is taxed when all events fix the right to it and the amount can be determined, even if it hasn't been paid, and no later than when it is reported on certain financial statements (§ 451(b))."
+      "explanation": "Most individuals use the cash method: income is taxed in the year it is actually or constructively received (IRC § 451(a); Reg. § 1.451-1(a)). Constructive receipt means the amount was credited to you, set apart or made available so that you could draw on it at any time, without substantial limits (Reg. § 1.451-2(a)). A paycheck you could pick up on December 30 is that year's income, even if you deposit it in January. A check is income when you receive it, even if you cash it later. A bonus the employer won't pay until January isn't available in December, so it is next year's income. An accrual-method taxpayer doesn't use this box. It reports income when all events fix the right to it and the amount can be determined, even if it hasn't been paid, and no later than when it is reported on certain financial statements (§ 451(b))."
     },
     {
       "id": "later",
       "lane": "year",
       "col": 4,
-      "type": "backend",
-      "icon": "neutral",
+      "type": "frontend",
+      "icon": "ring",
       "label": "Income in a later year",
       "sublabel": "the year it becomes yours",
       "tag": "§ 451(a)",
       "explanation": "For a cash-method taxpayer, the item isn't income yet. It will be income in the year you actually or constructively receive it. A cash-method taxpayer can't push income into a later year by refusing or delaying a payment that is already available."
     },
     {
-      "id": "claim",
-      "lane": "now",
-      "col": 3,
-      "type": "frontend",
-      "icon": "flag",
-      "label": "Claim of right",
-      "sublabel": "taxed now, even if disputed",
-      "tag": "North American Oil (1932)",
-      "explanation": "Money you receive under a claim of right, with no restriction on how you use it, is income in the year received, even if you may have to pay it back later (North American Oil Consolidated v. Burnet, 286 U.S. 417 (1932)). If you repay it in a later year, business income is deducted on that year's business schedule. Repaid wages or other nonbusiness income can be deducted only if the repayment is over $3,000 (§ 67(g)). Then you either itemize it or use § 1341 to cut your tax by what the income cost you in the earlier year, whichever saves more."
-    },
-    {
       "id": "this_year",
       "lane": "now",
       "col": 4,
-      "type": "cloud",
-      "icon": "success",
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Income this year",
       "sublabel": "report it on this return",
-      "tag": "§§ 61, 451",
-      "explanation": "The item is gross income for this tax year. It goes on the line or schedule for its type: wages on Form 1040, line 1a; taxable interest on line 2b; business receipts on Schedule C; gains on Form 8949 and Schedule D."
+      "tag": "§§ 61, 451; claim of right",
+      "explanation": "The item is gross income for this tax year. It goes on the line or schedule for its type: wages on Form 1040, line 1a; taxable interest on line 2b; business receipts on Schedule C; gains on Form 8949 and Schedule D. That holds even if you might have to pay it back. Money received under a claim of right, with no restriction on how you use it, is income in the year received (North American Oil Consolidated v. Burnet, 286 U.S. 417 (1932)). If you repay it in a later year, a business repayment is deducted on that year's business schedule. A nonbusiness repayment of $3,000 or less isn't deductible (§ 67(g)). If you repay more than $3,000 of any income taxed under a claim of right, you may deduct it or instead use § 1341 to cut that year's tax by what the income cost you in the earlier year (§§ 1341, 67(b)(9)), whichever saves more."
     }
   ],
   "edges": [
-    { "id": "e_real_yes", "from": "realized", "to": "excluded", "label": "yes" },
-    { "id": "e_real_no", "from": "realized", "to": "not_realized", "label": "no", "variant": "dashed" },
-    { "id": "e_excl_yes", "from": "excluded", "to": "excl_out", "label": "yes", "variant": "dashed" },
-    { "id": "e_excl_no", "from": "excluded", "to": "recovery", "label": "no" },
-    { "id": "e_rec_yes", "from": "recovery", "to": "tbr", "label": "yes" },
-    { "id": "e_rec_no", "from": "recovery", "to": "nonrec", "label": "no" },
-    { "id": "e_tbr_no", "from": "tbr", "to": "excl_out", "label": "no", "variant": "dashed" },
-    { "id": "e_tbr_yes", "from": "tbr", "to": "receipt", "label": "yes" },
-    { "id": "e_non_yes", "from": "nonrec", "to": "deferred", "label": "yes", "variant": "dashed" },
-    { "id": "e_non_no", "from": "nonrec", "to": "receipt", "label": "no" },
-    { "id": "e_rcpt_yes", "from": "receipt", "to": "claim", "label": "yes" },
-    { "id": "e_rcpt_no", "from": "receipt", "to": "later", "label": "no", "variant": "dashed" },
-    { "id": "e_claim", "from": "claim", "to": "this_year" }
+    {
+      "id": "e_start_realized",
+      "from": "start",
+      "to": "realized"
+    },
+    {
+      "id": "e_real_yes",
+      "from": "realized",
+      "to": "excluded",
+      "label": "yes"
+    },
+    {
+      "id": "e_real_no",
+      "from": "realized",
+      "to": "not_realized",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_excl_yes",
+      "from": "excluded",
+      "to": "excl_out",
+      "label": "yes",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_excl_no",
+      "from": "excluded",
+      "to": "recovery",
+      "label": "no, or the excess"
+    },
+    {
+      "id": "e_rec_yes",
+      "from": "recovery",
+      "to": "tbr",
+      "label": "yes"
+    },
+    {
+      "id": "e_rec_no",
+      "from": "recovery",
+      "to": "nonrec",
+      "label": "no"
+    },
+    {
+      "id": "e_tbr_no",
+      "from": "tbr",
+      "to": "excl_out",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_tbr_yes",
+      "from": "tbr",
+      "to": "receipt",
+      "label": "yes"
+    },
+    {
+      "id": "e_non_yes",
+      "from": "nonrec",
+      "to": "deferred",
+      "label": "yes",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_non_no",
+      "from": "nonrec",
+      "to": "receipt",
+      "label": "no, or the boot"
+    },
+    {
+      "id": "e_rcpt_yes",
+      "from": "receipt",
+      "to": "this_year",
+      "label": "yes"
+    },
+    {
+      "id": "e_rcpt_no",
+      "from": "receipt",
+      "to": "later",
+      "label": "no",
+      "variant": "dashed"
+    }
   ],
   "cards": [
     {
@@ -189,7 +281,7 @@
       "title": "Four doctrines in this chapter",
       "items": [
         "Constructive receipt: income available to you is taxed though you leave it untouched.",
-        "Claim of right: income you control is taxed now, even if you may repay it.",
+        "Claim of right: income you control is taxed when received, even if you may repay it.",
         "Tax benefit: a recovery is income only to the extent the deduction helped.",
         "Assignment of income: the earner or the owner of the property is taxed."
       ]
@@ -199,7 +291,7 @@
       "title": "Excluded or deferred",
       "items": [
         "An excluded item stays out of gross income, though a few exclusions affect other figures.",
-        "A deferred gain is taxed later, when the replacement property is sold.",
+        "A deferred gain stays in a basis and is taxed when that property is later sold.",
         "Both keep the item off this year's return as income."
       ]
     },
@@ -210,7 +302,8 @@
         "Imputed interest on below-market loans (§ 7872).",
         "Installment sales (§ 453) and accrual-method details, such as advance payments (§ 451(c)).",
         "Canceled debt exclusions (§ 108) and the limits inside each exclusion.",
-        "How a § 1341 repayment credit is computed."
+        "How a § 1341 repayment credit is computed.",
+        "Tips and overtime pay are gross income; the 2025 deductions for them (§§ 224, 225) come later, in chapter 2.4."
       ]
     }
   ]

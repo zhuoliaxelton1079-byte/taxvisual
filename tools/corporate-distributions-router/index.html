@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Corporate Distributions: Which Rule? | TaxVisual</title>
-<meta name="description" content="A router that sends a corporate distribution to the rule that taxes it: own stock under § 305, a redemption under § 302 (after § 318 attribution) or § 303, or an ordinary § 301 distribution with E&amp;P ordering. A final lane shows the corporation&#x27;s side under § 311.">
+<title>Corporate Distributions: What Is Recognized, and What Basis Results? | TaxVisual</title>
+<meta name="description" content="One start box, two routes. Shareholder: cash or property with no shares given up goes to § 301 (dividend up to E&amp;P, then return of capital, then gain), the corporation's own stock goes to § 305, and a buyback goes through § 318 attribution, the § 302(b) tests and § 303. Corporation: gain but never a loss under § 311, then the change in E&amp;P under § 312.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,14 +58,6 @@
   }
 
   .panel[hidden]{ display: none; }
-
-  .page-header .scope-line{
-    margin: var(--space-4) 0 0;
-    font-size: var(--text-sm);
-    line-height: 1.5;
-    color: var(--muted);
-    max-width: var(--measure);
-  }
 
   .embed-note{
     display: flex;
@@ -127,9 +119,8 @@
   <main id="main">
     <div class="container page-header">
       <p class="eyebrow"><a href="../index.html">Tools</a> &middot; Rule Flowcharts</p>
-      <h1>Corporate Distributions: Which Rule?</h1>
-      <p>Ask what the shareholder received. Own stock goes to § 305, a buyback goes through § 318 and the § 302(b) tests, and everything else is a § 301 distribution: dividend up to E&amp;P, then return of capital, then capital gain. The corporation's side is a separate test under § 311.</p>
-      <p class="scope-line">Scope: the routing among §§ 305, 302, 303 and 301, E&amp;P ordering, and the corporation's § 311 gain or no-loss result. Not modelled: liquidations (§ 331), § 306 stock, § 304, the E&amp;P calculation, the amount-by-amount calculator. No annual figures are used. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
+      <h1>Corporate Distributions: What Is Recognized, and What Basis Results?</h1>
+      <p>What a shareholder and the corporation each recognize when a corporation distributes cash, property or its own stock, or buys stock back, and what basis results.</p>
     </div>
 
     <div class="container page-body">
@@ -147,7 +138,7 @@
           <a href="flowchart/rule.html" target="_blank" rel="noopener">Open full screen &rarr;</a>
         </p>
         <iframe class="embed-frame" data-src="flowchart/rule.html"
-                title="Flowchart: Which rule taxes the distribution?"></iframe>
+                title="Flowchart: what each party recognizes in a corporate distribution, and the basis that results"></iframe>
       </section>
 
       <section class="panel" role="tabpanel" id="panel-example" aria-labelledby="tab-example" tabindex="0" hidden>
@@ -158,6 +149,8 @@
         <iframe class="embed-frame" data-src="flowchart/example.html"
                 title="Flowchart worked example: Pine Lake distributes land"></iframe>
       </section>
+
+      <p class="scope-line">Scope: §§ 301, 302, 303 and 305 for the shareholder, with E&amp;P ordering, § 318 attribution, the § 267 loss limit and constructive dividends; §§ 311 and 312 for the corporation. Not modelled: liquidations (§ 331), § 304, § 306 stock, § 355 spin-offs, recapitalizations, the E&amp;P calculation, the amount-by-amount calculator. No annual figures are used. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
 
     </div>
   </main>

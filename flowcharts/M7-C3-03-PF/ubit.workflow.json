@@ -2,52 +2,69 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "Is This Income Taxed? The UBIT Test",
+    "title": "Unrelated Business Income: Is It Taxed, and Is Form 990-T Due?",
     "locale": "en",
     "quality_profile": "showcase",
     "feedback_links": false,
     "output": "flowcharts/_build/M7-C3-03-PF.native.html",
     "legend": {
       "entries": {
+        "external": {
+          "label": "Start: facts or question"
+        },
         "database": {
-          "label": "Decision (yes / no)"
-        },
-        "backend": {
-          "label": "Taxed as UBTI"
-        },
-        "security": {
-          "label": "Not taxed as UBTI"
+          "label": "Test (yes / no)"
         },
         "cloud": {
-          "label": "Return required"
+          "label": "Form, line or notice"
+        },
+        "security": {
+          "label": "Tax effect now"
+        },
+        "frontend": {
+          "label": "No tax effect now"
         }
       }
     }
   },
   "lanes": [
     {
+      "id": "start",
+      "label": "Is it taxed as UBTI? (§§ 511–514)"
+    },
+    {
       "id": "t",
-      "label": "Is it an unrelated business?"
+      "label": "Is it an unrelated business? (§ 513)"
     },
     {
       "id": "none",
-      "label": "Not taxed as UBTI",
-      "variant": "exception"
+      "label": "Not taxed as UBTI"
     },
     {
       "id": "x",
-      "label": "Exclusions and modifications"
+      "label": "Exclusions and modifications (§§ 512(b), 513)"
     },
     {
       "id": "r",
-      "label": "Taxable income"
+      "label": "Taxable income (§§ 512, 514)"
     },
     {
       "id": "f",
-      "label": "Form 990-T"
+      "label": "Form 990-T (§ 6012(a))"
     }
   ],
   "nodes": [
+    {
+      "id": "start",
+      "lane": "start",
+      "col": 0,
+      "type": "external",
+      "icon": "external",
+      "label": "An exempt group's income",
+      "sublabel": "from an activity or investment",
+      "tag": "taxed? file Form 990-T?",
+      "explanation": "Start with an income stream of a tax-exempt organization: an activity it runs or an investment it holds, how often it happens, who does the work, and whether any borrowing paid for the property. The chart asks two questions. Is the income taxed as unrelated business taxable income (IRC §§ 511 to 514)? And must the organization file Form 990-T (§ 6012(a)(2), (4))?"
+    },
     {
       "id": "tob",
       "lane": "t",
@@ -57,7 +74,7 @@
       "label": "A trade or business?",
       "sublabel": "selling goods or services",
       "tag": "§ 513(c)",
-      "explanation": "Start with the activity, not the organization. A trade or business is any activity carried on to produce income from selling goods or performing services (IRC § 513(c)). Investing is not a trade or business here. Investment income, such as dividends, interest or rent from an endowment, goes straight to the passive-income test. An activity that is one part of a larger business still counts, even if the rest of the business is related to the exempt purpose. If the organization has several unrelated activities, each is tested and computed separately (IRC § 512(a)(6))."
+      "explanation": "Start with the activity, not the organization. A trade or business is any activity carried on to produce income from selling goods or performing services (IRC § 513(c)). Investing is not a trade or business here. Investment income, such as dividends, interest or rent from an endowment, goes straight to the passive-income test. An activity that is one part of a larger business still counts, even if the rest of the business is related to the exempt purpose. If the organization has several unrelated businesses, UBTI is computed separately for each (IRC § 512(a)(6))."
     },
     {
       "id": "reg",
@@ -101,7 +118,7 @@
       "label": "Passive-type income?",
       "sublabel": "dividends, interest, rents",
       "tag": "§ 512(b)",
-      "explanation": "Section 512(b) modifies the computation by leaving out most passive income: dividends, interest, annuities, royalties, rents from real property, and gains and losses from selling property that is not inventory. Rent for furniture or equipment leased with real property is left out only if it is 10% or less of the total rent. If it is more than 50%, none of the rent is left out. Rent based on the tenant's income or profits is not left out, but rent based on a fixed percentage of receipts or sales can be (§ 512(b)(3); Reg. § 1.512(b)-1(c)). Payments from a controlled organization are taxed in part (§ 512(b)(13)). Income from a business that is not passive goes straight to the computation."
+      "explanation": "Section 512(b) modifies the computation by leaving out most passive income: dividends, interest, annuities, royalties, rents from real property, and gains and losses from selling property other than inventory or property held for sale to customers. Rent for furniture or equipment leased with real property is left out only if it is 10% or less of the total rent. If it is more than 50%, none of the rent is left out. Rent based on the tenant's income or profits is not left out, but rent based on a fixed percentage of receipts or sales can be (§ 512(b)(3); Reg. § 1.512(b)-1(c)). Payments for a hotel room, a parking space or other occupancy with services are not rent from real property (Reg. § 1.512(b)-1(c)(5)). Interest, rent and royalties from an organization the group controls (more than 50%) do not get the passive exclusion to the extent they reduced the payer's income. Answer no for that part (§ 512(b)(13)). Income from a business that is not passive goes straight to the computation."
     },
     {
       "id": "debt",
@@ -110,16 +127,17 @@
       "type": "database",
       "icon": "decision",
       "label": "Debt-financed property?",
-      "sublabel": "borrowed to buy or improve",
+      "sublabel": "acquisition debt, no exception",
       "tag": "§ 514",
-      "explanation": "Income from debt-financed property is UBTI even though it is passive (IRC § 514). The taxable part is the share of the income equal to the average acquisition debt divided by the property's average adjusted basis. Property used substantially (85% or more) for the exempt purpose, and certain real estate bought by schools and pension trusts, are outside the rule (§ 514(b)(1)(A), (c)(9)). With no borrowing, the passive income stays excluded."
+      "explanation": "Income from debt-financed property is UBTI even though it is passive (IRC § 514). The taxable part is the share of the income equal to the average acquisition debt divided by the property's average adjusted basis. Property used substantially (85% or more) for the exempt purpose, and certain real estate bought by schools and pension trusts, are outside the rule (§ 514(b)(1)(A), (c)(9)). With no borrowing, the passive income stays excluded. If one of these exceptions applies, answer no.",
+      "yOffset": -30
     },
     {
       "id": "ubi",
       "lane": "r",
       "col": 4,
-      "type": "backend",
-      "icon": "neutral",
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Compute UBTI",
       "sublabel": "gross income less deductions",
       "tag": "§ 512(a), (b)",
@@ -132,10 +150,10 @@
       "yOffset": -55,
       "type": "database",
       "icon": "decision",
-      "label": "Gross income at the limit?",
-      "sublabel": "from unrelated business",
+      "label": "Gross income at or over limit?",
+      "sublabel": "all unrelated businesses combined",
       "tag": "§ 6012(a)(2), (4)",
-      "explanation": "An organization with gross income of $1,000 or more from unrelated business must file Form 990-T. The rule is § 6012(a)(2) for a corporation and § 6012(a)(4) for a trust (Reg. §§ 1.6012-2(e), 1.6012-3(a)(5)). Gross income means gross receipts less the cost of goods sold. The test uses gross income, before other deductions, so an organization can have to file even if the deductions bring UBTI to zero. The return is due on the 15th day of the fifth month after year-end for a corporation and the 15th day of the fourth month for a trust. Estimated tax can also be due (§ 6655)."
+      "explanation": "An organization with gross income of $1,000 or more from unrelated business must file Form 990-T. Add up gross income from all of the organization's unrelated businesses, not one at a time. The rule is § 6012(a)(2) for a corporation and § 6012(a)(4) for a trust (Reg. §§ 1.6012-2(e), 1.6012-3(a)(5)). Gross income means gross receipts less the cost of goods sold. The test uses gross income, before other deductions, so an organization can have to file even if the deductions bring UBTI to zero. The return is due on the 15th day of the fifth month after year-end for a corporation and the 15th day of the fourth month for a trust. Estimated tax can also be due (§ 6655)."
     },
     {
       "id": "file",
@@ -143,18 +161,18 @@
       "col": 4,
       "yOffset": 55,
       "type": "cloud",
-      "icon": "success",
+      "icon": "messagebus",
       "label": "File Form 990-T",
-      "sublabel": "with the annual return",
+      "sublabel": "a separate return",
       "tag": "§ 6012(a)(2), (4)",
-      "explanation": "Form 990-T is filed in addition to the organization's Form 990, 990-EZ or 990-PF, not in place of it. The tax is paid with the return or through estimated payments. Which annual return applies is a separate question, drawn in the return chooser."
+      "explanation": "Form 990-T is a separate return. It is filed in addition to any Form 990, 990-EZ or 990-PF, not in place of it. Some filers, such as IRAs and pension trusts, file no Form 990 at all. The tax is paid with the return or through estimated payments. Which annual return applies is a separate question, drawn in the return chooser."
     },
     {
       "id": "o_tob",
       "lane": "none",
       "col": 0,
-      "type": "security",
-      "icon": "failure",
+      "type": "frontend",
+      "icon": "ring",
       "label": "Not a business",
       "sublabel": "no sales, no investment",
       "tag": "§ 513(c)",
@@ -164,8 +182,8 @@
       "id": "o_reg",
       "lane": "none",
       "col": 1,
-      "type": "security",
-      "icon": "failure",
+      "type": "frontend",
+      "icon": "ring",
       "label": "Not regular",
       "sublabel": "occasional activity",
       "tag": "§ 512(a)(1)",
@@ -175,8 +193,8 @@
       "id": "o_rel",
       "lane": "none",
       "col": 2,
-      "type": "security",
-      "icon": "failure",
+      "type": "frontend",
+      "icon": "ring",
       "label": "Related: not taxed",
       "sublabel": "serves the exempt purpose",
       "tag": "§ 513(a)",
@@ -187,8 +205,8 @@
       "lane": "none",
       "col": 3,
       "yOffset": -55,
-      "type": "security",
-      "icon": "failure",
+      "type": "frontend",
+      "icon": "ring",
       "label": "Excluded by statute",
       "sublabel": "volunteers, convenience, gifts",
       "tag": "§ 513(a)",
@@ -199,8 +217,8 @@
       "lane": "none",
       "col": 3,
       "yOffset": 55,
-      "type": "security",
-      "icon": "failure",
+      "type": "frontend",
+      "icon": "ring",
       "label": "Passive: not taxed",
       "sublabel": "no borrowing",
       "tag": "§§ 512(b), 514",
@@ -210,15 +228,20 @@
       "id": "nofile",
       "lane": "none",
       "col": 4,
-      "type": "security",
-      "icon": "failure",
+      "type": "frontend",
+      "icon": "ring",
       "label": "No Form 990-T",
       "sublabel": "gross income under the limit",
       "tag": "§ 6012(a)(2), (4)",
-      "explanation": "If gross income from the unrelated business is under the limit, no Form 990-T is required. Gross income under $1,000 leaves no UBTI after the $1,000 specific deduction, so no tax is owed either."
+      "explanation": "If gross income from unrelated business is under the limit, counting all unrelated businesses together, no Form 990-T is required. Gross income under $1,000 leaves no UBTI after the $1,000 specific deduction, so no tax is owed either."
     }
   ],
   "edges": [
+    {
+      "id": "e_start_tob",
+      "from": "start",
+      "to": "tob"
+    },
     {
       "id": "e_tob_y",
       "from": "tob",
@@ -331,16 +354,7 @@
         "Is it substantially related to the exempt purpose? If so, it is not taxed.",
         "Does a statutory exclusion apply?",
         "Then the modifications: passive income is left out unless the property is debt-financed.",
-        "Last, the return: Form 990-T at the gross income limit."
-      ]
-    },
-    {
-      "dot": "rose",
-      "title": "The activity decides, not the organization",
-      "items": [
-        "A charity can run a taxed business.",
-        "The same item can be related for one organization and unrelated for another.",
-        "Being a nonprofit, or needing the money for its mission, does not make an activity related."
+        "Last, the return: Form 990-T when gross income from all unrelated businesses together reaches the limit."
       ]
     },
     {
@@ -350,6 +364,15 @@
         "Gross income minus directly connected deductions is the starting point.",
         "Each unrelated business is computed separately.",
         "A specific deduction is allowed, and the charitable deduction is limited."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "The activity decides, not the organization",
+      "items": [
+        "A charity can run a taxed business.",
+        "The same item can be related for one organization and unrelated for another.",
+        "Being a nonprofit, or needing the money for its mission, does not make an activity related."
       ]
     },
     {

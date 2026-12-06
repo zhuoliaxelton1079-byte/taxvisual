@@ -1,22 +1,45 @@
 {
   "version": 2,
   "title": "Worked Example: Three Organizations",
-  "intro": "For 2025, three organizations each ask which return to file. The Riverbend Youth Fund is a public charity with $140,000 of gross receipts and $620,000 of total assets at year end. Its receipts have been well above $50,000 for years. The Hartwell Family Foundation is a private foundation with $90,000 of investment income. The Oak Street Food Pantry is a public charity with $38,000 of gross receipts, an average under $50,000 over the last three years, and $20,000 of assets. All amounts are made up for practice, using 2025 figures. Before you start, make a prediction: which form does each file?",
-  "outro": "Hartwell files Form 990-PF because every private foundation does, regardless of size. Oak Street has receipts normally under $50,000, so it files the 990-N, and its assets do not matter for that test. Riverbend fails the e-Postcard test. Its receipts are under $200,000, but its year-end assets of $620,000 are $500,000 or more, so it files the full Form 990. Either size test at the top triggers the full Form 990.",
+  "intro": "For 2025, three organizations each ask which return to file. The Riverbend Youth Fund is a public charity with $140,000 of gross receipts and $620,000 of total assets at year end. Its receipts have been well above $50,000 for years. The Hartwell Family Foundation is a private foundation with $90,000 of investment income. The Oak Street Food Pantry is a public charity with $38,000 of gross receipts, an average under $50,000 over the last three years, and $20,000 of assets. Its receipts include $1,500 from selling advertising, an unrelated business with no cost of goods sold. All three have filed every required return. All amounts are made up for practice, using 2025 figures. Before you start, make a prediction: which form does each file?",
+  "outro": "Hartwell files Form 990-PF because every private foundation does, regardless of size. Oak Street has receipts normally under $50,000, so it files the 990-N, and its assets do not matter for that test. Riverbend fails the e-Postcard test. Its receipts are under $200,000, but its year-end assets of $620,000 are $500,000 or more, so it files the full Form 990. Either size test at the top triggers the full Form 990. Oak Street's $1,500 of advertising income is $1,000 or more, so it also files Form 990-T. All three filed every year, so each keeps its exempt status.",
   "scenes": [
     {
-      "title": "1 · Not excused",
+      "title": "1 · The facts",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "The facts",
+          "text": "Three organizations for 2025: Riverbend, a public charity with $140,000 of receipts and $620,000 of year-end assets; Hartwell, a private foundation; and Oak Street, a food pantry whose receipts average under $50,000.",
+          "caption": "Step 1: the facts."
+        }
+      ]
+    },
+    {
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Which return?",
+          "text": "Which annual return does each file? Does any of them also owe Form 990-T, and is any at risk of losing its status?",
+          "caption": "Step 2: the question."
+        }
+      ]
+    },
+    {
+      "title": "3 · Not excused",
       "points": [
         {
           "anchor": "exempt",
           "title": "None is a church",
           "text": "None of the three is a church or an excused group, so each files an annual return.",
-          "caption": "Step 1: all three file."
+          "caption": "Step 3: all three file.",
+          "via": "e_start_exempt"
         }
       ]
     },
     {
-      "title": "2 · Hartwell",
+      "title": "4 · Hartwell",
       "action": "parallel",
       "points": [
         {
@@ -24,7 +47,7 @@
           "via": "e_x_n",
           "title": "Private foundation",
           "text": "Hartwell is a private foundation. Its size does not matter.",
-          "caption": "Step 2: private foundation."
+          "caption": "Step 4: private foundation."
         },
         {
           "anchor": "r990pf",
@@ -36,7 +59,7 @@
       ]
     },
     {
-      "title": "3 · Oak Street",
+      "title": "5 · Oak Street",
       "action": "parallel",
       "points": [
         {
@@ -44,7 +67,7 @@
           "via": "e_pf_n",
           "title": "Normally under $50,000",
           "text": "Oak Street's receipts have averaged under $50,000 over the last three years, so it meets the e-Postcard test.",
-          "caption": "Step 3: within the e-Postcard limit."
+          "caption": "Step 5: within the e-Postcard limit."
         },
         {
           "anchor": "r990n",
@@ -56,7 +79,7 @@
       ]
     },
     {
-      "title": "4 · Riverbend",
+      "title": "6 · Riverbend",
       "action": "parallel",
       "points": [
         {
@@ -64,7 +87,7 @@
           "via": "e_pf_n",
           "title": "Not normally small",
           "text": "Riverbend's receipts have been well above $50,000 for years, so it cannot use the e-Postcard.",
-          "caption": "Step 4: too large for the 990-N."
+          "caption": "Step 6: too large for the 990-N."
         },
         {
           "anchor": "big",
@@ -79,6 +102,46 @@
           "title": "Form 990",
           "text": "Riverbend files the full Form 990.",
           "caption": "Riverbend: 990."
+        }
+      ]
+    },
+    {
+      "title": "7 · Oak Street's advertising",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "ut",
+          "via": "e_start_ut",
+          "title": "Unrelated gross income",
+          "text": "Oak Street's $1,500 of advertising income is $1,000 or more.",
+          "caption": "Step 7: the 990-T test."
+        },
+        {
+          "anchor": "f990t",
+          "via": "e_ut_y",
+          "title": "Form 990-T too",
+          "text": "Oak Street files Form 990-T in addition to its 990-N.",
+          "caption": "Oak Street: 990-T too."
+        }
+      ]
+    },
+    {
+      "title": "8 · Filings are current",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "miss",
+          "via": "e_n_miss",
+          "title": "No missed years",
+          "text": "Each organization has filed every required return or notice.",
+          "caption": "Step 8: three-year test."
+        },
+        {
+          "anchor": "kept",
+          "via": "e_m_n",
+          "title": "Status continues",
+          "text": "All three keep their exempt status.",
+          "caption": "Status kept."
         }
       ]
     }

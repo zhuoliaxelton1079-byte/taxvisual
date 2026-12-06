@@ -5,79 +5,104 @@
   "outro": "Jordan must file. Gross income of $13,500 is under the $15,750 threshold, and the photography business is still a trigger: net self-employment earnings of $1,108 are over $400. The return shows no income tax, $170 of self-employment tax and a refund of $430. Without the photography, Jordan would have no filing requirement and should still file to get the $600 back.",
   "scenes": [
     {
-      "title": "1 · Is Jordan someone's dependent?",
+      "title": "1 · The facts",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "The facts",
+          "text": "Jordan is 24, single and no one's dependent. Jordan earned $12,000 of wages with $600 withheld, and netted $1,200 from a weekend photography business.",
+          "caption": "Step 1: the facts."
+        }
+      ]
+    },
+    {
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Must Jordan file a 2025 return?",
+          "text": "Jordan's income is below the standard deduction. Does Jordan have to file anyway, and does filing bring money back?",
+          "caption": "Step 2: the question."
+        }
+      ]
+    },
+    {
+      "title": "3 · Is Jordan someone's dependent?",
       "points": [
         {
           "anchor": "claimed",
           "title": "No",
           "text": "Jordan is 24, not a student and pays their own support, so Jordan is no one's qualifying child or qualifying relative.",
-          "caption": "Step 1: Jordan uses the regular threshold."
+          "caption": "Step 3: Jordan uses the regular threshold.",
+          "via": "e_start_claimed"
         }
       ]
     },
     {
-      "title": "2 · Jordan's threshold",
+      "title": "4 · Jordan's threshold",
       "points": [
         {
           "anchor": "own_limits",
           "via": "e_claim_no",
           "title": "Single, under 65",
           "text": "For 2025 a single filer under 65 must file with gross income of $15,750 or more.",
-          "caption": "Step 2: the threshold is $15,750."
+          "caption": "Step 4: the threshold is $15,750."
         }
       ]
     },
     {
-      "title": "3 · Jordan's gross income",
+      "title": "5 · Jordan's gross income",
       "points": [
         {
           "anchor": "own_test",
           "via": "e_own_lim",
           "title": "Under the threshold",
           "text": "Wages of $12,000 plus the business's gross receipts of $1,500 (gross income counts the business before expenses) give $13,500. That is under $15,750.",
-          "caption": "Step 3: $13,500 is below the threshold."
+          "caption": "Step 5: $13,500 is below the threshold."
         }
       ]
     },
     {
-      "title": "4 · The self-employment trigger",
+      "title": "6 · The self-employment trigger",
       "points": [
         {
           "anchor": "special",
           "via": "e_own_no",
           "title": "Over $400 of net earnings",
           "text": "Net earnings from self-employment are 92.35% of the $1,200 net profit: $1,108. That is over $400, so Jordan must file to pay self-employment tax. IRC § 6017.",
-          "caption": "Step 4: the photography triggers a return."
+          "caption": "Step 6: the photography triggers a return."
         }
       ]
     },
     {
-      "title": "5 · The result",
+      "title": "7 · The result",
       "points": [
         {
           "anchor": "must",
           "via": "e_spec_yes",
           "title": "Jordan must file",
           "text": "Self-employment tax is 15.3% of $1,108, about $170. After the deduction for half of it, Jordan's AGI is about $13,115, under the $15,750 standard deduction, so income tax is zero. The $600 withheld covers the $170, and Jordan gets $430 back. At 24, Jordan is too young for the earned income credit without a qualifying child (the minimum age is 25).",
-          "caption": "Step 5: a return is required, and it brings a refund."
+          "caption": "Step 7: a return is required, and it brings a refund."
         }
       ]
     },
     {
-      "title": "6 · What if Jordan had no photography business?",
+      "title": "8 · What if Jordan had no photography business?",
       "action": "parallel",
       "points": [
         {
           "anchor": "own_test",
           "title": "Still under the threshold",
           "text": "Gross income would be $12,000, under $15,750.",
-          "caption": "No gross income requirement."
+          "caption": "No gross income requirement.",
+          "via": "e_own_lim"
         },
         {
           "anchor": "special",
           "title": "No trigger",
           "text": "No self-employment income and no other trigger.",
-          "caption": "No other trigger either."
+          "caption": "No other trigger either.",
+          "via": "e_own_no"
         },
         {
           "anchor": "refund",

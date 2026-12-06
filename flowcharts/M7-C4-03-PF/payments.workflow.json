@@ -9,52 +9,66 @@
     "output": "flowcharts/_build/M7-C4-03-PF.native.html",
     "legend": {
       "entries": {
-        "database": {
-          "label": "Decision (yes / no)"
+        "external": {
+          "label": "Start: facts or question"
         },
-        "backend": {
-          "label": "Withholding result"
+        "database": {
+          "label": "Test (yes / no)"
         },
         "cloud": {
-          "label": "Taxed on a return"
+          "label": "Form, line or notice"
         },
         "security": {
-          "label": "No U.S. tax or withholding"
+          "label": "Tax effect now"
         },
         "frontend": {
-          "label": "Report or form"
+          "label": "No tax effect now"
         }
       }
     }
   },
   "lanes": [
     {
+      "id": "start",
+      "label": "Who taxes it? (§§ 861, 951)"
+    },
+    {
       "id": "src",
-      "label": "Source and payee"
+      "label": "Source and payee (§§ 861, 1441)"
     },
     {
       "id": "eci",
-      "label": "Effectively connected income"
+      "label": "Effectively connected income (§ 864(c))"
     },
     {
       "id": "fdap",
-      "label": "Other U.S.-source income (FDAP)"
+      "label": "Other U.S.-source income, FDAP (§§ 871, 881)"
     },
     {
       "id": "reg",
-      "label": "Special regimes and reports"
+      "label": "Special regimes and reports (§§ 1445, 1446, 1471)"
     },
     {
       "id": "none",
-      "label": "No U.S. withholding",
-      "variant": "exception"
+      "label": "No U.S. withholding"
     },
     {
       "id": "cfc",
-      "label": "U.S. owner of a foreign corporation"
+      "label": "U.S. owner of a foreign corporation (§§ 951, 951A)"
     }
   ],
   "nodes": [
+    {
+      "id": "start",
+      "lane": "start",
+      "col": 0,
+      "type": "external",
+      "icon": "external",
+      "label": "Income crosses a border",
+      "sublabel": "a payment, or a foreign company",
+      "tag": "who taxes it, and how?",
+      "explanation": "Start with income that crosses a border: a payment from a U.S. payer to a foreign person, or a foreign corporation with U.S. owners. The chart asks who taxes it and how. For a payment: is it U.S.-source, effectively connected, exempt, reduced by a treaty, or withheld at the full rate (IRC §§ 861 to 865, 864(c), 871, 881, 1441)? For a foreign corporation: must its U.S. owners include its income now (§§ 951, 951A)?"
+    },
     {
       "id": "s_src",
       "lane": "src",
@@ -64,7 +78,7 @@
       "label": "U.S.-source payment?",
       "sublabel": "item-by-item source rules",
       "tag": "§§ 861–865",
-      "explanation": "Source is decided one item at a time, and each kind of income has its own connecting factor (IRC §§ 861, 862, 863, 865). Interest is U.S.-source when the payer is a U.S. resident or a domestic corporation, and a dividend is U.S.-source when a domestic corporation pays it. Compensation is sourced where the services are performed, with a narrow exception for a nonresident alien who is in the United States 90 days or less, earns $3,000 or less and works for a foreign employer that is not engaged in a U.S. trade or business. Rents and royalties are sourced where the property is located or the intangible is used, so a royalty for a patent used in the United States is U.S.-source even when both parties are foreign. A gain on real property follows the location of the property. A gain on other personal property generally follows the seller's residence, but inventory the seller produced follows where it was produced and inventory bought for resale follows where title passes. Income that is not U.S.-source is foreign-source."
+      "explanation": "Source is decided one item at a time, and each kind of income has its own connecting factor (IRC §§ 861, 862, 863, 865). Interest is U.S.-source when the payer is a U.S. resident or a domestic corporation, and a dividend is U.S.-source when a domestic corporation pays it. Compensation is sourced where the services are performed, with a narrow exception for a nonresident alien who is in the United States 90 days or less, earns $3,000 or less and works for a foreign employer that is not engaged in a U.S. trade or business, or for a foreign office of a U.S. person. Rents and royalties are sourced where the property is located or the intangible is used, so a royalty for a patent used in the United States is U.S.-source even when both parties are foreign. A gain on real property follows the location of the property. A gain on other personal property generally follows the seller's residence, but inventory the seller produced follows where it was produced and inventory bought for resale follows where title passes. Income that is not U.S.-source is foreign-source."
     },
     {
       "id": "s_for",
@@ -86,7 +100,7 @@
       "label": "Special regime item?",
       "sublabel": "property, partnership, FFI",
       "tag": "§§ 1445, 1446, 1471",
-      "explanation": "Three regimes sit beside the general FDAP rules and take priority for the items they cover. IRC § 1445 requires withholding when a foreign person disposes of a U.S. real property interest: 15 percent of the amount realized, with 10 percent when the buyer acquires the property as a home for $1,000,000 or less, and none at $300,000 or less. IRC § 1446 requires a partnership to withhold on effectively connected income allocable to a foreign partner, and § 1446(f) requires 10 percent of the amount realized when a foreign person transfers a partnership interest that would produce effectively connected gain. IRC §§ 1471 to 1474 (FATCA) impose a separate 30 percent charge on certain U.S.-source payments to a foreign financial institution that does not meet its reporting obligations. An item outside these three regimes goes to the effectively connected question."
+      "explanation": "Three regimes sit beside the general FDAP rules and set their own withholding for the items they cover. IRC § 1445 requires withholding when a foreign person disposes of a U.S. real property interest: 15 percent of the amount realized, with 10 percent when the buyer acquires the property as a home for $1,000,000 or less, and none at $300,000 or less. IRC § 1446 requires a partnership to withhold on effectively connected income allocable to a foreign partner, and § 1446(f) requires 10 percent of the amount realized when a foreign person transfers a partnership interest that would produce effectively connected gain. IRC §§ 1471 to 1474 (FATCA) impose a separate 30 percent charge on certain U.S.-source payments to a foreign financial institution that does not meet its reporting obligations. FATCA also reaches certain payments to non-financial foreign entities that do not identify their U.S. owners (§ 1472). FATCA tax is credited against the regular withholding tax and does not replace it (Reg. § 1.1474-6). An item outside these three regimes goes to the effectively connected question."
     },
     {
       "id": "c_eci",
@@ -95,18 +109,18 @@
       "type": "database",
       "icon": "decision",
       "label": "Effectively connected?",
-      "sublabel": "U.S. trade or business, W-8ECI",
+      "sublabel": "W-8ECI on file",
       "tag": "§ 864(c)",
-      "explanation": "A foreign person engaged in a U.S. trade or business is taxed on a net basis, at the regular rates, on income that is effectively connected with that business (IRC §§ 871(b), 882(a), 864(c)). U.S.-source FDAP income and gains are effectively connected when the asset is used or held for the business or when the business activities were a material factor in earning the income (§ 864(c)(2)). Foreign-source income is effectively connected only in limited cases, such as sales through a U.S. office (§ 864(c)(4)). The payee proves the status by giving the payer a Form W-8ECI, which removes the payment from withholding."
+      "explanation": "A foreign person engaged in a U.S. trade or business is taxed on a net basis, at the regular rates, on income that is effectively connected with that business (IRC §§ 871(b), 882(a), 864(c)). U.S.-source FDAP income and gains are effectively connected when the asset is used or held for the business or when the business activities were a material factor in earning the income (§ 864(c)(2)). Foreign-source income is effectively connected only in limited cases, such as sales through a U.S. office (§ 864(c)(4)). The payee proves the status by giving the payer a Form W-8ECI, which removes the payment from withholding. Without a valid Form W-8ECI the payer treats the item as FDAP income and continues down the chart (Reg. §§ 1.1441-1(b)(3), 1.1441-4(a)(2)). Pay for an individual's personal services is the exception. It is effectively connected, but Form W-8ECI cannot be used for it: wages go through wage withholding, and an independent contractor's pay is withheld at 30 percent under § 1441 unless the contractor claims a treaty exemption on Form 8233 (Reg. § 1.1441-4(b)). A contractor answers no here."
     },
     {
       "id": "p_eci",
       "lane": "eci",
       "col": 3,
-      "type": "cloud",
-      "icon": "success",
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Net-basis return",
-      "sublabel": "no withholding; Form 1120-F",
+      "sublabel": "no withholding; 1120-F or 1040-NR",
       "tag": "§§ 882, 884",
       "explanation": "The recipient reports the income on its own return, Form 1120-F for a foreign corporation or Form 1040-NR for a nonresident alien, and deducts expenses connected with the income. A foreign corporation also owes the branch profits tax on its after-tax U.S. earnings that it does not reinvest in the U.S. business (IRC § 884). The tax is 30 percent, and a treaty can reduce it. The payer withholds nothing on the payment, but it still reports the payment on Form 1042-S."
     },
@@ -119,15 +133,15 @@
       "label": "Statutory exemption?",
       "sublabel": "portfolio interest, for example",
       "tag": "§§ 871(h), 881(c)",
-      "explanation": "Some U.S.-source FDAP income is exempt by statute. The most important exemption is portfolio interest (IRC §§ 871(h), 881(c)): interest on registered debt paid to a foreign lender who is not a 10 percent shareholder of the payer. Interest on a bank loan made in the ordinary course of business, contingent interest, and interest paid to a related controlled foreign corporation do not qualify. The lender documents the exemption with a Form W-8BEN or W-8BEN-E. Portfolio interest is why cross-border lending is rarely withheld on in practice."
+      "explanation": "Some U.S.-source FDAP income is exempt by statute. The most important exemption is portfolio interest (IRC §§ 871(h), 881(c)): interest on registered debt paid to a foreign lender who is not a 10 percent shareholder of the payer. Interest on a bank loan made in the ordinary course of business, contingent interest, and interest paid to a related controlled foreign corporation do not qualify. The lender documents the exemption with a Form W-8BEN or W-8BEN-E. Portfolio interest is why interest on publicly issued U.S. bonds held by foreign investors is usually free of withholding."
     },
     {
       "id": "f_ex_out",
       "lane": "fdap",
       "col": 3,
       "yOffset": 55,
-      "type": "security",
-      "icon": "failure",
+      "type": "frontend",
+      "icon": "ring",
       "label": "Exempt: nothing withheld",
       "sublabel": "still reported on 1042-S",
       "tag": "§ 881(c)",
@@ -143,15 +157,15 @@
       "label": "Treaty claim on file?",
       "sublabel": "Form W-8BEN or W-8BEN-E",
       "tag": "§ 1441; income tax treaty",
-      "explanation": "An income tax treaty between the United States and the recipient's country of residence can lower the rate on dividends, interest and royalties, or exempt the item. The recipient claims the benefit by giving the payer a Form W-8BEN (individual) or W-8BEN-E (entity) with a taxpayer identification number and, where the treaty requires, a statement that it meets the limitation on benefits article. The payer applies the treaty rate only when it holds valid documentation. Without it the payer must withhold at the full rate, and the recipient can claim a refund later by filing a return."
+      "explanation": "An income tax treaty between the United States and the recipient's country of residence can lower the rate on dividends, interest and royalties, or exempt the item. The recipient claims the benefit by giving the payer a Form W-8BEN (individual) or W-8BEN-E (entity) with a taxpayer identification number and, where the treaty requires, a statement that it meets the limitation on benefits article. The payer applies the treaty rate only when it holds valid documentation. Without it the payer must withhold at the full rate, and the recipient can claim a refund later by filing a return. For pay for an individual's personal services, the treaty claim is made on Form 8233 instead (Reg. § 1.1441-4(b))."
     },
     {
       "id": "f_trout",
       "lane": "fdap",
       "col": 4,
       "yOffset": -55,
-      "type": "backend",
-      "icon": "neutral",
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Treaty rate or exemption",
       "sublabel": "withhold at the lower rate",
       "tag": "Treaty article",
@@ -162,41 +176,41 @@
       "lane": "fdap",
       "col": 4,
       "yOffset": 55,
-      "type": "backend",
-      "icon": "neutral",
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Full statutory rate",
       "sublabel": "gross amount, no deductions",
-      "tag": "§§ 1441(a), 1442(a)",
-      "explanation": "The default rate is 30 percent of the gross amount of the U.S.-source FDAP income (IRC §§ 881(a), 1441(a), 1442(a)). The tax is imposed on the gross payment, so the recipient's expenses do not reduce it. The 30 percent rate applies when nothing displaces it: no effectively connected income claim, no exemption and no treaty claim with valid documentation. The withholding agent is liable for the tax whether or not it actually withheld."
+      "tag": "§§ 871(a), 881(a), 1441, 1442",
+      "explanation": "The default rate is 30 percent of the gross amount of the U.S.-source FDAP income (IRC §§ 871(a), 881(a), 1441(a), 1442(a)). The tax is imposed on the gross payment, so the recipient's expenses do not reduce it. The 30 percent rate applies when nothing displaces it: no effectively connected income claim, no exemption and no treaty claim with valid documentation. The withholding agent is liable for the tax whether or not it actually withheld."
     },
     {
       "id": "r_sp",
       "lane": "reg",
       "col": 3,
-      "type": "backend",
-      "icon": "neutral",
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Special-regime withholding",
       "sublabel": "real property, partner, FFI",
       "tag": "§§ 1445, 1446, 1471",
-      "explanation": "The payer, the partnership or the buyer withholds under the regime that applies to the item: § 1445 on the amount realized from a U.S. real property interest, § 1446 on effectively connected income allocable to a foreign partner, § 1446(f) on a transfer of a partnership interest, or the FATCA charge on a payment to a noncompliant foreign financial institution. The regimes have their own forms: Forms 8288 and 8288-A for § 1445 and § 1446(f), and Forms 8804 and 8805 for § 1446(a). FATCA withholding is reported on Forms 1042 and 1042-S. The recipient can claim the withheld tax as a credit on its U.S. return."
+      "explanation": "The payer, the partnership or the buyer withholds under the regime that applies to the item: § 1445 on the amount realized from a U.S. real property interest, § 1446 on effectively connected income allocable to a foreign partner, § 1446(f) on a transfer of a partnership interest, or the FATCA charge on a payment to a noncompliant foreign financial institution. The regimes have their own forms: Forms 8288 and 8288-A for § 1445 and § 1446(f), and Forms 8804 and 8805 for § 1446(a). FATCA withholding is reported on Forms 1042 and 1042-S. The recipient can generally claim the withheld tax as a credit on its U.S. return, but a nonparticipating foreign financial institution gets FATCA tax back only through a treaty claim (§ 1474(b)(2))."
     },
     {
       "id": "rep",
       "lane": "reg",
       "col": 4,
-      "type": "frontend",
-      "icon": "flag",
+      "type": "cloud",
+      "icon": "messagebus",
       "label": "Report the withholding",
       "sublabel": "Forms 1042-S, 8288, 8804",
       "tag": "Reg. § 1.1461-1; §§ 1445, 1446",
-      "explanation": "For most payments the withholding agent files one Form 1042 for the year and a Form 1042-S for each recipient and each type of income, and gives the recipient a copy. Both are due March 15 of the following year, and they report income paid, tax withheld and the exemption or treaty claim. The agent keeps the Forms W-8BEN, W-8BEN-E and W-8ECI that support what it did. The special regimes report differently: § 1445 withholding on a U.S. real property interest uses Forms 8288 and 8288-A, § 1446(f) uses the same forms, and § 1446(a) withholding by a partnership uses Forms 8804 and 8805. FATCA withholding is reported on Forms 1042 and 1042-S. A foreign recipient taxed on a net basis files its own return, Form 1120-F for a foreign corporation."
+      "explanation": "The withholding agent reports every U.S.-source payment to a foreign person, including exempt payments and effectively connected income (Reg. § 1.1461-1(c)). For most payments it files one Form 1042 for the year and a Form 1042-S for each recipient and each type of income, and gives the recipient a copy. Both are due March 15 of the following year, and they report income paid, tax withheld and the exemption or treaty claim. The agent keeps the Forms W-8BEN, W-8BEN-E and W-8ECI that support what it did. The special regimes report differently: § 1445 withholding on a U.S. real property interest uses Forms 8288 and 8288-A, § 1446(f) uses the same forms, and § 1446(a) withholding by a partnership uses Forms 8804 and 8805. FATCA withholding is reported on Forms 1042 and 1042-S. A foreign recipient taxed on a net basis files its own return, Form 1120-F for a foreign corporation."
     },
     {
       "id": "n_none",
       "lane": "none",
       "col": 1,
-      "type": "security",
-      "icon": "failure",
+      "type": "frontend",
+      "icon": "ring",
       "label": "No U.S. withholding",
       "sublabel": "foreign source or U.S. payee",
       "tag": "§§ 862, 1441",
@@ -208,10 +222,10 @@
       "col": 0,
       "type": "database",
       "icon": "decision",
-      "label": "Foreign corp a CFC?",
-      "sublabel": "U.S. owners hold over half",
+      "label": "10% owner of a CFC?",
+      "sublabel": "U.S. shareholders hold over half",
       "tag": "§§ 951(b), 957, 958",
-      "explanation": "A foreign corporation is a controlled foreign corporation (CFC) when U.S. shareholders together own more than 50 percent of its vote or value on any day of the year (IRC § 957(a)). A U.S. shareholder is a U.S. person that owns 10 percent or more of the vote or value (§ 951(b)), and stock owned through other entities counts under the attribution rules of § 958. This question is about a U.S. owner of a foreign corporation, where the earlier questions are about a payment to a foreign person. A foreign subsidiary is a separate taxpayer, so its earnings reach its U.S. owner only through the CFC inclusions, a dividend or a sale of the stock. A foreign branch is part of the U.S. entity and its income is taxed currently."
+      "explanation": "A foreign corporation is a controlled foreign corporation (CFC) when U.S. shareholders together own more than 50 percent of its vote or value on any day of the year (IRC § 957(a)). A U.S. shareholder is a U.S. person that owns 10 percent or more of the vote or value (§ 951(b)), and stock owned through other entities counts under the attribution rules of § 958. This question is about a U.S. owner of a foreign corporation, where the earlier questions are about a payment to a foreign person. A foreign subsidiary is a separate taxpayer, so its earnings reach its U.S. owner only through the CFC inclusions, a dividend or a sale of the stock. A foreign branch is part of the U.S. entity and its income is taxed currently. Answer yes only when you are a U.S. shareholder of a CFC. For tax years beginning after 2025, P.L. 119-21 again limits attribution from a foreign person down to a U.S. person (§ 958(b)(4))."
     },
     {
       "id": "cfc_sf",
@@ -230,20 +244,20 @@
       "lane": "cfc",
       "col": 1,
       "yOffset": 55,
-      "type": "security",
-      "icon": "failure",
+      "type": "frontend",
+      "icon": "ring",
       "label": "No CFC inclusion",
       "sublabel": "other rules may still apply",
       "tag": "§ 957",
-      "explanation": "A foreign corporation that is not a CFC creates no Subpart F or tested income inclusion for its owners. The earnings are taxed to a U.S. owner when it receives a dividend or sells the stock. Other regimes, such as the passive foreign investment company rules, can still apply and are not drawn here."
+      "explanation": "A foreign corporation that is not a CFC creates no Subpart F or tested income inclusion for its owners. The earnings are taxed to a U.S. owner when it receives a dividend or sells the stock. Other regimes, such as the passive foreign investment company rules, can still apply and are not drawn here. This box also covers a U.S. owner of less than 10 percent of a CFC, which has no inclusion. Form 5471 can still be required (Category 2 or 3), and Form 8621 for a PFIC."
     },
     {
       "id": "inc_f",
       "lane": "cfc",
       "col": 2,
       "yOffset": -55,
-      "type": "cloud",
-      "icon": "success",
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Subpart F inclusion",
       "sublabel": "taxed now, no dividend needed",
       "tag": "§ 951(a)",
@@ -266,8 +280,8 @@
       "lane": "cfc",
       "col": 3,
       "yOffset": -55,
-      "type": "cloud",
-      "icon": "success",
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Tested income inclusion",
       "sublabel": "GILTI; net CFC tested from 2026",
       "tag": "§ 951A; § 250",
@@ -278,19 +292,19 @@
       "lane": "cfc",
       "col": 3,
       "yOffset": 55,
-      "type": "security",
-      "icon": "failure",
+      "type": "frontend",
+      "icon": "ring",
       "label": "Deferred or exempt",
       "sublabel": "no current U.S. tax",
       "tag": "§ 245A",
-      "explanation": "Income the CFC earns that is neither Subpart F income nor tested income is not taxed to the U.S. shareholder until the CFC pays a dividend or the shareholder sells the stock. When a domestic C corporation that owns 10 percent or more of the foreign corporation receives the dividend, it can usually deduct the foreign-source part under § 245A, subject to a holding period and other conditions, so the income is often never taxed in the United States. An individual shareholder or a shareholder that does not meet the conditions is taxed on the dividend when it is paid."
+      "explanation": "Income the CFC earns that is neither Subpart F income nor tested income is not taxed to the U.S. shareholder until the CFC pays a dividend or the shareholder sells the stock. When a domestic C corporation that owns 10 percent or more of the foreign corporation receives the dividend, it can usually deduct the foreign-source part under § 245A, subject to a holding period and other conditions, so the income is often never taxed in the United States. An individual shareholder or a shareholder that does not meet the conditions is taxed on the dividend when it is paid. The U.S. shareholder still files Form 5471 for the CFC each year."
     },
     {
       "id": "cfc_rep",
       "lane": "cfc",
       "col": 4,
-      "type": "frontend",
-      "icon": "flag",
+      "type": "cloud",
+      "icon": "messagebus",
       "label": "Forms 5471 and 8992",
       "sublabel": "report the CFC and the inclusion",
       "tag": "Forms 5471, 8992",
@@ -298,6 +312,18 @@
     }
   ],
   "edges": [
+    {
+      "id": "e_start_s_src",
+      "from": "start",
+      "to": "s_src",
+      "label": "a payment"
+    },
+    {
+      "id": "e_start_cfc_q",
+      "from": "start",
+      "to": "cfc_q",
+      "label": "a foreign corporation"
+    },
     {
       "id": "e_src_yes",
       "from": "s_src",
@@ -435,6 +461,21 @@
       "id": "e_inct_rep",
       "from": "inc_t",
       "to": "cfc_rep"
+    },
+    {
+      "id": "e_eci_rep",
+      "from": "p_eci",
+      "to": "rep"
+    },
+    {
+      "id": "e_ex_rep",
+      "from": "f_ex_out",
+      "to": "rep"
+    },
+    {
+      "id": "e_def_rep",
+      "from": "cfc_def",
+      "to": "cfc_rep"
     }
   ],
   "cards": [
@@ -455,7 +496,7 @@
         "Form W-8ECI: the income is effectively connected, so nothing is withheld and the recipient files a return.",
         "Form W-8BEN or W-8BEN-E: a treaty rate or an exemption such as portfolio interest.",
         "No valid form: the payer withholds at the full rate and is liable if it does not.",
-        "Residence of the parties does not set the rate. The source of the item and the documents on file do."
+        "Where the payer and recipient live does not decide the source of the item. The recipient's residence matters only through a documented treaty claim."
       ]
     },
     {
@@ -472,7 +513,7 @@
       "dot": "slate",
       "title": "Not drawn here",
       "items": [
-        "Wages of a nonresident alien employee, which are under wage withholding.",
+        "Pay for a nonresident alien's personal services: wages (wage withholding) and contractor pay (30 percent unless Form 8233).",
         "Permanent establishment, branch versus subsidiary and the foreign tax credit calculation.",
         "The branch profits tax computation, treaty limitation on benefits tests and the gross proceeds rules under FATCA.",
         "Passive foreign investment companies, transfer pricing (§ 482) and Form 5472."

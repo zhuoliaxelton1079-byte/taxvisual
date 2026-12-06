@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fiduciary Income and DNI | TaxVisual</title>
+<title>Fiduciary Income and DNI: Who Is Taxed on a Trust's Income? | TaxVisual</title>
 <meta name="description" content="A flowchart of how a trust or estate shifts income to its beneficiaries. It follows grantor-trust screening, distributable net income, the simple or complex deduction, the tiers, and what the trust is taxed on. A worked example compares keeping income with paying it out. The calculator works out DNI, the distribution deduction, the trust's taxable income and tax for 2025 or 2026, and the beneficiary's K-1.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
 <script>document.documentElement.classList.add('js');</script>
@@ -58,14 +58,6 @@
   }
 
   .panel[hidden]{ display: none; }
-
-  .page-header .scope-line{
-    margin: var(--space-4) 0 0;
-    font-size: var(--text-sm);
-    line-height: 1.5;
-    color: var(--muted);
-    max-width: var(--measure);
-  }
 
   .embed-note{
     display: flex;
@@ -194,9 +186,8 @@
   <main id="main">
     <div class="container page-header">
       <p class="eyebrow"><a href="../index.html">Tools</a> &middot; Rule Flowcharts</p>
-      <h1>Fiduciary Income and DNI</h1>
-      <p>A trust or estate that distributes income shifts the tax on that income to the beneficiary. Distributable net income (DNI) sets how much shifts. This chart follows the steps from grantor-trust screening to the deduction, the tiers and the beneficiary's K-1. Open the calculator to work out one year's tax for a trust or estate and its beneficiary.</p>
-      <p class="scope-line">Scope: non-grantor trusts and estates filing Form 1041, from DNI through the distribution deduction and beneficiary inclusion. Not modelled: grantor trust detail, § 645 election, separate share rule, charitable deduction, net investment income tax, § 199A, AMT. The chart allocates nothing between income and corpus; the calculator lets a capital gain go to either. Annual figures: the chart uses the 2025 trust brackets in explanations; the calculator uses the 2025 trust brackets and capital gain breakpoints from Rev. Proc. 2024-40 and the 2026 ones from Rev. Proc. 2025-32. The § 642(b) exemptions are fixed by statute. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
+      <h1>Fiduciary Income and DNI: Who Is Taxed on a Trust's Income?</h1>
+      <p>Who pays tax on a trust's or estate's income: the grantor, the beneficiary or the trust itself.</p>
     </div>
 
     <div class="container page-body">
@@ -216,7 +207,7 @@
           <a href="flowchart/rule.html" target="_blank" rel="noopener">Open full screen &rarr;</a>
         </p>
         <iframe class="embed-frame" data-src="flowchart/rule.html"
-                title="Flowchart: Fiduciary Income and DNI"></iframe>
+                title="Flowchart: Fiduciary Income and DNI: Who Is Taxed on a Trust's Income?"></iframe>
       </section>
 
       <section class="panel" role="tabpanel" id="panel-example" aria-labelledby="tab-example" tabindex="0" hidden>
@@ -344,6 +335,8 @@
           <p class="calc-scope" id="calcScope">The calculator treats every deduction as charged to income and indirect. The part allocable to tax-exempt interest is disallowed under § 265, figured pro rata: deductions times tax-exempt interest over all receipts allocated to income, before deductions (a gain allocated to corpus is left out). The regulations require only a reasonable share, so this is one acceptable method, not the only one. The rest is spread over the taxable kinds of income in proportion. A simple trust is treated as paying out all of its accounting income whether or not it does. One beneficiary is assumed, or all of them taken together. The trust's tax uses the compressed trust brackets and the 0%, 15% and 20% rates on its own qualified dividends and capital gain, for the tax year chosen. Not modelled: the 3.8% net investment income tax (the summary only flags when it would apply), AMT, the charitable deduction, the qualified disability trust exemption, the tier system and separate shares for several beneficiaries, the 65-day election, gains paid out from corpus, capital losses, expenses charged to corpus or tied to one kind of income, depreciation and § 199A.</p>
         </div>
       </section>
+
+      <p class="scope-line">Scope: non-grantor trusts and estates filing Form 1041, from DNI through the distribution deduction and beneficiary inclusion. Not modelled: grantor trust detail, § 645 election, separate share rule, charitable deduction, net investment income tax, § 199A, AMT. The chart allocates nothing between income and corpus; the calculator lets a capital gain go to either. Annual figures: the chart uses the 2025 trust brackets in explanations; the calculator uses the 2025 trust brackets and capital gain breakpoints from Rev. Proc. 2024-40 and the 2026 ones from Rev. Proc. 2025-32. The § 642(b) exemptions are fixed by statute. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
 
     </div>
   </main>

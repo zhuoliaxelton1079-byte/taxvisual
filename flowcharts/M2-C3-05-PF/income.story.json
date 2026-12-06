@@ -1,46 +1,58 @@
 {
   "version": 2,
   "title": "Is It Taxed, and In Which Year?",
-  "intro": "Every receipt raises two questions: is it gross income at all, and if so, in which year? The chart asks them in order: realized, excluded, a recovery, deferred, and then the year. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "intro": "Every receipt raises two questions: is it gross income at all, and if so, in which year? The chart starts at the top left with one box holding the item and both questions. The second lane asks whether it is income, in order: a realized gain, then an exclusion, a recovery of an earlier deduction, and a deferral. Items that are not taxed now drop into the lane below it. The last two lanes settle the year. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
   "outro": "An item is income only once it is realized, and only if no statute excludes it. A recovery of an earlier deduction counts only to the extent that deduction cut your tax. A nonrecognition rule can push a realized gain into the basis of new property. Whatever is left is taxed in the year it was yours to take, actually or constructively, even if you might have to give it back.",
   "scenes": [
     {
-      "title": "1 · Realized?",
+      "title": "1 · The start",
       "points": [
         {
-          "anchor": "realized",
-          "title": "A realization event",
-          "text": "A sale, an exchange, or a payment for work or property fixes the income. Stock that rose in value while you still hold it is not income yet. IRC §§ 61(a), 1001(a).",
-          "caption": "No event, no income yet."
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Start with something you received or gained. The chart asks two questions: is it gross income, and in which year is it taxed?",
+          "caption": "Two questions: whether, then when."
         }
       ]
     },
     {
-      "title": "2 · Appreciation only",
+      "title": "2 · Realized?",
+      "points": [
+        {
+          "anchor": "realized",
+          "title": "A realized gain in wealth",
+          "text": "A sale, an exchange, or a payment for work or property is a realized gain. A loan, a deposit you must return and a return of your basis are not gains at all. Stock that rose in value while you still hold it is not income yet. IRC §§ 61(a), 1001(a).",
+          "caption": "No gain, or no event: no income yet.",
+          "via": "e_start_realized"
+        }
+      ]
+    },
+    {
+      "title": "3 · Not income (yet)",
       "points": [
         {
           "anchor": "not_realized",
           "via": "e_real_no",
           "title": "Not income yet",
-          "text": "The gain waits in the property until a sale or exchange measures it against basis.",
+          "text": "A loan or a deposit is owed back, so it was never income. A paper gain waits in the property until a sale or exchange measures it against basis.",
           "caption": "A paper gain isn't taxed."
         }
       ]
     },
     {
-      "title": "3 · Excluded by statute?",
+      "title": "4 · Excluded by statute?",
       "points": [
         {
           "anchor": "excluded",
           "via": "e_real_yes",
           "title": "Only a Code section can exclude",
-          "text": "Gifts and inheritances (§ 102), life insurance paid at death (§ 101), municipal bond interest (§ 103), damages for physical injury (§ 104) and qualified scholarships (§ 117) are common exclusions. Without a statute, the item is income.",
+          "text": "Gifts and inheritances (§ 102), life insurance paid at death (§ 101), municipal bond interest (§ 103), damages for physical injury (§ 104) and qualified scholarships (§ 117) are common exclusions. Without a statute, the item is income. Where an exclusion is capped, only the excess goes on.",
           "caption": "Gross income is the default."
         }
       ]
     },
     {
-      "title": "4 · Excluded",
+      "title": "5 · Excluded",
       "points": [
         {
           "anchor": "excl_out",
@@ -52,7 +64,7 @@
       ]
     },
     {
-      "title": "5 · A recovery?",
+      "title": "6 · A recovery?",
       "points": [
         {
           "anchor": "recovery",
@@ -64,7 +76,7 @@
       ]
     },
     {
-      "title": "6 · The tax-benefit rule",
+      "title": "7 · The tax-benefit rule",
       "action": "parallel",
       "points": [
         {
@@ -84,7 +96,7 @@
       ]
     },
     {
-      "title": "7 · Deferred by statute?",
+      "title": "8 · Deferred by statute?",
       "action": "parallel",
       "points": [
         {
@@ -98,20 +110,20 @@
           "anchor": "deferred",
           "via": "e_non_yes",
           "title": "Deferred to a later sale",
-          "text": "The new property's basis carries the deferred gain, so a later sale picks it up. Any boot received is taxed now.",
+          "text": "The new property's basis carries the deferred gain, so a later sale picks it up. Boot received is taxed now, and goes on down the no arrow.",
           "caption": "Deferred gain waits in basis."
         }
       ]
     },
     {
-      "title": "8 · Which year?",
+      "title": "9 · Which year?",
       "action": "parallel",
       "points": [
         {
           "anchor": "receipt",
           "via": "e_non_no",
           "title": "Actual or constructive receipt",
-          "text": "A cash-method taxpayer reports income when it is received or made available without substantial limits. An accrual-method taxpayer reports it when earned instead. A paycheck you could pick up on December 30 is that year's income, even if you deposit it in January. Reg. § 1.451-2(a).",
+          "text": "A cash-method taxpayer reports income when it is received or made available without substantial limits. An accrual-method taxpayer reports it when all events fix the right to it (§ 451(b)). A paycheck you could pick up on December 30 is that year's income, even if you deposit it in January. Reg. § 1.451-2(a).",
           "caption": "Available is the same as received."
         },
         {
@@ -124,7 +136,7 @@
       ]
     },
     {
-      "title": "9 · Not yet available",
+      "title": "10 · Not yet available",
       "points": [
         {
           "anchor": "later",
@@ -136,26 +148,14 @@
       ]
     },
     {
-      "title": "10 · Claim of right",
-      "points": [
-        {
-          "anchor": "claim",
-          "via": "e_rcpt_yes",
-          "title": "Taxed now, even if disputed",
-          "text": "Money you control without restriction is income when received, even if a customer may demand some of it back. A later repayment of business income is deducted in the year repaid. Repaid wages count only if the repayment is over $3,000. North American Oil Consolidated v. Burnet (1932); IRC § 1341.",
-          "caption": "A possible repayment doesn't delay the tax."
-        }
-      ]
-    },
-    {
       "title": "11 · Income this year",
       "points": [
         {
           "anchor": "this_year",
-          "via": "e_claim",
-          "title": "Report it",
-          "text": "The item is gross income on this year's return, on the line or schedule for its type.",
-          "caption": "Realized, not excluded, not deferred, and yours: taxed this year."
+          "via": "e_rcpt_yes",
+          "title": "Taxed now, even if disputed",
+          "text": "Realized, not excluded, not deferred, and yours to take this year: the item is gross income on this year's return. That holds even if a customer may demand some of it back (claim of right). A later repayment is dealt with in the year repaid. North American Oil Consolidated v. Burnet (1932); IRC § 1341.",
+          "caption": "Yours this year: taxed this year."
         }
       ]
     }

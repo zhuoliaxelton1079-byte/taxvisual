@@ -1,70 +1,107 @@
 {
   "version": 2,
   "title": "Worked Example: Brightwater's First S Year",
-  "intro": "Brightwater Corp. is a calendar-year C corporation. In Year 1 its shareholders are Rosa and Valley Partners, a partnership that owns shares until it sells them all to Rosa on February 1. Brightwater files Form 2553 on March 1 of Year 1, with every person's consent, and it has no other eligibility problem. In Year 2, Rosa is the only shareholder. She sells her entire interest to Lena on June 30 of Year 2, after Brightwater has earned $120,000 of ordinary income, all of it before the sale and none after. Year 2 has 365 days. All amounts are made up for practice. Before you start, make a prediction: does the election start in Year 1 or Year 2, and how much income does Rosa report for Year 2 under the default rule?",
-  "outro": "The election starts January 1 of Year 2, because Brightwater was ineligible for part of Year 1, even though the form was filed on time. Under the default per-day rule, Rosa reports $59,507 and Lena $60,493, even though Lena was not an owner when the income was earned. If Rosa, Lena and Brightwater all agree to close the books, Rosa reports $120,000 and Lena reports none. The calendar of eligibility, not the filing date, sets the first S year.",
+  "intro": "Brightwater Corp. is a calendar-year C corporation. In Year 1 its shareholders are Rosa and Valley Partners, a partnership that owns shares until it sells them all to Rosa on January 31. Brightwater files Form 2553 on March 1 of Year 1, with every person's consent, and it has no other eligibility problem. In Year 2, Rosa is the only shareholder. She sells her entire interest to Lena on June 30 of Year 2, after Brightwater has earned $120,000 of ordinary income, all of it before the sale and none after. Year 2 has 365 days. All amounts are made up for practice. Before you start, make a prediction: does the election start in Year 1 or Year 2, and how much income does Rosa report for Year 2 under the default rule?",
+  "outro": "The election starts January 1 of Year 2, because Brightwater was ineligible for part of Year 1, even though the form was filed on time. Under the default per-day rule, Rosa reports $59,507 and Lena $60,493, even though Lena was not an owner when the income was earned. If Rosa, Lena and Brightwater all agree to close the books, Rosa reports $120,000 and Lena reports none.",
   "scenes": [
     {
-      "title": "1 · Eligibility on each day",
+      "title": "1 · The facts",
       "points": [
         {
-          "anchor": "e3",
-          "title": "The partnership holder",
-          "text": "Brightwater is a calendar-year C corporation. Valley Partners, a partnership, holds shares from January 1 to January 31, so Brightwater fails the permitted-holder test for 31 days of Year 1.",
-          "caption": "Step 1: a partnership is not a permitted holder."
+          "anchor": "start",
+          "title": "The facts",
+          "text": "Brightwater Corp. is a calendar-year C corporation. Valley Partners, a partnership, holds shares until it sells them all to Rosa on January 31 of Year 1. Brightwater files Form 2553 on March 1 of Year 1 with every person's consent. In Year 2, Rosa sells her entire interest to Lena on June 30, after Brightwater has earned $120,000, all of it before the sale.",
+          "caption": "Step 1: the facts."
         }
       ]
     },
     {
-      "title": "2 · The tests as of February 1",
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "When is it an S corporation?",
+          "text": "Does the election take effect in Year 1 or Year 2? And how is Year 2's income split between Rosa and Lena?",
+          "caption": "Step 2: the question."
+        }
+      ]
+    },
+    {
+      "title": "3 · Eligibility on the filing date",
+      "points": [
+        {
+          "anchor": "e1",
+          "via": "e_start_e1",
+          "title": "Domestic, ordinary business",
+          "text": "Brightwater is a domestic, ordinary business corporation.",
+          "caption": "Eligible type."
+        },
+        {
+          "anchor": "e2",
+          "via": "e1_y",
+          "title": "Two holders at most",
+          "text": "Two holders at most, well under 100.",
+          "caption": "Well under 100."
+        },
+        {
+          "anchor": "e3",
+          "title": "The partnership holder",
+          "text": "Valley Partners, a partnership, holds shares from January 1 to January 31, so Brightwater fails the permitted-holder test for the first days of Year 1. On the March 1 filing date, every holder is permitted.",
+          "caption": "Step 3: tested on the filing date.",
+          "via": "e2_y"
+        }
+      ]
+    },
+    {
+      "title": "4 · The tests as of February 1",
       "points": [
         {
           "anchor": "e4",
           "via": "e3_y",
           "title": "Eligible from February 1",
           "text": "From February 1, Rosa is the only shareholder, and there is one class of stock. Brightwater is eligible, but only from that date.",
-          "caption": "Step 2: eligible from February 1."
+          "caption": "Step 4: eligible from February 1."
         }
       ]
     },
     {
-      "title": "3 · Filing on March 1",
+      "title": "5 · Filing on March 1",
       "points": [
         {
           "anchor": "f1",
           "via": "e4_y",
           "title": "On time",
           "text": "Brightwater files Form 2553 on March 1 of Year 1, before the March 15 deadline.",
-          "caption": "Step 3: filed before the deadline."
+          "caption": "Step 5: filed before the deadline."
         }
       ]
     },
     {
-      "title": "4 · The earlier-day test",
+      "title": "6 · The earlier-day test",
       "points": [
         {
           "anchor": "f2",
           "via": "f1_y",
           "title": "Eligible on every earlier day?",
           "text": "Brightwater was not eligible on January 1 through 31, so the election cannot take effect for Year 1, no matter when it was filed.",
-          "caption": "Step 4: the January days fail the test."
+          "caption": "Step 6: the January days fail the test."
         }
       ]
     },
     {
-      "title": "5 · The result",
+      "title": "7 · The result",
       "points": [
         {
           "anchor": "s_next",
           "via": "f2_n",
           "title": "S starts January 1 of Year 2",
           "text": "The election is treated as made for Year 2. Year 1 stays a C corporation year.",
-          "caption": "Step 5: S status starts in Year 2."
+          "caption": "Step 7: S status starts in Year 2."
         }
       ]
     },
     {
-      "title": "6 · Year 2: the election stays in effect",
+      "title": "8 · Year 2: the election stays in effect",
       "points": [
         {
           "anchor": "s_now",
@@ -78,7 +115,7 @@
           "via": "now_t1",
           "title": "No revocation",
           "text": "Rosa does not revoke the election.",
-          "caption": "Step 6: no revocation."
+          "caption": "Step 8: no revocation."
         },
         {
           "anchor": "t2",
@@ -104,31 +141,31 @@
       ]
     },
     {
-      "title": "7 · The sale",
+      "title": "9 · The sale",
       "points": [
         {
           "anchor": "m1",
           "via": "cont_m1",
           "title": "Rosa sells everything",
           "text": "Rosa sells her entire interest to Lena on June 30 of Year 2. Brightwater earned $120,000 of ordinary income from January through June and nothing after. Year 2 has 365 days.",
-          "caption": "Step 7: a complete sale."
+          "caption": "Step 9: a complete sale."
         }
       ]
     },
     {
-      "title": "8 · The election to close the books",
+      "title": "10 · The election to close the books",
       "points": [
         {
           "anchor": "m2",
           "via": "m1_y",
           "title": "Do all affected agree?",
           "text": "Rosa sold her whole interest, so Brightwater may close its books on June 30, but only if Rosa, Lena and Brightwater all agree.",
-          "caption": "Step 8: everyone must agree."
+          "caption": "Step 10: everyone must agree."
         }
       ]
     },
     {
-      "title": "9 · Two possible results",
+      "title": "11 · Two possible results",
       "action": "parallel",
       "points": [
         {
@@ -136,7 +173,7 @@
           "via": "m2_n",
           "title": "No agreement: per-day",
           "text": "Rosa is treated as owning the stock through June 30, which is 181 days: she reports 181/365 of $120,000, or $59,507. Lena reports the rest, $60,493, even though Brightwater earned nothing after Rosa sold.",
-          "caption": "Step 9: by the day."
+          "caption": "Step 11: by the day."
         },
         {
           "anchor": "m_close",

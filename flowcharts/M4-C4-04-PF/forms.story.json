@@ -5,14 +5,33 @@
   "outro": "Form 4797 handles the Section 1231 side, Schedule D and its worksheets handle the capital side, and they meet on Form 1040. In Year 1 Morgan reported $58,000 on Form 1040, line 7a and $35,000 through Schedule 1. In Year 2 line 7a was a ($3,000) loss, and the rest of the loss came back in Year 3 through the carryover worksheet. The IRS renumbers lines from time to time, so check the current year's forms before relying on a line number.",
   "scenes": [
     {
+      "title": "The start",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Start with the year's sales. The chart asks where each number is listed, netted and reported.",
+          "caption": "Where does each number go?"
+        }
+      ]
+    },
+    {
       "title": "Year 1 · 1 · Where each sale is listed",
       "action": "parallel",
       "points": [
         {
           "anchor": "p3",
           "title": "Form 4797, Part III",
-          "text": "The equipment and the building were sold at a gain and were depreciated, so each gets a column in Part III. The land (a loss) goes straight to Part I, line 2, and the truck (held eight months) straight to Part II, line 10.",
-          "caption": "Depreciable property sold at a gain starts in Part III."
+          "text": "The equipment and the building were sold at a gain and were depreciated, so each gets a column in Part III. The land (a loss) goes straight to Part I, line 2.",
+          "caption": "Depreciable property sold at a gain starts in Part III.",
+          "via": "e_start_p3"
+        },
+        {
+          "anchor": "p2",
+          "via": "e_start_p2",
+          "title": "Form 4797, Part II",
+          "text": "The truck was held eight months, so its $4,000 loss goes straight to Part II, line 10.",
+          "caption": "Short-held business property goes to Part II."
         },
         {
           "anchor": "f4684",
@@ -30,7 +49,8 @@
           "anchor": "f8949b",
           "title": "Form 8949, Part II",
           "text": "The gold coins ($8,000 gain), Stock A ($12,000 gain) and Stock B ($25,000 loss) were held more than one year, all with Box D checked.",
-          "caption": "Long-term sales go in Part II."
+          "caption": "Long-term sales go in Part II.",
+          "via": "e_start_f8949b"
         }
       ]
     },
@@ -198,11 +218,12 @@
         {
           "anchor": "sd1820",
           "via": [
+            "e_sd3_1820",
             "e_28_sd",
             "e_1250_sd"
           ],
           "title": "Line 18: $1,000 · Line 19: $50,000",
-          "text": "Line 18 takes the 28% worksheet's line 7. Line 19 takes the § 1250 worksheet's line 18. The rest of the $58,000, $7,000, is taxed at 0%, 15% or 20%.",
+          "text": "Lines 15 and 16 are both gains, so Schedule D goes on. Line 18 takes the 28% worksheet's line 7. Line 19 takes the § 1250 worksheet's line 18. The rest of the $58,000, $7,000, is taxed at 0%, 15% or 20%.",
           "caption": "The rate groups reach Schedule D."
         },
         {

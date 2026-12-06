@@ -5,7 +5,18 @@
   "outro": "Riley's Form 4562, line 22 is $75,334, and it reaches the return as Schedule C, line 13. The building's land is on no line at all. The IRS renumbers lines from time to time, so check the current year's forms before relying on a line number.",
   "scenes": [
     {
-      "title": "1 · Sort the assets",
+      "title": "1 · The start",
+      "points": [
+        {
+          "anchor": "assets",
+          "title": "Facts and question",
+          "text": "Start with this year's assets, sorted by how each one is written off. The chart asks where each one goes on Form 4562.",
+          "caption": "Where does each asset go?"
+        }
+      ]
+    },
+    {
+      "title": "2 · Sort the assets",
       "action": "parallel",
       "points": [
         {
@@ -39,7 +50,7 @@
       ]
     },
     {
-      "title": "2 · Part V comes first",
+      "title": "3 · Part V comes first",
       "points": [
         {
           "anchor": "p5",
@@ -57,7 +68,7 @@
       ]
     },
     {
-      "title": "3 · Part I: section 179",
+      "title": "4 · Part I: section 179",
       "points": [
         {
           "anchor": "p1",
@@ -68,7 +79,7 @@
       ]
     },
     {
-      "title": "4 · Parts II and III",
+      "title": "5 · Parts II and III",
       "points": [
         {
           "anchor": "p2",
@@ -85,7 +96,7 @@
       ]
     },
     {
-      "title": "5 · Part IV totals it",
+      "title": "6 · Part IV totals it",
       "points": [
         {
           "anchor": "p4",
@@ -102,7 +113,7 @@
       ]
     },
     {
-      "title": "6 · Onto the return",
+      "title": "7 · Onto the return",
       "points": [
         {
           "anchor": "schc",
@@ -128,11 +139,11 @@
       ]
     },
     {
-      "title": "7 · Amortization stays separate",
+      "title": "8 · Amortization stays separate",
       "points": [
         {
           "anchor": "p6",
-          "via": "e_44",
+          "via": "e_to_p6",
           "title": "Part VI, line 44",
           "text": "Riley has none. If Riley had bought goodwill, its amortization would be on line 42 and line 44, then on Schedule C's other expenses (line 48, then line 27b), not in line 22.",
           "caption": "Not part of line 22."

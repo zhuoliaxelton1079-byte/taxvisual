@@ -2,34 +2,72 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "Imputed Interest: Loan or Sale?",
+    "title": "Imputed Interest: Is Interest Imputed, and Who Reports What?",
     "locale": "en",
     "quality_profile": "showcase",
     "feedback_links": false,
     "output": "flowcharts/_build/M4-C3-04-PF.native.html",
     "legend": {
       "entries": {
-        "database": { "label": "Decision (yes / no)" },
-        "backend": { "label": "Interest imputed" },
-        "frontend": { "label": "Who reports what" },
-        "security": { "label": "No interest imputed" }
+        "external": {
+          "label": "Start: facts or question"
+        },
+        "database": {
+          "label": "Test (yes / no)"
+        },
+        "backend": {
+          "label": "Computation or procedure"
+        },
+        "security": {
+          "label": "Tax effect now"
+        },
+        "frontend": {
+          "label": "No tax effect now"
+        }
       }
     }
   },
   "lanes": [
-    { "id": "loan", "label": "Loan of money (§ 7872)" },
-    { "id": "none", "label": "No interest imputed", "variant": "exception" },
-    { "id": "who", "label": "Loan: who reports what" },
-    { "id": "sale", "label": "Sale on credit (§§ 1274, 483)" }
+    {
+      "id": "start",
+      "label": "Is interest imputed? (§§ 7872, 1274, 483)"
+    },
+    {
+      "id": "loan",
+      "label": "Loan of money (§ 7872)"
+    },
+    {
+      "id": "none",
+      "label": "No interest imputed"
+    },
+    {
+      "id": "who",
+      "label": "Loan: who reports what (§ 7872(a))"
+    },
+    {
+      "id": "sale",
+      "label": "Sale on credit (§§ 1274, 483)"
+    }
   ],
   "nodes": [
+    {
+      "id": "start",
+      "lane": "start",
+      "col": 0,
+      "type": "external",
+      "icon": "external",
+      "label": "Money or property moves",
+      "sublabel": "lent, or sold on credit",
+      "tag": "is interest imputed?",
+      "explanation": "The facts: money is lent, or property is sold, and payment comes later. Most cases involve family members, an employer and employee, a corporation and a shareholder, or a seller who finances the buyer. The question: does the stated interest fall short, so that the tax law supplies the missing interest (IRC §§ 7872, 1274, 483)? And if it does, who reports what?"
+    },
     {
       "id": "kind",
       "lane": "loan",
       "col": 0,
       "type": "database",
       "icon": "decision",
-      "label": "Start: a loan or a sale?",
+      "label": "A loan or a sale?",
       "sublabel": "money lent, or property sold",
       "tag": "§§ 7872, 1274, 483",
       "explanation": "Interest is imputed in two settings. A loan of money at no interest or below the applicable federal rate (AFR) falls under IRC § 7872. A sale of property paid for over time with too little stated interest falls under § 1274 or § 483. In both, part of what the parties call something else is treated as interest. The parties need not be related, though most cases involve family members, employers and employees, or corporations and their shareholders."
@@ -54,7 +92,7 @@
       "label": "Gift, pay or shareholder?",
       "sublabel": "loans § 7872 covers",
       "tag": "§ 7872(c)(1)",
-      "explanation": "Section 7872 covers gift loans, where forgoing the interest is a gift; compensation-related loans between an employer and an employee or independent contractor; corporation-shareholder loans; loans with tax avoidance as a principal purpose; and other below-market loans named in regulations because the interest arrangement has a significant tax effect (IRC § 7872(c)(1)). A below-market loan that fits none of these is left alone."
+      "explanation": "Section 7872 covers gift loans, where forgoing the interest is a gift; compensation-related loans between an employer and an employee or independent contractor; corporation-shareholder loans; loans with tax avoidance as a principal purpose; and other below-market loans named in regulations because the interest arrangement has a significant tax effect (IRC § 7872(c)(1)). Tax-avoidance and regulation-named loans are also covered, but how their first deemed transfer is characterized depends on the facts and is not drawn here; a below-market loan that fits none of these categories is left alone."
     },
     {
       "id": "demin",
@@ -71,10 +109,10 @@
       "id": "forgone",
       "lane": "loan",
       "col": 4,
-      "type": "backend",
-      "icon": "neutral",
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Impute forgone interest",
-      "sublabel": "AFR interest minus paid",
+      "sublabel": "AFR interest, or term discount",
       "tag": "§ 7872(a), (b), (e)(2)",
       "explanation": "Forgone interest is the interest the AFR would have produced, less any interest actually payable (IRC § 7872(e)(2)). For a demand loan or a gift loan it is treated as transferred from lender to borrower and paid right back as interest, once a year on December 31 (§ 7872(a)). For any other term loan, the lender is treated as transferring, on the day of the loan, the amount lent less the present value of the payments, and that discount is then original issue discount over the term (§ 7872(b)). Every case has the same two deemed transfers; the relationship decides what the first one is."
     },
@@ -82,45 +120,45 @@
       "id": "none",
       "lane": "none",
       "col": 1,
-      "type": "security",
-      "icon": "failure",
+      "type": "frontend",
+      "icon": "ring",
       "label": "No interest imputed",
       "sublabel": "the stated terms stand",
       "tag": "§§ 7872, 1274, 483",
-      "explanation": "Nothing is recharacterized: the parties report only the interest actually charged. A loan at or above the AFR, a loan outside the § 7872 categories, a loan within a de minimis rule, and a sale with adequate stated interest all end here. Related parties still face the timing rule: an accrual-method payer can't deduct interest owed to a related cash-method payee until the payee includes it in income (IRC § 267(a)(2))."
+      "explanation": "Nothing is recharacterized: the parties report only the interest actually charged. A loan at or above the AFR, a loan outside the § 7872 categories, a loan within a de minimis rule, a sale with adequate stated interest, and a sale § 483 doesn't reach all end here. Related parties still face the timing rule: an accrual-method payer can't deduct interest owed to a related cash-method payee until the payee includes it in income (IRC § 267(a)(2))."
     },
     {
       "id": "gift_res",
       "lane": "who",
       "col": 2,
-      "type": "frontend",
-      "icon": "flag",
+      "type": "backend",
+      "icon": "neutral",
       "label": "Gift, then interest",
       "sublabel": "lender: interest income",
       "tag": "§ 7872(a), (d)",
-      "explanation": "The lender makes a gift of the forgone interest, which can use the annual gift exclusion, and reports the same amount as interest income. The borrower has interest expense, deductible only if the money went to an investment or business use. For gift loans between individuals totaling $100,000 or less, the interest income is capped at the borrower's net investment income for the year, and is zero if that income is $1,000 or less, unless tax avoidance is a principal purpose (IRC § 7872(d)(1)). The cap limits the interest income only; the gift of forgone interest still happens. For a gift term loan, the gift tax counts the whole discount as a gift on the day of the loan (§ 7872(d)(2))."
+      "explanation": "The lender makes a gift of the forgone interest, which can use the annual gift exclusion, and reports the same amount as interest income. The borrower has interest expense, deductible only if the money went to an investment use (subject to the net-investment-income limit) or a business use. For gift loans between individuals totaling $100,000 or less, the interest income is capped at the borrower's net investment income for the year, and is zero if that income is $1,000 or less, unless tax avoidance is a principal purpose (IRC § 7872(d)(1)). The cap limits the interest income only; the gift of forgone interest still happens. For a gift term loan, the gift tax counts the whole discount as a gift on the day of the loan (§ 7872(d)(2))."
     },
     {
       "id": "comp_res",
       "lane": "who",
       "col": 3,
-      "type": "frontend",
-      "icon": "flag",
+      "type": "backend",
+      "icon": "neutral",
       "label": "Pay, then interest",
-      "sublabel": "borrower: wages",
+      "sublabel": "borrower: compensation",
       "tag": "§ 7872(a), (b)",
-      "explanation": "The employer is treated as paying the forgone interest to the employee as compensation: wages to the employee and a deduction to the employer. The employee is then treated as paying it back as interest, which is interest income to the employer (IRC § 7872). The employee's interest expense is deductible only if the money went to an investment or business use, because personal interest is not deductible (§ 163(h)). For a demand loan both deemed transfers fall in the same year, so the employer's deduction offsets its interest income."
+      "explanation": "The employer is treated as paying the forgone interest to the employee as compensation: wages to an employee, or fees to an independent contractor, and a deduction to the employer. The borrower is then treated as paying it back as interest, which is interest income to the employer (IRC § 7872). The borrower's interest expense is deductible only if the money went to an investment use (subject to the net-investment-income limit) or a business use, because personal interest is not deductible (§ 163(h)). For a demand loan both deemed transfers fall in the same year, so the employer's deduction offsets its interest income. For a term loan, the employer deducts the whole discount in the year the loan is made and reports it as OID income over the term (§ 7872(b))."
     },
     {
       "id": "corp_res",
       "lane": "who",
       "col": 4,
-      "type": "frontend",
-      "icon": "flag",
+      "type": "backend",
+      "icon": "neutral",
       "label": "Dividend, then interest",
-      "sublabel": "borrower: a dividend",
+      "sublabel": "corp. lends: a dividend",
       "tag": "§§ 7872, 301",
-      "explanation": "A corporation lending to a shareholder is treated as paying the forgone interest as a distribution, a dividend to the extent of earnings and profits (IRC § 301), which it can't deduct, and as receiving it back as interest income (§ 7872). The shareholder reports the dividend and has interest expense, deductible only if the money went to an investment or business use. The corporation's interest income has no offsetting deduction. When a shareholder lends to the corporation instead, the forgone interest is a contribution to capital."
+      "explanation": "A corporation lending to a shareholder is treated as paying the forgone interest as a distribution, a dividend to the extent of earnings and profits (IRC § 301), which it can't deduct, and as receiving it back as interest income (§ 7872). The shareholder reports the dividend and has interest expense, deductible only if the money went to an investment use (subject to the net-investment-income limit) or a business use. The corporation's interest income has no offsetting deduction. When a shareholder lends to the corporation instead, follow this same arrow: the forgone interest is a contribution to capital by the shareholder, and the corporation's deemed interest payment back is interest expense to it and interest income to the shareholder (Prop. Reg. § 1.7872-4(d))."
     },
     {
       "id": "adequate",
@@ -145,12 +183,24 @@
       "explanation": "Section 1274 covers most seller-financed sales with a payment due more than six months after the sale (§ 1274(c)(1)(B)). It does not cover (IRC § 1274(c)(3)): a sale whose total payments, interest included, can't exceed $250,000; an individual's sale of a principal residence; a farm sold by an individual, estate, testamentary trust or small business for $1,000,000 or less; certain patent sales for contingent payments; and family land sales to the extent § 483(e) applies. Excepted sales go to § 483, which reaches a sale with a payment due more than one year after the sale (§ 483(c)(1)), but not a sale of $3,000 or less (§ 483(d)(2))."
     },
     {
-      "id": "oid",
+      "id": "reach483",
       "lane": "sale",
       "col": 3,
       "yOffset": -55,
-      "type": "backend",
-      "icon": "neutral",
+      "type": "database",
+      "icon": "decision",
+      "label": "Does § 483 reach it?",
+      "sublabel": "payment due after one year",
+      "tag": "§ 483(c)(1), (d)(2)",
+      "explanation": "Section 483 applies only if some payment is due more than one year after the sale and the sales price is over $3,000 (IRC § 483(c)(1), (d)(2)). A sale that fails either test has no interest imputed. A sale with every payment due within six months is outside § 1274 too (§ 1274(c)(1)(B)), so it answers yes at the box before and no here."
+    },
+    {
+      "id": "oid",
+      "lane": "sale",
+      "col": 3,
+      "yOffset": 55,
+      "type": "security",
+      "icon": "ring-dot",
       "label": "OID under § 1274",
       "sublabel": "interest accrues each year",
       "tag": "§§ 1274, 1272",
@@ -159,10 +209,10 @@
     {
       "id": "s483",
       "lane": "sale",
-      "col": 3,
-      "yOffset": 55,
-      "type": "backend",
-      "icon": "neutral",
+      "col": 4,
+      "yOffset": -55,
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Unstated interest, § 483",
       "sublabel": "reported as payments come in",
       "tag": "§ 483(a), (b)",
@@ -170,30 +220,137 @@
     }
   ],
   "edges": [
-    { "id": "e_kind_loan", "from": "kind", "to": "below", "label": "loan" },
-    { "id": "e_kind_sale", "from": "kind", "to": "adequate", "label": "sale" },
-    { "id": "e_below_yes", "from": "below", "to": "type", "label": "yes" },
-    { "id": "e_below_no", "from": "below", "to": "none", "label": "no", "variant": "dashed" },
-    { "id": "e_type_yes", "from": "type", "to": "demin", "label": "yes" },
-    { "id": "e_type_no", "from": "type", "to": "none", "label": "no", "variant": "dashed" },
-    { "id": "e_demin_yes", "from": "demin", "to": "none", "label": "yes", "variant": "dashed" },
-    { "id": "e_demin_no", "from": "demin", "to": "forgone", "label": "no" },
-    { "id": "e_gift", "from": "forgone", "to": "gift_res", "label": "gift" },
-    { "id": "e_comp", "from": "forgone", "to": "comp_res", "label": "employer" },
-    { "id": "e_corp", "from": "forgone", "to": "corp_res", "label": "corporation" },
-    { "id": "e_adeq_yes", "from": "adequate", "to": "none", "label": "yes", "variant": "dashed" },
-    { "id": "e_adeq_no", "from": "adequate", "to": "exc1274", "label": "no" },
-    { "id": "e_exc_no", "from": "exc1274", "to": "oid", "label": "no" },
-    { "id": "e_exc_yes", "from": "exc1274", "to": "s483", "label": "yes" }
+    {
+      "id": "e_start_kind",
+      "from": "start",
+      "to": "kind"
+    },
+    {
+      "id": "e_kind_loan",
+      "from": "kind",
+      "to": "below",
+      "label": "loan"
+    },
+    {
+      "id": "e_kind_sale",
+      "from": "kind",
+      "to": "adequate",
+      "label": "sale"
+    },
+    {
+      "id": "e_below_yes",
+      "from": "below",
+      "to": "type",
+      "label": "yes"
+    },
+    {
+      "id": "e_below_no",
+      "from": "below",
+      "to": "none",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_type_yes",
+      "from": "type",
+      "to": "demin",
+      "label": "yes"
+    },
+    {
+      "id": "e_type_no",
+      "from": "type",
+      "to": "none",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_demin_yes",
+      "from": "demin",
+      "to": "none",
+      "label": "yes",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_demin_no",
+      "from": "demin",
+      "to": "forgone",
+      "label": "no"
+    },
+    {
+      "id": "e_gift",
+      "from": "forgone",
+      "to": "gift_res",
+      "label": "gift"
+    },
+    {
+      "id": "e_comp",
+      "from": "forgone",
+      "to": "comp_res",
+      "label": "employer"
+    },
+    {
+      "id": "e_corp",
+      "from": "forgone",
+      "to": "corp_res",
+      "label": "corporation"
+    },
+    {
+      "id": "e_adeq_yes",
+      "from": "adequate",
+      "to": "none",
+      "label": "yes",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_adeq_no",
+      "from": "adequate",
+      "to": "exc1274",
+      "label": "no"
+    },
+    {
+      "id": "e_exc_no",
+      "from": "exc1274",
+      "to": "oid",
+      "label": "no"
+    },
+    {
+      "id": "e_exc_yes",
+      "from": "exc1274",
+      "to": "reach483",
+      "label": "yes"
+    },
+    {
+      "id": "e_reach_yes",
+      "from": "reach483",
+      "to": "s483",
+      "label": "yes"
+    },
+    {
+      "id": "e_reach_no",
+      "from": "reach483",
+      "to": "none",
+      "label": "no",
+      "variant": "dashed"
+    }
   ],
   "cards": [
     {
       "dot": "violet",
-      "title": "The label does not decide",
+      "title": "Order of the questions",
       "items": [
-        "An interest-free loan to a child is a gift loan, whatever the family calls it.",
-        "A low-interest note in a sale is part price and part interest.",
-        "Whether interest is imputed turns on the AFR, the kind of loan and the dollar thresholds."
+        "Loan or sale? Money lent goes to § 7872; property sold on credit goes to § 1274 or § 483.",
+        "Loan: below the AFR, a gift, pay or corporation-shareholder loan, and over the de minimis balance? Then interest is imputed.",
+        "Sale: is the stated interest adequate at the test rate? If not, is the sale excepted from § 1274, and does § 483 reach it?"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "The AFR is the benchmark",
+      "items": [
+        "Forgone interest is AFR interest less interest payable, treated as paid to the borrower and paid back.",
+        "Short-term: three years or less. Mid-term: over three through nine. Long-term: over nine.",
+        "Demand loans use the short-term rate, or the blended annual rate for a fixed loan outstanding all year.",
+        "The label the parties use does not decide: a low-interest note in a sale is part price and part interest."
       ]
     },
     {
@@ -201,17 +358,9 @@
       "title": "Each side of a § 7872 loan",
       "items": [
         "Gift loan: the lender has a gift and interest income; the borrower has interest expense.",
-        "Employer loan: the employee has wages and interest expense; the employer has a wage deduction and interest income.",
+        "Employer loan: the borrower has compensation and interest expense; the employer has a deduction and interest income.",
         "Shareholder loan: the shareholder has a dividend and interest expense; the corporation has interest income and no deduction.",
-        "The borrower's interest is deductible only for investment or business use."
-      ]
-    },
-    {
-      "dot": "amber",
-      "title": "AFR terms and timing",
-      "items": [
-        "Short-term: three years or less. Mid-term: over three through nine. Long-term: over nine.",
-        "Demand loans use the short-term rate, or the blended annual rate for a fixed loan outstanding all year.",
+        "The borrower's interest is deductible only for investment use (within the net-investment-income limit) or business use.",
         "Related parties: an accrual-method payer deducts interest owed to a related cash-method payee only when the payee reports it (§ 267(a)(2))."
       ]
     },
@@ -220,9 +369,11 @@
       "title": "Not drawn here",
       "items": [
         "Loans to continuing care facilities and other loans exempted by regulation.",
+        "Tax-avoidance and other significant-effect loans (§ 7872(c)(1)(D), (E)): no de minimis rule; the character of the first transfer follows the substance.",
+        "Loans from an employee or contractor to the employer.",
         "Sale-leasebacks (110% of the AFR), contingent payments and the details of the § 1274A elections.",
         "Present value and OID accrual schedules.",
-        "Loans from a shareholder to the corporation and between related corporations."
+        "Loans between related corporations."
       ]
     }
   ]

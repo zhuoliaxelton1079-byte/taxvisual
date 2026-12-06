@@ -5,18 +5,29 @@
   "outro": "Elena's credits wipe out her income tax: line 22 is zero. Her self-employment tax of $8,478 is added after the credits, so it stays in full, and she owes $3,425 when she files. She owes no underpayment penalty, because her estimated payments covered 100% of last year's tax on time. The child care credit can't reduce self-employment tax: nonrefundable credits stop at the income tax on line 18, and the Schedule 2, Part II taxes come after them.",
   "scenes": [
     {
-      "title": "1 · Taxable income",
+      "title": "1 · The facts",
       "points": [
         {
           "anchor": "start",
           "title": "Line 15",
-          "text": "Elena's taxable income is $25,709: AGI of $55,761 minus the $23,625 head of household standard deduction and the $6,427 qualified business income deduction.",
-          "caption": "Step 1: taxable income is $25,709."
+          "text": "Elena is a head of household with one son, Sam, who is 6. Her only income is $60,000 of net profit from her design business, her taxable income on line 15 is $25,709, she paid $4,000 for Sam's day care, and she made four estimated payments of $1,250.",
+          "caption": "Step 1: the facts."
         }
       ]
     },
     {
-      "title": "2 · No gains, no kiddie tax",
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Refund or amount owed?",
+          "text": "What is Elena's total tax, and does she get a refund or owe? Can the child care credit reduce her self-employment tax?",
+          "caption": "Step 2: the question."
+        }
+      ]
+    },
+    {
+      "title": "3 · No gains, no kiddie tax",
       "action": "parallel",
       "points": [
         {
@@ -24,11 +35,11 @@
           "via": "e_start_pref",
           "title": "No preferential income",
           "text": "Elena has no capital gains and no qualified dividends. All $25,709 is ordinary income.",
-          "caption": "Step 2: all of it is ordinary income."
+          "caption": "Step 3: all of it is ordinary income."
         },
         {
           "anchor": "ordinary",
-          "via": "e_pref_no",
+          "via": "e_pref_ord",
           "title": "Ordinary rates",
           "text": "The 2025 head of household brackets tax the first $17,000 at 10% and the rest at 12%. The Tax Table gives $2,747.",
           "caption": "The Tax Table gives the tax."
@@ -43,19 +54,19 @@
       ]
     },
     {
-      "title": "3 · Line 16",
+      "title": "4 · Line 16",
       "points": [
         {
           "anchor": "line16",
           "via": "e_kid_no",
           "title": "Regular tax: $2,747",
           "text": "Line 16 is $2,747.",
-          "caption": "Step 3: line 16 is $2,747."
+          "caption": "Step 4: line 16 is $2,747."
         }
       ]
     },
     {
-      "title": "4 · No AMT",
+      "title": "5 · No AMT",
       "action": "parallel",
       "points": [
         {
@@ -63,7 +74,7 @@
           "via": "e_16_amtq",
           "title": "Far under the exemption",
           "text": "Form 6251 adds back her standard deduction, so her alternative minimum taxable income is $49,334. That is below the $88,100 exemption for 2025, so her tentative minimum tax is zero.",
-          "caption": "Step 4: no alternative minimum tax."
+          "caption": "Step 5: no alternative minimum tax."
         },
         {
           "anchor": "line18",
@@ -75,19 +86,19 @@
       ]
     },
     {
-      "title": "5 · Nonrefundable credits",
+      "title": "6 · Nonrefundable credits",
       "points": [
         {
           "anchor": "nrc",
           "via": "e_18_nrc",
           "title": "Child care first, then the child tax credit",
           "text": "Child and dependent care credit: the $4,000 she paid is capped at $3,000 for one child, and with AGI over $43,000 the rate is 20%, so the credit is $600 (Schedule 3, line 2, to Form 1040, line 20). The child tax credit for Sam is $2,200, but it is limited to the tax left after the $600: $2,747 minus $600 is $2,147 on line 19.",
-          "caption": "Step 5: $600 plus $2,147 of credits."
+          "caption": "Step 6: $600 plus $2,147 of credits."
         }
       ]
     },
     {
-      "title": "6 · Credits reach the floor",
+      "title": "7 · Credits reach the floor",
       "action": "parallel",
       "points": [
         {
@@ -95,7 +106,7 @@
           "via": "e_nrc_floor",
           "title": "Yes",
           "text": "Her credits ($600 plus $2,200, or $2,800) are more than her $2,747 of income tax. On the form, the Schedule 8812 worksheet caps line 19 at $2,147 first, so line 21 equals line 18.",
-          "caption": "Step 6: the credits exceed the tax."
+          "caption": "Step 7: the credits exceed the tax."
         },
         {
           "anchor": "lost",
@@ -114,7 +125,7 @@
       ]
     },
     {
-      "title": "7 · Self-employment tax is added",
+      "title": "8 · Self-employment tax is added",
       "action": "parallel",
       "points": [
         {
@@ -122,7 +133,7 @@
           "via": "e_22_other",
           "title": "Schedule 2, Part II",
           "text": "Self-employment tax: $60,000 times 92.35% is $55,410, and 15.3% of that is $8,478 (Schedule 2, line 4). Her income is far below the Additional Medicare Tax and net investment income tax thresholds.",
-          "caption": "Step 7: $8,478 of self-employment tax."
+          "caption": "Step 8: $8,478 of self-employment tax."
         },
         {
           "anchor": "line24",
@@ -134,7 +145,7 @@
       ]
     },
     {
-      "title": "8 · Payments and refundable credits",
+      "title": "9 · Payments and refundable credits",
       "action": "parallel",
       "points": [
         {
@@ -142,7 +153,7 @@
           "via": "e_24_pay",
           "title": "Estimated payments: $5,000",
           "text": "Elena had no withholding. Her four estimated payments of $1,250 total $5,000 on line 26.",
-          "caption": "Step 8: $5,000 already paid."
+          "caption": "Step 9: $5,000 already paid."
         },
         {
           "anchor": "refundable",
@@ -154,7 +165,7 @@
       ]
     },
     {
-      "title": "9 · A balance due",
+      "title": "10 · A balance due",
       "action": "parallel",
       "points": [
         {
@@ -162,7 +173,7 @@
           "via": "e_ref_cmp",
           "title": "No",
           "text": "Payments of $5,053 are less than the $8,478 total tax.",
-          "caption": "Step 9: payments fall short."
+          "caption": "Step 10: payments fall short."
         },
         {
           "anchor": "owe",
@@ -174,7 +185,7 @@
       ]
     },
     {
-      "title": "10 · Planning for next year",
+      "title": "11 · Planning for next year",
       "points": [
         {
           "anchor": "payments",

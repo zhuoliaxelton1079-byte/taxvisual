@@ -1,22 +1,34 @@
 {
   "version": 2,
   "title": "Is This Communication Privileged?",
-  "intro": "IRC § 7525 lets a CPA or enrolled agent protect some client communications the way an attorney can. The protection is narrow. A communication is privileged only if every condition in the chart holds, and failing any one means the IRS or a court can compel it. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
-  "outro": "A communication is privileged under § 7525 only when a federally authorized practitioner gives tax advice in confidence, the matter is a noncriminal federal tax matter, and the communication is not a written shelter promotion. The word \"confidential\" on a letter decides nothing. The kind of work and the forum decide.",
+  "intro": "IRC § 7525 lets a CPA or enrolled agent protect some client communications the way an attorney can, and the protection is narrow. The chart starts at the top left with one box: a client communication, and the question whether it is privileged. The lanes then test it in order: who made it and what it is (practitioner, tax advice, confidence), where it is used (a federal tax matter, noncriminal), and the written shelter exclusion. The two bottom lanes hold the answers, privileged and not privileged. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "outro": "A communication is privileged under § 7525 only when a federally authorized practitioner gives tax advice in confidence, the matter is a noncriminal federal tax matter, and the communication is not a written shelter promotion. Marking a letter \"confidential\" satisfies none of these tests.",
   "scenes": [
     {
-      "title": "1 · Who gave the advice?",
+      "title": "1 · The start",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Start with a communication between a client and a tax adviser. The chart asks whether it is privileged, so the IRS can't compel it.",
+          "caption": "One question: is it privileged?"
+        }
+      ]
+    },
+    {
+      "title": "2 · Who gave the advice?",
       "points": [
         {
           "anchor": "practitioner",
           "title": "A federally authorized practitioner",
           "text": "A CPA, an enrolled agent or an attorney authorized to practice before the IRS, acting as a tax adviser. A friend or an uncredentialed bookkeeper is not one. IRC § 7525(a)(3)(A).",
-          "caption": "The privilege starts with the adviser's credential."
+          "caption": "The privilege starts with the adviser's credential.",
+          "via": "e_start_practitioner"
         }
       ]
     },
     {
-      "title": "2 · What kind of work?",
+      "title": "3 · What kind of work?",
       "points": [
         {
           "anchor": "advice",
@@ -28,7 +40,7 @@
       ]
     },
     {
-      "title": "3 · Made in confidence",
+      "title": "4 · Made in confidence",
       "points": [
         {
           "anchor": "confid",
@@ -40,7 +52,7 @@
       ]
     },
     {
-      "title": "4 · A federal tax matter",
+      "title": "5 · A federal tax matter",
       "points": [
         {
           "anchor": "federal",
@@ -52,7 +64,7 @@
       ]
     },
     {
-      "title": "5 · A noncriminal matter",
+      "title": "6 · A noncriminal matter",
       "points": [
         {
           "anchor": "noncrim",
@@ -64,19 +76,19 @@
       ]
     },
     {
-      "title": "6 · The shelter exclusion",
+      "title": "7 · The shelter exclusion",
       "points": [
         {
           "anchor": "shelter",
           "via": "e_nc_yes",
           "title": "Written shelter promotion",
-          "text": "A written communication with any person in connection with promoting that person's participation in a tax shelter is not privileged. A tax shelter is any plan or arrangement with a significant purpose of avoiding federal income tax. IRC § 7525(b).",
+          "text": "A written communication with any person in connection with promoting that person's participation in a tax shelter is not privileged. A tax shelter is any plan or arrangement with a significant purpose of avoiding or evading federal income tax. IRC § 7525(b).",
           "caption": "Written shelter promotion is carved out."
         }
       ]
     },
     {
-      "title": "7 · Privileged",
+      "title": "8 · Privileged",
       "points": [
         {
           "anchor": "privileged",
@@ -88,25 +100,34 @@
       ]
     },
     {
-      "title": "8 · Every path to not privileged",
-      "action": "parallel",
+      "title": "9 · Every path to not privileged",
       "points": [
         {
           "anchor": "not_priv",
           "via": "e_adv_no",
           "title": "Any failed condition",
-          "text": "No credential, return preparation instead of advice, advice shared with outsiders, a state or private forum, a criminal matter, or a written shelter promotion: any one of these makes the communication open to compulsion.",
-          "caption": "Fail any test and it can be compelled."
-        },
+          "text": "No credential, return preparation instead of advice, advice shared with outsiders, a state or private forum, a criminal matter, or a written shelter promotion: any one of these puts the communication outside § 7525.",
+          "caption": "Fail any test and § 7525 gives no protection."
+        }
+      ]
+    },
+    {
+      "title": "10 · The wrong forum",
+      "points": [
         {
-          "anchor": "federal",
+          "anchor": "not_priv",
           "via": "e_fed_no",
           "title": "Wrong forum",
           "text": "The same advice can be privileged in an IRS audit and unprotected in a state audit of the same return.",
           "caption": "The forum can flip the answer."
-        },
+        }
+      ]
+    },
+    {
+      "title": "11 · A criminal matter",
+      "points": [
         {
-          "anchor": "noncrim",
+          "anchor": "not_priv",
           "via": "e_nc_no",
           "title": "Criminal matter",
           "text": "Advice that was privileged during a civil audit loses that protection if the case becomes criminal.",
@@ -115,7 +136,7 @@
       ]
     },
     {
-      "title": "9 · Confidentiality is a separate duty",
+      "title": "12 · Confidentiality is a separate duty",
       "points": [
         {
           "anchor": "not_priv",
