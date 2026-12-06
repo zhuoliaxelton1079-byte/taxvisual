@@ -2,33 +2,30 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "From Line 16 to Refund",
+    "title": "From Line 16 to Refund: Do You Get Money Back or Owe?",
     "locale": "en",
     "quality_profile": "showcase",
     "feedback_links": false,
     "output": "flowcharts/_build/M2-C5-01-PF.native.html",
     "legend": {
       "entries": {
-        "database": {
-          "label": "Decision (yes / no)"
-        },
         "external": {
-          "label": "Start"
+          "label": "Start: facts or question"
+        },
+        "database": {
+          "label": "Test (yes / no)"
         },
         "backend": {
-          "label": "Tax computation"
-        },
-        "messagebus": {
-          "label": "Tax added"
+          "label": "Computation or procedure"
         },
         "cloud": {
-          "label": "Credit or payment"
-        },
-        "frontend": {
-          "label": "Form 1040 subtotal"
+          "label": "Form, line or notice"
         },
         "security": {
-          "label": "Lost or owed"
+          "label": "Tax effect now"
+        },
+        "frontend": {
+          "label": "No tax effect now"
         }
       }
     }
@@ -36,23 +33,23 @@
   "lanes": [
     {
       "id": "tax",
-      "label": "Tax on taxable income"
+      "label": "Tax on taxable income (§ 1)"
     },
     {
       "id": "s2a",
-      "label": "Schedule 2, Part I"
+      "label": "Schedule 2, Part I (§ 55)"
     },
     {
       "id": "nrc",
-      "label": "Nonrefundable credits"
+      "label": "Nonrefundable credits (§ 26)"
     },
     {
       "id": "s2b",
-      "label": "Schedule 2, Part II"
+      "label": "Schedule 2, Part II (§§ 1401, 1411)"
     },
     {
       "id": "pay",
-      "label": "Payments and refundable credits"
+      "label": "Payments and refundable credits (§§ 31, 6402)"
     }
   ],
   "nodes": [
@@ -61,10 +58,10 @@
       "lane": "tax",
       "col": 0,
       "type": "external",
-      "icon": "start",
-      "label": "Start: taxable income",
+      "icon": "external",
+      "label": "Taxable income",
       "sublabel": "Form 1040, line 15",
-      "tag": "§ 63; line 15",
+      "tag": "refund or amount owed?",
       "explanation": "Taxable income is adjusted gross income minus the standard or itemized deduction, the qualified business income deduction and the new Schedule 1-A deductions (IRC § 63; Form 1040, lines 11b to 15). Everything on this chart happens after that number is known. The chart follows page 2 of the 2025 Form 1040 from line 16 to the refund or the amount owed."
     },
     {
@@ -73,10 +70,10 @@
       "col": 1,
       "type": "database",
       "icon": "decision",
-      "label": "Preferential income?",
-      "sublabel": "LTCG or qualified dividends",
+      "label": "Ordinary income only?",
+      "sublabel": "no LTCG or qualified dividends",
       "tag": "§ 1(h)",
-      "explanation": "Net capital gain (net long-term gain over any net short-term loss) and qualified dividends get lower rates (IRC § 1(h)(1), (h)(11)). A net short-term gain does not; it is taxed at ordinary rates like wages. If the return has no qualified dividends and no net capital gain, all taxable income is ordinary income."
+      "explanation": "Most returns have no net capital gain or qualified dividends, so the usual answer is yes. Net capital gain (net long-term gain over any net short-term loss) and qualified dividends get lower rates (IRC § 1(h)(1), (h)(11)). A net short-term gain does not; it is taxed at ordinary rates like wages. If the return has no qualified dividends and no net capital gain, all taxable income is ordinary income."
     },
     {
       "id": "stack",
@@ -111,7 +108,7 @@
       "label": "Kiddie tax applies?",
       "sublabel": "child's unearned income",
       "tag": "§ 1(g)",
-      "explanation": "The kiddie tax applies to a child who is under 18 at year end, or 18, or a full-time student under 24, whose earned income was not more than half of their own support (IRC § 1(g)(2)). At least one parent must be alive, the child must not file a joint return, and the child's unearned income (interest, dividends, capital gains) must be more than $2,700 for 2025 (twice the $1,350 amount in Rev. Proc. 2024-40, § 2.02). If it does not apply, the tax computed in the last step is the tax on line 16."
+      "explanation": "The kiddie tax applies to a child under 18 at year end, whatever the child's support, and to a child who is 18, or a full-time student aged 19 to 23, whose earned income was not more than half of their own support (IRC § 1(g)(2)). At least one parent must be alive, the child must not file a joint return, and the child's unearned income (interest, dividends, capital gains) must be more than $2,700 for 2025 (twice the $1,350 amount in Rev. Proc. 2024-40, § 2.02). If it does not apply, the tax computed in the last step is the tax on line 16."
     },
     {
       "id": "f8615",
@@ -123,15 +120,15 @@
       "label": "Parent's rate on the excess",
       "sublabel": "Form 8615",
       "tag": "§ 1(g)(1); Form 8615",
-      "explanation": "The child's net unearned income (unearned income over $2,700 for 2025) is taxed at the parent's top rate, as if it were added to the parent's taxable income (IRC § 1(g)(1)). The rest of the child's income is taxed at the child's own rates. The child files Form 8615 with the child's return. A parent may instead report a young child's interest and dividends on the parent's own return with Form 8814, if the child's only income is interest and dividends of more than $1,350 and less than $13,500 for 2025 (§ 1(g)(7))."
+      "explanation": "The child's net unearned income (unearned income over $2,700 for 2025) is taxed at the parent's rates: the extra tax the parent would pay if it were added to the parent's taxable income (IRC § 1(g)(1); Form 8615). The rest of the child's income is taxed at the child's own rates. The child files Form 8615 with the child's return. A parent may instead report a young child's interest and dividends on the parent's own return with Form 8814, if the child's only income is interest and dividends of more than $1,350 and less than $13,500 for 2025 (§ 1(g)(7))."
     },
     {
       "id": "line16",
       "lane": "tax",
       "col": 4,
       "yOffset": 55,
-      "type": "frontend",
-      "icon": "neutral",
+      "type": "cloud",
+      "icon": "messagebus",
       "label": "Line 16: regular tax",
       "sublabel": "tax on taxable income",
       "tag": "Form 1040, line 16",
@@ -152,8 +149,8 @@
       "id": "amt",
       "lane": "s2a",
       "col": 1,
-      "type": "messagebus",
-      "icon": "messagebus",
+      "type": "backend",
+      "icon": "neutral",
       "label": "Add the AMT",
       "sublabel": "the excess only",
       "tag": "Form 6251, line 11; Sch. 2, line 2",
@@ -163,23 +160,23 @@
       "id": "line18",
       "lane": "s2a",
       "col": 2,
-      "type": "frontend",
-      "icon": "neutral",
+      "type": "cloud",
+      "icon": "messagebus",
       "label": "Line 18: before credits",
       "sublabel": "line 16 plus line 17",
       "tag": "Form 1040, line 18",
-      "explanation": "Line 18 adds the regular tax (line 16) and Schedule 2, Part I (line 17). This is the tax that nonrefundable credits can reduce: the income tax, including the AMT (IRC § 26(a)(2))."
+      "explanation": "Line 18 adds the regular tax (line 16) and Schedule 2, Part I (line 17). This is the tax that nonrefundable credits can reduce: the income tax, including the AMT (IRC § 26(a)(2)). Line 17 also carries any other Schedule 2, Part I amount, such as a repayment of excess advance premium tax credit, even when there is no AMT."
     },
     {
       "id": "nrc",
       "lane": "nrc",
       "col": 0,
-      "type": "cloud",
-      "icon": "success",
+      "type": "backend",
+      "icon": "neutral",
       "label": "Nonrefundable credits",
       "sublabel": "lines 19 and 20",
       "tag": "§§ 21–25D, 26",
-      "explanation": "Line 19 is the child tax credit and the credit for other dependents from Schedule 8812: for 2025, $2,200 for each qualifying child under 17 with a Social Security number (IRC § 24(h), as amended by P.L. 119-21) and $500 for each other dependent, reduced by $50 for every $1,000 of modified AGI over $200,000 ($400,000 if married filing jointly). Line 20 is Schedule 3, Part I: the foreign tax credit, the child and dependent care credit (Form 2441), the education credits (Form 8863), the saver's credit, energy credits, the nonrefundable part of the adoption credit and others. Most other credits, such as the child care and education credits, come off first; the child tax credit is limited to the tax that is left (Credit Limit Worksheet A)."
+      "explanation": "Line 19 is the child tax credit and the credit for other dependents from Schedule 8812: for 2025, $2,200 for each qualifying child under 17 with a Social Security number, when the taxpayer (or one spouse, if filing jointly) also has one (IRC § 24(h), as amended by P.L. 119-21) and $500 for each other dependent, reduced by $50 for every $1,000 of modified AGI over $200,000 ($400,000 if married filing jointly). Line 20 is Schedule 3, Part I: the foreign tax credit, the child and dependent care credit (Form 2441), the education credits (Form 8863), the saver's credit, energy credits, the nonrefundable part of the adoption credit and others. Most other credits, such as the child care and education credits, come off first; the child tax credit is limited to the tax that is left (Credit Limit Worksheet A)."
     },
     {
       "id": "floor",
@@ -197,8 +194,8 @@
       "lane": "nrc",
       "col": 2,
       "yOffset": -55,
-      "type": "security",
-      "icon": "failure",
+      "type": "frontend",
+      "icon": "ring",
       "label": "Excess credit unused",
       "sublabel": "lost, carried or refunded",
       "tag": "§ 26(a); § 24(d), (h)(5)–(6)",
@@ -209,8 +206,8 @@
       "lane": "nrc",
       "col": 2,
       "yOffset": 55,
-      "type": "frontend",
-      "icon": "neutral",
+      "type": "cloud",
+      "icon": "messagebus",
       "label": "Line 22: after credits",
       "sublabel": "never below zero",
       "tag": "Form 1040, line 22",
@@ -220,8 +217,8 @@
       "id": "other",
       "lane": "s2b",
       "col": 0,
-      "type": "messagebus",
-      "icon": "messagebus",
+      "type": "backend",
+      "icon": "neutral",
       "label": "Add other taxes",
       "sublabel": "SE tax, Medicare, NIIT",
       "tag": "Sch. 2, Part II; line 23",
@@ -231,8 +228,8 @@
       "id": "line24",
       "lane": "s2b",
       "col": 1,
-      "type": "frontend",
-      "icon": "neutral",
+      "type": "cloud",
+      "icon": "messagebus",
       "label": "Line 24: total tax",
       "sublabel": "credits can't reach Part II",
       "tag": "Form 1040, line 24; § 26(b)",
@@ -242,19 +239,19 @@
       "id": "payments",
       "lane": "pay",
       "col": 0,
-      "type": "cloud",
-      "icon": "success",
+      "type": "backend",
+      "icon": "neutral",
       "label": "Withholding and estimates",
       "sublabel": "lines 25d and 26",
-      "tag": "§§ 31, 6654",
-      "explanation": "Federal income tax withheld from Forms W-2 and 1099 goes on lines 25a to 25d and is credited against the tax (IRC § 31(a)). Estimated tax payments for the year, plus any overpayment applied from last year's return, go on line 26 (§ 6654)."
+      "tag": "§§ 31, 6315",
+      "explanation": "Federal income tax withheld from Forms W-2 and 1099 goes on lines 25a to 25d and is credited against the tax (IRC § 31(a)). Estimated tax payments for the year, plus any overpayment applied from last year's return, go on line 26 (§ 6315)."
     },
     {
       "id": "refundable",
       "lane": "pay",
       "col": 1,
-      "type": "cloud",
-      "icon": "success",
+      "type": "backend",
+      "icon": "neutral",
       "label": "Refundable credits",
       "sublabel": "incl. leftover CTC (line 28)",
       "tag": "lines 27a–31",
@@ -269,15 +266,15 @@
       "label": "Payments more than tax?",
       "sublabel": "line 33 vs line 24",
       "tag": "Form 1040, lines 33, 24",
-      "explanation": "Compare total payments and refundable credits (line 33) with the total tax (line 24). If payments are larger, the difference is an overpayment. If the tax is larger, the difference is owed."
+      "explanation": "Compare total payments and refundable credits (line 33) with the total tax (line 24). If payments are larger, the difference is an overpayment. If the tax is larger, the difference is owed. If they are equal, nothing is refunded or owed."
     },
     {
       "id": "refund",
       "lane": "pay",
       "col": 3,
       "yOffset": -55,
-      "type": "cloud",
-      "icon": "success",
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Overpayment",
       "sublabel": "refund or apply to next year",
       "tag": "§ 6402; lines 34–36",
@@ -289,11 +286,11 @@
       "col": 3,
       "yOffset": 55,
       "type": "security",
-      "icon": "failure",
+      "icon": "ring-dot",
       "label": "Amount you owe",
       "sublabel": "plus any penalty",
       "tag": "§§ 6151, 6654; lines 37–38",
-      "explanation": "Line 37 is the balance due, payable by the return's original due date (IRC § 6151). Line 38 is the underpayment penalty, if any (§ 6654). There is no penalty if the tax owed after withholding and refundable credits is under $1,000, or if withholding and timely estimated payments covered the smaller of 90% of this year's tax or 100% of last year's tax (110% if last year's AGI was over $150,000, or $75,000 if married filing separately). There is also no penalty if last year was a full 12-month year with no tax liability (§ 6654(d), (e))."
+      "explanation": "Line 37 is the balance due, payable by the return's original due date (IRC § 6151). Line 38 is the underpayment penalty, if any (§ 6654). There is no penalty if the tax owed after withholding and refundable credits is under $1,000, or if withholding and estimated payments made by each due date covered a quarter of the smaller of 90% of this year's tax or 100% of last year's tax (110% if last year's AGI was over $150,000, or $75,000 if married filing separately). There is also no penalty if last year was a full 12-month year with no tax liability and the taxpayer was a U.S. citizen or resident all year (§ 6654(d), (e))."
     }
   ],
   "edges": [
@@ -303,16 +300,16 @@
       "to": "pref"
     },
     {
-      "id": "e_pref_yes",
+      "id": "e_pref_stack",
       "from": "pref",
       "to": "stack",
-      "label": "yes"
+      "label": "no"
     },
     {
-      "id": "e_pref_no",
+      "id": "e_pref_ord",
       "from": "pref",
       "to": "ordinary",
-      "label": "no"
+      "label": "yes"
     },
     {
       "id": "e_stack_kid",

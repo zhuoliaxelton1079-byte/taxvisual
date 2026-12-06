@@ -10,19 +10,10 @@
     "legend": {
       "entries": {
         "external": {
-          "label": "Assets placed in service"
-        },
-        "frontend": {
-          "label": "Form 4562 part"
-        },
-        "backend": {
-          "label": "Form 4562 summary"
-        },
-        "messagebus": {
-          "label": "Separate from line 22"
+          "label": "Start: facts or question"
         },
         "cloud": {
-          "label": "Where it lands on the return"
+          "label": "Form, line or notice"
         }
       }
     }
@@ -30,15 +21,15 @@
   "lanes": [
     {
       "id": "listed",
-      "label": "Listed property"
+      "label": "Listed property (§ 280F)"
     },
     {
       "id": "main",
-      "label": "Form 4562 and the return"
+      "label": "Form 4562 and the return (§ 168)"
     },
     {
       "id": "amort",
-      "label": "Amortization"
+      "label": "Amortization (§ 197)"
     }
   ],
   "nodes": [
@@ -49,61 +40,67 @@
       "type": "external",
       "label": "This year's assets",
       "sublabel": "Sorted by treatment",
-      "tag": "Form 4562",
-      "explanation": "Form 4562 is filed, among other cases, for the year an asset is placed in service, for any section 179 election or carryover, for listed property in any year, and for amortization that begins this year. Each asset is sorted by what it gets: listed property goes to Part V, section 179 to Part I, the special allowance to Part II, MACRS to Part III, and amortization of intangibles to Part VI. One asset can appear in two parts, such as Part II for its special allowance and Part III for MACRS on the rest. Riley's five 2025 assets: furniture, oven, computers, car and building."
+      "tag": "where does each one go?",
+      "explanation": "Form 4562 is filed, among other cases, for the year an asset is placed in service, for any section 179 election or carryover, for listed property in any year, and for amortization that begins this year. Each asset is sorted by what it gets: listed property goes to Part V, section 179 to Part I, the special allowance to Part II, MACRS to Part III, and amortization of intangibles to Part VI. One asset can appear in two parts, such as Part II for its special allowance and Part III for MACRS on the rest. Riley's five 2025 assets: furniture, oven, computers, car and building. The chart asks where each asset is reported on Form 4562, and where the total lands on the return.",
+      "icon": "external"
     },
     {
       "id": "p5",
       "lane": "listed",
       "col": 0,
-      "type": "frontend",
+      "type": "cloud",
       "label": "Form 4562, Part V",
       "sublabel": "Listed property",
       "tag": "lines 24–29",
-      "explanation": "Listed property never goes in Parts II or III; it is reported here, and Part V is completed before Part I. Line 25 is its special allowance (more-than-50% use only). Line 26 lists property used more than 50% for business, including any section 179 elected in column (i). Line 27 lists property used 50% or less, straight line only. Line 28 totals column (h) and goes to line 21. Line 29 totals the section 179 in column (i) and goes to Part I, line 7. Section B asks about each vehicle's mileage and personal use; a sole proprietor like Riley completes it too. Riley: the car on line 27, $40,000 cost, 40% business use, $16,000 basis, 5 years, S/L-HY, $1,600 in column (h). Line 28 is $1,600; line 29 is $0."
+      "explanation": "Listed property never goes in Parts II or III; it is reported here, and Part V is completed before Part I. Line 25 is its special allowance (more-than-50% use only). Line 26 lists property used more than 50% for business, including any section 179 elected in column (i). Line 27 lists property used 50% or less, straight line only. Line 28 totals column (h) and goes to line 21. Line 29 totals the section 179 in column (i) and goes to Part I, line 7. Section B asks about each vehicle's mileage and personal use; a sole proprietor like Riley completes it too. Riley: the car on line 27, $40,000 cost, 40% business use, $16,000 basis, 5 years, S/L-HY, $1,600 in column (h). Line 28 is $1,600; line 29 is $0.",
+      "icon": "messagebus"
     },
     {
       "id": "p1",
       "lane": "main",
       "col": 1,
       "yOffset": -130,
-      "type": "frontend",
+      "type": "cloud",
       "label": "Form 4562, Part I",
       "sublabel": "Section 179",
       "tag": "lines 1–13",
-      "explanation": "Line 1 is the $2,500,000 limit, line 2 the cost of all section 179 property placed in service (whether or not elected), line 3 the $4,000,000 threshold, and line 5 the limit after the phase-out. Line 6 lists each elected asset, and line 7 adds elected listed property from line 29. Line 9 is the smaller of line 5 or the elected cost. Line 11 is the business income limit, and line 12 is the deduction. Anything disallowed is line 13, carried to next year's line 10. Riley: line 2 $100,000 (furniture, oven, computers; the car is left out because listed property used 50% or less is not section 179 property), line 5 $2,500,000, line 6 furniture $30,000, line 9 $30,000, line 11 $104,666, line 12 $30,000, line 13 $0."
+      "explanation": "Line 1 is the $2,500,000 limit, line 2 the cost of all section 179 property placed in service (whether or not elected), line 3 the $4,000,000 threshold, and line 5 the limit after the phase-out. Line 6 lists each elected asset, and line 7 adds elected listed property from line 29. Line 9 is the smaller of line 5 or the elected cost. Line 11 is the business income limit, and line 12 is the deduction. Anything disallowed is line 13, carried to next year's line 10. Riley: line 2 $100,000 (furniture, oven, computers; the car is left out because listed property used 50% or less can't take section 179 under § 280F(d)(1)), line 5 $2,500,000, line 6 furniture $30,000, line 9 $30,000, line 11 $104,666, line 12 $30,000, line 13 $0.",
+      "icon": "messagebus"
     },
     {
       "id": "p2",
       "lane": "main",
       "col": 1,
-      "type": "frontend",
+      "type": "cloud",
       "label": "Form 4562, Part II",
       "sublabel": "Special allowance, other",
       "tag": "lines 14–16",
-      "explanation": "Line 14 is the special depreciation allowance for qualified property other than listed property. Line 15 is property under a section 168(f)(1) election, and line 16 is other depreciation, such as off-the-shelf software over 36 months. Riley: line 14 is $34,000, the oven's $24,000 at 40% plus the computers' $10,000 at 100%."
+      "explanation": "Line 14 is the special depreciation allowance for qualified property other than listed property. Line 15 is property under a section 168(f)(1) election, and line 16 is other depreciation, such as off-the-shelf software over 36 months. Riley: line 14 is $34,000, the oven's $24,000 at 40% plus the computers' $10,000 at 100%.",
+      "icon": "messagebus"
     },
     {
       "id": "p3",
       "lane": "main",
       "col": 1,
       "yOffset": 130,
-      "type": "frontend",
+      "type": "cloud",
       "label": "Form 4562, Part III",
       "sublabel": "MACRS",
       "tag": "lines 17–20",
-      "explanation": "Line 17 is MACRS on assets placed in service in earlier years. Line 19 is GDS for this year's assets, one row per recovery class (19a 3-year to 19g 25-year, 19h 50-year, 19i residential rental, 19j nonresidential real), with basis, period, convention, method and the deduction in column (g). Line 20 is ADS. Riley: line 19c, the oven, $36,000 basis, 7 years, HY, 200 DB, $5,144. Line 19j, the building, placed in service July 2025, $390,000, 39 years, MM, S/L, $4,590."
+      "explanation": "Line 17 is MACRS on assets placed in service in earlier years. Line 19 is GDS for this year's assets, one row per recovery class (19a 3-year to 19g 25-year, 19h 50-year, 19i residential rental, 19j nonresidential real), with basis, period, convention, method and the deduction in column (g). Line 20 is ADS. Riley: line 19c, the oven, $36,000 basis, 7 years, HY, 200 DB, $5,144. Line 19j, the building, placed in service July 2025, $390,000, 39 years, MM, S/L, $4,590.",
+      "icon": "messagebus"
     },
     {
       "id": "p4",
       "lane": "main",
       "col": 2,
-      "type": "backend",
+      "type": "cloud",
       "emphasis": true,
       "label": "Form 4562, Part IV",
       "sublabel": "The year's total",
       "tag": "lines 21–22",
-      "explanation": "Line 21 takes the listed-property total from line 28. Line 22 adds line 12, lines 14 to 17, column (g) of lines 19 and 20, and line 21, and goes to the return. A partnership or S corporation leaves out line 12 and passes section 179 through to its owners on Schedule K-1. Riley: line 21 $1,600; line 22 $30,000 + $34,000 + $9,734 + $1,600 = $75,334."
+      "explanation": "Line 21 takes the listed-property total from line 28. Line 22 adds line 12, lines 14 to 17, column (g) of lines 19 and 20, and line 21, and goes to the return. A partnership or S corporation leaves out line 12 and passes section 179 through to its owners on Schedule K-1. Riley: line 21 $1,600; line 22 $30,000 + $34,000 + $9,734 + $1,600 = $75,334.",
+      "icon": "messagebus"
     },
     {
       "id": "schc",
@@ -113,7 +110,8 @@
       "label": "Schedule C",
       "sublabel": "Sole proprietor",
       "tag": "lines 13, 27b, 31",
-      "explanation": "Line 13, Depreciation and section 179 expense deduction, takes Form 4562, line 22. Amortization from line 44 is listed in Part V of Schedule C (line 48) and goes to line 27b, Other expenses. Line 31 is net profit. Other filers put line 22 elsewhere: Schedule E for rentals, Schedule F for farms, the business return for an entity. Depreciation that is part of inventory cost goes through Schedule C, Part III instead. Riley: line 13 is $75,334."
+      "explanation": "Line 13, Depreciation and section 179 expense deduction, takes Form 4562, line 22. Amortization from line 44 is listed in Part V of Schedule C (line 48) and goes to line 27b, Other expenses. Line 31 is net profit. Other filers put line 22 elsewhere: Schedule E for rentals, Schedule F for farms, the business return for an entity. Depreciation that is part of inventory cost goes through Schedule C, Part III instead. Riley: line 13 is $75,334.",
+      "icon": "messagebus"
     },
     {
       "id": "sch1",
@@ -123,7 +121,8 @@
       "label": "Schedule 1",
       "sublabel": "Business income",
       "tag": "lines 3, 10",
-      "explanation": "Line 3 takes Schedule C, line 31. Line 10 totals Schedule 1's additional income and goes to Form 1040, line 8. A Schedule C profit also goes to Schedule SE, line 2, so depreciation lowers self-employment tax as well as income tax."
+      "explanation": "Line 3 takes Schedule C, line 31. Line 10 totals Schedule 1's additional income and goes to Form 1040, line 8. A Schedule C profit also goes to Schedule SE, line 2, so depreciation lowers self-employment tax as well as income tax.",
+      "icon": "messagebus"
     },
     {
       "id": "f1040",
@@ -133,17 +132,19 @@
       "label": "Form 1040",
       "sublabel": "Total income",
       "tag": "line 8",
-      "explanation": "Line 8 takes Schedule 1, line 10. Riley's $75,334 of depreciation and section 179 reaches Form 1040 only as a smaller business profit."
+      "explanation": "Line 8 takes Schedule 1, line 10. Riley's $75,334 of depreciation and section 179 reaches Form 1040 only as a smaller business profit.",
+      "icon": "messagebus"
     },
     {
       "id": "p6",
       "lane": "amort",
       "col": 1,
-      "type": "messagebus",
+      "type": "cloud",
       "label": "Form 4562, Part VI",
       "sublabel": "Amortization",
       "tag": "lines 42–44",
-      "explanation": "Line 42 lists amortization that begins this year, such as § 197 intangibles over 180 months, with the Code section and period. Line 43 is amortization that began earlier, and line 44 is the total. It is not part of line 22: it goes on the return's other-expenses line. Riley has no amortization."
+      "explanation": "Line 42 lists amortization that begins this year, such as § 197 intangibles over 180 months, with the Code section and period. Line 43 is amortization that began earlier, and line 44 is the total. It is not part of line 22: it goes on the return's other-expenses line. Riley has no amortization.",
+      "icon": "messagebus"
     }
   ],
   "edges": [
@@ -228,6 +229,12 @@
       "from": "sch1",
       "to": "f1040",
       "label": "line 10 to 8"
+    },
+    {
+      "id": "e_to_p6",
+      "from": "assets",
+      "to": "p6",
+      "label": "amortize"
     }
   ],
   "cards": [
@@ -252,7 +259,7 @@
       "dot": "slate",
       "title": "Left out",
       "items": [
-        "Section B of Part V (vehicle questions) and the line 23 section 263A amounts.",
+        "Section C of Part V (employer vehicle questions) and the line 23 section 263A amounts.",
         "Where other filers report line 22: Schedule E, Schedule F, or the entity's return, with section 179 passed through on Schedule K-1.",
         "Self-employment tax: Schedule C profit also goes to Schedule SE."
       ]

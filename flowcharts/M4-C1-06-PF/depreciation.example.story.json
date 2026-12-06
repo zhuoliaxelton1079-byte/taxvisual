@@ -5,13 +5,13 @@
   "outro": "Riley's 2025 total on Form 4562, line 22 is $75,334: $30,000 of section 179, $34,000 of special allowance, $9,734 of MACRS in Part III, and $1,600 for the car in Part V. The furniture and computers are fully deducted in year one; the oven, building and car keep depreciating in later years.",
   "scenes": [
     {
-      "title": "1 · Riley's five assets",
+      "title": "1 · The facts",
       "action": "parallel",
       "points": [
         {
           "anchor": "asset",
           "title": "Placed in service in 2025",
-          "text": "Office furniture, $30,000, March. A commercial oven, $60,000: the binding contract was signed January 10, 2025, and it was placed in service in February. Computers, $10,000, bought and placed in service in November. A car (5,000 pounds), $40,000, May, used 40% for business. The bakery building, $390,000 not counting the land, July.",
+          "text": "Riley runs a wholesale bread bakery as a sole proprietor, with $150,000 of business income before depreciation. Office furniture, $30,000, March. A commercial oven, $60,000: the binding contract was signed January 10, 2025, and it was placed in service in February. Computers, $10,000, bought and placed in service in November. A car (5,000 pounds), $40,000, May, used 40% for business. The bakery building, $390,000 not counting the land, July.",
           "caption": "Five assets, one year."
         },
         {
@@ -23,7 +23,18 @@
       ]
     },
     {
-      "title": "2 · Basis",
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "asset",
+          "title": "How much for 2025?",
+          "text": "How much can Riley deduct for each asset in 2025, and what is the total on Form 4562, line 22?",
+          "caption": "One total for 2025."
+        }
+      ]
+    },
+    {
+      "title": "3 · Basis",
       "points": [
         {
           "anchor": "basis",
@@ -39,7 +50,7 @@
       ]
     },
     {
-      "title": "3 · The car: listed property",
+      "title": "4 · The car: listed property",
       "points": [
         {
           "anchor": "bus50",
@@ -61,7 +72,7 @@
       ]
     },
     {
-      "title": "4 · The furniture: section 179",
+      "title": "5 · The furniture: section 179",
       "points": [
         {
           "anchor": "s179",
@@ -76,7 +87,7 @@
       ]
     },
     {
-      "title": "5 · The oven: 40% bonus",
+      "title": "6 · The oven: 40% bonus",
       "points": [
         {
           "anchor": "bonq",
@@ -102,7 +113,7 @@
       ]
     },
     {
-      "title": "6 · The computers: 100% bonus",
+      "title": "7 · The computers: 100% bonus",
       "points": [
         {
           "anchor": "bonus",
@@ -117,7 +128,7 @@
       ]
     },
     {
-      "title": "7 · The building: no write-offs, mid-month",
+      "title": "8 · The building: no write-offs, mid-month",
       "points": [
         {
           "anchor": "bonq",
@@ -145,7 +156,7 @@
       ]
     },
     {
-      "title": "8 · The 40% test",
+      "title": "9 · The 40% test",
       "points": [
         {
           "anchor": "q4",
@@ -169,12 +180,12 @@
       ]
     },
     {
-      "title": "9 · What if Riley had waited?",
+      "title": "10 · What if Riley had waited?",
       "points": [
         {
           "anchor": "mq",
           "title": "Buy the oven in December instead",
-          "text": "If the oven had been placed in service in December, the fourth quarter would hold $70,000 of $86,000, or 81%. Every piece of 2025 personal property would switch to mid-quarter, The oven's first year would drop to 3.57% of $36,000 = $1,285 (Pub. 946, Table A-5). Not everything falls: the car, placed in service in May (second quarter), would get 12.5% of $16,000 = $2,000 instead of $1,600.",
+          "text": "If the oven had been placed in service in December, the fourth quarter would hold $70,000 of $86,000, or 81%. Every piece of 2025 personal property would switch to mid-quarter. The oven's first year would drop to 3.57% of $36,000 = $1,285 (Pub. 946, Table A-5). Not everything falls: the car, placed in service in May (second quarter), would get 12.5% of $16,000 = $2,000 instead of $1,600.",
           "caption": "Timing can flip the convention."
         }
       ]

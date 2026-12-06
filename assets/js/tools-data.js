@@ -308,7 +308,7 @@ window.TOOLS = [
   {
     slug: 'netting-gains-losses',
     taxYear: 'Structural rule - only the statutory $3,000 loss limit',
-    title: 'Netting Gains and Losses: Section 1231 and Capital',
+    title: 'Netting Gains and Losses: Ordinary or Capital, and at What Rate?',
     description: 'Follow each property sale through yes/no decisions, from recapture and Section 1231 netting to the 28%, 25% and 0/15/20% rate groups, the loss limit and the carryforward loop. Includes a three-year worked example and a map of where each number lands on the 2025 forms.',
     category: 'rule-flowcharts',
     status: 'live',
@@ -325,7 +325,7 @@ window.TOOLS = [
   {
     slug: 'depreciation-flowchart',
     taxYear: '2025 - section 179 limits, bonus rates, auto caps',
-    title: 'Depreciating an Asset: Section 179, Bonus and MACRS',
+    title: 'Depreciating an Asset: How Much Can Be Deducted This Year?',
     description: 'Follow one asset through yes/no decisions: basis, listed property and the 50% test, the section 179 election, the special depreciation allowance, GDS or ADS, and the mid-month, half-year or mid-quarter convention. Includes a worked example and a map of the 2025 Form 4562.',
     category: 'rule-flowcharts',
     status: 'live',
@@ -342,7 +342,7 @@ window.TOOLS = [
   {
     slug: 'dependents-filing-status',
     taxYear: '2025 - qualifying-relative income limit',
-    title: 'Dependents and Filing Status',
+    title: 'Whom Can You Claim, and Which Filing Status Applies?',
     description: 'Run one person through the dependency tests in the order the law applies them: the general tests, qualifying child and the tie-breakers, then qualifying relative. Then see which filing status your answers unlock. Includes a worked example of a student claimed by a parent or a grandparent.',
     category: 'rule-flowcharts',
     status: 'live',
@@ -393,15 +393,15 @@ window.TOOLS = [
   {
     slug: "audit-path",
     taxYear: "2025-2026 - failure-to-file minimum",
-    title: "From Notice to Court: The Audit Path",
-    description: "Follows an IRS examination from selection through the 30-day letter, Appeals, the 90-day notice of deficiency and the Tax Court, plus the pay-first refund route when a deadline is missed. Click-open text covers the accuracy-related, fraud and delinquency penalties and the reasonable-cause and disclosure defenses. The calculator works out the delinquency, accuracy-related and fraud penalties, with the defenses.",
+    title: "The Audit Path: Where Can You Dispute the Tax, and Must You Pay First?",
+    description: "Follows an IRS examination from selection, through a no-change letter or the 30-day letter, Appeals, the 90-day notice of deficiency and the Tax Court, plus the pay-first refund route when a deadline is missed. Click-open text covers the accuracy-related, fraud and delinquency penalties and the reasonable-cause and disclosure defenses. The calculator works out the delinquency, accuracy-related and fraud penalties, with the defenses.",
     category: 'rule-flowcharts',
     status: 'live',
     url: "tools/audit-path/index.html",
     order: 20,
     featured: false,
     facts: [
-      { label: "Authority", value: "IRC §§ 6212, 6213, 6501, 6651, 6662, 6663, 6664(c), 7422, 7463, 7482, 7521, 7803; Flora v. United States, 362 U.S. 145 (1960)" },
+      { label: "Authority", value: "IRC §§ 6212, 6213, 6501, 6511, 6651, 6662, 6663, 6664(c), 7422, 7442, 7463, 7482, 7521, 7602, 7803; Flora v. United States, 362 U.S. 145 (1960)" },
       { label: "Jurisdiction", value: "US federal" },
       { label: "Format", value: "Animated flowchart + worked example + penalty calculator" },
       { label: "Not modelled", value: "Criminal cases, collection due process, offers in compromise, partnership audits, penalty arithmetic" }
@@ -427,7 +427,7 @@ window.TOOLS = [
   {
     slug: "tax-formula",
     taxYear: "2025 - standard deduction",
-    title: "The Tax Formula",
+    title: "The Tax Formula: How Does Income Become a Refund or Balance Due?",
     description: "The individual income tax formula drawn as a program: gross income, adjustments, AGI, the standard or itemized deduction, the QBI and new Schedule 1-A deductions, taxable income, tax, credits and payments, ending in a refund or balance due. A forms tab places each step on the 2025 Form 1040.",
     category: 'rule-flowcharts',
     status: 'live',
@@ -495,7 +495,7 @@ window.TOOLS = [
   {
     slug: "line-16-to-refund",
     taxYear: "2025 - Form 1040 page 2",
-    title: "From Line 16 to Refund",
+    title: "From Line 16 to Refund: Do You Get Money Back or Owe?",
     description: "Follow page 2 of Form 1040 in order: the tax on taxable income (ordinary and preferential rates, the kiddie tax), the alternative minimum tax, nonrefundable credits that stop at zero, self-employment and other Schedule 2 taxes, then payments and refundable credits, ending in a refund or a balance due.",
     category: 'rule-flowcharts',
     status: 'live',
@@ -529,7 +529,7 @@ window.TOOLS = [
   {
     slug: "retirement-distribution-tax-penalty",
     taxYear: "2025 - domestic abuse distribution limit",
-    title: "Is This Distribution Taxable? Penalized?",
+    title: "Retirement Distributions: Is It Taxable, and Is It Penalized?",
     description: "Follow a withdrawal from an IRA, 401(k) or Roth account through two separate questions: is it taxable, and does the 10% early-distribution tax apply? Covers rollovers, qualified Roth distributions, the Roth ordering rule, the § 72(t) exceptions by account type, and required minimum distributions with the excise tax.",
     category: 'rule-flowcharts',
     status: 'live',
@@ -546,7 +546,7 @@ window.TOOLS = [
   {
     slug: "gross-estate-inclusion",
     taxYear: "2025 - basic exclusion amount",
-    title: "What Is in the Gross Estate?",
+    title: "Estate Tax: What Is in the Gross Estate, and Is Any Tax Due?",
     description: "Run each asset through five inclusion questions: owned at death, joint or annuity or QTIP, kept control, life insurance with any incident of ownership, and the three-year rule. Then follow the gross estate through deductions, adjusted taxable gifts, the unified credit and portability for a surviving spouse.",
     category: 'rule-flowcharts',
     status: 'live',
@@ -563,7 +563,7 @@ window.TOOLS = [
   {
     slug: "imputed-interest",
     taxYear: "2025 - AFR (stipulated in example)",
-    title: "Imputed Interest: Loan or Sale?",
+    title: "Imputed Interest: Is Interest Imputed, and Who Reports What?",
     description: "See when the tax law supplies missing interest. A below-market loan runs through § 7872 (gift, compensation or shareholder loan, de minimis rules, forgone interest and each side's treatment), and a seller-financed sale runs through the AFR test and § 1274 or § 483.",
     category: 'rule-flowcharts',
     status: 'live',
@@ -597,7 +597,7 @@ window.TOOLS = [
   {
     slug: "book-income-to-taxable-income",
     taxYear: "2025-2026 - corporate rate and special-deduction limits",
-    title: "Book Income to Taxable Income",
+    title: "Book Income to Tax: What Is the Corporation's Taxable Income and Tax?",
     description: "A flowchart that sorts each book-tax difference (temporary or permanent, favorable or unfavorable), reconciles book income to Form 1120 line 28 on Schedule M-1 or M-3, then applies the dividends-received deduction, the NOL deduction and the flat 21% rate in the order the law requires. The calculator runs the M-1 bridge and the charitable, DRD and NOL limits for 2025 or 2026.",
     category: 'rule-flowcharts',
     status: 'live',
@@ -614,24 +614,24 @@ window.TOOLS = [
   {
     slug: "corporate-distributions-router",
     taxYear: "Current law (no annual figures)",
-    title: "Corporate Distributions: Which Rule?",
-    description: "A router that sends a corporate distribution to the rule that taxes it: own stock under § 305, a redemption under § 302 (after § 318 attribution) or § 303, or an ordinary § 301 distribution with E&P ordering. A final lane shows the corporation's side under § 311.",
+    title: "Corporate Distributions: What Is Recognized, and What Basis Results?",
+    description: "One start box, two routes. Shareholder: cash or property with no shares given up goes to § 301 (dividend up to E&P, then return of capital, then gain), the corporation's own stock goes to § 305, and a buyback goes through § 318 attribution, the § 302(b) tests and § 303. Corporation: gain but never a loss under § 311, then the change in E&P under § 312.",
     category: 'rule-flowcharts',
     status: 'live',
     url: "tools/corporate-distributions-router/index.html",
     order: 33,
     featured: false,
     facts: [
-      { label: "Authority", value: "IRC §§ 301, 302, 303, 305, 307, 311, 312, 316, 317, 318" },
+      { label: "Authority", value: "IRC §§ 162(k), 267, 301, 302, 303, 305, 307, 311, 312, 316, 317, 318" },
       { label: "Jurisdiction", value: "US federal" },
       { label: "Format", value: "Animated flowchart + worked example" },
-      { label: "Not modelled", value: "Liquidations, § 306 stock, § 304, the E&P computation, the § 302(b)(2) arithmetic, the calculator" }
+      { label: "Not modelled", value: "Liquidations, § 304, § 306 stock, § 355, recapitalizations, the E&P computation, the § 302(b)(2) arithmetic, the calculator" }
     ]
   },
   {
     slug: "liquidation-331-332-336",
     taxYear: "Structural rule - no annual figures",
-    title: "Liquidation: Section 331, 332 or 336?",
+    title: "Corporate Liquidations: What Is Recognized, and What Basis Results?",
     description: "Follows a complete corporate liquidation from the owner question to the result. An 80% corporate parent gets no gain or loss and carries over basis. Every other shareholder is taxed on the stock under section 331, while the corporation is taxed as if it sold its assets under section 336. Three loss bars are drawn in order: section 332, related persons, and loss stuffing.",
     category: 'rule-flowcharts',
     status: 'live',
@@ -648,7 +648,7 @@ window.TOOLS = [
   {
     slug: "s-election-eligibility-termination",
     taxYear: "Structural rule - no annual figures",
-    title: "The S Election: Eligibility, Start and End",
+    title: "The S Election: Is It Valid, When Does It Start, and What Ends It?",
     description: "Runs a corporation through the four S eligibility tests, the Form 2553 timing rule, the three events that end the election, and the section 1377 choice between per-day allocation and closing the books after a mid-year sale. It shows that eligibility on every earlier day of the year, not the filing date, sets the first S year. The calculator splits a year's items between a seller and a buyer both ways.",
     category: 'rule-flowcharts',
     status: 'live',
@@ -665,7 +665,7 @@ window.TOOLS = [
   {
     slug: "s-corp-basis-distributions",
     taxYear: "Structural rule - no annual figures",
-    title: "S Corporation Basis and Distributions",
+    title: "S Corporation Basis: How Are Distributions and Losses Treated?",
     description: "Shows the yearly order of S shareholder basis adjustments (increases, distributions, nondeductible expenses, then losses), the stock-then-debt loss limit with suspension, and the AAA, E&P, basis and gain tiers for distributions. The worked example shows how the order decides the deduction, and the calculator carries one shareholder's basis through up to five years.",
     category: 'rule-flowcharts',
     status: 'live',
@@ -699,7 +699,7 @@ window.TOOLS = [
   {
     slug: "partner-exit-distribution",
     taxYear: "Structural rule - no annual figures",
-    title: "Distribution or Exit",
+    title: "Leaving a Partnership: What Is Recognized, and What Basis Results?",
     description: "A flowchart that follows a partner out of a partnership by sale or by distribution. A sale covers total gain, the § 751(a) hot-asset split and the buyer's § 754 adjustment. A distribution covers the money test, current versus liquidating basis rules, the § 733 leftover and § 735 character. The calculator works out the gain or loss, each property's basis and the buyer's adjustment.",
     category: 'rule-flowcharts',
     status: 'live',
@@ -733,7 +733,7 @@ window.TOOLS = [
   {
     slug: "fiduciary-income-dni",
     taxYear: "2025 and 2026 - trust brackets and exemptions",
-    title: "Fiduciary Income and DNI",
+    title: "Fiduciary Income and DNI: Who Is Taxed on a Trust's Income?",
     description: "A flowchart of how a trust or estate shifts income to its beneficiaries. It follows grantor-trust screening, distributable net income, the simple or complex deduction, the tiers, and what the trust is taxed on. A worked example compares keeping income with paying it out. The calculator works out accounting income, DNI, the distribution deduction, the beneficiary's K-1 by character and the trust's tax for 2025 or 2026.",
     category: 'rule-flowcharts',
     status: 'live',
@@ -750,7 +750,7 @@ window.TOOLS = [
   {
     slug: "ubit-test",
     taxYear: "2025 - Form 990-T limit",
-    title: "Is This Income Taxed? The UBIT Test",
+    title: "Unrelated Business Income: Is It Taxed, and Is Form 990-T Due?",
     description: "A flowchart of the unrelated business income test. It asks whether the activity is a trade or business, regularly carried on and not substantially related, then applies the statutory exclusions and the passive-income modifications, and ends at the Form 990-T filing test.",
     category: 'rule-flowcharts',
     status: 'live',
@@ -767,7 +767,7 @@ window.TOOLS = [
   {
     slug: "exempt-return-chooser",
     taxYear: "2025 - Form 990 series thresholds",
-    title: "Which Return Do We File?",
+    title: "Exempt Organizations: Which Returns Are Due, and What If Filing Stops?",
     description: "A flowchart that picks the annual return for an exempt organization: excused groups, private foundations (990-PF), then size (990, 990-EZ or 990-N). Separate paths show when Form 990-T is also required and when three missed years revoke exempt status.",
     category: 'rule-flowcharts',
     status: 'live',
@@ -801,7 +801,7 @@ window.TOOLS = [
   {
     slug: "state-nexus-apportionment",
     taxYear: "Generic state rules; no annual figures",
-    title: "A Business and a State Income Tax",
+    title: "Multistate Business: Can This State Tax It, and How Much?",
     description: "Run a business through one state's rules in order: nexus (physical presence, then economic nexus), P.L. 86-272, sourcing each sale (goods, throwback, services by market or cost of performance), the apportionment formula, the tax and any credit for another state's tax. The worked example shows one sale that two states each count in full. The calculator applies each state's nexus, sourcing and formula rules to the same sales and shows whether the two shares add to more or less than 100%.",
     category: 'rule-flowcharts',
     status: 'live',

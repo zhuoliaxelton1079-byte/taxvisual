@@ -1,18 +1,41 @@
 {
   "version": 2,
   "title": "Worked Example: Walter's Estate",
-  "intro": "Walter dies in 2025. His wife June, a U.S. citizen, survives him, and no earlier spouse of his has died. At death he owns, in his own name, a house worth $900,000 that his will leaves to June and a brokerage account worth $2,400,000; the will leaves $250,000 of it to a qualified charity and the rest to his son. He and June hold a $400,000 bank account as joint tenants with right of survivorship. His revocable living trust holds $600,000 for his daughter. In 2018 he gave his daughter a $1,000,000 policy on his own life, naming her as owner and beneficiary, but he kept the right to change the beneficiary. In 2023 he gave his son $500,000 of stock outright, filed Form 709 and paid no gift tax; the annual exclusion that year was $17,000. Debts, funeral and administration expenses total $100,000. All amounts are made up for practice, using 2025 figures. Before you start, make a prediction: is the policy his daughter owns in Walter's estate, and is the 2023 stock gift?",
+  "intro": "Walter dies in 2025. His wife June, a U.S. citizen, survives him, and no earlier spouse of his has died. At death he owns, in his own name, a house worth $900,000 that his will leaves to June and a brokerage account worth $2,400,000; the will leaves $250,000 of it to a qualified charity and the rest to his son. He and June hold a $400,000 bank account as joint tenants with right of survivorship. His revocable living trust holds $600,000 for his daughter. In 2018 he gave his daughter a $1,000,000 policy on his own life, naming her as owner and beneficiary, but he kept the right to change the beneficiary. In 2023 he gave his son $500,000 of stock outright, filed Form 709 and paid no gift tax; the annual exclusion that year was $17,000. Debts, funeral and administration expenses total $100,000 and are paid from the son's share of the brokerage account. All amounts are made up for practice, using 2025 figures. Before you start, make a prediction: is the policy his daughter owns in Walter's estate, and is the 2023 stock gift?",
   "outro": "Walter's gross estate is $5,100,000 and his taxable estate is $3,650,000. With $483,000 of adjusted taxable gifts the tax base is $4,133,000, far under the $13,990,000 exclusion, so no estate tax is due. The daughter's policy is in the estate because Walter could change its beneficiary; the stock he gave his son outright in 2023 is not, though it counts in the tax base. If the executor files a timely Form 706, June keeps Walter's unused $9,857,000 of exclusion. Control, not title, decided what was in the gross estate.",
   "scenes": [
     {
-      "title": "1 · What Walter owned",
+      "title": "1 · The facts",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "The facts",
+          "text": "Walter dies in 2025, survived by his wife June. He owns a house and a brokerage account, holds a joint account with June, has a revocable trust, kept the right to change the beneficiary of a policy his daughter owns, and gave his son stock outright in 2023.",
+          "caption": "Step 1: the facts."
+        }
+      ]
+    },
+    {
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "In the estate, and tax due?",
+          "text": "Which of these are in Walter's gross estate, and is any estate tax due? Is the daughter's policy in, and is the 2023 stock gift?",
+          "caption": "Step 2: the question."
+        }
+      ]
+    },
+    {
+      "title": "3 · What Walter owned",
       "action": "parallel",
       "points": [
         {
           "anchor": "owned",
           "title": "House and brokerage account",
           "text": "Both are in Walter's own name: $900,000 plus $2,400,000.",
-          "caption": "Step 1: owned outright."
+          "caption": "Step 3: owned outright.",
+          "via": "e_start_owned"
         },
         {
           "anchor": "in_estate",
@@ -24,14 +47,15 @@
       ]
     },
     {
-      "title": "2 · The joint account",
+      "title": "4 · The joint account",
       "action": "parallel",
       "points": [
         {
           "anchor": "owned",
           "title": "Not his alone",
           "text": "The account is titled to Walter and June jointly, with right of survivorship.",
-          "caption": "Step 2: joint title."
+          "caption": "Step 4: joint title.",
+          "via": "e_start_owned"
         },
         {
           "anchor": "other",
@@ -50,7 +74,7 @@
       ]
     },
     {
-      "title": "3 · The revocable trust",
+      "title": "5 · The revocable trust",
       "action": "parallel",
       "points": [
         {
@@ -58,7 +82,7 @@
           "via": "e_oth_no",
           "title": "He could take it back",
           "text": "The trust's title is not in Walter's name, but he could revoke it at any time. IRC § 2038.",
-          "caption": "Step 3: kept the power to revoke."
+          "caption": "Step 5: kept the power to revoke."
         },
         {
           "anchor": "in_estate",
@@ -70,15 +94,15 @@
       ]
     },
     {
-      "title": "4 · The life insurance policy",
+      "title": "6 · The life insurance policy",
       "action": "parallel",
       "points": [
         {
           "anchor": "insure",
           "via": "e_ctl_no",
           "title": "The right to change the beneficiary",
-          "text": "His daughter holds title, but Walter kept the right to change the beneficiary. That is an incident of ownership, so the full $1,000,000 death benefit is included. IRC § 2042(2).",
-          "caption": "Step 4: the answer to the first prediction."
+          "text": "His daughter holds title, but Walter kept the right to change the beneficiary. Insurance on his own life is tested here, not at the control box. That right is an incident of ownership, so the full $1,000,000 death benefit is included. IRC § 2042(2).",
+          "caption": "Step 6: the answer to the first prediction."
         },
         {
           "anchor": "in_estate",
@@ -90,14 +114,15 @@
       ]
     },
     {
-      "title": "5 · The 2023 stock gift",
+      "title": "7 · The 2023 stock gift",
       "action": "parallel",
       "points": [
         {
           "anchor": "three_yr",
           "title": "An outright gift",
           "text": "Walter kept nothing in the stock: no income, no power, no reversion. Its gift falls within three years of death, but an outright gift is not one the three-year rule reaches, and he paid no gift tax to add back. IRC § 2035.",
-          "caption": "Step 5: the answer to the second prediction."
+          "caption": "Step 7: the answer to the second prediction.",
+          "via": "e_ins_no"
         },
         {
           "anchor": "out",
@@ -109,43 +134,51 @@
       ]
     },
     {
-      "title": "6 · Debts and expenses",
+      "title": "8 · Debts and expenses",
       "points": [
         {
           "anchor": "debts",
           "via": "e_gross",
           "title": "$100,000 out",
           "text": "Debts, funeral and administration expenses: $5,100,000 less $100,000 leaves $5,000,000. IRC § 2053.",
-          "caption": "Step 6: the estate's own costs."
+          "caption": "Step 8: the estate's own costs."
         }
       ]
     },
     {
-      "title": "7 · June and the charity",
+      "title": "9 · June and the charity",
       "points": [
         {
           "anchor": "bequests",
           "via": "e_debts",
           "title": "$1,350,000 out",
           "text": "June receives the $900,000 house and Walter's $200,000 half of the joint account: a $1,100,000 marital deduction. The charity's $250,000 is deducted too. Taxable estate: $5,000,000 less $1,350,000, or $3,650,000. IRC §§ 2055, 2056.",
-          "caption": "Step 7: the taxable estate is $3,650,000."
+          "caption": "Step 9: the taxable estate is $3,650,000."
         }
       ]
     },
     {
-      "title": "8 · The gift comes back",
+      "title": "10 · The gift comes back",
       "points": [
         {
           "anchor": "base",
           "via": "e_taxable",
           "title": "Adjusted taxable gifts",
           "text": "The 2023 gift was $500,000 less the $17,000 annual exclusion: a $483,000 taxable gift. Added to the taxable estate, the tax base is $4,133,000. IRC § 2001(b).",
-          "caption": "Step 8: the stock counts here, at its 2023 value."
+          "caption": "Step 10: the stock counts here, at its 2023 value."
+        },
+        {
+          "anchor": "base",
+          "via": "e_out_base",
+          "title": "The stock rejoins",
+          "text": "The stock gift left the gross estate at the no arrow and comes back here as an adjusted taxable gift.",
+          "caption": "Out of the estate, back in the base."
         }
-      ]
+      ],
+      "action": "parallel"
     },
     {
-      "title": "9 · Under the exclusion",
+      "title": "11 · Under the exclusion",
       "action": "parallel",
       "points": [
         {
@@ -153,7 +186,7 @@
           "via": "e_base",
           "title": "$4,133,000 against $13,990,000",
           "text": "The 2025 basic exclusion is $13,990,000, so the credit covers the whole tentative tax.",
-          "caption": "Step 9: well under the exclusion."
+          "caption": "Step 11: well under the exclusion."
         },
         {
           "anchor": "no_tax",
@@ -165,14 +198,14 @@
       ]
     },
     {
-      "title": "10 · Portability for June",
+      "title": "12 · Portability for June",
       "points": [
         {
           "anchor": "port",
           "via": "e_port",
           "title": "$9,857,000 of unused exclusion",
           "text": "Walter used $4,133,000 of his $13,990,000 exclusion. If the executor files a timely Form 706 electing portability, June adds the other $9,857,000 to her own exclusion for her later gifts and her estate.",
-          "caption": "Step 10: file the return anyway, for June."
+          "caption": "Step 12: file the return anyway, for June."
         }
       ]
     }

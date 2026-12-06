@@ -1,18 +1,41 @@
 {
   "version": 2,
   "title": "Worked Example: Ruth's Deductions",
-  "intro": "Ruth is 66, single and has a valid Social Security number. In 2025 she earned $60,000 of wages from an employer that offers no retirement plan, and received a $30,000 pension, for total income of $90,000. She has not started Social Security and has no business. She has no tips or overtime pay. She contributed $8,000 to a traditional IRA for 2025 (the $7,000 limit plus the $1,000 catch-up for age 50 and over). In March she bought a new car assembled in the United States with a loan secured by the car, and paid $1,400 of interest on it during 2025. She also paid $6,000 of mortgage interest, $3,500 of property tax, $3,200 of state income tax and $300 of credit card interest, and gave $1,500 to charity. All amounts are made up for practice, using 2025 figures. Before you start, make a prediction: Ruth's income before adjustments is $90,000. How much of the $6,000 seniors deduction does she keep, and does her IRA contribution change the answer?",
+  "intro": "Ruth is 66, single and has a valid Social Security number. In 2025 she earned $60,000 of wages from an employer that offers no retirement plan, and received a $30,000 pension, for total income of $90,000. She has not started Social Security and has no business. She has no tips or overtime pay. She contributed $8,000 to a traditional IRA for 2025 (the $7,000 limit plus the $1,000 catch-up for age 50 and over). In March she bought a new car for personal use, assembled in the United States, with a loan secured by a first lien on the car, and paid $1,400 of interest on it during 2025. She also paid $6,000 of mortgage interest, $3,500 of property tax, $3,200 of state income tax and $300 of credit card interest, and gave $1,500 to charity. All amounts are made up for practice, using 2025 figures. Before you start, make a prediction: Ruth's income before adjustments is $90,000. How much of the $6,000 seniors deduction does she keep, and does her IRA contribution change the answer?",
   "outro": "Ruth's taxable income is $57,270: AGI of $82,000, less the $17,750 standard deduction and $6,980 of Schedule 1-A deductions. She keeps $5,580 of the seniors deduction. Without the IRA deduction her AGI would be $90,000 and she would keep only $5,100, so the $8,000 contribution cuts taxable income by $8,480. An adjustment lowers MAGI too, and that shrinks every Schedule 1-A phase-out.",
   "scenes": [
     {
-      "title": "1 · The IRA contribution",
+      "title": "1 · The facts",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "The facts",
+          "text": "Ruth, 66 and single, has $60,000 of wages and a $30,000 pension. She put $8,000 in a traditional IRA, paid $1,400 of interest on a new-car loan, and has mortgage interest, property and state income tax, credit card interest and a gift to charity.",
+          "caption": "Step 1: the facts."
+        }
+      ]
+    },
+    {
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Deductible, and where?",
+          "text": "For each item: is it deductible, and where on Form 1040 does it go? And how much of the $6,000 seniors deduction does Ruth keep?",
+          "caption": "Step 2: the question."
+        }
+      ]
+    },
+    {
+      "title": "3 · The IRA contribution",
       "action": "parallel",
       "points": [
         {
           "anchor": "adj",
           "title": "An adjustment",
           "text": "A traditional IRA contribution is deductible under § 62(a)(7). Ruth isn't covered by a workplace plan, so all $8,000 is deductible at any income.",
-          "caption": "The IRA goes above the line."
+          "caption": "The IRA goes above the line.",
+          "via": "e_start_adj"
         },
         {
           "anchor": "sch1",
@@ -31,7 +54,7 @@
       ]
     },
     {
-      "title": "2 · Two Schedule 1-A deductions",
+      "title": "4 · Two Schedule 1-A deductions",
       "action": "parallel",
       "points": [
         {
@@ -58,19 +81,19 @@
       ]
     },
     {
-      "title": "3 · No business income",
+      "title": "5 · No business income",
       "points": [
         {
           "anchor": "qbi_q",
           "via": "e_s1a_no",
           "title": "Not QBI",
-          "text": "Wages and a pension are not qualified business income, so Ruth has no QBI deduction. Line 13a is zero.",
+          "text": "Ruth has no business, so she has no QBI. Line 13a is zero.",
           "caption": "No QBI deduction."
         }
       ]
     },
     {
-      "title": "4 · Itemize or take the standard deduction?",
+      "title": "6 · Itemize or take the standard deduction?",
       "action": "parallel",
       "points": [
         {
@@ -97,7 +120,7 @@
       ]
     },
     {
-      "title": "5 · The credit card interest",
+      "title": "7 · The credit card interest",
       "points": [
         {
           "anchor": "not_ded",
@@ -109,7 +132,7 @@
       ]
     },
     {
-      "title": "6 · Taxable income",
+      "title": "8 · Taxable income",
       "points": [
         {
           "anchor": "ti",
@@ -121,7 +144,7 @@
       ]
     },
     {
-      "title": "7 · What if Ruth skipped the IRA?",
+      "title": "9 · What if Ruth skipped the IRA?",
       "action": "parallel",
       "points": [
         {

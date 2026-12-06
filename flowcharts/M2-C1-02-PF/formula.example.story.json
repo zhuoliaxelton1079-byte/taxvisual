@@ -5,66 +5,77 @@
   "outro": "Avery's AGI is $38,000, taxable income is $22,250 and total tax is $2,435, so the $3,000 withheld produces a $565 refund. An extra $500 deduction would enter before taxable income and save $60 at Avery's 12% marginal rate. A $500 credit would enter after the tax is figured and save the full $500. A deduction is worth its amount times the marginal rate; a credit is worth its amount.",
   "scenes": [
     {
-      "title": "1 · What Avery received",
+      "title": "1 · The facts",
       "points": [
         {
           "anchor": "recv",
           "title": "Wages",
-          "text": "Avery's W-2 shows $40,000 of wages. Avery received nothing else of value during the year.",
-          "caption": "Step 1: Avery's only income is wages."
+          "text": "Avery is 26, single and no one's dependent, with $40,000 of wages, $2,000 of student loan interest, $1,600 of state income tax and $3,000 of federal income tax withheld.",
+          "caption": "Step 1: the facts."
         }
       ]
     },
     {
-      "title": "2 · Any exclusion?",
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "recv",
+          "title": "Refund or balance due?",
+          "text": "Will Avery get a refund or owe? And where in the formula would an extra $500 deduction enter, compared with a $500 credit?",
+          "caption": "Step 2: the question."
+        }
+      ]
+    },
+    {
+      "title": "3 · In gross income?",
       "points": [
         {
           "anchor": "excl",
           "via": "e_recv_excl",
-          "title": "No",
+          "title": "Yes",
           "text": "No Code section excludes wages, so the full $40,000 is gross income.",
-          "caption": "Step 2: wages are not excluded."
+          "caption": "Step 3: wages are not excluded."
         }
       ]
     },
     {
-      "title": "3 · Gross income",
+      "title": "4 · Gross income",
       "points": [
         {
           "anchor": "gi",
-          "via": "e_excl_no",
+          "via": "e_excl_gi",
           "title": "$40,000",
           "text": "Avery's gross income, called total income on Form 1040, is $40,000.",
-          "caption": "Step 3: gross income is the wages."
+          "caption": "Step 4: gross income is the wages."
         }
       ]
     },
     {
-      "title": "4 · The student loan interest",
+      "title": "5 · The student loan interest",
       "points": [
         {
           "anchor": "adj",
           "via": "e_gi_adj",
           "title": "An above-the-line deduction",
           "text": "Student loan interest is an adjustment, up to $2,500 a year (IRC § 221). Avery's AGI is far below the 2025 phase-out, which starts at $85,000 for a single filer, so all $2,000 comes off.",
-          "caption": "Step 4: subtract the $2,000 adjustment."
+          "caption": "Step 5: subtract the $2,000 adjustment."
         }
       ]
     },
     {
-      "title": "5 · AGI",
+      "title": "6 · AGI",
       "points": [
         {
           "anchor": "agi",
           "via": "e_adj_agi",
           "title": "$38,000",
           "text": "$40,000 of gross income minus the $2,000 adjustment is $38,000 of AGI.",
-          "caption": "Step 5: AGI is $38,000."
+          "caption": "Step 6: AGI is $38,000."
         }
       ]
     },
     {
-      "title": "6 · The standard deduction",
+      "title": "7 · The standard deduction",
       "action": "parallel",
       "points": [
         {
@@ -79,12 +90,12 @@
           "via": "e_dep_no",
           "title": "$15,750",
           "text": "The 2025 standard deduction for a single filer is $15,750, as set by P.L. 119-21.",
-          "caption": "Step 6: Avery's standard deduction is $15,750."
+          "caption": "Step 7: Avery's standard deduction is $15,750."
         }
       ]
     },
     {
-      "title": "7 · Standard or itemized?",
+      "title": "8 · Standard or itemized?",
       "action": "parallel",
       "points": [
         {
@@ -99,75 +110,82 @@
           "via": "e_itm_no",
           "title": "Take the standard deduction",
           "text": "Avery deducts $15,750.",
-          "caption": "Step 7: Avery takes the standard deduction."
+          "caption": "Step 8: Avery takes the standard deduction."
         }
       ]
     },
     {
-      "title": "8 · QBI and Schedule 1-A",
+      "title": "9 · QBI and Schedule 1-A",
       "points": [
         {
           "anchor": "extra",
           "via": "e_std_extra",
           "title": "Nothing here",
           "text": "Avery has no business, no tips, no overtime pay, no new-car loan and is under 65, so these deductions are zero.",
-          "caption": "Step 8: none of these apply."
+          "caption": "Step 9: none of these apply."
         }
       ]
     },
     {
-      "title": "9 · Taxable income",
+      "title": "10 · Taxable income",
       "points": [
         {
           "anchor": "ti",
           "via": "e_extra_ti",
           "title": "$22,250",
           "text": "$38,000 of AGI minus the $15,750 standard deduction is $22,250 of taxable income.",
-          "caption": "Step 9: taxable income is $22,250."
+          "caption": "Step 10: taxable income is $22,250."
         }
       ]
     },
     {
-      "title": "10 · The tax",
+      "title": "11 · The tax",
       "points": [
         {
           "anchor": "tent",
           "via": "e_ti_tent",
           "title": "$2,435 from the Tax Table",
           "text": "By the rate schedule, 10% of the first $11,925 is $1,192.50, and 12% of the remaining $10,325 is $1,239, for $2,431.50. Avery's taxable income is under $100,000, so Avery uses the 2025 Tax Table instead; it taxes the middle of the $22,250 to $22,300 band and shows $2,435. Avery's top rate is 12%.",
-          "caption": "Step 10: the tax is $2,435."
+          "caption": "Step 11: the tax is $2,435."
         }
       ]
     },
     {
-      "title": "11 · Credits and other taxes",
+      "title": "12 · Credits and other taxes",
       "action": "parallel",
       "points": [
         {
           "anchor": "nref",
           "via": "e_tent_nref",
           "title": "No credits",
-          "text": "Avery has no children, no education costs this year and too much income for the earned income credit of a worker without children.",
+          "text": "Avery has no children and no education costs this year, so there are no nonrefundable credits.",
           "caption": "No nonrefundable credits."
+        },
+        {
+          "anchor": "other",
+          "via": "e_nref_other",
+          "title": "No other taxes",
+          "text": "No self-employment or other Schedule 2 taxes, so nothing is added.",
+          "caption": "Nothing to add."
         },
         {
           "anchor": "total",
           "via": "e_other_total",
           "title": "Total tax: $2,435",
           "text": "Avery has no self-employment income or other taxes, so total tax is $2,435.",
-          "caption": "Step 11: total tax is $2,435."
+          "caption": "Step 12: total tax is $2,435."
         }
       ]
     },
     {
-      "title": "12 · Payments and the refund",
+      "title": "13 · Payments and the refund",
       "action": "parallel",
       "points": [
         {
           "anchor": "paid",
           "via": "e_total_paid",
           "title": "$3,000 withheld",
-          "text": "Avery's employer withheld $3,000 of federal income tax during the year.",
+          "text": "Avery's employer withheld $3,000 of federal income tax during the year. Avery has no refundable credits; at $38,000 Avery earns too much for the earned income credit of a worker without children.",
           "caption": "Payments are $3,000."
         },
         {
@@ -182,12 +200,12 @@
           "via": "e_settle_yes",
           "title": "$565 refund",
           "text": "$3,000 minus $2,435 is a $565 refund.",
-          "caption": "Step 12: Avery gets $565 back."
+          "caption": "Step 13: Avery gets $565 back."
         }
       ]
     },
     {
-      "title": "13 · A $500 deduction or a $500 credit?",
+      "title": "14 · A $500 deduction or a $500 credit?",
       "action": "parallel",
       "points": [
         {

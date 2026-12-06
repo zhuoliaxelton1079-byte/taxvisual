@@ -10,19 +10,10 @@
     "legend": {
       "entries": {
         "external": {
-          "label": "Information return"
-        },
-        "backend": {
-          "label": "Income schedule"
-        },
-        "frontend": {
-          "label": "Deduction form"
-        },
-        "messagebus": {
-          "label": "Tax, credit or payment form"
+          "label": "Start: facts or question"
         },
         "cloud": {
-          "label": "Form 1040 lines"
+          "label": "Form, line or notice"
         }
       }
     }
@@ -51,18 +42,18 @@
       "lane": "src",
       "col": 0,
       "type": "external",
-      "icon": "none",
+      "icon": "external",
       "label": "Form W-2 and Forms 1099",
       "sublabel": "wages, interest, dividends",
-      "tag": "W-2 box 1, 1099-INT, 1099-DIV",
-      "explanation": "Employers and payers send these information returns to the taxpayer and the IRS. Form W-2, box 1 wages go on Form 1040, line 1a. Taxable interest from Form 1099-INT goes on line 2b, ordinary dividends from Form 1099-DIV on line 3b, and retirement distributions on lines 4b and 5b. Schedule B lists interest and dividends when either is over $1,500. Avery: a W-2 with $40,000 in box 1 and $3,000 of federal income tax withheld in box 2."
+      "tag": "which Form 1040 line?",
+      "explanation": "Employers and payers send these information returns to the taxpayer and the IRS. Form W-2, box 1 wages go on Form 1040, line 1a. Taxable interest from Form 1099-INT goes on line 2b, ordinary dividends from Form 1099-DIV on line 3b, and retirement distributions on lines 4b and 5b. Schedule B lists interest and dividends when either is over $1,500. Avery: a W-2 with $40,000 in box 1 and $3,000 of federal income tax withheld in box 2. The chart follows each amount to one question: which Form 1040 line does it reach, and how do those lines lead to a refund or an amount owed?"
     },
     {
       "id": "s1p1",
       "lane": "src",
       "col": 1,
-      "type": "backend",
-      "icon": "none",
+      "type": "cloud",
+      "icon": "messagebus",
       "label": "Schedule 1, Part I",
       "sublabel": "additional income",
       "tag": "lines 1–10",
@@ -72,8 +63,8 @@
       "id": "s1p2",
       "lane": "src",
       "col": 2,
-      "type": "backend",
-      "icon": "none",
+      "type": "cloud",
+      "icon": "messagebus",
       "label": "Schedule 1, Part II",
       "sublabel": "adjustments to income",
       "tag": "lines 11–26",
@@ -83,8 +74,8 @@
       "id": "schA",
       "lane": "src",
       "col": 3,
-      "type": "frontend",
-      "icon": "none",
+      "type": "cloud",
+      "icon": "messagebus",
       "label": "Schedule A",
       "sublabel": "itemized deductions",
       "tag": "line 17 to 1040 line 12e",
@@ -94,8 +85,8 @@
       "id": "s1a",
       "lane": "src",
       "col": 4,
-      "type": "frontend",
-      "icon": "none",
+      "type": "cloud",
+      "icon": "messagebus",
       "label": "Form 8995 and Schedule 1-A",
       "sublabel": "QBI and new deductions",
       "tag": "to 1040 lines 13a, 13b",
@@ -106,7 +97,7 @@
       "lane": "p1",
       "col": 0,
       "type": "cloud",
-      "icon": "none",
+      "icon": "messagebus",
       "label": "Lines 1a–7a: income",
       "sublabel": "wages, interest, gains",
       "tag": "Form 1040, page 1",
@@ -117,18 +108,18 @@
       "lane": "p1",
       "col": 1,
       "type": "cloud",
-      "icon": "none",
+      "icon": "messagebus",
       "label": "Line 9: total income",
       "sublabel": "adds lines 1z through 8",
       "tag": "Form 1040, page 1",
-      "explanation": "Line 9 adds lines 1z, 2b, 3b, 4b, 5b, 6b, 7a and 8. This is gross income in the formula, with business and rental income entering at net. Avery: $40,000."
+      "explanation": "Line 9 adds lines 1z, 2b, 3b, 4b, 5b, 6b, 7a and 8. It is the closest line to gross income in the formula: business and rental income enter at net, and a net capital loss is limited to $3,000. Avery: $40,000."
     },
     {
       "id": "l11",
       "lane": "p1",
       "col": 2,
       "type": "cloud",
-      "icon": "none",
+      "icon": "messagebus",
       "label": "Line 11a: AGI",
       "sublabel": "line 9 minus line 10",
       "tag": "Form 1040, page 1",
@@ -139,7 +130,7 @@
       "lane": "p1",
       "col": 3,
       "type": "cloud",
-      "icon": "none",
+      "icon": "messagebus",
       "label": "Line 12e: deduction",
       "sublabel": "standard or Schedule A",
       "tag": "Form 1040, page 2",
@@ -150,7 +141,7 @@
       "lane": "p1",
       "col": 4,
       "type": "cloud",
-      "icon": "none",
+      "icon": "messagebus",
       "label": "Line 15: taxable income",
       "sublabel": "line 11b minus line 14",
       "tag": "Form 1040, page 2",
@@ -161,7 +152,7 @@
       "lane": "p2",
       "col": 4,
       "type": "cloud",
-      "icon": "none",
+      "icon": "messagebus",
       "label": "Line 16: tax",
       "sublabel": "Tax Table or a worksheet",
       "tag": "Form 1040, lines 16–18",
@@ -172,7 +163,7 @@
       "lane": "p2",
       "col": 3,
       "type": "cloud",
-      "icon": "none",
+      "icon": "messagebus",
       "label": "Lines 19–22: credits",
       "sublabel": "line 22 not below zero",
       "tag": "Form 1040, page 2",
@@ -183,7 +174,7 @@
       "lane": "p2",
       "col": 2,
       "type": "cloud",
-      "icon": "none",
+      "icon": "messagebus",
       "label": "Line 24: total tax",
       "sublabel": "line 22 plus line 23",
       "tag": "Form 1040, page 2",
@@ -194,7 +185,7 @@
       "lane": "p2",
       "col": 1,
       "type": "cloud",
-      "icon": "none",
+      "icon": "messagebus",
       "label": "Line 34 or line 37",
       "sublabel": "refund or amount owed",
       "tag": "Form 1040, page 2",
@@ -205,7 +196,7 @@
       "lane": "p2",
       "col": 0,
       "type": "cloud",
-      "icon": "none",
+      "icon": "messagebus",
       "label": "Line 33: total payments",
       "sublabel": "lines 25d, 26 and 32",
       "tag": "Form 1040, page 2",
@@ -215,8 +206,8 @@
       "id": "cred",
       "lane": "sch2",
       "col": 3,
-      "type": "messagebus",
-      "icon": "none",
+      "type": "cloud",
+      "icon": "messagebus",
       "label": "Schedule 8812, Schedule 3",
       "sublabel": "nonrefundable credits",
       "tag": "to 1040 lines 19, 20",
@@ -226,8 +217,8 @@
       "id": "s2",
       "lane": "sch2",
       "col": 2,
-      "type": "messagebus",
-      "icon": "none",
+      "type": "cloud",
+      "icon": "messagebus",
       "label": "Schedule 2",
       "sublabel": "additional taxes",
       "tag": "line 3 to 17; line 21 to 23",
@@ -237,8 +228,8 @@
       "id": "payw",
       "lane": "sch2",
       "col": 0,
-      "type": "messagebus",
-      "icon": "none",
+      "type": "cloud",
+      "icon": "messagebus",
       "label": "Withholding and credits",
       "sublabel": "W-2 box 2, refundable credits",
       "tag": "to 1040 lines 25a–31",
@@ -361,7 +352,8 @@
       "items": [
         "Line numbers are from the 2025 Form 1040 and its schedules.",
         "New for 2025: line 7 is split into 7a and 7b, line 11 into 11a and 11b, line 12 into the 12a to 12d check boxes and the 12e amount, line 13b and Schedule 1-A carry the new deductions, and line 30 is the refundable adoption credit.",
-        "The IRS renumbers lines from time to time, so check the current year's forms before relying on a line number."
+        "The IRS renumbers lines from time to time, so check the current year's forms before relying on a line number.",
+        "The 2026 Form 1040 swaps lines 13a and 13b and splits lines 24 and 32. Use the 2025 form (irs.gov/pub/irs-prior) with this chart."
       ]
     },
     {

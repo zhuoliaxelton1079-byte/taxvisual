@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Business and a State Income Tax | TaxVisual</title>
+<title>Multistate Business: Can This State Tax It, and How Much? | TaxVisual</title>
 <meta name="description" content="Run a business through one state&#x27;s rules in order: nexus (physical presence, then economic nexus), P.L. 86-272, sourcing each sale (goods, throwback, services by market or cost of performance), the apportionment formula, the tax and any credit for another state&#x27;s tax. The worked example shows one sale that two states each count in full. The calculator applies two made-up states&#x27; formulas, sourcing and throwback rules to one business and flags when their shares add to more or less than 100 percent.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
 <script>document.documentElement.classList.add('js');</script>
@@ -58,14 +58,6 @@
   }
 
   .panel[hidden]{ display: none; }
-
-  .page-header .scope-line{
-    margin: var(--space-4) 0 0;
-    font-size: var(--text-sm);
-    line-height: 1.5;
-    color: var(--muted);
-    max-width: var(--measure);
-  }
 
   .embed-note{
     display: flex;
@@ -192,9 +184,8 @@
   <main id="main">
     <div class="container page-header">
       <p class="eyebrow"><a href="../index.html">Tools</a> &middot; Rule Flowcharts</p>
-      <h1>A Business and a State Income Tax</h1>
-      <p>A business that sells across state lines asks the same questions about each state: can the state tax it, does federal law protect it, and what share of its income belongs to that state. Each box asks one yes/no question, and you can click any box to read its rule. States write their own rules, so the answers can differ from state to state. Open the calculator to put two states side by side and see whether their shares add to 100 percent.</p>
-      <p class="scope-line">Scope: state net income tax for a business with sales in more than one state, in the order nexus, P.L. 86-272, sourcing, apportionment, tax and credit. The calculator covers nexus, P.L. 86-272, sourcing, throwback and the three common formulas for two made-up states, and leaves out rates and credits. Not modelled: elective pass-through entity taxes and the federal limit on the state tax deduction, nonresident withholding and composite returns, combined reporting, local and gross receipts taxes, and any real state's rates or thresholds. There is no annual figure. Example amounts, states and rates are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
+      <h1>Multistate Business: Can This State Tax It, and How Much?</h1>
+      <p>Whether a state can tax a business's income, and how much of it.</p>
     </div>
 
     <div class="container page-body">
@@ -214,7 +205,7 @@
           <a href="flowchart/rule.html" target="_blank" rel="noopener">Open full screen &rarr;</a>
         </p>
         <iframe class="embed-frame" data-src="flowchart/rule.html"
-                title="Flowchart: A Business and a State Income Tax"></iframe>
+                title="Flowchart: Multistate Business: Can This State Tax It, and How Much?"></iframe>
       </section>
 
       <section class="panel" role="tabpanel" id="panel-example" aria-labelledby="tab-example" tabindex="0" hidden>
@@ -308,6 +299,8 @@
           <p class="calc-scope">How it works. A state has nexus if the business has property or payroll there, does work there or ships goods from there, or if you say it meets the state's economic nexus test. P.L. 86-272 (15 U.S.C. § 381) still applies when nexus comes from economic presence. It bars a net income tax when the business's only activity in the state is asking for orders for tangible goods, with the orders approved and the goods shipped from outside the state. The calculator applies it whenever every contact with the state is a sale of goods shipped in from outside. The law allows property used only to solicit orders, but the calculator treats any property in the state as ending the protection. Shipping goods from the state also ends it. P.L. 86-272 protects only sales of tangible goods. It does not cover services, intangibles or taxes other than net income taxes, so doing or selling services in the state takes the business outside it. Salespeople who only solicit orders do not end the protection. Salespeople who do more, such as collecting, repairing or approving orders, do (Wisconsin v. Wrigley, 505 U.S. 214 (1992)). Goods are sourced to the state where they are delivered (UDITPA § 16). A state with throwback (many states have none) pulls goods shipped from it back into its own sales when the business cannot be taxed where they are delivered. Services go where the work is done (cost of performance, UDITPA § 17) or where the customer gets the benefit (market). The formulas are sales only; property, payroll and sales equally weighted (original UDITPA § 9); or the same with sales counted twice (the Multistate Tax Commission's 2014 amended § 9). Property is valued at original cost, and rented property at 8 times the annual rent (UDITPA §§ 11 and 12). When the business has no property or no payroll anywhere, most states leave that factor out, and so does the calculator. "Everywhere else" stands for all other states, with one checkbox for all of them. It is assumed to use a single sales factor, so its property and payroll are ignored. Goods are sourced where they are delivered and services by market, with no throwback. Not modelled: throwout, a state with no income tax, combined reporting, nonbusiness income, special industry formulas, hybrid sourcing rules, intangibles, gross receipts and franchise taxes, credits for tax paid to another state, tax rates, pass-through entity tax elections, the finer limits of "solicitation", and § 381(b), under which a corporation incorporated in the taxing state or a resident individual gets no protection. The states and amounts are made up, and there is no annual figure.</p>
         </div>
       </section>
+
+      <p class="scope-line">Scope: state net income tax for a business with sales in more than one state, in the order nexus, P.L. 86-272, sourcing, apportionment, tax and credit. The calculator covers nexus, P.L. 86-272, sourcing, throwback and the three common formulas for two made-up states, and leaves out rates and credits. Not modelled: elective pass-through entity taxes and the federal limit on the state tax deduction, nonresident withholding and composite returns, combined reporting, local and gross receipts taxes, and any real state's rates or thresholds. There is no annual figure. Example amounts, states and rates are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
 
     </div>
   </main>

@@ -63,7 +63,7 @@
           "caption": "Add back the option spread with code B."
         },
         {
-          "anchor": "f3922",
+          "anchor": "f8949",
           "via": "e_3922_8949",
           "title": "ESPP shares: the disqualifying income",
           "text": "Sold six months after purchase, so the sale is disqualifying. Box 4 minus box 5 is $14.50 a share, or $2,900 of ordinary income on 200 shares. On Form 8949: $8,400 minus $5,100 minus $2,900 is a $400 short-term gain.",
@@ -98,7 +98,7 @@
           "anchor": "f6251",
           "via": "e_3921_6251",
           "title": "Line 2i: $30,000",
-          "text": "Box 4 minus box 3, times box 5: ($50 minus $20) times 1,000 is $30,000 on line 2i. Nothing goes on the W-2 or line 1a, because there is no regular tax at exercise.",
+          "text": "Box 4 minus box 3, times box 5: ($50 minus $20) times 1,000 is $30,000 on line 2i. Nothing goes on the W-2 or line 1a, because there is no regular tax at exercise. In the year she sells the ISO shares, line 2k reverses the spread for the AMT.",
           "caption": "The ISO spread goes only to the AMT."
         }
       ]
@@ -138,7 +138,7 @@
           "anchor": "f1040",
           "via": "e_8801_1040",
           "title": "Line 20",
-          "text": "The credit goes to Schedule 3, line 6b, and through Schedule 3, line 8 to Form 1040, line 20. When Priya sells the ISO shares, Form 6251, line 2k reverses the spread for the AMT.",
+          "text": "The credit goes to Schedule 3, line 6b, and through Schedule 3, line 8 to Form 1040, line 20.",
           "caption": "The credit reaches line 20 in a later year."
         }
       ]

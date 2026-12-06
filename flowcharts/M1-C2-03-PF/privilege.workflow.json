@@ -9,49 +9,63 @@
     "output": "flowcharts/_build/M1-C2-03-PF.native.html",
     "legend": {
       "entries": {
+        "external": {
+          "label": "Start: facts or question"
+        },
         "database": {
-          "label": "Decision (yes / no)"
+          "label": "Test (yes / no)"
         },
-        "cloud": {
-          "label": "Privileged"
-        },
-        "security": {
-          "label": "Not privileged"
+        "messagebus": {
+          "label": "Status or category"
         }
       }
     }
   },
   "lanes": [
     {
+      "id": "start",
+      "label": "Is it privileged? (§ 7525)"
+    },
+    {
       "id": "comm",
-      "label": "Who and what"
+      "label": "Who and what (§ 7525(a)(3))"
     },
     {
       "id": "forum",
-      "label": "Where it is used"
+      "label": "Where it is used (§ 7525(a)(2))"
     },
     {
       "id": "excl",
-      "label": "Shelter exclusion"
+      "label": "Shelter exclusion (§ 7525(b))"
     },
     {
       "id": "yes",
-      "label": "Privileged"
+      "label": "Privileged (§ 7525(a))"
     },
     {
       "id": "none",
-      "label": "Not privileged",
-      "variant": "exception"
+      "label": "Not privileged (§ 7525)"
     }
   ],
   "nodes": [
+    {
+      "id": "start",
+      "lane": "start",
+      "col": 0,
+      "type": "external",
+      "icon": "external",
+      "label": "A client communication",
+      "sublabel": "tax advice from an adviser",
+      "tag": "is it privileged?",
+      "explanation": "Start with a communication between a taxpayer and a tax adviser: an email, letter, memo or conversation, who made it, what it is about, and where it might be used. The chart asks one question: is it privileged under IRC § 7525, so that the IRS or a court cannot compel it? Every condition must hold; failing any one means § 7525 gives no protection. The underlying documents and records themselves are never privileged; the chart tests communications."
+    },
     {
       "id": "practitioner",
       "lane": "comm",
       "col": 0,
       "type": "database",
       "icon": "decision",
-      "label": "Start: a tax practitioner?",
+      "label": "A tax practitioner?",
       "sublabel": "CPA, EA, attorney",
       "tag": "§ 7525(a)(3)(A)",
       "explanation": "IRC § 7525 extends the confidentiality protection of the attorney-client privilege to communications between a taxpayer and a federally authorized tax practitioner. That is an individual authorized under federal law to practice before the IRS, whose practice is regulated under 31 U.S.C. § 330 (Circular 230): a CPA, an enrolled agent, an attorney, and, within their limited fields, enrolled actuaries and enrolled retirement plan agents (§ 7525(a)(3)(A)). A friend, a relative, or a bookkeeper with no credential is not one. The practitioner must also be acting as a tax adviser when the communication is made."
@@ -85,7 +99,7 @@
       "type": "database",
       "icon": "decision",
       "label": "A federal tax matter?",
-      "sublabel": "before the IRS or a U.S. court",
+      "sublabel": "IRS or federal tax case",
       "tag": "§ 7525(a)(2)",
       "explanation": "The privilege can be asserted only in a tax matter before the IRS or in a tax proceeding in federal court brought by or against the United States (§ 7525(a)(2)). It gives no protection in a state or local tax audit, before another federal agency such as the SEC, or in a private lawsuit, such as a divorce or a dispute with a business partner. In those settings the same advice from an attorney might still be protected by the attorney-client privilege."
     },
@@ -115,8 +129,8 @@
       "id": "privileged",
       "lane": "yes",
       "col": 4,
-      "type": "cloud",
-      "icon": "success",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Privileged",
       "sublabel": "the IRS can't compel it",
       "tag": "§ 7525(a)",
@@ -126,15 +140,20 @@
       "id": "not_priv",
       "lane": "none",
       "col": 3,
-      "type": "security",
-      "icon": "failure",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Not privileged",
-      "sublabel": "can be compelled",
+      "sublabel": "no § 7525 protection",
       "tag": "§ 7525",
-      "explanation": "The communication can be compelled as evidence. The practitioner may still have a duty not to disclose it voluntarily. IRC § 7216 makes it a crime for a preparer to knowingly or recklessly disclose or use return information without authorization, and professional codes, such as the AICPA Code and state board rules, require confidentiality. Those duties limit what the practitioner may share on their own; they do not stop the IRS or a court from compelling disclosure. A practitioner should explain these limits to the client and not promise protection the law does not give."
+      "explanation": "Section 7525 does not protect the communication. Unless another protection applies (the attorney-client privilege for an attorney's advice, the work-product doctrine, or a state-law accountant privilege), the IRS or a court can compel it. The practitioner may still have a duty not to disclose it voluntarily. IRC § 7216 makes it a crime for a preparer to knowingly or recklessly disclose or use return information without authorization, and professional codes, such as the AICPA Code and state board rules, require confidentiality. Those duties limit what the practitioner may share on their own; they do not stop the IRS or a court from compelling disclosure. A practitioner should explain these limits to the client and not promise protection the law does not give."
     }
   ],
   "edges": [
+    {
+      "id": "e_start_practitioner",
+      "from": "start",
+      "to": "practitioner"
+    },
     {
       "id": "e_prac_yes",
       "from": "practitioner",
@@ -217,13 +236,12 @@
   "cards": [
     {
       "dot": "violet",
-      "title": "Every condition must hold",
+      "title": "Order of the questions",
       "items": [
-        "A federally authorized practitioner, acting as one.",
-        "Tax advice, given and kept in confidence.",
-        "Used in a noncriminal federal tax matter before the IRS or a federal court.",
-        "Not a written communication promoting a tax shelter.",
-        "Fail any one and the communication can be compelled."
+        "Who and what: a federally authorized practitioner, acting as one, giving tax advice in confidence.",
+        "Where: a noncriminal federal tax matter before the IRS or a federal court.",
+        "Then the exclusion: not a written communication promoting a tax shelter.",
+        "Every condition must hold. Fail any one and § 7525 gives no protection."
       ]
     },
     {

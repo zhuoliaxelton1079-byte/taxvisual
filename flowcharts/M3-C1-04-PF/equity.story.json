@@ -1,22 +1,34 @@
 {
   "version": 2,
   "title": "When Is Equity Compensation Taxed?",
-  "intro": "Five common equity awards follow five different tax paths. For each one, the chart shows when the first dollar is taxed, how much is ordinary income, and what basis and holding period the shares carry into a sale. Each decision box asks one question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "intro": "Five common equity awards follow five different tax paths. The chart starts at the top left with one start box, an equity award received for work, which asks when it is taxed and how much is ordinary income. The award type picks a lane, one lane per award, from top to bottom: restricted stock (§ 83), restricted stock units, nonqualified options and SARs, incentive stock options (§ 422) and § 423 purchase plans. Each lane runs left to right from the taxable moment to the sale. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
   "outro": "Restricted stock is taxed at vesting, or at grant with a § 83(b) election. Restricted stock units are taxed when the shares are delivered. Nonqualified options and SARs are taxed at exercise. Incentive stock options and § 423 purchase plans are taxed only at sale, and the holding-period test decides how much, if any, is ordinary income; an incentive stock option's spread also enters the AMT at exercise. In every case the basis is the amount paid plus the ordinary income already taxed, and the holding period starts at the taxable or purchase event.",
   "scenes": [
     {
-      "title": "1 · Start with the award",
+      "title": "1 · The start",
       "points": [
         {
-          "anchor": "start",
-          "title": "Which award?",
-          "text": "Restricted stock (RSA), restricted stock units (RSU), nonqualified options or stock appreciation rights, incentive stock options (ISO), or options under a § 423 employee stock purchase plan (ESPP). Each has its own taxable moment.",
-          "caption": "The award type picks the lane."
+          "anchor": "facts",
+          "title": "Facts and question",
+          "text": "Start with an equity award received for work. The chart asks when it is taxed, and how much is ordinary income or capital gain.",
+          "caption": "When, and how much of each?"
         }
       ]
     },
     {
-      "title": "2 · Restricted stock: the election",
+      "title": "2 · Start with the award",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Which award?",
+          "text": "Restricted stock (RSA), restricted stock units (RSU), nonqualified options or stock appreciation rights, incentive stock options (ISO), or options under a § 423 employee stock purchase plan (ESPP). Each has its own taxable moment. Follow the tax status, not the name: an ISO that fails § 422 takes the nonqualified arrow.",
+          "caption": "The award type picks the lane.",
+          "via": "e_facts_start"
+        }
+      ]
+    },
+    {
+      "title": "3 · Restricted stock: the election",
       "points": [
         {
           "anchor": "elect83b",
@@ -28,14 +40,14 @@
       ]
     },
     {
-      "title": "3 · Taxed at grant or at vesting",
+      "title": "4 · Taxed at grant or at vesting",
       "action": "parallel",
       "points": [
         {
           "anchor": "rsa_grant",
           "via": "e_83b_yes",
           "title": "With the election",
-          "text": "Ordinary income now equals the value at grant minus any price paid. Vesting later adds nothing. The holding period starts at grant. If the shares are later forfeited, the tax paid is not recovered. IRC § 83(b)(1).",
+          "text": "Ordinary income now equals the value at grant minus any price paid. Vesting later adds nothing. The holding period starts at grant. IRC § 83(b)(1).",
           "caption": "Elect: tax the low grant value now."
         },
         {
@@ -48,7 +60,7 @@
       ]
     },
     {
-      "title": "4 · Selling restricted stock",
+      "title": "5 · Selling restricted stock",
       "points": [
         {
           "anchor": "rsa_sale",
@@ -60,7 +72,19 @@
       ]
     },
     {
-      "title": "5 · Restricted stock units",
+      "title": "6 · Forfeited after electing",
+      "points": [
+        {
+          "anchor": "rsa_forfeit",
+          "via": "e_grant_forfeit",
+          "title": "No deduction for the income",
+          "text": "If the employee leaves before vesting, the income taxed at grant brings no deduction. Only the amount paid, if any, is a capital loss. Without the election, a forfeiture has no tax effect. IRC § 83(b)(1); Reg. § 1.83-2(a).",
+          "caption": "The election is a bet on staying."
+        }
+      ]
+    },
+    {
+      "title": "7 · Restricted stock units",
       "action": "parallel",
       "points": [
         {
@@ -80,14 +104,14 @@
       ]
     },
     {
-      "title": "6 · Nonqualified options and SARs",
+      "title": "8 · Nonqualified options and SARs",
       "action": "parallel",
       "points": [
         {
           "anchor": "nqso_ex",
           "via": "e_start_nq",
           "title": "The spread at exercise",
-          "text": "No tax at grant. At exercise, the value of the shares minus the exercise price is ordinary wages, shown in W-2 box 12 with code V. A SAR pays the appreciation directly, and the amount received is wages when paid. IRC §§ 83(e)(3), 451; Reg. § 1.83-7.",
+          "text": "No tax at grant. At exercise, the value of the shares minus the exercise price is ordinary wages, shown in W-2 box 12 with code V. A SAR pays the appreciation directly, and the amount received is wages when paid. IRC §§ 83(e)(3), 451; Reg. § 1.83-7. An ISO that fails § 422 is taxed here too.",
           "caption": "Nonqualified options: taxed at exercise."
         },
         {
@@ -100,7 +124,7 @@
       ]
     },
     {
-      "title": "7 · Incentive stock options at exercise",
+      "title": "9 · Incentive stock options at exercise",
       "points": [
         {
           "anchor": "iso_ex",
@@ -112,7 +136,7 @@
       ]
     },
     {
-      "title": "8 · The ISO holding test",
+      "title": "10 · The ISO holding test",
       "points": [
         {
           "anchor": "iso_test",
@@ -124,7 +148,7 @@
       ]
     },
     {
-      "title": "9 · Qualifying or not",
+      "title": "11 · Qualifying or not",
       "action": "parallel",
       "points": [
         {
@@ -144,7 +168,7 @@
       ]
     },
     {
-      "title": "10 · § 423 stock purchase plans",
+      "title": "12 · § 423 stock purchase plans",
       "points": [
         {
           "anchor": "espp_buy",
@@ -156,7 +180,7 @@
       ]
     },
     {
-      "title": "11 · The ESPP holding test",
+      "title": "13 · The ESPP holding test",
       "points": [
         {
           "anchor": "espp_test",
@@ -168,7 +192,7 @@
       ]
     },
     {
-      "title": "12 · Qualifying or not",
+      "title": "14 · Qualifying or not",
       "action": "parallel",
       "points": [
         {

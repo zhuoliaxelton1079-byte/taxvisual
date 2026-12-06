@@ -5,54 +5,77 @@
   "outro": "The trust's taxable income is $14,900 and its tax is $3,514.50. Sam reports $3,000 of interest from his K-1 and pays $360 on it at 12%. Had the trustee kept everything, taxable income would be $17,900 and the tax $4,609.50. Paying $3,000 out cut the trust's tax by $1,095 and cost Sam $360, a saving of $735. DNI puts the tax on the trust or the beneficiary, never both, and because the trust's brackets are compressed, distributing to a lower-bracket beneficiary costs less tax.",
   "scenes": [
     {
-      "title": "1 · Who is taxed?",
+      "title": "1 · The facts",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "The facts",
+          "text": "The Maple Trust is a complex, irrevocable, non-grantor trust. For 2025 it earned $20,000 of taxable interest and paid $2,000 of trustee fees. The trustee pays $3,000 of the income to Sam, whose marginal rate is 12%, and the trust keeps the rest.",
+          "caption": "Step 1: the facts."
+        }
+      ]
+    },
+    {
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Who is taxed on what?",
+          "text": "Who is taxed on the trust's income, and does paying $3,000 to Sam lower the family's total tax?",
+          "caption": "Step 2: the question."
+        }
+      ]
+    },
+    {
+      "title": "3 · Who is taxed?",
       "points": [
         {
           "anchor": "grantor",
           "title": "Not a grantor trust",
           "text": "The Maple Trust is irrevocable and the grantor keeps no powers over it, so the trust is a separate taxpayer filing Form 1041.",
-          "caption": "Step 1: a separate taxpayer."
+          "caption": "Step 3: a separate taxpayer.",
+          "via": "e_start_grantor"
         }
       ]
     },
     {
-      "title": "2 · Compute DNI",
+      "title": "4 · Compute DNI",
       "points": [
         {
           "anchor": "dni",
           "via": "e_gr_no",
           "title": "DNI is $18,000",
           "text": "Taxable interest of $20,000 less trustee fees of $2,000 gives $18,000. The exemption would be added back, and there are no capital gains or tax-exempt items to adjust.",
-          "caption": "Step 2: DNI is $18,000."
+          "caption": "Step 4: DNI is $18,000."
         }
       ]
     },
     {
-      "title": "3 · Simple or complex?",
+      "title": "5 · Simple or complex?",
       "points": [
         {
           "anchor": "simple",
           "via": "e_dni_s",
           "title": "Complex",
           "text": "The trustee has discretion over income and may pay it out or keep it, so the trust is not required to distribute all income. It is complex, with a $100 exemption.",
-          "caption": "Step 3: complex trust."
+          "caption": "Step 5: complex trust."
         }
       ]
     },
     {
-      "title": "4 · The deduction",
+      "title": "6 · The deduction",
       "points": [
         {
           "anchor": "ded661",
           "via": "e_s_no",
           "title": "$3,000",
           "text": "The deduction is the lesser of the $3,000 paid or DNI of $18,000. The trust deducts $3,000.",
-          "caption": "Step 4: deduction is $3,000."
+          "caption": "Step 6: deduction is $3,000."
         }
       ]
     },
     {
-      "title": "5 · Sam's inclusion",
+      "title": "7 · Sam's inclusion",
       "action": "parallel",
       "points": [
         {
@@ -60,7 +83,7 @@
           "via": "e_661_tier",
           "title": "All tier 2",
           "text": "The trustee chose to pay the $3,000, so it is tier 2. DNI of $18,000 covers it fully.",
-          "caption": "Step 5: all of it is within DNI."
+          "caption": "Step 7: all of it is within DNI."
         },
         {
           "anchor": "ben_incl",
@@ -72,19 +95,19 @@
       ]
     },
     {
-      "title": "6 · The trust's tax",
+      "title": "8 · The trust's tax",
       "points": [
         {
           "anchor": "trust_tax",
           "via": "e_661_tax",
           "title": "Taxable income is $14,900",
           "text": "$20,000 less $2,000 of fees, less the $3,000 deduction, less the $100 exemption leaves $14,900. Tax: 10% of $3,150 is $315, 24% of $8,300 is $1,992, 35% of $3,450 is $1,207.50. The total is $3,514.50.",
-          "caption": "Step 6: the trust owes $3,514.50."
+          "caption": "Step 8: the trust owes $3,514.50."
         }
       ]
     },
     {
-      "title": "7 · Compare with keeping it all",
+      "title": "9 · Compare with keeping it all",
       "action": "parallel",
       "points": [
         {

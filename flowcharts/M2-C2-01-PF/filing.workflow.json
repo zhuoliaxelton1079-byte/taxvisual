@@ -9,39 +9,76 @@
     "output": "flowcharts/_build/M2-C2-01-PF.native.html",
     "legend": {
       "entries": {
-        "database": { "label": "Decision (yes / no)" },
-        "frontend": { "label": "Find the limit" },
-        "cloud": { "label": "Must file" },
-        "backend": { "label": "Should file" },
-        "security": { "label": "No return required" }
+        "external": {
+          "label": "Start: facts or question"
+        },
+        "database": {
+          "label": "Test (yes / no)"
+        },
+        "backend": {
+          "label": "Computation or procedure"
+        },
+        "messagebus": {
+          "label": "Status or category"
+        }
       }
     }
   },
   "lanes": [
-    { "id": "must", "label": "Must file" },
-    { "id": "dep", "label": "Dependent" },
-    { "id": "own", "label": "Not a dependent" },
-    { "id": "other", "label": "Other triggers" },
-    { "id": "none", "label": "Not required", "variant": "exception" }
+    {
+      "id": "start",
+      "label": "Must you file? (§ 6012)"
+    },
+    {
+      "id": "dep",
+      "label": "Dependent (§ 63(c)(5))"
+    },
+    {
+      "id": "must",
+      "label": "Must file (§§ 6012, 6017)"
+    },
+    {
+      "id": "own",
+      "label": "Not a dependent (§ 6012(a))"
+    },
+    {
+      "id": "other",
+      "label": "Other triggers (§ 6017)"
+    },
+    {
+      "id": "none",
+      "label": "Not required (§ 6012)"
+    }
   ],
   "nodes": [
+    {
+      "id": "start",
+      "lane": "start",
+      "col": 0,
+      "type": "external",
+      "icon": "external",
+      "label": "A taxpayer's year",
+      "sublabel": "gross income, status, age",
+      "tag": "must you file a return?",
+      "explanation": "Start with the taxpayer's facts for the year: gross income, filing status, age at year end, whether anyone can claim the taxpayer as a dependent, and any special items such as self-employment earnings or advance premium tax credit payments. The chart asks one question: must this taxpayer file a federal income tax return for the year (IRC §§ 6012, 6017)? When the answer is no, it also asks whether filing anyway would get money back."
+    },
     {
       "id": "claimed",
       "lane": "dep",
       "col": 0,
       "type": "database",
       "icon": "decision",
-      "label": "Start: someone's dependent?",
+      "label": "Someone's dependent?",
       "sublabel": "can anyone claim you?",
       "tag": "§ 6012(a)(1), (f)",
-      "explanation": "Start here. The gross income limits depend first on whether another taxpayer can claim you as a dependent (IRC § 6012(a)(1), (f), which use the smaller standard deduction of § 63(c)(5)). What counts is whether you can be claimed, whether or not anyone actually claims you. A dependent has a smaller standard deduction, so a dependent reaches the filing line at a lower income. The dependency tests are in the Dependents and Filing Status chart."
+      "explanation": "The gross income limits depend first on whether another taxpayer can claim you as a dependent (IRC § 6012(a)(1), (f), which use the smaller standard deduction of § 63(c)(5)). What counts is whether you can be claimed, whether or not anyone actually claims you. One exception: if the only person who could claim you isn't required to file and files only to get back withholding or estimated tax, you are not treated as their dependent (Pub. 501). A dependent has a smaller standard deduction, so a dependent reaches the filing line at a lower income. The dependency tests are in the Dependents and Filing Status chart."
     },
     {
       "id": "dep_limits",
       "lane": "dep",
       "col": 1,
-      "type": "frontend",
-      "icon": "flag",
+      "type": "backend",
+      "icon": "neutral",
       "label": "Use the dependent limits",
       "sublabel": "unearned, earned, gross",
       "tag": "§ 63(c)(5); Pub. 501",
@@ -56,18 +93,18 @@
       "label": "Over any dependent limit?",
       "sublabel": "each tested on its own",
       "tag": "Pub. 501, Table 2",
-      "explanation": "Crossing any one of the limits means the dependent must file. Each limit is tested on its own. A student with $1,500 of interest and no wages must file, because unearned income is over $1,350, while a student with $9,000 of wages and nothing else does not have to. A dependent under every limit still checks the other triggers."
+      "explanation": "Crossing any one of the limits means the dependent must file. Each limit is tested on its own. A student with $1,500 of interest and no wages must file, because unearned income is over $1,350 (unless a parent elects to report it on the parent's return on Form 8814), while a student with $9,000 of wages and nothing else does not have to. A dependent under every limit still checks the other triggers."
     },
     {
       "id": "own_limits",
       "lane": "own",
       "col": 1,
-      "type": "frontend",
-      "icon": "flag",
+      "type": "backend",
+      "icon": "neutral",
       "label": "Find your threshold",
       "sublabel": "by filing status and age",
       "tag": "§ 6012(a)(1), (f); Pub. 501",
-      "explanation": "The threshold is the basic standard deduction for your filing status, plus the extra amount for age 65 or older (IRC § 6012(a)(1), (f); Pub. 501). Blindness does not raise it, and neither does the new seniors deduction. For 2025, using the standard deduction set by P.L. 119-21 (Pub. 501, Table 1): single $15,750 ($17,750 if 65 or older); head of household $23,625 ($25,625); married filing jointly $31,500 ($33,100 if one spouse is 65 or older, $34,700 if both are); qualifying surviving spouse $31,500 ($33,100). Married filing separately is $5 at any age. Age is your age at the end of the year."
+      "explanation": "The threshold is the basic standard deduction for your filing status, plus the extra amount for age 65 or older (IRC § 6012(a)(1), (f); Pub. 501). Blindness does not raise it, and neither does the new seniors deduction. For 2025, using the standard deduction set by P.L. 119-21 (Pub. 501, Table 1): single $15,750 ($17,750 if 65 or older); head of household $23,625 ($25,625); married filing jointly $31,500 ($33,100 if one spouse is 65 or older, $34,700 if both are); qualifying surviving spouse $31,500 ($33,100). Joint filers compare their combined gross income, and the joint figures apply only if the spouses lived together at the end of the year (or on the date a spouse died); otherwise the threshold is $5 at any age. Married filing separately is $5 at any age. Age is your age at the end of the year, and you are treated as 65 the day before your 65th birthday: anyone born before January 2, 1961 counts as 65 or older for 2025."
     },
     {
       "id": "own_test",
@@ -78,7 +115,7 @@
       "label": "Gross income at threshold?",
       "sublabel": "at or above the amount",
       "tag": "§ 61; Pub. 501",
-      "explanation": "Compare gross income with your threshold. Gross income here is all income that isn't exempt from tax, counted before deductions and adjustments. It includes gains, with no netting of losses, and for a business the gross profit before expenses (Schedule C, line 7). It also includes gain from selling your main home, even the part § 121 excludes. Social Security benefits are left out unless you file separately and lived with your spouse during the year, or half your benefits plus your other income, including tax-exempt interest, is over $25,000 ($32,000 if filing jointly) (Pub. 501). Gross income at or above the threshold means you must file."
+      "explanation": "Compare gross income with your threshold. Gross income here is all income that isn't exempt from tax, counted before deductions and adjustments. It includes gains, with no netting of losses, and for a business the gross profit before expenses (Schedule C, line 7). It also includes gain from selling your main home, even the part § 121 excludes. Social Security benefits are left out unless you file separately and lived with your spouse during the year, or half your benefits plus your other income, including tax-exempt interest, is over $25,000 ($32,000 if filing jointly); in that case, include only the taxable part (Pub. 501). Gross income at or above the threshold means you must file."
     },
     {
       "id": "special",
@@ -87,16 +124,16 @@
       "type": "database",
       "icon": "decision",
       "label": "Special tax or trigger?",
-      "sublabel": "SE income, APTC, AMT and more",
+      "sublabel": "self-employment, ACA credit, AMT",
       "tag": "§ 6017; Pub. 501, Table 3",
-      "explanation": "Some returns are required at any income (Pub. 501, Table 3). Net earnings from self-employment of $400 or more (IRC § 6017); net earnings are 92.35% of Schedule C net profit. Advance premium tax credit paid for you, your spouse or a dependent (§ 36B(f)). A special tax reported on Schedule 2, such as the alternative minimum tax, the additional tax on an IRA or other retirement plan, household employment taxes, uncollected Social Security and Medicare tax on tips, or a recapture tax. If household employment taxes or the additional tax on a retirement plan is the only reason, Schedule H or Form 5329 can be filed by itself. Distributions from a health savings account or an Archer MSA. Church employee wages of $108.28 or more. A clean vehicle credit transferred to the dealer."
+      "explanation": "Some returns are required at any income (Pub. 501, Table 3). Net earnings from self-employment of $400 or more (IRC § 6017); net earnings are 92.35% of Schedule C net profit. Advance premium tax credit paid for you, your spouse or a dependent (§ 36B(f)). A special tax reported on Schedule 2, such as the alternative minimum tax, the additional tax on an IRA or other retirement plan, household employment taxes, uncollected Social Security and Medicare tax on tips, or a recapture tax. If household employment taxes or the additional tax on a retirement plan is the only reason, Schedule H or Form 5329 can be filed by itself. Distributions from a health savings account, an Archer MSA or a Medicare Advantage MSA to you (or your spouse, if filing jointly). Church employee wages of $108.28 or more. A clean vehicle credit transferred to the dealer."
     },
     {
       "id": "must",
       "lane": "must",
       "col": 3,
-      "type": "cloud",
-      "icon": "success",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "You must file",
       "sublabel": "a return is required",
       "tag": "§§ 6012, 6017, 6072",
@@ -117,8 +154,8 @@
       "id": "file_anyway",
       "lane": "none",
       "col": 3,
-      "type": "backend",
-      "icon": "neutral",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Not required, but file",
       "sublabel": "the only way to get it back",
       "tag": "§ 6511",
@@ -128,8 +165,8 @@
       "id": "no_return",
       "lane": "none",
       "col": 4,
-      "type": "security",
-      "icon": "failure",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "No return required",
       "sublabel": "for this tax year",
       "tag": "§ 6012",
@@ -137,18 +174,83 @@
     }
   ],
   "edges": [
-    { "id": "e_claim_yes", "from": "claimed", "to": "dep_limits", "label": "yes" },
-    { "id": "e_claim_no", "from": "claimed", "to": "own_limits", "label": "no" },
-    { "id": "e_dep_lim", "from": "dep_limits", "to": "dep_test" },
-    { "id": "e_dep_yes", "from": "dep_test", "to": "must", "label": "yes" },
-    { "id": "e_dep_no", "from": "dep_test", "to": "special", "label": "no" },
-    { "id": "e_own_lim", "from": "own_limits", "to": "own_test" },
-    { "id": "e_own_yes", "from": "own_test", "to": "must", "label": "yes" },
-    { "id": "e_own_no", "from": "own_test", "to": "special", "label": "no" },
-    { "id": "e_spec_yes", "from": "special", "to": "must", "label": "yes" },
-    { "id": "e_spec_no", "from": "special", "to": "refund", "label": "no", "variant": "dashed" },
-    { "id": "e_ref_yes", "from": "refund", "to": "file_anyway", "label": "yes" },
-    { "id": "e_ref_no", "from": "refund", "to": "no_return", "label": "no", "variant": "dashed" }
+    {
+      "id": "e_start_claimed",
+      "from": "start",
+      "to": "claimed"
+    },
+    {
+      "id": "e_claim_yes",
+      "from": "claimed",
+      "to": "dep_limits",
+      "label": "yes"
+    },
+    {
+      "id": "e_claim_no",
+      "from": "claimed",
+      "to": "own_limits",
+      "label": "no"
+    },
+    {
+      "id": "e_dep_lim",
+      "from": "dep_limits",
+      "to": "dep_test"
+    },
+    {
+      "id": "e_dep_yes",
+      "from": "dep_test",
+      "to": "must",
+      "label": "yes"
+    },
+    {
+      "id": "e_dep_no",
+      "from": "dep_test",
+      "to": "special",
+      "label": "no"
+    },
+    {
+      "id": "e_own_lim",
+      "from": "own_limits",
+      "to": "own_test"
+    },
+    {
+      "id": "e_own_yes",
+      "from": "own_test",
+      "to": "must",
+      "label": "yes"
+    },
+    {
+      "id": "e_own_no",
+      "from": "own_test",
+      "to": "special",
+      "label": "no"
+    },
+    {
+      "id": "e_spec_yes",
+      "from": "special",
+      "to": "must",
+      "label": "yes"
+    },
+    {
+      "id": "e_spec_no",
+      "from": "special",
+      "to": "refund",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_ref_yes",
+      "from": "refund",
+      "to": "file_anyway",
+      "label": "yes"
+    },
+    {
+      "id": "e_ref_no",
+      "from": "refund",
+      "to": "no_return",
+      "label": "no",
+      "variant": "dashed"
+    }
   ],
   "cards": [
     {

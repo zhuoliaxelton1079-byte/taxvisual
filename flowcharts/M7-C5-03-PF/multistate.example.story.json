@@ -1,34 +1,57 @@
 {
   "version": 2,
   "title": "Worked Example: One Sale, Two States",
-  "intro": "Pinecrest Consulting Inc. is a C corporation with its office and all of its employees in the made-up state of Alder. It performs one consulting engagement, in Alder, for a customer located in the made-up state of Birch, and bills $1,000,000. Pinecrest's net income from the engagement is $400,000. Alder sources services by cost of performance and Birch by market. Both use a single sales factor, charge no other tax, and give a C corporation no credit for tax paid to another state. Alder's rate is 5 percent and Birch's is 6 percent. Birch's economic nexus threshold is lower than $1,000,000 of sales. All facts and rates are made up. Before you start, make a prediction: what percentages of the income will Alder and Birch each tax, and what do they add to?",
+  "intro": "Pinecrest Consulting Inc. is a C corporation with its office and all of its employees in the made-up state of Alder. It performs one consulting engagement, in Alder, for a customer located in the made-up state of Birch, and bills $1,000,000. This is Pinecrest's only engagement this year, and its apportionable income is $400,000. Alder sources services by cost of performance and Birch by market. Both use a single sales factor, charge no other tax, and give a C corporation no credit for tax paid to another state. Alder's rate is 5 percent and Birch's is 6 percent. Birch's economic nexus threshold is lower than $1,000,000 of sales. All facts and rates are made up. Before you start, make a prediction: what percentages of the income will Alder and Birch each tax, and what do they add to?",
   "outro": "Alder assigns the sale to itself and Birch assigns it to itself, so each state taxes 100 percent of the $400,000. The percentages add to 200 percent. Alder's tax is $20,000 and Birch's is $24,000, a total of $44,000. Had the two states split the income evenly, the total would have been $22,000. The states do not coordinate, and a C corporation has no credit, so the mismatch costs Pinecrest the difference.",
   "scenes": [
     {
-      "title": "1 · Alder: nexus",
+      "title": "1 · The facts",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "The facts",
+          "text": "Pinecrest Consulting Inc., a C corporation, has its office and staff in Alder. It does one $1,000,000 engagement in Alder for a customer in Birch, and its apportionable income is $400,000.",
+          "caption": "Step 1: the facts."
+        }
+      ]
+    },
+    {
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Which state taxes it, and how much?",
+          "text": "Can Alder and Birch each tax Pinecrest's income, and what share does each one take?",
+          "caption": "Step 2: the question."
+        }
+      ]
+    },
+    {
+      "title": "3 · Alder: nexus",
       "points": [
         {
           "anchor": "n_phys",
           "title": "Alder has physical presence",
           "text": "Pinecrest's office and employees are in Alder, so Alder has nexus.",
-          "caption": "Step 1: nexus in Alder."
+          "caption": "Step 3: nexus in Alder.",
+          "via": "e_start_n_phys"
         }
       ]
     },
     {
-      "title": "2 · Alder: P.L. 86-272",
+      "title": "4 · Alder: P.L. 86-272",
       "points": [
         {
           "anchor": "n_272",
           "via": "e_phys_yes",
           "title": "No protection",
           "text": "Pinecrest sells consulting services, not tangible goods, and its staff does the work in Alder. P.L. 86-272 does not apply.",
-          "caption": "Step 2: Pinecrest is not protected."
+          "caption": "Step 4: Pinecrest is not protected."
         }
       ]
     },
     {
-      "title": "3 · Alder: source the sale",
+      "title": "5 · Alder: source the sale",
       "action": "parallel",
       "points": [
         {
@@ -36,7 +59,7 @@
           "via": "e_272_no",
           "title": "Not goods",
           "text": "The engagement is a service, so the tangible goods rule does not apply.",
-          "caption": "Step 3: a service."
+          "caption": "Step 5: a service."
         },
         {
           "anchor": "s_mkt",
@@ -55,7 +78,7 @@
       ]
     },
     {
-      "title": "4 · Alder: the percentage",
+      "title": "6 · Alder: the percentage",
       "action": "parallel",
       "points": [
         {
@@ -63,7 +86,7 @@
           "via": "e_num_form",
           "title": "Single sales factor",
           "text": "Alder uses sales only.",
-          "caption": "Step 4: the formula."
+          "caption": "Step 6: the formula."
         },
         {
           "anchor": "a_sales",
@@ -75,14 +98,15 @@
       ]
     },
     {
-      "title": "5 · Birch: nexus",
+      "title": "7 · Birch: nexus",
       "action": "parallel",
       "points": [
         {
           "anchor": "n_phys",
           "title": "No physical presence in Birch",
           "text": "Pinecrest has no office, employees or property in Birch.",
-          "caption": "Step 5: no physical presence."
+          "caption": "Step 7: no physical presence.",
+          "via": "e_start_n_phys"
         },
         {
           "anchor": "n_econ",
@@ -94,19 +118,19 @@
       ]
     },
     {
-      "title": "6 · Birch: P.L. 86-272",
+      "title": "8 · Birch: P.L. 86-272",
       "points": [
         {
           "anchor": "n_272",
           "via": "e_econ_yes",
           "title": "No protection",
           "text": "The sale is a service, so P.L. 86-272 does not shield Pinecrest in Birch.",
-          "caption": "Step 6: not protected in Birch."
+          "caption": "Step 8: not protected in Birch."
         }
       ]
     },
     {
-      "title": "7 · Birch: source the sale",
+      "title": "9 · Birch: source the sale",
       "action": "parallel",
       "points": [
         {
@@ -114,7 +138,7 @@
           "via": "e_272_no",
           "title": "Not goods",
           "text": "The engagement is a service, so Birch does not use its tangible goods rule.",
-          "caption": "Step 7: a service."
+          "caption": "Step 9: a service."
         },
         {
           "anchor": "s_mkt",
@@ -126,7 +150,7 @@
       ]
     },
     {
-      "title": "8 · Counted again",
+      "title": "10 · Counted again",
       "points": [
         {
           "anchor": "s_num",
@@ -138,14 +162,21 @@
       ]
     },
     {
-      "title": "9 · Birch: the percentage",
+      "title": "11 · Birch: the percentage",
       "action": "parallel",
       "points": [
+        {
+          "anchor": "a_form",
+          "via": "e_num_form",
+          "title": "Single sales factor",
+          "text": "Birch also uses a single sales factor.",
+          "caption": "Birch's formula."
+        },
         {
           "anchor": "a_sales",
           "via": "e_form_yes",
           "title": "Also 100 percent",
-          "text": "Birch also uses a single sales factor and has all of Pinecrest's sales in its factor. Birch's share is 100 percent of $400,000, so the two percentages total 200 percent.",
+          "text": "Birch has all of Pinecrest's sales in its factor. Birch's share is 100 percent of $400,000, so the two percentages total 200 percent.",
           "caption": "Birch taxes all of the income too."
         },
         {
@@ -158,19 +189,19 @@
       ]
     },
     {
-      "title": "10 · The tax",
+      "title": "12 · The tax",
       "points": [
         {
           "anchor": "x_tax",
           "via": "e_pct_tax",
           "title": "Each state applies its rate",
           "text": "Alder: 5 percent of $400,000 is $20,000. Birch: 6 percent of $400,000 is $24,000. The total is $44,000.",
-          "caption": "Step 10: two state taxes."
+          "caption": "Step 12: two state taxes."
         }
       ]
     },
     {
-      "title": "11 · Relief",
+      "title": "13 · Relief",
       "action": "parallel",
       "points": [
         {
@@ -178,7 +209,7 @@
           "via": "e_tax_cred",
           "title": "Credit for the other state's tax?",
           "text": "Both states tax the same $400,000. A C corporation usually has no credit for tax paid to another state, and these states give none, so the answer is no.",
-          "caption": "Step 11: the same income, taxed twice."
+          "caption": "Step 13: the same income, taxed twice."
         },
         {
           "anchor": "x_pay",

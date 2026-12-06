@@ -1,126 +1,54 @@
 {
   "version": 2,
-  "title": "Corporate Distributions: Which Rule?",
-  "intro": "A corporation can give shareholders its own stock, buy stock back, or pay out cash or property. The chart routes each case to the rule that taxes it: § 305 for stock distributions, § 302 for redemptions, and § 301 for everything else, including a redemption that fails the § 302 tests. The last lane shows the corporation's side, which has its own rule. Each decision box asks one yes/no question. Watch each step, then click any box to read the rule.",
-  "outro": "Ask what the shareholder received first. Own stock goes to § 305 and is usually tax-free. A redemption goes through § 318 attribution and the § 302(b) tests, and gets exchange treatment if it passes. Everything else is a § 301 distribution: a dividend up to E&P, then a return of capital against basis, then capital gain. The corporation's side is separate. It recognizes gain on appreciated property and never a loss, whichever way the shareholder is taxed.",
+  "title": "Corporate Distributions: What Is Recognized, and What Basis Results?",
+  "intro": "A corporation can pay cash, distribute other property, distribute its own stock, or buy some of its stock back. The chart starts with those facts and one question for each party: what is recognized, and what basis results. The shareholder route fills the top four lanes, ordered by Code section and most common case first: § 301, then § 302, then § 305. The corporation route fills the bottom two lanes: gain or loss under § 311, then E&P under § 312. Each decision box asks one yes/no question. Watch each step, then click any box to read the rule.",
+  "outro": "For the shareholder, cash or property with no shares given up is a § 301 distribution: a dividend up to E&P, then a return of capital, then capital gain, with a fair market value basis in any property received. A constructive dividend is tested the same way. A buyback goes through § 318 attribution, the § 302(b) tests and § 303. If it passes, it is an exchange, though an individual who owns more than 50% in value cannot deduct a loss. If it fails, the redeemed shares' basis moves to the shares kept and the payment goes to § 301. A stock dividend is usually tax-free, with the old basis spread over the new shares; a § 305(b) exception sends it to § 301. For the corporation, its own stock and cash give no gain or loss, appreciated property gives gain, and no loss is ever recognized. E&P follow the ordinary rules, except that a buyback taxed as an exchange uses only the ratable share and a tax-free stock dividend changes nothing.",
   "scenes": [
     {
-      "title": "1 · Own stock?",
+      "title": "1 · The start",
       "points": [
         {
-          "anchor": "own",
-          "title": "What did the shareholder receive?",
-          "text": "If the corporation distributes more of its own stock, such as a stock dividend or split, § 305 decides the result. If it distributes cash or other property, continue.",
-          "caption": "Start with what was received."
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "A corporation distributes cash, property or its own stock, or buys back stock. Ask what each party recognizes, and what basis the shareholder takes in what was received. Two arrows leave this box: one for the shareholder, one for the corporation.",
+          "caption": "One set of facts, two parties."
         }
       ]
     },
     {
-      "title": "2 · Is a § 305(b) exception present?",
-      "action": "parallel",
+      "title": "2 · Cash or property?",
       "points": [
         {
-          "anchor": "exc305",
-          "via": "e_own_yes",
-          "title": "The exceptions",
-          "text": "A cash option, a disproportionate distribution, common to some shareholders and preferred to others, a distribution on preferred stock, and convertible preferred stock are taxable (IRC § 305(b)).",
-          "caption": "Any exception makes it taxable."
-        },
-        {
-          "anchor": "tax305",
-          "via": "e_exc_yes",
-          "title": "Taxed under § 301",
-          "text": "The value of the stock is a § 301 distribution, so it is a dividend up to E&P. It is not a buyback, so the next box sends it on to § 301.",
-          "caption": "Then follow the § 301 lane."
+          "anchor": "cp",
+          "via": "e_q_sh",
+          "title": "No shares given up",
+          "text": "If the shareholder receives cash or other property on its stock and gives up no shares, it is a § 301 distribution. The corporation's own stock is not property here (IRC § 317(a)).",
+          "caption": "The most common case comes first."
         }
       ]
     },
     {
-      "title": "3 · The usual stock dividend",
-      "points": [
-        {
-          "anchor": "nt305",
-          "via": "e_exc_no",
-          "title": "Not taxable",
-          "text": "The old basis is spread over the old and new shares by relative value (IRC § 307(a)). The corporation has no gain or loss, and its E&P does not change.",
-          "caption": "Total basis does not change."
-        }
-      ]
-    },
-    {
-      "title": "4 · Stock bought back?",
-      "points": [
-        {
-          "anchor": "red",
-          "via": "e_own_no",
-          "title": "A redemption is a distribution",
-          "text": "If the corporation acquires its own stock for property, § 302 tests the redemption (IRC § 317(b)). If not, the distribution goes straight to § 301.",
-          "caption": "A buyback gets its own tests."
-        }
-      ]
-    },
-    {
-      "title": "5 · Attribution, then the tests",
-      "action": "parallel",
-      "points": [
-        {
-          "anchor": "attr",
-          "via": "e_red_yes",
-          "title": "Count constructive ownership",
-          "text": "Add the stock owned by a spouse, children, grandchildren and parents, and by related entities, before testing (IRC § 318).",
-          "caption": "Attribution first."
-        },
-        {
-          "anchor": "tests",
-          "via": "e_attr_tests",
-          "title": "Four tests",
-          "text": "Not essentially equivalent to a dividend, substantially disproportionate, complete termination, or a partial liquidation (IRC § 302(b)).",
-          "caption": "One test is enough."
-        }
-      ]
-    },
-    {
-      "title": "6 · Estate redemptions",
-      "action": "parallel",
-      "points": [
-        {
-          "anchor": "estate",
-          "via": "e_tests_no",
-          "title": "Section 303",
-          "text": "A redemption to pay death taxes and estate expenses is an exchange up to those amounts, if the stock is more than 35% of the adjusted gross estate (IRC § 303). Any amount above that is tested under § 301.",
-          "caption": "The last chance for exchange treatment."
-        },
-        {
-          "anchor": "exch",
-          "via": "e_tests_yes",
-          "title": "Sale or exchange",
-          "text": "Gain or loss is the amount received less stock basis. Basis is recovered (IRC § 302(a)).",
-          "caption": "A pass gives exchange treatment."
-        }
-      ]
-    },
-    {
-      "title": "7 · A § 301 distribution: E&P",
+      "title": "3 · A § 301 distribution: E&P",
       "action": "parallel",
       "points": [
         {
           "anchor": "ep",
-          "via": "e_red_no",
+          "via": "e_cp_yes",
           "title": "E&P is a ceiling",
-          "text": "A distribution is a dividend to the extent of current E&P, then accumulated E&P (IRC § 316(a)). A redemption that fails § 302 and § 303 lands here too (§ 302(d)).",
+          "text": "A distribution is a dividend to the extent of current E&P, then accumulated E&P (IRC § 316(a)). The amount is the cash plus the value of any property, less any liability the shareholder takes on.",
           "caption": "Current E&P first."
         },
         {
           "anchor": "div",
           "via": "e_ep_yes",
           "title": "All a dividend",
-          "text": "If E&P covers the whole amount, all of it is a dividend and the stock basis does not change.",
+          "text": "If E&P covers the whole amount, all of it is a dividend and the stock basis does not change. Property received takes its fair market value as basis (§ 301(d)).",
           "caption": "E&P covers everything."
         }
       ]
     },
     {
-      "title": "8 · Past E&P",
+      "title": "4 · Past E&P",
       "action": "parallel",
       "points": [
         {
@@ -140,7 +68,7 @@
       ]
     },
     {
-      "title": "9 · Return of capital or gain",
+      "title": "5 · Return of capital or gain",
       "action": "parallel",
       "points": [
         {
@@ -160,34 +88,187 @@
       ]
     },
     {
-      "title": "10 · The corporation: property or cash",
+      "title": "6 · A constructive dividend",
+      "points": [
+        {
+          "anchor": "cdiv",
+          "title": "A disguised distribution",
+          "text": "A bargain sale to a shareholder, excess pay or rent, a loan that will not be repaid, or paying a shareholder's personal bills can all be distributions. The benefit goes through the same E&P test, and the corporation's side follows the corporation route.",
+          "caption": "Same § 301 steps."
+        }
+      ]
+    },
+    {
+      "title": "7 · Own stock, or a buyback?",
+      "points": [
+        {
+          "anchor": "own",
+          "via": "e_cp_no",
+          "title": "Shares given up, or new shares received",
+          "text": "If the answer to the first question was no, the shareholder either received the corporation's own stock (§ 305) or gave up shares for cash or property. Giving up shares is a redemption (IRC § 317(b)).",
+          "caption": "Two less common cases."
+        }
+      ]
+    },
+    {
+      "title": "8 · Attribution, then the tests",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "attr",
+          "via": "e_own_no",
+          "title": "Count constructive ownership",
+          "text": "Add the stock owned by a spouse, children, grandchildren and parents, and by related entities, before testing (IRC § 318).",
+          "caption": "Attribution first."
+        },
+        {
+          "anchor": "tests",
+          "via": "e_attr_tests",
+          "title": "Four tests",
+          "text": "Not essentially equivalent to a dividend, substantially disproportionate, complete termination, or a partial liquidation (IRC § 302(b)).",
+          "caption": "One test is enough."
+        }
+      ]
+    },
+    {
+      "title": "9 · A § 303 redemption",
+      "points": [
+        {
+          "anchor": "estate",
+          "via": "e_tests_no",
+          "title": "Stock redeemed to pay death taxes",
+          "text": "A redemption from an estate or heir is an exchange up to the death taxes and estate expenses, if the stock is more than 35% of the adjusted gross estate (IRC § 303). Any amount above that is tested under § 302, then § 301.",
+          "caption": "The last chance for exchange treatment."
+        }
+      ]
+    },
+    {
+      "title": "10 · A loss to a related owner?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "l267",
+          "via": "e_tests_yes",
+          "title": "Section 267",
+          "text": "A loss on the exchange is disallowed if the shareholder is an individual who owns more than 50% of the stock in value, counting family and related entities (IRC § 267(a)(1), (b)(2)). The § 302(c)(2) family waiver does not apply here.",
+          "caption": "§ 267 stops losses, not gains."
+        },
+        {
+          "anchor": "exch",
+          "via": "e_267_no",
+          "title": "Exchange: gain or loss",
+          "text": "Gain or loss is the amount received less the basis of the shares redeemed (IRC § 302(a)). Property received takes its fair market value as basis, and the shares still held keep their basis.",
+          "caption": "Basis is recovered."
+        },
+        {
+          "anchor": "disallow",
+          "via": "e_267_yes",
+          "title": "Loss disallowed",
+          "text": "The loss is not deductible, but the redemption is still an exchange and property received still takes a fair market value basis.",
+          "caption": "No deduction for the loss."
+        }
+      ]
+    },
+    {
+      "title": "11 · A failed redemption",
+      "points": [
+        {
+          "anchor": "shift",
+          "via": "e_est_no",
+          "title": "Basis moves to the kept shares",
+          "text": "A redemption that fails § 302 and § 303 is a § 301 distribution (IRC § 302(d)). The basis of the redeemed shares is added to the shares the shareholder keeps, or to a related person's shares if none are left (Reg. § 1.302-2(c)). The payment then goes back up to the E&P test.",
+          "caption": "Basis is not lost."
+        }
+      ]
+    },
+    {
+      "title": "12 · Is a § 305(b) exception present?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "exc305",
+          "via": "e_own_yes",
+          "title": "The exceptions",
+          "text": "A cash option, a disproportionate distribution, preferred stock to some common shareholders and common to others, a distribution on preferred stock, and convertible preferred stock are taxable (IRC § 305(b)).",
+          "caption": "Any exception makes it taxable."
+        },
+        {
+          "anchor": "tax305",
+          "via": "e_exc_yes",
+          "title": "Taxed under § 301",
+          "text": "The value of the stock or rights is a § 301 distribution, and that value becomes the new shares' basis. The arrow goes back up to the E&P test.",
+          "caption": "Then the § 301 steps."
+        }
+      ]
+    },
+    {
+      "title": "13 · The usual stock dividend",
+      "points": [
+        {
+          "anchor": "nt305",
+          "via": "e_exc_no",
+          "title": "Not taxable",
+          "text": "The old basis is spread over the old and new shares by relative value (IRC § 307(a)), and the holding period carries over.",
+          "caption": "Total basis does not change."
+        }
+      ]
+    },
+    {
+      "title": "14 · The corporation: its own stock?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "cown",
+          "via": "e_q_corp",
+          "title": "A separate route",
+          "text": "The corporation's gain or loss depends on what it distributes, not on how the shareholder is taxed. Start here for every distribution, including a buyback and a constructive dividend.",
+          "caption": "Two parties, two answers."
+        },
+        {
+          "anchor": "cstock",
+          "via": "e_cown_yes",
+          "title": "Stock: no gain or loss",
+          "text": "Distributing its own stock or rights gives the corporation no gain or loss (IRC § 311(a)(1)).",
+          "caption": "Its own stock is never a gain."
+        }
+      ]
+    },
+    {
+      "title": "15 · The corporation: property or cash",
       "action": "parallel",
       "points": [
         {
           "anchor": "prop",
-          "title": "A separate test",
-          "text": "The corporation's result depends on what it distributes, not on how the shareholder is taxed. A redemption is a distribution, so it uses the same test.",
-          "caption": "Two sides, two answers.",
-          "via": "e_own_corp"
+          "via": "e_cown_no",
+          "title": "Property or cash",
+          "text": "Anything other than its own stock goes to the property test. A buyback paid in property uses the same test.",
+          "caption": "Then property or cash."
         },
         {
           "anchor": "cash",
           "via": "e_prop_no",
           "title": "Cash",
-          "text": "No gain or loss. E&P falls by the cash (IRC § 312(a)(1)).",
+          "text": "Paying cash gives no gain or loss. The E&P lane below decides how E&P change.",
           "caption": "Cash has no gain."
         }
       ]
     },
     {
-      "title": "11 · Appreciated or loss property",
+      "title": "16 · Appreciated or loss property",
       "action": "parallel",
       "points": [
+        {
+          "anchor": "fmv",
+          "via": "e_prop_yes",
+          "title": "Value against basis",
+          "text": "Compare the property's value with the corporation's basis in it.",
+          "caption": "Gain only, never a loss."
+        },
         {
           "anchor": "cgain",
           "via": "e_fmv_yes",
           "title": "Gain recognized",
-          "text": "Property worth more than its basis produces gain, as if sold (IRC § 311(b)). This applies to property redemptions whichever way § 302 treats the shareholder.",
+          "text": "Property worth more than its basis produces gain, as if sold (IRC § 311(b)). This applies to a buyback whichever way § 302 treats the shareholder.",
           "caption": "Gain, as if sold."
         },
         {
@@ -200,14 +281,42 @@
       ]
     },
     {
-      "title": "12 · E&P effect",
+      "title": "17 · E&P: a redemption taxed as an exchange?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "rex",
+          "via": "e_cgain_rex",
+          "title": "The one test that looks at the shareholder",
+          "text": "An ordinary dividend answers no. A buyback that § 302 or § 303 treats as an exchange answers yes.",
+          "caption": "Ask how the shareholder was taxed."
+        },
+        {
+          "anchor": "rep",
+          "via": "e_rex_yes",
+          "title": "Ratable share",
+          "text": "E&P fall only by the redeemed shares' ratable share, but not by more than the amount paid (IRC § 312(n)(7)). The corporation cannot deduct its buyback costs (§ 162(k)).",
+          "caption": "A smaller E&P reduction."
+        }
+      ]
+    },
+    {
+      "title": "18 · E&P: the ordinary rules",
+      "action": "parallel",
       "points": [
         {
           "anchor": "cep",
-          "via": "e_cgain_ep",
+          "via": "e_rex_no",
           "title": "Net reduction",
-          "text": "E&P rises by any gain and falls by the value or basis of the property, adjusted for liabilities the shareholder assumes (IRC § 312). A distribution cannot make E&P negative.",
-          "caption": "E&P is a measure of dividend capacity."
+          "text": "E&P rise by any gain and fall by the cash or the property's value or basis, less any liability the shareholder takes on (IRC § 312(a), (b), (c)). A distribution cannot make E&P negative.",
+          "caption": "E&P measure dividend capacity."
+        },
+        {
+          "anchor": "stkep",
+          "via": "e_cstock_ep",
+          "title": "Stock dividends",
+          "text": "A tax-free stock dividend leaves E&P unchanged (IRC § 312(d)(1)). A taxable one reduces E&P by the stock's value.",
+          "caption": "Only taxable stock counts."
         }
       ]
     }

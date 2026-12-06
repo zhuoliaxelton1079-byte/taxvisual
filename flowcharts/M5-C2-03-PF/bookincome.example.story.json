@@ -5,18 +5,41 @@
   "outro": "Line 28 income is $710,000. The DRD is $65,000, which leaves $645,000. The NOL deduction is limited to 80% of that, $516,000, so taxable income is $129,000 and the tax is $27,090. The tax-exempt interest never reverses, but the depreciation does. The NOL does not erase the income, because the 80% limit is measured on income after the DRD. The unused $184,000 carries forward.",
   "scenes": [
     {
-      "title": "1 · Sort the items",
+      "title": "1 · The facts",
       "points": [
         {
-          "anchor": "diff",
-          "title": "Five items differ",
-          "text": "Fines, the warranty accrual, tax-exempt interest, extra depreciation and federal income tax expense differ between book and tax. The $10,000 of charitable contributions is under the limit, as step 5 checks, so it needs no adjustment.",
-          "caption": "Step 1: each item is tested separately."
+          "anchor": "start",
+          "title": "The facts",
+          "text": "Maple Ridge Supply Inc. is a calendar-year C corporation with $4 million of total assets. Its 2025 books show net income of $640,000, with federal income tax expense, fines, a warranty accrual, tax-exempt interest, extra tax depreciation, $100,000 of dividends from a 25%-owned domestic company and a $700,000 NOL carryover from 2022.",
+          "caption": "Step 1: the facts."
         }
       ]
     },
     {
-      "title": "2 · Reverse or not",
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Taxable income and tax?",
+          "text": "What is Maple Ridge's taxable income for 2025, and what is its tax?",
+          "caption": "Step 2: the question."
+        }
+      ]
+    },
+    {
+      "title": "3 · Sort the items",
+      "points": [
+        {
+          "anchor": "diff",
+          "title": "Five items differ",
+          "text": "Fines, the warranty accrual, tax-exempt interest, extra depreciation and federal income tax expense differ between book and tax. The $10,000 of charitable contributions is under the limit, as step 7 checks, so it needs no adjustment.",
+          "caption": "Step 3: each item is tested separately.",
+          "via": "e_start_diff"
+        }
+      ]
+    },
+    {
+      "title": "4 · Reverse or not",
       "action": "parallel",
       "points": [
         {
@@ -24,43 +47,43 @@
           "via": "e_tim_yes",
           "title": "Temporary items",
           "text": "The warranty accrual and the extra tax depreciation reverse: the warranty cost is deducted when paid, and book depreciation exceeds tax depreciation in later years.",
-          "caption": "Step 2: timing differences."
+          "caption": "Step 4: timing differences."
         },
         {
           "anchor": "perm",
           "via": "e_tim_no",
           "title": "Permanent items",
           "text": "The tax-exempt interest, the fines and the federal income tax expense never reverse. The tax-exempt interest stays out of taxable income for good.",
-          "caption": "Step 2: the interest does not reverse."
+          "caption": "Step 4: the interest does not reverse."
         }
       ]
     },
     {
-      "title": "3 · Add the unfavorable items",
+      "title": "5 · Add the unfavorable items",
       "points": [
         {
           "anchor": "add",
           "via": "e_dir_yes",
           "title": "Add $180,000",
           "text": "Add federal income tax $140,000, fines $10,000 and the warranty accrual $30,000. Total added: $180,000.",
-          "caption": "Step 3: add $180,000."
+          "caption": "Step 5: add $180,000."
         }
       ]
     },
     {
-      "title": "4 · Subtract the favorable items",
+      "title": "6 · Subtract the favorable items",
       "points": [
         {
           "anchor": "subtract",
           "via": "e_dir_no",
           "title": "Subtract $110,000",
           "text": "Subtract tax-exempt interest of $20,000 and the extra tax depreciation of $90,000. Total subtracted: $110,000.",
-          "caption": "Step 4: subtract $110,000."
+          "caption": "Step 6: subtract $110,000."
         }
       ]
     },
     {
-      "title": "5 · Schedule M-1 and line 28",
+      "title": "7 · Schedule M-1 and line 28",
       "action": "parallel",
       "points": [
         {
@@ -68,19 +91,19 @@
           "via": "e_size_no",
           "title": "Under the M-3 level",
           "text": "Total assets of $4 million are under $10 million, so the corporation files Schedule M-1.",
-          "caption": "Step 5: Schedule M-1."
+          "caption": "Step 7: Schedule M-1."
         },
         {
           "anchor": "line28",
           "via": "e_m1_l28",
           "title": "$710,000",
-          "text": "$640,000 + $180,000 − $110,000 = $710,000. This is line 28, before the NOL and the DRD. Charitable check: the 10% limit is measured after the NOL carryforward found in step 7, so the base is $710,000 + $10,000 − $516,000 = $204,000, and 10% of it is $20,400. The $10,000 given is fully deductible.",
-          "caption": "Step 5: line 28 is $710,000."
+          "text": "$640,000 + $180,000 − $110,000 = $710,000. This is line 28, before the NOL and the DRD. Charitable check: the 10% limit is measured after the NOL carryforward found in step 9, so the base is $710,000 + $10,000 − $516,000 = $204,000, and 10% of it is $20,400. The $10,000 given is fully deductible.",
+          "caption": "Step 7: line 28 is $710,000."
         }
       ]
     },
     {
-      "title": "6 · Dividends-received deduction",
+      "title": "8 · Dividends-received deduction",
       "action": "parallel",
       "points": [
         {
@@ -88,19 +111,19 @@
           "via": "e_l28_drd",
           "title": "$100,000 of dividends",
           "text": "The corporation owns 25% of a domestic payer, which falls in the 20%-to-under-80% tier at 65%.",
-          "caption": "Step 6: the 65% tier."
+          "caption": "Step 8: the 65% tier."
         },
         {
           "anchor": "drd_amt",
           "via": "e_drd_yes",
           "title": "$65,000",
           "text": "65% of $100,000 is $65,000. The cap is 65% of $710,000, or $461,500, measured before the NOL, so it does not bind. Income after the DRD is $645,000.",
-          "caption": "Step 6: DRD of $65,000."
+          "caption": "Step 8: DRD of $65,000."
         }
       ]
     },
     {
-      "title": "7 · NOL deduction",
+      "title": "9 · NOL deduction",
       "action": "parallel",
       "points": [
         {
@@ -108,19 +131,19 @@
           "via": "e_drdamt_nol",
           "title": "$700,000 carryover",
           "text": "The loss arose in 2022, so it has no carryback and is subject to the 80% limit.",
-          "caption": "Step 7: the 2022 loss."
+          "caption": "Step 9: the 2022 loss."
         },
         {
           "anchor": "nol_amt",
           "via": "e_nol_yes",
           "title": "$516,000",
           "text": "80% of $645,000 is $516,000. The deduction is $516,000 and $184,000 carries forward.",
-          "caption": "Step 7: limited to $516,000."
+          "caption": "Step 9: limited to $516,000."
         }
       ]
     },
     {
-      "title": "8 · Taxable income and tax",
+      "title": "10 · Taxable income and tax",
       "action": "parallel",
       "points": [
         {
@@ -128,14 +151,14 @@
           "via": "e_nolamt_ti",
           "title": "$129,000",
           "text": "$645,000 − $516,000 = $129,000 of taxable income.",
-          "caption": "Step 8: line 30."
+          "caption": "Step 10: line 30."
         },
         {
           "anchor": "tax",
           "via": "e_ti_tax",
           "title": "$27,090",
           "text": "21% × $129,000 = $27,090.",
-          "caption": "Step 8: the tax."
+          "caption": "Step 10: the tax."
         }
       ]
     }

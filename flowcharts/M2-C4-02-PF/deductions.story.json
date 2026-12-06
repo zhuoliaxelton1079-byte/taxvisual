@@ -1,29 +1,41 @@
 {
   "version": 2,
   "title": "Where Does This Deduction Go?",
-  "intro": "A deduction's place on the return decides how much it is worth. The chart sorts one cost at a time: an adjustment above the line, a Schedule 1-A deduction, the QBI deduction, an itemized deduction, or nothing at all. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "intro": "A deduction's place on the return decides how much it is worth. The chart starts at the top left with one box: one item, a cost, an income item or the taxpayer's age, and one question, is it deductible and where? The lanes sort it in turn: an adjustment above the line (§ 62), a Schedule 1-A deduction, the QBI deduction (§ 199A), an itemized deduction (§ 63), or nothing at all (§ 262). The questions follow the order of the return. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
   "outro": "Ask first whether the cost is a § 62 adjustment, because an adjustment lowers AGI and MAGI and helps every taxpayer. Next come the four Schedule 1-A deductions and the QBI deduction, which apply whether or not you itemize. An itemized deduction helps only when the Schedule A total beats the standard deduction. Everything else is a personal cost and is not deductible. Taxable income is AGI less the deductions on lines 12e, 13a and 13b.",
   "scenes": [
     {
-      "title": "1 · An adjustment?",
+      "title": "1 · The start",
       "points": [
         {
-          "anchor": "adj",
-          "title": "The § 62 list",
-          "text": "Business expenses on Schedule C or E, the deductible half of self-employment tax, HSA and traditional IRA contributions, student loan interest up to $2,500 and educator expenses up to $300 are adjustments. IRC § 62(a).",
-          "caption": "Check the above-the-line list first."
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Start with one item: an amount paid, income from a pass-through business, pay such as tips or overtime, or the taxpayer's age. The chart asks whether it is deductible, and where on Form 1040 it comes off.",
+          "caption": "Deductible, and where?"
         }
       ]
     },
     {
-      "title": "2 · Above the line",
+      "title": "2 · An adjustment?",
+      "points": [
+        {
+          "anchor": "adj",
+          "title": "The § 62 list",
+          "text": "Business expenses netted on Schedule C or E, and the Schedule 1, Part II items such as the deductible half of self-employment tax, HSA and traditional IRA contributions, student loan interest up to $2,500 and educator expenses up to $300. IRC § 62(a).",
+          "caption": "Check the above-the-line list first.",
+          "via": "e_start_adj"
+        }
+      ]
+    },
+    {
+      "title": "3 · Above the line",
       "action": "parallel",
       "points": [
         {
           "anchor": "sch1",
           "via": "e_adj_yes",
-          "title": "Schedule 1, Part II",
-          "text": "The adjustments total on Schedule 1, line 26 and carry to Form 1040, line 10.",
+          "title": "Schedule C or E, or Schedule 1, Part II",
+          "text": "Business and rental expenses shrink the income that Schedule 1, Part I carries in. The other adjustments total on Schedule 1, line 26 and carry to Form 1040, line 10.",
           "caption": "Adjustments are subtracted from total income."
         },
         {
@@ -36,7 +48,7 @@
       ]
     },
     {
-      "title": "3 · A Schedule 1-A deduction?",
+      "title": "4 · A Schedule 1-A deduction?",
       "points": [
         {
           "anchor": "s1a_q",
@@ -48,19 +60,19 @@
       ]
     },
     {
-      "title": "4 · The MAGI phase-outs",
+      "title": "5 · The MAGI phase-outs",
       "points": [
         {
           "anchor": "phase",
           "via": "e_s1a_yes",
           "title": "One schedule per deduction",
-          "text": "Tips and overtime shrink by $100 per full $1,000 of MAGI over $150,000. Car loan interest shrinks by $200 per $1,000, or part of $1,000, over $100,000. Each person's $6,000 seniors deduction shrinks by 6% of MAGI over $75,000. Joint thresholds are double.",
+          "text": "Tips and overtime shrink by $100 per full $1,000 of MAGI over $150,000. Car loan interest shrinks by $200 per $1,000, or part of $1,000, over $100,000. Each person's $6,000 seniors deduction shrinks by 6% of MAGI over $75,000 (no rounding). Joint thresholds are double.",
           "caption": "MAGI decides how much survives."
         }
       ]
     },
     {
-      "title": "5 · Line 13b",
+      "title": "6 · Line 13b",
       "points": [
         {
           "anchor": "s1a_out",
@@ -72,7 +84,7 @@
       ]
     },
     {
-      "title": "6 · Business income?",
+      "title": "7 · Business income?",
       "points": [
         {
           "anchor": "qbi_q",
@@ -84,7 +96,7 @@
       ]
     },
     {
-      "title": "7 · The QBI deduction",
+      "title": "8 · The QBI deduction",
       "action": "parallel",
       "points": [
         {
@@ -104,7 +116,7 @@
       ]
     },
     {
-      "title": "8 · An itemized deduction?",
+      "title": "9 · An itemized deduction?",
       "points": [
         {
           "anchor": "item_q",
@@ -116,7 +128,7 @@
       ]
     },
     {
-      "title": "9 · Itemize or not?",
+      "title": "10 · Itemize or not?",
       "action": "parallel",
       "points": [
         {
@@ -143,19 +155,19 @@
       ]
     },
     {
-      "title": "10 · Not deductible",
+      "title": "11 · Not deductible",
       "points": [
         {
           "anchor": "not_ded",
           "via": "e_item_no",
           "title": "Personal costs",
-          "text": "Commuting, rent on your home, credit card interest and most employee expenses fall here. IRC §§ 262, 67(g).",
+          "text": "Commuting, rent on your home, credit card interest and most employee expenses fall here. IRC §§ 262, 67(g). Income with no deduction of its own, such as ordinary wages, ends here too.",
           "caption": "Nothing allows it: no deduction."
         }
       ]
     },
     {
-      "title": "11 · Taxable income",
+      "title": "12 · Taxable income",
       "action": "parallel",
       "points": [
         {

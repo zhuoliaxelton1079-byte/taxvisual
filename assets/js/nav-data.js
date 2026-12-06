@@ -53,7 +53,7 @@ window.BOOK = {
               tool('Is This Communication Privileged?', 'practitioner-privilege')
             ]),
             ch('1.3', 'Audit Process and Taxpayer Penalties', [
-              tool('From Notice to Court: The Audit Path', 'audit-path')
+              tool('The Audit Path: Where Can You Dispute the Tax?', 'audit-path')
             ]),
             ch('1.4', 'Tax Planning Framework', [
               tool('Will This Tax Strategy Survive?', 'tax-planning-levers'),
@@ -143,7 +143,7 @@ window.BOOK = {
               tool('Book Income to Taxable Income', 'book-income-to-taxable-income')
             ]),
             ch('5.3', 'Corporate Distribution to Shareholders', [
-              tool('Corporate Distributions: Which Rule?', 'corporate-distributions-router'),
+              tool('Corporate Distributions: What Is Recognized?', 'corporate-distributions-router'),
               tool('Dividend, Return of Capital, or Gain?', 'distribution-waterfall')
             ]),
             ch('5.4', 'Corporation Liquidation and Reorganization', [

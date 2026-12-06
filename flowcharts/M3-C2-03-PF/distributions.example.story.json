@@ -5,14 +5,37 @@
   "outro": "Priya reports $30,000 of taxable IRA distributions. She owes the 10% additional tax on $20,000, which is $2,000, figured on Form 5329; the $10,000 of tuition is taxable and exempt from the penalty. The $60,000 rollover and the $8,000 Roth withdrawal are neither taxed nor penalized. All $30,000 from the traditional IRA is taxable, and only $20,000 of it is penalized: whether a distribution is taxable and whether it is penalized are two separate questions.",
   "scenes": [
     {
-      "title": "1 · The March rollover",
+      "title": "1 · The facts",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "The facts",
+          "text": "Priya is 45 in 2025. In March she moves $60,000 from an old 401(k) straight into her traditional IRA. In August she takes $30,000 from that IRA, which has no basis, and spends $10,000 on her son's tuition and $20,000 on a kitchen. In October she takes $8,000 from a Roth IRA she opened in 2019, which holds $25,000 of contributions.",
+          "caption": "Step 1: the facts."
+        }
+      ]
+    },
+    {
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Taxable? Penalized?",
+          "text": "For each of the three moves: is it taxable, and does the 10% additional tax apply?",
+          "caption": "Step 2: the question."
+        }
+      ]
+    },
+    {
+      "title": "3 · The March rollover",
       "action": "parallel",
       "points": [
         {
           "anchor": "rollover",
           "title": "Direct rollover",
           "text": "The $60,000 went straight from the 401(k) to the IRA. Nothing was withheld, and Priya never had the money.",
-          "caption": "Step 1: the rollover stays in a retirement account."
+          "caption": "Step 3: the rollover stays in a retirement account.",
+          "via": "e_start_rollover"
         },
         {
           "anchor": "tax_free",
@@ -24,14 +47,15 @@
       ]
     },
     {
-      "title": "2 · The August IRA withdrawal",
+      "title": "4 · The August IRA withdrawal",
       "action": "parallel",
       "points": [
         {
           "anchor": "rollover",
           "title": "Not rolled over",
           "text": "Priya spent the $30,000 on tuition and a kitchen, so none of it went back into an account within 60 days.",
-          "caption": "Step 2: this money left the retirement system."
+          "caption": "Step 4: this money left the retirement system.",
+          "via": "e_start_rollover"
         },
         {
           "anchor": "is_roth",
@@ -43,43 +67,43 @@
       ]
     },
     {
-      "title": "3 · How much is taxable?",
+      "title": "5 · How much is taxable?",
       "points": [
         {
           "anchor": "pretax",
           "via": "e_roth_no",
           "title": "All $30,000",
           "text": "The IRA has no basis, so the whole $30,000 is ordinary income. What she spent it on doesn't change that.",
-          "caption": "Step 3: all of it is taxable."
+          "caption": "Step 5: all of it is taxable."
         }
       ]
     },
     {
-      "title": "4 · Under 59½",
+      "title": "6 · Under 59½",
       "points": [
         {
           "anchor": "under59",
           "via": "e_pre_age",
           "title": "Yes, at 45",
           "text": "Priya is 45, so the $30,000 taxable amount goes on to the exception question.",
-          "caption": "Step 4: an early distribution."
+          "caption": "Step 6: an early distribution."
         }
       ]
     },
     {
-      "title": "5 · Which part has an exception?",
+      "title": "7 · Which part has an exception?",
       "points": [
         {
           "anchor": "exception",
           "via": "e_age_yes",
           "title": "Tuition yes, kitchen no",
           "text": "Qualified higher education expenses for a child are an IRA exception, and they cover the $10,000 of tuition paid that year. A kitchen remodel is on no list. She already owns her home, so the first-home exception doesn't fit, and a hardship is not an exception.",
-          "caption": "Step 5: the exception covers only the tuition."
+          "caption": "Step 7: the exception covers only the tuition."
         }
       ]
     },
     {
-      "title": "6 · The split result",
+      "title": "8 · The split result",
       "action": "parallel",
       "points": [
         {
@@ -99,14 +123,22 @@
       ]
     },
     {
-      "title": "7 · The October Roth withdrawal",
+      "title": "9 · The October Roth withdrawal",
       "action": "parallel",
       "points": [
         {
+          "anchor": "rollover",
+          "via": "e_start_rollover",
+          "title": "Not rolled over",
+          "text": "Priya keeps the $8,000; nothing goes back into an account.",
+          "caption": "Step 9: Roth rules now."
+        },
+        {
           "anchor": "is_roth",
+          "via": "e_roll_no",
           "title": "A Roth IRA",
           "text": "The $8,000 came from her Roth IRA.",
-          "caption": "Step 7: Roth rules now."
+          "caption": "Roth rules apply."
         },
         {
           "anchor": "qualified",
@@ -118,7 +150,7 @@
       ]
     },
     {
-      "title": "8 · Contributions first",
+      "title": "10 · Contributions first",
       "action": "parallel",
       "points": [
         {
@@ -126,26 +158,27 @@
           "via": "e_q_no",
           "title": "All contributions",
           "text": "Regular contributions come out first. The $8,000 is less than her $25,000 of contributions, so none of it is earnings and none is taxable. She reports it on Form 8606 Part III.",
-          "caption": "Step 8: a return of her own after-tax money."
+          "caption": "Step 10: a return of her own after-tax money."
         },
         {
-          "anchor": "under59",
-          "via": "e_nq_age",
-          "title": "Nothing to penalize",
-          "text": "She is under 59½, but the 10% tax applies only to a taxable amount, and here that is zero.",
+          "anchor": "tax_free",
+          "via": "e_nq_basis",
+          "title": "Nothing taxed, nothing penalized",
+          "text": "The whole $8,000 is a return of contributions, so there is no taxable amount and nothing for the 10% tax to reach, even though she is under 59½.",
           "caption": "No taxable part, no penalty."
         }
       ]
     },
     {
-      "title": "9 · RMDs",
+      "title": "11 · RMDs",
       "action": "parallel",
       "points": [
         {
           "anchor": "rmd_age",
           "title": "Not yet",
           "text": "Priya is decades from age 75, the RMD age for anyone born in 1960 or later.",
-          "caption": "No RMD this year."
+          "caption": "No RMD this year.",
+          "via": "e_start_rmd_age"
         },
         {
           "anchor": "rmd_ok",
@@ -157,7 +190,7 @@
       ]
     },
     {
-      "title": "10 · What if she had used the 401(k)?",
+      "title": "12 · What if she had used the 401(k)?",
       "points": [
         {
           "anchor": "exception",

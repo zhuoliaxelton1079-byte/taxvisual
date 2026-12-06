@@ -59,14 +59,6 @@
 
   .panel[hidden]{ display: none; }
 
-  .page-header .scope-line{
-    margin: var(--space-4) 0 0;
-    font-size: var(--text-sm);
-    line-height: 1.5;
-    color: var(--muted);
-    max-width: var(--measure);
-  }
-
   .embed-note{
     display: flex;
     flex-wrap: wrap;
@@ -197,8 +189,7 @@
     <div class="container page-header">
       <p class="eyebrow"><a href="../index.html">Tools</a> &middot; Rule Flowcharts</p>
       <h1>When Is Equity Compensation Taxed?</h1>
-      <p>Each kind of equity award is taxed at a different moment: grant, vesting, delivery, exercise or sale. This chart runs each award down its own lane to show when the first dollar is taxed, how much is ordinary income, and when the capital gain clock starts. The calculator puts restricted stock with and without a § 83(b) election side by side, so you can test when the election pays off.</p>
-      <p class="scope-line">Scope: restricted stock with and without § 83(b), RSUs, nonqualified options and SARs, incentive stock options (AMT at exercise; qualifying and disqualifying sales with the § 422(c)(2) cap) and § 423 ESPPs (qualifying lesser-of rule; disqualifying purchase spread), plus where each amount lands on the 2025 forms. Not modelled: § 83(i), § 409A, the ISO $100,000 and three-month rules, the employer's deduction, fringe benefits, state taxes and NIIT. The only annual figure is the 2025 AMT exemption ($88,100 single) on the forms tab; the worked example and the calculator use stipulated rates. The calculator covers restricted stock only: both § 83(b) paths, a later sale or a forfeiture, the 30-day deadline and the break-even vest value. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
+      <p>When each kind of equity award is taxed, and how much is ordinary income or capital gain.</p>
     </div>
 
     <div class="container page-body">
@@ -326,6 +317,8 @@
           <p class="calc-scope">The election must be filed within 30 days after the shares are transferred (§ 83(b)(2)); it may be filed before. If day 30 is a Saturday, Sunday or District of Columbia legal holiday, the next business day is on time (§ 7503); a Saturday holiday counts on the Friday before and a Sunday holiday on the Monday after. A late election is void. Ordinary income on either path is the value minus the amount paid, never below zero (§ 83(a), (b)(1)). Basis is the amount paid plus the income taxed (Reg. § 1.83-4(b)), and the holding period starts just after vesting, or just after the grant with the election (§ 83(f); Reg. § 1.83-4(a)); a sale is long-term after more than one year (§ 1222(3)), and a holding period that starts on the last day of a month ends on the last day of that month a year later (Rev. Rul. 66-7). If elected shares are forfeited, the income already taxed is not deductible; the only loss is the amount paid less any amount received back, and it is a capital loss (§ 83(b)(1); Reg. § 1.83-2(a)). Without the election that difference is an ordinary loss under Reg. § 1.83-1(b)(2), but likely a miscellaneous itemized deduction disallowed by § 67(g), so the calculator shows it and gives it no tax value. Tax uses your stipulated rates, not the brackets. With no other capital gains, up to $3,000 of a net capital loss offsets ordinary income at the ordinary rate (§ 1211(b)(1)), assuming no other capital losses; the rest carries forward (§ 1212(b)) and is not valued here. With enough other gains, the loss saves tax at the rate of its kind. The break-even vest value always assumes the loss offsets gains of the same kind. Not modelled: options, RSUs and ESPP shares (see the chart), § 83(i), shares that vest in tranches, dividends on unvested shares, the $1,500 loss limit for married filing separately, payroll taxes, NIIT, AMT, state taxes, statewide and presidentially declared holidays, and the time value of paying tax earlier.</p>
         </div>
       </section>
+
+      <p class="scope-line">Scope: restricted stock with and without § 83(b), RSUs, nonqualified options and SARs, incentive stock options (AMT at exercise; qualifying and disqualifying sales with the § 422(c)(2) cap) and § 423 ESPPs (qualifying lesser-of rule; disqualifying purchase spread), plus where each amount lands on the 2025 forms. Not modelled: § 83(i), § 409A, the ISO $100,000 and three-month rules, the employer's deduction, fringe benefits, state taxes and NIIT. The only annual figure is the 2025 AMT exemption ($88,100 single) on the forms tab; the worked example and the calculator use stipulated rates. The calculator covers restricted stock only: both § 83(b) paths, a later sale or a forfeiture, the 30-day deadline and the break-even vest value. Example amounts are made up. Last scope review: December 2026. Educational only; not tax advice.</p>
 
     </div>
   </main>

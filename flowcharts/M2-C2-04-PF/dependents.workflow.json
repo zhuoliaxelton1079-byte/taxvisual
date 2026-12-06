@@ -2,65 +2,76 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "Dependents and Filing Status",
+    "title": "Whom Can You Claim, and Which Filing Status Applies?",
     "locale": "en",
     "quality_profile": "showcase",
     "feedback_links": false,
     "output": "flowcharts/_build/M2-C2-04-PF.native.html",
     "legend": {
       "entries": {
+        "external": {
+          "label": "Start: facts or question"
+        },
         "database": {
-          "label": "Decision (yes / no)"
-        },
-        "frontend": {
-          "label": "Tie-breaker"
-        },
-        "cloud": {
-          "label": "Dependent"
-        },
-        "security": {
-          "label": "Not a dependent"
+          "label": "Test (yes / no)"
         },
         "backend": {
-          "label": "Filing status"
+          "label": "Computation or procedure"
+        },
+        "messagebus": {
+          "label": "Status or category"
         }
       }
     }
   },
   "lanes": [
     {
+      "id": "start",
+      "label": "Dependents and filing status (§§ 152, 2)"
+    },
+    {
       "id": "all",
-      "label": "Every dependent"
+      "label": "Every dependent (§ 152(b))"
     },
     {
       "id": "qc",
-      "label": "Qualifying child"
+      "label": "Qualifying child (§ 152(c))"
     },
     {
       "id": "qr",
-      "label": "Qualifying relative"
+      "label": "Qualifying relative (§ 152(d))"
     },
     {
       "id": "none",
-      "label": "Not a dependent",
-      "variant": "exception"
+      "label": "Not a dependent (§ 152)"
     },
     {
       "id": "fs",
-      "label": "Filing status"
+      "label": "Filing status (§§ 1, 2, 7703)"
     }
   ],
   "nodes": [
+    {
+      "id": "start",
+      "lane": "start",
+      "col": 0,
+      "type": "external",
+      "icon": "external",
+      "label": "A household at year end",
+      "sublabel": "who lived with you, who you support",
+      "tag": "who's a dependent; which status?",
+      "explanation": "Start with the household at the end of the year: who lived with the taxpayer and for how long, each person's age, relationship, gross income and support, and the taxpayer's marital status on December 31. The chart asks two questions. Whom can the taxpayer claim as a dependent (IRC § 152)? And which filing status does the taxpayer use (IRC §§ 1, 2, 7703)? The dependent questions start in the top lanes and the filing status questions in the bottom lane. The head of household test uses the dependent answers."
+    },
     {
       "id": "general",
       "lane": "all",
       "col": 0,
       "type": "database",
       "icon": "decision",
-      "label": "Start: pass the general tests?",
+      "label": "Pass the general tests?",
       "sublabel": "for anyone you might claim",
       "tag": "§ 152(b)",
-      "explanation": "A dependent is either a qualifying child or a qualifying relative (IRC § 152(a)). Test qualifying child first, and turn to qualifying relative only if the person is nobody's qualifying child. A common mistake is to start with the support test. Three tests apply to every dependent, child or relative (IRC § 152(b)). You can't be someone else's dependent yourself. The person can't file a joint return with a spouse, unless the return is filed only to get back withheld or estimated tax. And the person must be a U.S. citizen, U.S. national or U.S. resident, or a resident of Canada or Mexico (an adopted child who lives with a citizen or national also passes). Fail any one and the person is nobody's dependent on your return."
+      "explanation": "A dependent is either a qualifying child or a qualifying relative (IRC § 152(a)). Test qualifying child first, and turn to qualifying relative only if the person is nobody's qualifying child. A common mistake is to start with the support test. Three tests apply to every dependent, child or relative (IRC § 152(b)). You can't be someone else's dependent yourself. The person can't file a joint return with a spouse, unless the return is filed only to get back withheld or estimated tax. And the person must be a U.S. citizen, U.S. national or U.S. resident, or a resident of Canada or Mexico (an adopted child who lives with a citizen or national also passes). Fail any one and the person can't be your dependent."
     },
     {
       "id": "qc_tests",
@@ -71,7 +82,7 @@
       "label": "Qualifying child?",
       "sublabel": "relationship, residence, age, support",
       "tag": "§ 152(c)",
-      "explanation": "Four tests, all required (IRC § 152(c)). Relationship: your child, stepchild, eligible foster child, brother, sister, half-brother, half-sister, stepbrother or stepsister, or a descendant of any of them, such as a grandchild, niece or nephew. A cousin is never a qualifying child. Residence: lived with you more than half the year (temporary absences, such as for school, illness or military service, count as time at home). Age: under 19 at year end, or under 24 and a full-time student for part of five months, or any age if permanently and totally disabled; and younger than you (or your spouse, if you file jointly), unless disabled. Support: the child did not provide more than half of their own support. Your own support doesn't matter here."
+      "explanation": "Four tests, all required (IRC § 152(c)); the joint-return test is in the general tests. Relationship: your child, stepchild, eligible foster child, brother, sister, half-brother, half-sister, stepbrother or stepsister, or a descendant of any of them, such as a grandchild, niece or nephew. A cousin is never a qualifying child. Residence: lived with you more than half the year (temporary absences, such as for school, illness or military service, count as time at home). Age: under 19 at year end, or under 24 and a full-time student during some part of each of five calendar months, or any age if permanently and totally disabled; and younger than you (or your spouse, if you file jointly), unless disabled. Support: the child did not provide more than half of their own support. Your own support doesn't matter here."
     },
     {
       "id": "multi",
@@ -88,8 +99,8 @@
       "id": "tie",
       "lane": "qc",
       "col": 2,
-      "type": "frontend",
-      "icon": "flag",
+      "type": "backend",
+      "icon": "neutral",
       "label": "Apply the tie-breakers",
       "sublabel": "parent, residence, then AGI",
       "tag": "§ 152(c)(4)",
@@ -99,8 +110,8 @@
       "id": "qc_dep",
       "lane": "qc",
       "col": 3,
-      "type": "cloud",
-      "icon": "success",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Your qualifying child",
       "sublabel": "a dependent",
       "tag": "§ 152(c)",
@@ -126,7 +137,7 @@
       "label": "Related to you?",
       "sublabel": "or lived with you all year",
       "tag": "§ 152(d)(2)",
-      "explanation": "The person must be a relative on the list in IRC § 152(d)(2)(A)–(G): a child or descendant, brother or sister (including half and step), parent or grandparent, stepparent, niece or nephew, aunt or uncle, or an in-law (son, daughter, father, mother, brother or sister). These relatives don't have to live with you. Anyone else, a cousin or a friend, for example, must live with you for the entire year as a member of your household (§ 152(d)(2)(H)), and the relationship can't violate local law."
+      "explanation": "The person must be a relative on the list in IRC § 152(d)(2)(A)–(G): a child or descendant, brother or sister (including half and step), parent or grandparent, stepparent, niece or nephew, aunt or uncle, or an in-law (son, daughter, father, mother, brother or sister). These relatives don't have to live with you. Anyone else, a cousin or a friend, for example, must live with you for the entire year as a member of your household (§ 152(d)(2)(H)), and the relationship can't violate local law. Your spouse is never your dependent (§ 152(d)(2)(H))."
     },
     {
       "id": "qr_income",
@@ -148,14 +159,14 @@
       "label": "Over half the support?",
       "sublabel": "from you, or by agreement",
       "tag": "§ 152(d)(1)(C), (d)(3)",
-      "explanation": "You must provide more than half of the person's total support for the year: food, lodging, clothing, medical care, education and the like (IRC § 152(d)(1)(C)). If no one provides more than half, a group that together provides more than half can sign a multiple support agreement. Any member who provided more than 10% and meets the other tests can then claim the person, and the others sign a statement that they won't (§ 152(d)(3); Form 2120)."
+      "explanation": "You must provide more than half of the person's total support for the year: food, lodging, clothing, medical care, education and the like (IRC § 152(d)(1)(C)). If no one provides more than half, a multiple support agreement can apply when a group of people, each of whom could claim the person except for the support test, together provide more than half. A member who provided more than 10% can then claim the person, and each other member who provided more than 10% signs a statement that they won't (§ 152(d)(3); Form 2120)."
     },
     {
       "id": "qr_dep",
       "lane": "qr",
       "col": 4,
-      "type": "cloud",
-      "icon": "success",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Your qualifying relative",
       "sublabel": "a dependent",
       "tag": "§ 152(d)",
@@ -165,8 +176,8 @@
       "id": "not_dep",
       "lane": "none",
       "col": 2,
-      "type": "security",
-      "icon": "failure",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Not your dependent",
       "sublabel": "for this tax year",
       "tag": "§ 152",
@@ -179,7 +190,7 @@
       "type": "database",
       "icon": "decision",
       "label": "Married on December 31?",
-      "sublabel": "status on the last day",
+      "sublabel": "or spouse died this year",
       "tag": "§ 7703(a)",
       "explanation": "Marital status is fixed on the last day of the tax year (IRC § 7703(a)). Someone divorced or legally separated under a decree by December 31 is unmarried for the whole year. A spouse who died during the year: you are still treated as married for that year and can file jointly."
     },
@@ -200,8 +211,8 @@
       "lane": "fs",
       "col": 2,
       "yOffset": -55,
-      "type": "backend",
-      "icon": "neutral",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Joint or separate",
       "sublabel": "married filing status",
       "tag": "§§ 1(a), 1(d), 6013",
@@ -215,17 +226,17 @@
       "type": "database",
       "icon": "decision",
       "label": "Surviving spouse with a child?",
-      "sublabel": "spouse died in the last two years",
+      "sublabel": "spouse died in the prior two years",
       "tag": "§ 2(a)",
-      "explanation": "You are a qualifying surviving spouse if all of these hold (IRC § 2(a)): your spouse died in either of the two years before this one; you have not remarried; you could have filed jointly in the year your spouse died; and you paid more than half the cost of a home that was, for the whole year, the main home of your child or stepchild (not a foster child) whom you can claim as a dependent."
+      "explanation": "You are a qualifying surviving spouse if all of these hold (IRC § 2(a)): your spouse died in either of the two years before this one; you have not remarried; you could have filed jointly in the year your spouse died; and you paid more than half the cost of a home that was, for the whole year, the main home of your child or stepchild (not a foster child) whom you can claim as a dependent. The child counts even if you can't claim them only because the child's gross income is too high, the child files a joint return, or you can be claimed as someone else's dependent (§ 2(a)(1)(B))."
     },
     {
       "id": "qss_out",
       "lane": "fs",
       "col": 2,
       "yOffset": 55,
-      "type": "backend",
-      "icon": "neutral",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Qualifying surviving spouse",
       "sublabel": "joint brackets for two years",
       "tag": "§ 2(a)",
@@ -240,27 +251,27 @@
       "label": "Qualifying person at home?",
       "sublabel": "you pay over half the cost",
       "tag": "§ 2(b)",
-      "explanation": "You must pay more than half the cost of keeping up your home (rent or mortgage interest, property tax, utilities, repairs, food eaten in the home), where a qualifying person lived with you for more than half the year (IRC § 2(b)). A qualifying person is a qualifying child (a married child counts only if you can claim the child as a dependent); or a dependent relative under § 152(d)(2)(A)–(G) who lived with you; or your dependent parent, who doesn't have to live with you, as long as you pay more than half the cost of the parent's home. Two kinds of dependents never count: a household member who is your dependent only because they lived with you all year, and a relative you can claim only under a multiple support agreement (§ 2(b)(3))."
+      "explanation": "You must pay more than half the cost of keeping up your home (rent or mortgage interest, property tax, utilities, repairs, food eaten in the home), where a qualifying person lived with you for more than half the year (IRC § 2(b)). A qualifying person is a qualifying child (a married child counts only if you can claim the child as a dependent); or a dependent relative under § 152(d)(2)(A)–(G) who lived with you; or your dependent parent, who doesn't have to live with you, as long as you pay more than half the cost of the parent's home. Two kinds of dependents never count: a household member who is your dependent only because they lived with you all year, and a relative you can claim only under a multiple support agreement (§ 2(b)(3)). A custodial parent who released the claim to the other parent still counts the child (§ 2(b)(1)(A)(i))."
     },
     {
       "id": "hoh_out",
       "lane": "fs",
       "col": 4,
       "yOffset": -55,
-      "type": "backend",
-      "icon": "neutral",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Head of household",
-      "sublabel": "wider brackets than single",
+      "sublabel": "wider low brackets than single",
       "tag": "§ 1(b)",
-      "explanation": "Head of household gets wider tax brackets and a larger standard deduction than single (IRC §§ 1(b), 63(c)). A dependent who lives with you is usually what qualifies you for it."
+      "explanation": "Head of household gets wider 10% and 12% brackets and a larger standard deduction than single (IRC §§ 1(b), 63(c)). A dependent who lives with you is usually what qualifies you for it."
     },
     {
       "id": "single",
       "lane": "fs",
       "col": 4,
       "yOffset": 55,
-      "type": "backend",
-      "icon": "neutral",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Single",
       "sublabel": "the default",
       "tag": "§ 1(c)",
@@ -268,6 +279,18 @@
     }
   ],
   "edges": [
+    {
+      "id": "e_start_general",
+      "from": "start",
+      "to": "general",
+      "label": "dependents"
+    },
+    {
+      "id": "e_start_married",
+      "from": "start",
+      "to": "married",
+      "label": "filing status"
+    },
     {
       "id": "e_gen_yes",
       "from": "general",
@@ -438,7 +461,7 @@
       "items": [
         "Support: for a qualifying child, the child must not provide over half of their own support. For a qualifying relative, you must provide over half.",
         "Income: a qualifying child has no gross income limit. A qualifying relative must have gross income less than the exemption amount.",
-        "Residence: a qualifying child lives with you over half the year. A relative on the § 152(d)(2) list need not live with you at all; anyone else must live with you all year.",
+        "Residence: a qualifying child lives with you over half the year. A relative on the § 152(d)(2)(A)–(G) list need not live with you at all; anyone else must live with you all year.",
         "Age: only a qualifying child has an age test."
       ]
     },

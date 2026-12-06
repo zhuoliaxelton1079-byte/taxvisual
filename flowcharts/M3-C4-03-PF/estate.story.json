@@ -1,22 +1,34 @@
 {
   "version": 2,
-  "title": "What Is in the Gross Estate?",
-  "intro": "The estate tax starts from the gross estate, and what goes into it is decided asset by asset. The top row asks five questions about each asset; one yes puts it in. The lower rows then subtract deductions, add back lifetime gifts and compare the result with the exclusion. Watch each step, then click any box to read its rule.",
+  "title": "Estate Tax: What Is in the Gross Estate, and Is Any Tax Due?",
+  "intro": "The estate tax starts from the gross estate, and what goes into it is decided asset by asset. The chart starts at the top left with one box: the decedent's assets, and the question of what is in the estate and whether tax is due. The next lane asks five inclusion questions about each asset, in the order a preparer asks them (§§ 2033 to 2044); one yes puts it in. The lane below holds what stays out. The lower lanes subtract debts and deductions (§§ 2053 to 2056), add back lifetime gifts and compare the base with the exclusion (§§ 2001, 2010), and the bottom lane covers portability for a surviving spouse. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
   "outro": "An asset is in the gross estate if the decedent owned it, held it jointly or through an annuity, power or QTIP, kept control or benefit after giving it away, held any control over life insurance, or gave up one of those interests within three years. Debts, expenses and transfers to a spouse or charity come out to give the taxable estate. Lifetime taxable gifts are added back to the tax base, and the unified credit covers the base up to the exclusion. Unused exclusion can pass to a surviving spouse through a timely Form 706.",
   "scenes": [
     {
-      "title": "1 · Owned at death",
+      "title": "1 · The start",
       "points": [
         {
-          "anchor": "owned",
-          "title": "Everything the decedent owned",
-          "text": "Real estate, accounts, business interests and personal property in the decedent's own name. Passing outside probate does not by itself keep an asset out. IRC § 2033.",
-          "caption": "Ownership is the first way in."
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "A person has died, leaving property, joint interests, insurance, trusts and lifetime gifts. What is in the gross estate, and is any estate tax due?",
+          "caption": "What's in, and is tax due?"
         }
       ]
     },
     {
-      "title": "2 · Into the gross estate",
+      "title": "2 · Owned at death",
+      "points": [
+        {
+          "anchor": "owned",
+          "title": "Everything the decedent owned",
+          "text": "Real estate, accounts, business interests and personal property in the decedent's name alone. Joint title goes to the next box. Passing outside probate does not by itself keep an asset out. IRC § 2033.",
+          "caption": "Ownership is the first way in.",
+          "via": "e_start_owned"
+        }
+      ]
+    },
+    {
+      "title": "3 · Into the gross estate",
       "points": [
         {
           "anchor": "in_estate",
@@ -28,19 +40,19 @@
       ]
     },
     {
-      "title": "3 · Joint property, annuities, powers, QTIP",
+      "title": "4 · Joint property, annuities, powers, QTIP",
       "points": [
         {
           "anchor": "other",
           "via": "e_own_no",
           "title": "Interests short of ownership",
-          "text": "Half of joint property held with a spouse; all of other joint property except what the survivor paid for; annuities and retirement accounts paid to a survivor; property under a general power of appointment; earlier QTIP property. IRC §§ 2039–2041, 2044.",
+          "text": "Half of joint property held with a spouse; all of other joint property except what the survivor paid for; annuities and retirement accounts paid to a survivor; property under a general power of appointment; earlier QTIP property. IRC §§ 2039–2041, 2044. Only the share a section reaches is in.",
           "caption": "Survivorship and powers count."
         }
       ]
     },
     {
-      "title": "4 · Kept control or benefit",
+      "title": "5 · Kept control or benefit",
       "points": [
         {
           "anchor": "control",
@@ -52,7 +64,7 @@
       ]
     },
     {
-      "title": "5 · Life insurance",
+      "title": "6 · Life insurance",
       "points": [
         {
           "anchor": "insure",
@@ -64,7 +76,7 @@
       ]
     },
     {
-      "title": "6 · The three-year rule",
+      "title": "7 · The three-year rule",
       "points": [
         {
           "anchor": "three_yr",
@@ -76,7 +88,7 @@
       ]
     },
     {
-      "title": "7 · One yes, or five noes",
+      "title": "8 · One yes, or five noes",
       "action": "parallel",
       "points": [
         {
@@ -96,7 +108,7 @@
       ]
     },
     {
-      "title": "8 · Debts and expenses",
+      "title": "9 · Debts and expenses",
       "points": [
         {
           "anchor": "debts",
@@ -108,19 +120,19 @@
       ]
     },
     {
-      "title": "9 · Spouse and charity",
+      "title": "10 · Spouse and charity",
       "points": [
         {
           "anchor": "bequests",
           "via": "e_debts",
           "title": "Unlimited deductions",
-          "text": "Everything passing to a U.S. citizen spouse and everything left to charity is deducted, with no cap. What remains is the taxable estate. IRC §§ 2055, 2056, 2051.",
+          "text": "Property passing to a U.S. citizen spouse, outright or in a QTIP trust, and everything left to charity is deducted, with no cap. What remains is the taxable estate. IRC §§ 2055, 2056, 2051.",
           "caption": "Transfers to a spouse or charity come out."
         }
       ]
     },
     {
-      "title": "10 · The tax base",
+      "title": "11 · The tax base",
       "points": [
         {
           "anchor": "base",
@@ -128,11 +140,19 @@
           "title": "Lifetime gifts come back",
           "text": "Adjusted taxable gifts, the taxable part of gifts made after 1976, are added to the taxable estate at their value when given. The rate table, topping out at 40%, gives the tentative tax. IRC § 2001(b), (c).",
           "caption": "Gifts left out of the gross estate still count in the tax base."
+        },
+        {
+          "anchor": "base",
+          "via": "e_out_base",
+          "title": "Taxable gifts rejoin",
+          "text": "Outright gifts kept out of the gross estate come back here, at their value when given.",
+          "caption": "Gifts left out still count."
         }
-      ]
+      ],
+      "action": "parallel"
     },
     {
-      "title": "11 · Compare with the exclusion",
+      "title": "12 · Compare with the exclusion",
       "points": [
         {
           "anchor": "over",
@@ -144,7 +164,7 @@
       ]
     },
     {
-      "title": "12 · Tax or no tax",
+      "title": "13 · Tax or no tax",
       "action": "parallel",
       "points": [
         {
@@ -158,13 +178,13 @@
           "anchor": "no_tax",
           "via": "e_over_no",
           "title": "At or under: no tax",
-          "text": "The credit covers the whole tentative tax. Most estates end here.",
+          "text": "The credit covers the whole tentative tax. Most estates end here. A Form 706 may still be required if the gross estate plus taxable gifts is over the exclusion.",
           "caption": "Under the exclusion: no estate tax."
         }
       ]
     },
     {
-      "title": "13 · Portability",
+      "title": "14 · Portability",
       "points": [
         {
           "anchor": "port",

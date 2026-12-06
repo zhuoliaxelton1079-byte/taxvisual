@@ -1,22 +1,34 @@
 {
   "version": 2,
   "title": "What Happens When Something Goes Into a Partnership?",
-  "intro": "A partner who puts cash, property or services into a new partnership gets an interest in return. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch the steps for property first, then for services, and click any box to read its rule.",
+  "intro": "The chart starts at the top left with one start box: a partner puts something into a partnership. The lanes below follow the order the law applies: what goes in (§ 721), services (§ 83), cash or property (§§ 721, 707), liabilities (§ 752), basis after formation (§§ 722, 723), and a bottom lane for anything taxed now. The steps run the property path first, then services. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
   "outro": "Property contributed for an interest is not taxed under § 721, unless the partnership is an investment company or part of the deal is a disguised sale. Only the net decrease in the contributor's liabilities counts as money received, and it is taxed only if it exceeds outside basis. Services are different: a capital interest is taxed at its value, and a profits interest in the safe harbor is not. Formation defers the gain on contributed property. It stays in the property and comes back to the contributor under § 704(c).",
   "scenes": [
     {
-      "title": "1 · What is the partner contributing?",
+      "title": "1 · The start",
       "points": [
         {
-          "anchor": "what",
-          "title": "Property or services",
-          "text": "Under § 721(a), no gain or loss is recognized when property is contributed for a partnership interest. Services are not property, so they follow a separate path.",
-          "caption": "Split cash and property from services first."
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Start with what a partner puts into the partnership. The chart asks whether anything is taxed now, and what basis results.",
+          "caption": "Taxed now? What basis?"
         }
       ]
     },
     {
-      "title": "2 · Investment company?",
+      "title": "2 · What is the partner contributing?",
+      "points": [
+        {
+          "anchor": "what",
+          "title": "Property or services",
+          "text": "Under § 721(a), no gain or loss is recognized when property is contributed for a partnership interest. Services are not property, so they follow a separate path. A partner who gives both follows each path for its part.",
+          "caption": "Split cash and property from services first.",
+          "via": "e_start_what"
+        }
+      ]
+    },
+    {
+      "title": "3 · Investment company?",
       "action": "parallel",
       "points": [
         {
@@ -30,13 +42,13 @@
           "anchor": "t_inv",
           "via": "e_inv_yes",
           "title": "Gain, not loss",
-          "text": "The contributor recognizes gain on the transfer. Basis goes up by the gain, in both the interest and the property.",
+          "text": "The contributor recognizes gain on the transfer. Basis goes up by the gain, in both the interest and the property. The liabilities and both bases still follow.",
           "caption": "Gain is taxed now."
         }
       ]
     },
     {
-      "title": "3 · Disguised sale?",
+      "title": "4 · Disguised sale?",
       "action": "parallel",
       "points": [
         {
@@ -56,7 +68,7 @@
       ]
     },
     {
-      "title": "4 · Net the liabilities",
+      "title": "5 · Net the liabilities",
       "points": [
         {
           "anchor": "net",
@@ -68,7 +80,7 @@
       ]
     },
     {
-      "title": "5 · Does the net decrease exceed basis?",
+      "title": "6 · Does the net decrease exceed basis?",
       "action": "parallel",
       "points": [
         {
@@ -82,13 +94,13 @@
           "anchor": "t_731",
           "via": "e_exc_yes",
           "title": "Gain on the excess",
-          "text": "The gain is treated as gain from selling the interest, which is generally capital. Outside basis becomes zero.",
+          "text": "The gain is treated as gain from selling the interest, which is generally capital. Outside basis becomes zero. Then the bases are set.",
           "caption": "The excess is taxed."
         }
       ]
     },
     {
-      "title": "6 · Outside basis",
+      "title": "7 · Outside basis",
       "points": [
         {
           "anchor": "basis",
@@ -100,19 +112,19 @@
       ]
     },
     {
-      "title": "7 · Inside basis and built-in gain",
+      "title": "8 · Inside basis and built-in gain",
       "points": [
         {
           "anchor": "inside",
           "via": "e_basis_inside",
           "title": "Carryover basis",
-          "text": "The partnership takes the contributor's basis in each asset (§ 723). The built-in gain stays in the asset, and § 704(c)(1)(A) allocates it back to the contributor when the property is sold.",
+          "text": "The partnership takes the contributor's basis in each asset (§ 723). The built-in gain stays in the asset, and § 704(c)(1)(A) allocates it back to the contributor when the property is sold. A built-in loss is narrower: only the contributor can use it (§ 704(c)(1)(C)).",
           "caption": "The gain is deferred, not forgiven."
         }
       ]
     },
     {
-      "title": "8 · Services: a capital interest",
+      "title": "9 · Services: a capital interest",
       "points": [
         {
           "anchor": "cap",
@@ -124,19 +136,19 @@
       ]
     },
     {
-      "title": "9 · Capital interest: taxed",
+      "title": "10 · Capital interest: taxed",
       "points": [
         {
           "anchor": "t_svc",
           "via": "e_cap_yes",
           "title": "Compensation income",
-          "text": "A vested capital interest received for services is compensation, taxed as ordinary income at fair market value. The partner's outside basis equals the income recognized.",
+          "text": "A vested capital interest received for services is compensation, taxed as ordinary income at fair market value. The partner's outside basis equals the income recognized. An unvested one is taxed at vesting unless the partner makes a § 83(b) election.",
           "caption": "A capital interest is taxed when received."
         }
       ]
     },
     {
-      "title": "10 · Profits interest: the safe harbor",
+      "title": "11 · Profits interest: the safe harbor",
       "points": [
         {
           "anchor": "prof",
@@ -148,7 +160,7 @@
       ]
     },
     {
-      "title": "11 · Profits interest: the result",
+      "title": "12 · Profits interest: the result",
       "action": "parallel",
       "points": [
         {

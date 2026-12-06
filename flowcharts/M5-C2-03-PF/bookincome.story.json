@@ -1,30 +1,42 @@
 {
   "version": 2,
-  "title": "Book Income to Taxable Income",
-  "intro": "A C corporation starts from the net income in its financial statements and ends at taxable income. The chart sorts each item that book and tax treat differently, reconciles book income to line 28 on Schedule M-1 or M-3, then applies the dividends-received deduction and the NOL deduction in that order. Each decision box asks one yes/no question. Watch each step, then click any box to read its rule.",
+  "title": "Book Income to Tax: What Is the Corporation's Taxable Income and Tax?",
+  "intro": "A C corporation starts from the net income in its financial statements and ends at taxable income and tax. The chart opens on one start box at the top left. The lanes run in the order a preparer works: the top lane sorts each item that book and tax treat differently, the second reconciles book income to line 28 on Schedule M-1 or M-3, the third takes line 28 to taxable income with the dividends-received deduction and then the NOL deduction, and the bottom lane applies the 21% tax and reports it. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
   "outro": "Each book-tax difference gets two labels. Temporary or permanent says whether it reverses, and favorable or unfavorable says whether to add or subtract. Schedule M-1 or M-3 ends at line 28, before the NOL deduction. The dividends-received deduction is figured next, from income before the NOL, and the NOL deduction follows, limited to 80% of income after the DRD. The result is taxed at a flat 21%.",
   "scenes": [
     {
-      "title": "1 · Does book differ from tax?",
+      "title": "1 · The start",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Start with the corporation's book net income. The chart asks what its taxable income and tax are.",
+          "caption": "From book income to tax."
+        }
+      ]
+    },
+    {
+      "title": "2 · Does book differ from tax?",
       "points": [
         {
           "anchor": "diff",
           "title": "Start with one item",
           "text": "Book income follows GAAP or IFRS. Tax income follows the Code (IRC § 446). Test each item. If both treat it the same, no adjustment is needed.",
-          "caption": "One item at a time."
+          "caption": "One item at a time.",
+          "via": "e_start_diff"
         },
         {
           "anchor": "no_adj",
           "via": "e_diff_no",
           "title": "No adjustment",
-          "text": "Most salaries and rent are the same for book and tax, so they stay in the figure unchanged.",
+          "text": "Most salaries and rent are the same for book and tax, so they stay in the figure unchanged. Once every item is sorted, go on to the size test.",
           "caption": "Same amount, same year."
         }
       ],
       "action": "parallel"
     },
     {
-      "title": "2 · Does it reverse?",
+      "title": "3 · Does it reverse?",
       "points": [
         {
           "anchor": "timing",
@@ -36,7 +48,7 @@
       ]
     },
     {
-      "title": "3 · Temporary or permanent",
+      "title": "4 · Temporary or permanent",
       "action": "parallel",
       "points": [
         {
@@ -56,7 +68,7 @@
       ]
     },
     {
-      "title": "4 · Higher or lower taxable income?",
+      "title": "5 · Higher or lower taxable income?",
       "points": [
         {
           "anchor": "direction",
@@ -68,7 +80,7 @@
       ]
     },
     {
-      "title": "5 · Add or subtract",
+      "title": "6 · Add or subtract",
       "action": "parallel",
       "points": [
         {
@@ -88,8 +100,7 @@
       ]
     },
     {
-      "title": "6 · Schedule M-1 or M-3",
-      "action": "parallel",
+      "title": "7 · Schedule M-1 or M-3",
       "points": [
         {
           "anchor": "size",
@@ -97,18 +108,31 @@
           "title": "Total assets decide",
           "text": "Total assets of $10 million or more at year end require Schedule M-3. Smaller corporations use Schedule M-1.",
           "caption": "The size test picks the schedule."
-        },
-        {
-          "anchor": "m1",
-          "via": "e_size_no",
-          "title": "M-1 or M-3",
-          "text": "Schedule M-1 is one bridge. Schedule M-3 has temporary and permanent columns on each line.",
-          "caption": "Same endpoint, more detail on M-3."
         }
       ]
     },
     {
-      "title": "7 · Line 28",
+      "title": "8 · Two schedules, one endpoint",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "m1",
+          "via": "e_size_no",
+          "title": "Schedule M-1",
+          "text": "Schedule M-1 is one bridge from book income to line 28.",
+          "caption": "One bridge, no split."
+        },
+        {
+          "anchor": "m3",
+          "via": "e_size_yes",
+          "title": "Schedule M-3",
+          "text": "Schedule M-3 has temporary and permanent columns on each line.",
+          "caption": "Same endpoint, more detail."
+        }
+      ]
+    },
+    {
+      "title": "9 · Line 28",
       "points": [
         {
           "anchor": "line28",
@@ -120,7 +144,7 @@
       ]
     },
     {
-      "title": "8 · Dividends-received deduction",
+      "title": "10 · Dividends-received deduction",
       "action": "parallel",
       "points": [
         {
@@ -140,7 +164,7 @@
       ]
     },
     {
-      "title": "9 · NOL deduction",
+      "title": "11 · NOL deduction",
       "action": "parallel",
       "points": [
         {
@@ -160,7 +184,7 @@
       ]
     },
     {
-      "title": "10 · Taxable income and tax",
+      "title": "12 · Taxable income and tax",
       "action": "parallel",
       "points": [
         {
@@ -180,7 +204,7 @@
       ]
     },
     {
-      "title": "11 · Report it",
+      "title": "13 · Report it",
       "points": [
         {
           "anchor": "report",

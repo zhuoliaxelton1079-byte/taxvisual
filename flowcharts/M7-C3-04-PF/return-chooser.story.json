@@ -1,22 +1,42 @@
 {
   "version": 2,
-  "title": "Which Return Do We File?",
-  "intro": "An exempt organization chooses its annual return by what it is and how large it is, and a separate rule adds Form 990-T for unrelated business income. A third rule revokes exempt status when required filings stop for three years. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "title": "Exempt Organizations: Which Returns Are Due, and What If Filing Stops?",
+  "intro": "One start box at the top left holds the facts and the questions: which annual return an exempt organization files, whether it also owes Form 990-T, and what happens if it stops filing. The top lane asks who the organization is: a church or similar group, or a private foundation. The second lane holds the answers that end in no filing or lost status. The third lane holds the size tests, the fourth the annual returns, and the bottom lane the Form 990-T test and the three-year test that every return box leads to. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
   "outro": "Churches and similar groups file no annual return. Every private foundation files Form 990-PF. Everyone else checks the e-Postcard test first, which looks only at receipts, then size: Form 990 at the large end and 990-EZ below it. Form 990-T is added whenever unrelated gross income reaches the limit, and three years without a required filing end exempt status.",
   "scenes": [
     {
-      "title": "1 · Excused from filing?",
+      "title": "1 · The start",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Start with an exempt organization's type and size. The chart asks which return it files, whether a Form 990-T is also due, and what happens if it stops filing.",
+          "caption": "Which return, if any?"
+        }
+      ]
+    },
+    {
+      "title": "2 · Excused from filing?",
       "points": [
         {
           "anchor": "exempt",
           "title": "Churches and similar groups",
           "text": "Churches, their integrated auxiliaries and conventions of churches are excused. IRC § 6033(a)(3).",
-          "caption": "Most organizations file."
+          "caption": "Most organizations file.",
+          "via": "e_start_exempt"
+        },
+        {
+          "anchor": "nofile",
+          "via": "e_x_y",
+          "title": "No annual return",
+          "text": "An excused group files nothing, but it still checks Form 990-T.",
+          "caption": "No return."
         }
-      ]
+      ],
+      "action": "parallel"
     },
     {
-      "title": "2 · Private foundation?",
+      "title": "3 · Private foundation?",
       "action": "parallel",
       "points": [
         {
@@ -36,7 +56,7 @@
       ]
     },
     {
-      "title": "3 · Small",
+      "title": "4 · Small",
       "action": "parallel",
       "points": [
         {
@@ -56,7 +76,7 @@
       ]
     },
     {
-      "title": "4 · Large end",
+      "title": "5 · Large end",
       "action": "parallel",
       "points": [
         {
@@ -76,7 +96,7 @@
       ]
     },
     {
-      "title": "5 · Below both limits",
+      "title": "6 · Below both limits",
       "points": [
         {
           "anchor": "r990ez",
@@ -88,18 +108,19 @@
       ]
     },
     {
-      "title": "6 · Unrelated business",
+      "title": "7 · Unrelated business",
       "points": [
         {
           "anchor": "ut",
           "title": "Gross income of $1,000 or more",
           "text": "A separate test, applied to every exempt organization. IRC § 6012(a)(2).",
-          "caption": "Separate from the annual return."
+          "caption": "Separate from the annual return.",
+          "via": "e_start_ut"
         }
       ]
     },
     {
-      "title": "7 · File 990-T too",
+      "title": "8 · File 990-T too",
       "points": [
         {
           "anchor": "f990t",
@@ -107,22 +128,31 @@
           "title": "In addition",
           "text": "Form 990-T is filed in addition to the annual return.",
           "caption": "Both returns."
+        },
+        {
+          "anchor": "no_t",
+          "via": "e_ut_n",
+          "title": "Under the limit",
+          "text": "Below $1,000 of unrelated gross income, no Form 990-T.",
+          "caption": "No 990-T."
         }
-      ]
+      ],
+      "action": "parallel"
     },
     {
-      "title": "8 · Three missed years",
+      "title": "9 · Three missed years",
       "points": [
         {
           "anchor": "miss",
           "title": "Automatic revocation",
-          "text": "Failing to file required returns or notices for three consecutive years revokes exempt status. IRC § 6033(j).",
-          "caption": "The 990-N counts as a filing."
+          "text": "Every organization that files a return or the 990-N comes here. Failing to file for three consecutive years revokes exempt status. IRC § 6033(j).",
+          "caption": "The 990-N counts as a filing.",
+          "via": "e_990_miss"
         }
       ]
     },
     {
-      "title": "9 · Outcomes",
+      "title": "10 · Outcomes",
       "action": "parallel",
       "points": [
         {

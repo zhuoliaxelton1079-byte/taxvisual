@@ -1,22 +1,34 @@
 {
   "version": 2,
   "title": "Section 351: Does It Qualify?",
-  "intro": "When founders move property into a new corporation for its stock, § 351 can defer their gain or loss. The chart runs the tests in the order the law applies them: two entry tests, then the transferor's gain, then the basis on both sides. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "intro": "When founders move property into a new corporation for its stock, § 351 can defer their gain or loss. The chart starts at the top left with one start box: the transfer, and the question of what each party recognizes and what basis results. The lanes below follow the order the law applies the rules: the entry tests (§§ 351, 368(c)), the results outside § 351 (§§ 83, 1001), then the transferor's two lanes, gain (§§ 351(b), 357) and stock basis (§ 358), and the corporation's gain and basis at the bottom (§§ 1032, 362). Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
   "outro": "Section 351 applies when property goes in for stock and the transferors of property hold 80% control right after. The transferor still recognizes gain for liabilities over basis, for liabilities assumed with a tax-avoidance purpose, and up to the boot received, but never a loss. The deferred gain or loss stays in the stock basis, and the corporation's asset basis carries over, with a step-down when the property has a net built-in loss. The gain is postponed until the stock or the asset is sold.",
   "scenes": [
     {
-      "title": "1 · Property for stock",
+      "title": "1 · The start",
       "points": [
         {
-          "anchor": "property",
-          "title": "Only property counts",
-          "text": "Cash, equipment, land and patents are property. Services are not (IRC § 351(d)(1)). A founder who contributes only work for stock is outside § 351.",
-          "caption": "Start with what each person contributes."
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Start with property or services transferred to a corporation for its stock. The chart asks what each side recognizes, and what basis results.",
+          "caption": "Two parties, one transfer."
         }
       ]
     },
     {
-      "title": "2 · Stock for services",
+      "title": "2 · Property for stock",
+      "points": [
+        {
+          "anchor": "property",
+          "title": "Only property counts",
+          "text": "Cash, equipment, land and patents are property. Services are not (IRC § 351(d)(1)). A founder who contributes only work for stock is outside § 351. A founder who contributes both follows both arrows: the stock for services is still pay.",
+          "caption": "Start with what each person contributes.",
+          "via": "e_start_property"
+        }
+      ]
+    },
+    {
+      "title": "3 · Stock for services",
       "points": [
         {
           "anchor": "services",
@@ -28,7 +40,7 @@
       ]
     },
     {
-      "title": "3 · The 80% control test",
+      "title": "4 · The 80% control test",
       "points": [
         {
           "anchor": "control",
@@ -40,7 +52,7 @@
       ]
     },
     {
-      "title": "4 · Control fails",
+      "title": "5 · Control fails",
       "points": [
         {
           "anchor": "taxable",
@@ -52,7 +64,7 @@
       ]
     },
     {
-      "title": "5 · Liabilities with a bad purpose",
+      "title": "6 · Liabilities with a bad purpose",
       "points": [
         {
           "anchor": "liab_b",
@@ -64,7 +76,7 @@
       ]
     },
     {
-      "title": "6 · Liabilities over basis",
+      "title": "7 · Liabilities over basis",
       "action": "parallel",
       "points": [
         {
@@ -84,19 +96,27 @@
       ]
     },
     {
-      "title": "7 · Boot",
+      "title": "8 · Boot",
       "points": [
         {
           "anchor": "boot",
           "via": "e_lc_no",
           "title": "Anything other than stock",
-          "text": "Cash, the corporation's notes, other property and nonqualified preferred stock are boot (IRC § 351(b), (g)). A transferor who receives only stock skips to basis.",
+          "text": "Cash, the corporation's notes, other property and nonqualified preferred stock are boot (IRC § 351(b), (g)). A transferor who receives only stock takes the \"no\" arrow.",
           "caption": "Boot is the price of cash in hand."
+        },
+        {
+          "anchor": "no_gain",
+          "via": "e_boot_no",
+          "title": "Stock only",
+          "text": "With no boot, no gain or loss is recognized beyond any § 357(c) excess (IRC § 351(a)). The deferred amount goes to the stock basis.",
+          "caption": "Stock only: the gain waits."
         }
-      ]
+      ],
+      "action": "parallel"
     },
     {
-      "title": "8 · Gain or loss realized",
+      "title": "9 · Gain or loss realized",
       "points": [
         {
           "anchor": "realized",
@@ -108,7 +128,7 @@
       ]
     },
     {
-      "title": "9 · Gain up to the boot, never a loss",
+      "title": "10 · Gain up to the boot, never a loss",
       "action": "parallel",
       "points": [
         {
@@ -128,7 +148,7 @@
       ]
     },
     {
-      "title": "10 · The transferor's stock basis",
+      "title": "11 · The transferor's stock basis",
       "points": [
         {
           "anchor": "stock_basis",
@@ -140,14 +160,14 @@
       ]
     },
     {
-      "title": "11 · The corporation's side",
+      "title": "12 · The corporation's side",
       "action": "parallel",
       "points": [
         {
           "anchor": "nogain_corp",
           "via": "e_basis_corp",
           "title": "No gain on its own stock",
-          "text": "The corporation recognizes nothing when it issues stock for property (IRC § 1032(a)).",
+          "text": "The corporation recognizes nothing when it issues stock for property (IRC § 1032(a)). Paying boot with property that has gone up in value is the exception: that gain is taxed (§§ 351(f), 311(b)).",
           "caption": "Issuing stock is not income."
         },
         {
@@ -160,7 +180,7 @@
       ]
     },
     {
-      "title": "12 · Built-in loss",
+      "title": "13 · Built-in loss",
       "action": "parallel",
       "points": [
         {
@@ -174,13 +194,13 @@
           "anchor": "stepdown",
           "via": "e_bi_yes",
           "title": "Step down, or elect",
-          "text": "The corporation's basis drops to value. Basis 120, value 100: the corporation's basis is 100, unless both parties elect to cut the stock basis to 100 instead.",
+          "text": "The corporation's basis drops to value. Basis 120, value 100: the corporation's basis is 100, unless both parties elect to cut the stock basis by the 20 loss, to 100, instead.",
           "caption": "One loss, counted once."
         }
       ]
     },
     {
-      "title": "13 · Holding period",
+      "title": "14 · Holding period",
       "points": [
         {
           "anchor": "holding",

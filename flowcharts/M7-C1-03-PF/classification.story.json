@@ -1,34 +1,46 @@
 {
   "version": 2,
   "title": "Which Tax Entity Do We Get?",
-  "intro": "A limited liability company has no fixed federal tax identity. Its classification depends on a short series of questions, and two forms, Form 8832 and Form 2553, can change the answer. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch the steps, then click any box to read its rule.",
-  "outro": "Check whether the entity is a per se corporation first. If it is not, an eligible entity is a partnership with two or more owners and a disregarded entity with one, unless it elects otherwise. An election to be a corporation is a deemed transaction, and an S election needs Form 2553 and a set of tests about owners and stock. An entity taxed as a corporation is a C corporation unless a valid S election is in effect.",
+  "intro": "A limited liability company has no fixed federal tax identity. Its classification depends on a short series of questions, and two forms, Form 8832 and Form 2553, can change the answer. The chart starts at the top left with one box holding the entity and the question. The second lane asks whether it is a per se corporation and whether it elected corporate status. The third lane gives the default by number of owners, the fourth shows the deemed transaction when an existing entity changes classification, and the bottom lane sorts C and S corporations. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "outro": "Check whether the entity is a per se corporation first. If it is not, an eligible entity is a partnership with two or more owners and a disregarded entity with one, unless it elects otherwise. An existing entity's election to be a corporation is a deemed transaction, and an S election needs Form 2553 and a set of tests about owners and stock. An entity taxed as a corporation is a C corporation unless a valid S election is in effect.",
   "scenes": [
     {
-      "title": "1 · Per se corporation?",
+      "title": "1 · The start",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Start with a business entity, its owners and any elections. The chart asks how it is taxed.",
+          "caption": "One question: taxed as what?"
+        }
+      ]
+    },
+    {
+      "title": "2 · Per se corporation?",
       "points": [
         {
           "anchor": "per_se",
           "title": "Some entities have no choice",
           "text": "A business entity organized as a corporation under state law is a corporation for tax purposes, and so are a few other listed entities. An LLC is not on the list.",
-          "caption": "Start by asking whether there is a choice."
+          "caption": "Start by asking whether there is a choice.",
+          "via": "e_start_per_se"
         }
       ]
     },
     {
-      "title": "2 · Was a corporate election made?",
+      "title": "3 · Was a corporate election made?",
       "points": [
         {
           "anchor": "elect",
           "via": "e_per_no",
           "title": "Form 8832 or Form 2553",
-          "text": "An eligible entity can elect to be taxed as a corporation on Form 8832. A timely Form 2553 does the same job, so the entity needs no Form 8832.",
+          "text": "An eligible entity can elect to be taxed as a corporation on Form 8832. A timely Form 2553 does the same job if the entity meets the S tests, so the entity needs no Form 8832.",
           "caption": "Eligible entities can choose."
         }
       ]
     },
     {
-      "title": "3 · No election: count the owners",
+      "title": "4 · No election: count the owners",
       "points": [
         {
           "anchor": "owners",
@@ -40,7 +52,7 @@
       ]
     },
     {
-      "title": "4 · Disregarded entity or partnership",
+      "title": "5 · Disregarded entity or partnership",
       "action": "parallel",
       "points": [
         {
@@ -60,19 +72,19 @@
       ]
     },
     {
-      "title": "5 · An election is an event",
+      "title": "6 · An election is an event",
       "points": [
         {
           "anchor": "deemed",
           "via": "e_elect_yes",
           "title": "A deemed transaction",
-          "text": "When an existing entity elects corporate status, the tax rules treat it as contributing its assets to a corporation for stock. A partnership then liquidates and distributes the stock. The contribution is tax-free if § 351 applies, but suspended passive losses are not released by it.",
+          "text": "When an existing entity elects corporate status, the tax rules treat it as contributing its assets to a corporation for stock. A partnership then liquidates and distributes the stock. The contribution is tax-free if § 351 applies, but suspended passive losses are not released by it. An election effective at formation, or an S election by an entity already taxed as a corporation, just passes through.",
           "caption": "The change is treated as a transaction."
         }
       ]
     },
     {
-      "title": "6 · Is there an S election?",
+      "title": "7 · Is there an S election?",
       "points": [
         {
           "anchor": "s_q",
@@ -84,7 +96,7 @@
       ]
     },
     {
-      "title": "7 · Does the entity pass the S tests?",
+      "title": "8 · Does the entity pass the S tests?",
       "points": [
         {
           "anchor": "s_elig",
@@ -96,7 +108,7 @@
       ]
     },
     {
-      "title": "8 · S corporation, or a failed test",
+      "title": "9 · S corporation, or a failed test",
       "action": "parallel",
       "points": [
         {
@@ -110,13 +122,13 @@
           "anchor": "corp_any",
           "via": "e_el_no",
           "title": "Is it a corporation anyway?",
-          "text": "A failed S election leaves a corporation only if the entity is a per se corporation or filed Form 8832. Form 2553 alone makes an eligible entity a corporation only if the S tests are met.",
+          "text": "A failed S election leaves a C corporation if the entity is a per se corporation, filed Form 8832, or had a valid S election that ended later. Form 2553 alone makes an eligible entity a corporation only if the S tests are met when it takes effect.",
           "caption": "Failed test: check how it became a corporation."
         }
       ]
     },
     {
-      "title": "9 · C corporation or the default",
+      "title": "10 · C corporation or the default",
       "action": "parallel",
       "points": [
         {
@@ -130,7 +142,7 @@
           "anchor": "owners",
           "via": "e_any_no",
           "title": "Back to the default",
-          "text": "An eligible entity that relied only on Form 2553 never became a corporation. It keeps its default classification by number of owners.",
+          "text": "An eligible entity that relied only on Form 2553 and failed the tests from the start never became a corporation. It keeps its default classification by number of owners.",
           "caption": "No deemed election: the default applies."
         }
       ]

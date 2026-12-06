@@ -1,109 +1,127 @@
 {
   "version": 2,
   "title": "Worked Example: Pine Lake Manufacturing Distributes Land",
-  "intro": "Pine Lake Manufacturing Inc. distributes $100 of cash and land to one shareholder, Dana. The land has a fair market value of $50,000 and the corporation's basis in it is $40,000. Dana assumes a $30,000 mortgage on the land. Pine Lake's current earnings and profits for the year, before any reduction for distributions and counting the gain on the land and the tax on it, are $15,000, and its accumulated earnings and profits are zero. Dana's basis in her stock is $3,000. Pine Lake is not buying back stock and is not issuing stock. All amounts are made up for practice. Before you start, make a prediction: how much of the distribution is a dividend, and at what distribution size would Dana first report capital gain?",
-  "outro": "The distribution is $20,100: $100 + $50,000 − $30,000. Dana reports a $15,000 dividend, a $3,000 return of capital that takes her stock basis to zero, and $2,100 of capital gain. Her basis in the land is $50,000. Pine Lake recognizes $10,000 of gain on the land and no loss is possible on appreciated property. Capital gain would first appear at any distribution above $18,000, the E&P of $15,000 plus the stock basis of $3,000. E&P is a ceiling on the dividend, and basis is used up before gain.",
+  "intro": "Pine Lake Manufacturing Inc. distributes $100 of cash and land to one shareholder, Dana. The land has a fair market value of $50,000 and the corporation's basis in it is $40,000. Dana assumes a $30,000 mortgage on the land. Pine Lake's current earnings and profits for the year, before any reduction for distributions and counting the gain on the land and the tax on it, are $15,000, and its accumulated earnings and profits are zero. Dana's basis in her stock is $3,000. Dana gives up no shares, and Pine Lake is not distributing its own stock. All amounts are made up for practice. Before you start, make a prediction: how much of the distribution is a dividend, and at what distribution size would Dana first report capital gain?",
+  "outro": "The distribution is $20,100: $100 + $50,000 − $30,000. Dana reports a $15,000 dividend, a $3,000 return of capital that takes her stock basis to zero, and $2,100 of capital gain. Her basis in the land is $50,000. Pine Lake recognizes $10,000 of gain on the land, and its E&P end at zero. Capital gain would first appear at any distribution above $18,000, the E&P of $15,000 plus the stock basis of $3,000. E&P is a ceiling on the dividend, and basis is used up before gain.",
   "scenes": [
     {
-      "title": "1 · Own stock?",
+      "title": "1 · The facts",
       "points": [
         {
-          "anchor": "own",
-          "title": "Cash and land",
-          "text": "Dana receives cash and land, not Pine Lake stock, so § 305 does not apply.",
-          "caption": "Step 1: not a stock distribution."
+          "anchor": "start",
+          "title": "Cash and land to Dana",
+          "text": "Dana receives $100 of cash and land worth $50,000 and takes on the $30,000 mortgage on it. Pine Lake's basis in the land is $40,000. Its current E&P is $15,000 and its accumulated E&P is zero. Dana's stock basis is $3,000.",
+          "caption": "Step 1: the facts."
         }
       ]
     },
     {
-      "title": "2 · A buyback?",
+      "title": "2 · The question",
       "points": [
         {
-          "anchor": "red",
-          "via": "e_own_no",
-          "title": "No redemption",
-          "text": "Dana does not give up any shares, so § 302 does not apply. The distribution is under § 301.",
-          "caption": "Step 2: § 301 applies."
+          "anchor": "start",
+          "title": "What do Dana and Pine Lake recognize?",
+          "text": "Dana: how much is dividend income, how much is a return of capital or gain, and what is her basis in the land? Pine Lake: does it recognize gain on the land, and what happens to its E&P?",
+          "caption": "Step 2: the question."
         }
       ]
     },
     {
-      "title": "3 · The amount and E&P",
+      "title": "3 · Cash or property?",
+      "points": [
+        {
+          "anchor": "cp",
+          "via": "e_q_sh",
+          "title": "Yes: cash and land, no shares given up",
+          "text": "Dana receives cash and land and keeps all her shares. It is not a buyback and not a stock distribution, so § 301 applies.",
+          "caption": "Step 3: § 301 applies."
+        }
+      ]
+    },
+    {
+      "title": "4 · The amount and E&P",
       "points": [
         {
           "anchor": "ep",
-          "via": "e_red_no",
+          "via": "e_cp_yes",
           "title": "$20,100 against $15,000",
-          "text": "The amount is $100 + $50,000 − $30,000 = $20,100. Current E&P is $15,000 and accumulated E&P is zero, so E&P does not cover the whole amount.",
-          "caption": "Step 3: E&P falls short."
+          "text": "The amount is $100 + $50,000 − $30,000 = $20,100. Current E&P is $15,000 and accumulated E&P is zero, so E&P do not cover the whole amount.",
+          "caption": "Step 4: E&P fall short."
         }
       ]
     },
     {
-      "title": "4 · The dividend",
+      "title": "5 · The dividend",
       "points": [
         {
           "anchor": "over",
           "via": "e_ep_no",
           "title": "$15,000 dividend",
           "text": "The part within E&P, $15,000, is a dividend. The remaining $5,100 is tested against Dana's stock basis.",
-          "caption": "Step 4: dividend of $15,000."
+          "caption": "Step 5: dividend of $15,000."
         }
       ]
     },
     {
-      "title": "5 · Stock basis",
+      "title": "6 · Stock basis",
       "points": [
         {
           "anchor": "basis",
           "via": "e_over_basis",
           "title": "$5,100 against $3,000",
           "text": "The excess of $5,100 is more than Dana's $3,000 stock basis, so basis is used up and the rest is gain.",
-          "caption": "Step 5: the excess passes the basis."
+          "caption": "Step 6: the excess passes the basis."
         }
       ]
     },
     {
-      "title": "6 · Return of capital and gain",
+      "title": "7 · Return of capital and gain",
       "action": "parallel",
       "points": [
         {
           "anchor": "roc",
           "title": "$3,000",
           "text": "On the yes path, the first $3,000 of the excess is a return of capital. It lowers Dana's stock basis to zero.",
-          "caption": "Step 6: basis recovered."
+          "caption": "Step 7: basis recovered."
         },
         {
           "anchor": "gain",
           "via": "e_basis_yes",
           "title": "$2,100",
           "text": "The last $5,100 − $3,000 = $2,100 is capital gain, long-term if Dana held the stock more than one year. Her basis in the land is its $50,000 value.",
-          "caption": "Step 6: gain of $2,100."
+          "caption": "Step 7: gain of $2,100."
         }
       ]
     },
     {
-      "title": "7 · Pine Lake: property",
+      "title": "8 · Pine Lake: property",
       "action": "parallel",
       "points": [
         {
+          "anchor": "cown",
+          "via": "e_q_corp",
+          "title": "Not its own stock",
+          "text": "Now follow the corporation route. Pine Lake distributes cash and land, not its own stock.",
+          "caption": "Step 8: the corporation route."
+        },
+        {
           "anchor": "prop",
-          "title": "Land, not cash",
-          "text": "Pine Lake distributes land, not its own stock, so its side of the distribution is tested under § 311.",
-          "caption": "Step 7: property distributed.",
-          "via": "e_own_corp"
+          "via": "e_cown_no",
+          "title": "Land, not only cash",
+          "text": "Land is property, so Pine Lake goes to the value test.",
+          "caption": "Step 8: property distributed."
         },
         {
           "anchor": "fmv",
           "via": "e_prop_yes",
           "title": "$50,000 over $40,000",
           "text": "The land is worth more than its basis, so Pine Lake recognizes gain.",
-          "caption": "Step 7: appreciated property."
+          "caption": "Step 8: appreciated property."
         }
       ]
     },
     {
-      "title": "8 · Pine Lake: gain and E&P",
+      "title": "9 · Pine Lake: gain",
       "action": "parallel",
       "points": [
         {
@@ -111,14 +129,26 @@
           "via": "e_fmv_yes",
           "title": "$10,000 gain",
           "text": "Pine Lake recognizes $50,000 − $40,000 = $10,000 as if it had sold the land. The gain is already in its $15,000 of E&P.",
-          "caption": "Step 8: gain of $10,000."
+          "caption": "Step 9: gain of $10,000."
         },
         {
+          "anchor": "rex",
+          "via": "e_cgain_rex",
+          "title": "Not a buyback",
+          "text": "Dana gave up no shares, so the answer is no and the ordinary E&P rules apply.",
+          "caption": "Step 9: ordinary E&P rules."
+        }
+      ]
+    },
+    {
+      "title": "10 · Pine Lake: E&P",
+      "points": [
+        {
           "anchor": "cep",
-          "via": "e_cgain_ep",
-          "title": "E&P ends at zero",
-          "text": "E&P rises by the gain and falls by the net amount distributed, $20,100, but a distribution cannot make E&P negative, so it is zero afterward.",
-          "caption": "Step 8: no deficit from a distribution."
+          "via": "e_rex_no",
+          "title": "E&P end at zero",
+          "text": "E&P rise by the gain and fall by the net amount distributed, $20,100. A distribution cannot make E&P negative, so they are zero afterward.",
+          "caption": "Step 10: no deficit from a distribution."
         }
       ]
     }

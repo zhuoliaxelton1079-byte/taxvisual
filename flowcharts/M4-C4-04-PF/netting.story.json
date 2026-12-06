@@ -1,11 +1,22 @@
 {
   "version": 2,
-  "title": "Netting Gains and Losses: Section 1231 and Capital",
-  "intro": "Every gain or loss on property follows a fixed path. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "title": "Netting Gains and Losses: Ordinary or Capital, and at What Rate?",
+  "intro": "Every gain or loss on property follows a fixed path. The chart starts at the top left with one box holding the year's sales and the question: ordinary or capital, and at what rate? Below it, the Ordinary assets lane holds items that skip netting, and the Section 1231 lane holds business property. The long-term capital lane holds the three rate groups, the Netting lane sets long-term against short-term, capital assets enter in the Short-term lane, and a net capital loss ends in the bottom lane. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
   "outro": "The order never changes: classify the property, test the holding period, recapture depreciation, run the casualty test, net Section 1231 items, apply the lookback, split the gain by rate, net inside each group, apply leftover losses from the highest rate down, net long-term against short-term, then tax the gain or deduct the loss. Anything left carries into next year and runs the same path again.",
   "scenes": [
     {
-      "title": "1 · What kind of property?",
+      "title": "The start",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Start with the year's sales and losses of property. For each one: is it ordinary or capital, and after netting, what rate applies?",
+          "caption": "Ordinary or capital, then what rate?"
+        }
+      ]
+    },
+    {
+      "title": "2 · What kind of property?",
       "action": "parallel",
       "points": [
         {
@@ -17,25 +28,34 @@
         {
           "anchor": "sbs1244",
           "title": "Small business stock",
-          "text": "A loss on qualifying small business stock bought from the company is ordinary up to $50,000 a year, or $100,000 on a joint return. The rest is capital. IRC § 1244.",
+          "text": "A loss on qualifying small business stock bought from the company is ordinary up to $50,000 a year, or $100,000 on a joint return. The rest is a capital loss and goes to the capital asset holding test. IRC § 1244.",
           "caption": "Small business stock losses get ordinary treatment, up to a limit."
         },
         {
           "anchor": "p1231",
           "title": "Business property",
           "text": "Depreciable property and land used in a business: equipment, vehicles, buildings, land. It is not a capital asset. IRC §§ 1221(a)(2), 1231(b).",
-          "caption": "Business property has its own path."
+          "caption": "Business property has its own path.",
+          "via": "e_start_p1231"
         },
         {
           "anchor": "capasset",
           "title": "Capital assets",
-          "text": "Property held for investment or personal use, such as stock, bonds, collectibles and your home. A loss on personal-use property is not deductible, except a casualty or theft loss allowed under § 165(h). IRC § 1221.",
-          "caption": "Investment and personal-use property is capital."
+          "text": "Property held for investment or personal use, such as stock, bonds, collectibles and your home. IRC § 1221.",
+          "caption": "Investment and personal-use property is capital.",
+          "via": "e_start_capasset"
+        },
+        {
+          "anchor": "persloss",
+          "via": "e_cap_pers",
+          "title": "Personal-use losses leave",
+          "text": "A loss on personal-use property is not deductible, so it leaves here. A personal casualty or theft loss is netted on Form 4684, Section A instead. IRC § 165(c), (h).",
+          "caption": "A personal-use loss leaves the chart."
         }
       ]
     },
     {
-      "title": "2 · Ordinary assets go straight to ordinary",
+      "title": "3 · Ordinary assets go straight to ordinary",
       "points": [
         {
           "anchor": "ord_out",
@@ -54,7 +74,7 @@
       ]
     },
     {
-      "title": "3 · Business property: held more than a year?",
+      "title": "4 · Business property: held more than a year?",
       "points": [
         {
           "anchor": "hold_bus",
@@ -80,7 +100,7 @@
       ]
     },
     {
-      "title": "4 · Recapture comes first",
+      "title": "5 · Recapture comes first",
       "points": [
         {
           "anchor": "recapture",
@@ -98,26 +118,26 @@
       ]
     },
     {
-      "title": "5 · Casualty losses larger than gains?",
+      "title": "6 · Casualty losses larger than gains?",
       "points": [
         {
           "anchor": "casualty",
           "via": "e_rec_cas",
           "title": "Casualty and theft items only",
-          "text": "Casualty and theft gains and losses are netted first. Every other item passes straight through to the next step. IRC § 1231(a)(4)(C).",
+          "text": "Casualty and theft gains and losses are netted first. Every other item takes the no arrow straight on to the next step. IRC § 1231(a)(4)(C).",
           "caption": "Decision: are casualty losses larger than casualty gains?"
         },
         {
           "anchor": "ordinary",
           "via": "e_cas_yes",
           "title": "Yes: they stay out",
-          "text": "If the losses are larger, all of those casualty and theft gains and losses are ordinary and never enter Section 1231 netting.",
+          "text": "If the losses are larger, all of those casualty and theft gains and losses are ordinary and never enter Section 1231 netting. The other Section 1231 items still go on.",
           "caption": "Yes makes them ordinary."
         }
       ]
     },
     {
-      "title": "6 · Net Section 1231 gain?",
+      "title": "7 · Net Section 1231 gain?",
       "points": [
         {
           "anchor": "net1231",
@@ -136,7 +156,7 @@
       ]
     },
     {
-      "title": "7 · Losses from the past five years?",
+      "title": "8 · Losses from the past five years?",
       "points": [
         {
           "anchor": "lookback",
@@ -162,13 +182,13 @@
       ]
     },
     {
-      "title": "8 · Split the Section 1231 gain by rate",
+      "title": "9 · Split the Section 1231 gain by rate",
       "points": [
         {
           "anchor": "g25",
           "via": "e_1250",
           "title": "Unrecaptured § 1250 gain: the 25% group",
-          "text": "Now the § 1250 label matters. The unrecaptured § 1250 gain from the sales goes to the 25% group, but never more than the net Section 1231 gain before the lookback. If Section 1231 losses brought the net gain below that amount, the 25% part shrinks to match. Any gain the lookback made ordinary comes out of this 25% part first. IRC § 1(h)(6).",
+          "text": "Now the § 1250 label matters. The unrecaptured § 1250 gain from the sales goes to the 25% group, but never more than the net Section 1231 gain before the lookback. If Section 1231 losses brought the net gain below that amount, the 25% part shrinks to match. Any gain the lookback made ordinary comes out of this 25% part before the 0/15/20% part (after any 28% gain, which is rare here). IRC § 1(h)(6).",
           "caption": "Here, the 25% group is filled from Section 1231."
         },
         {
@@ -181,7 +201,7 @@
       ]
     },
     {
-      "title": "9 · Capital assets: held more than a year?",
+      "title": "10 · Capital assets: held more than a year?",
       "points": [
         {
           "anchor": "held_cap",
@@ -200,9 +220,9 @@
         {
           "anchor": "iscoll",
           "via": "e_held_yes",
-          "title": "Yes: is it a collectible?",
-          "text": "Held longer, it is long-term. One more question decides its rate group: is it a collectible? IRC § 1(h)(5).",
-          "caption": "Decision: collectible?"
+          "title": "Yes: collectible or § 1202?",
+          "text": "Held longer, it is long-term. One more question decides its rate group: is it a collectible, or the taxed part of a partly excluded § 1202 gain? IRC § 1(h)(5), (7).",
+          "caption": "Decision: collectible or § 1202?"
         },
         {
           "anchor": "g28",
@@ -221,7 +241,7 @@
       ]
     },
     {
-      "title": "10 · Net inside each group",
+      "title": "11 · Net inside each group",
       "action": "parallel",
       "points": [
         {
@@ -245,7 +265,7 @@
       ]
     },
     {
-      "title": "11 · Leftover losses hit the highest rate first",
+      "title": "12 · Leftover losses hit the highest rate first",
       "points": [
         {
           "anchor": "g28",
@@ -270,7 +290,7 @@
       ]
     },
     {
-      "title": "12 · Net long-term against short-term",
+      "title": "13 · Net long-term against short-term",
       "points": [
         {
           "anchor": "combine",
@@ -279,13 +299,13 @@
             "e_st_comb"
           ],
           "title": "The larger amount sets the character",
-          "text": "If one side ended in a gain and the other in a loss, the loss offsets the gain, and whichever is larger decides what is left. A net short-term loss follows the order in step 11: 28% first, then 25%, then 0/15/20%. If both sides are gains, nothing offsets and both are taxed.",
+          "text": "If one side ended in a gain and the other in a loss, the loss offsets the gain, and whichever is larger decides what is left. A net short-term loss follows the order in step 12: 28% first, then 25%, then 0/15/20%. If both sides are gains, nothing offsets and both are taxed.",
           "caption": "Now the long-term and short-term results meet."
         }
       ]
     },
     {
-      "title": "13 · A gain is left: which rate?",
+      "title": "14 · A gain is left: which rate?",
       "points": [
         {
           "anchor": "stgain",
@@ -304,7 +324,7 @@
       ]
     },
     {
-      "title": "14 · A loss is left: deduct, then carry",
+      "title": "15 · A loss is left: deduct, then carry",
       "points": [
         {
           "anchor": "netloss",
@@ -330,7 +350,7 @@
       ]
     },
     {
-      "title": "15 · Next year: the loop",
+      "title": "16 · Next year: the loop",
       "points": [
         {
           "anchor": "stnet",
@@ -343,7 +363,7 @@
           "anchor": "g28",
           "via": "e_co_28",
           "title": "Long-term part comes back in",
-          "text": "The long-term carryover re-enters at the Long-term carryover box. Whatever the long-term netting does not use comes off 28% gain first, then 25%, then 0/15/20%. IRC § 1212(b)(1); Notice 97-59.",
+          "text": "The long-term carryover re-enters at the Long-term carryover box and comes off 28% gain first, then 25%, then 0/15/20%. IRC §§ 1212(b)(1)(B), 1(h)(4)(B)(iii); Notice 97-59.",
           "caption": "The long-term part starts with the 28% group."
         }
       ]

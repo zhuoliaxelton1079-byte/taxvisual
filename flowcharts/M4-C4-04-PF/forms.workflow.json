@@ -10,38 +10,33 @@
     "legend": {
       "entries": {
         "external": {
-          "label": "Where each sale is listed"
-        },
-        "frontend": {
-          "label": "Form 4797"
+          "label": "Start: facts or question"
         },
         "backend": {
-          "label": "Schedule D"
-        },
-        "database": {
-          "label": "Worksheet"
-        },
-        "messagebus": {
-          "label": "Ordinary income"
+          "label": "Computation or procedure"
         },
         "cloud": {
-          "label": "Form 1040"
+          "label": "Form, line or notice"
         }
       }
     }
   },
   "lanes": [
     {
+      "id": "start",
+      "label": "Where do the numbers go?"
+    },
+    {
       "id": "ord",
-      "label": "Ordinary"
+      "label": "Ordinary (Form 4797, Part II)"
     },
     {
       "id": "bus",
-      "label": "Business property"
+      "label": "Business property (Form 4797)"
     },
     {
       "id": "cap",
-      "label": "Capital assets"
+      "label": "Capital assets (Schedule D)"
     },
     {
       "id": "ws",
@@ -54,163 +49,189 @@
   ],
   "nodes": [
     {
+      "id": "start",
+      "lane": "start",
+      "col": 0,
+      "type": "external",
+      "icon": "external",
+      "label": "The year's sales",
+      "sublabel": "business property and investments",
+      "tag": "where does each one go?",
+      "explanation": "Start with the year's sales and losses of property, already sorted on the rule chart into ordinary, § 1231 and capital. Where does each number go: on which form is it listed, where is it netted, and which line of Form 1040 does it reach? Business property sold at a gain starts on Form 4797, Part III, and a theft or casualty on Form 4684. Business property sold at a loss and held more than one year goes straight to Form 4797, Part I, line 2; held one year or less, to Part II, line 10. Long-term sales of investments start on Form 8949, Part II, and short-term sales on Form 8949, Part I."
+    },
+    {
       "id": "p2",
       "lane": "ord",
       "col": 3,
-      "type": "messagebus",
+      "type": "cloud",
       "label": "Form 4797, Part II",
       "sublabel": "Ordinary gains and losses",
       "tag": "lines 10–18b",
-      "explanation": "Part II collects the ordinary results from business property: sales of property held one year or less (line 10), a net Section 1231 loss (line 11), lookback income (line 12), recapture from Part III (line 13) and a casualty or theft net gain or loss from Form 4684 (line 14). Line 17 totals them, and line 18b sends the total to Schedule 1, line 4. Morgan, Year 1: the truck's ($4,000) on line 10, $30,000 on line 12, $15,000 on line 13 and ($6,000) on line 14. Lines 17 and 18b are $35,000."
+      "explanation": "Part II collects the ordinary results from business property: sales of property held one year or less (line 10), a net Section 1231 loss (line 11), lookback income (line 12), recapture from Part III (line 13) and a casualty or theft net gain or loss from Form 4684 (line 14). Line 17 totals them, and line 18b sends the total to Schedule 1, line 4. Morgan, Year 1: the truck's ($4,000) on line 10, $30,000 on line 12, $15,000 on line 13 and ($6,000) on line 14. Lines 17 and 18b are $35,000.",
+      "icon": "messagebus"
     },
     {
       "id": "sch1",
       "lane": "ord",
       "col": 4,
-      "type": "messagebus",
+      "type": "cloud",
       "label": "Schedule 1",
       "sublabel": "Additional income",
       "tag": "lines 4, 10",
-      "explanation": "Line 4 takes the total from Form 4797, line 18b. Line 10 adds up the Schedule 1 income lines and goes to Form 1040, line 8. Morgan, Year 1: $35,000 on line 4."
+      "explanation": "Line 4 takes the total from Form 4797, line 18b. Line 10 adds up the Schedule 1 income lines and goes to Form 1040, line 8. Morgan, Year 1: $35,000 on line 4.",
+      "icon": "messagebus"
     },
     {
       "id": "f4684",
       "lane": "bus",
       "col": 0,
-      "type": "external",
+      "type": "cloud",
       "label": "Form 4684, Section B",
       "sublabel": "Casualty and theft test",
       "tag": "lines 19–39",
       "explanation": "Section B covers business and income-producing property. Part I figures each casualty or theft on lines 19 to 28. Part II, lines 33 to 39, nets the items held more than one year. If the losses are larger, line 38a sends the business-property loss to Form 4797, line 14 as an ordinary loss. If the gains are equal or larger, line 39 sends the net gain to Form 4797, line 3, into Section 1231. Morgan, Year 1: the stolen machine has a $6,000 basis on line 20, $0 of insurance on line 21 and a $6,000 loss on line 28. Line 38a sends ($6,000) to Form 4797, line 14.",
-      "yOffset": -60
+      "yOffset": -60,
+      "icon": "messagebus"
     },
     {
       "id": "p3",
       "lane": "bus",
       "col": 0,
-      "type": "frontend",
+      "type": "cloud",
       "label": "Form 4797, Part III",
       "sublabel": "Gain and recapture, by asset",
       "tag": "lines 19–32",
       "explanation": "Each depreciable asset sold at a gain gets its own column. Lines 20 to 24 figure the gain, and lines 25 (§ 1245 property) and 26 (§ 1250 property) figure the recapture. Line 31 totals the recapture and sends it to Part II, line 13. Line 32 sends the rest of the gain to Part I, line 6. Morgan, Year 1: the equipment's gain on line 24 is $15,000 and its recapture on line 25b is $15,000. The building has $80,000 of depreciation on line 22, a $120,000 gain on line 24 and $0 on line 26g. Line 31 is $15,000 and line 32 is $120,000. The building's lines 22 and 24 also feed line 1 of the Unrecaptured Section 1250 Gain Worksheet.",
-      "yOffset": 60
+      "yOffset": 60,
+      "icon": "messagebus"
     },
     {
       "id": "p1",
       "lane": "bus",
       "col": 1,
-      "type": "frontend",
+      "type": "cloud",
       "emphasis": true,
       "label": "Form 4797, Part I",
       "sublabel": "Section 1231 netting and lookback",
       "tag": "lines 2–9",
-      "explanation": "Part I nets the Section 1231 items: sales listed on line 2, a casualty net gain from Form 4684 on line 3 and the Part III gain on line 6. Line 7 is the net. A net loss goes to Part II, line 11. For a net gain, line 8 holds the nonrecaptured Section 1231 losses from the past five years, which go to Part II, line 12 (if line 8 uses up the whole gain, line 7 goes there instead), and line 9 is the rest, which goes to Schedule D, line 11 as long-term gain. Morgan, Year 1: the land's ($20,000) on line 2 and $120,000 on line 6 make $100,000 on line 7. Line 8 is $30,000 and line 9 is $70,000. Lines 7 and 8 also feed the Unrecaptured Section 1250 Gain Worksheet."
+      "explanation": "Part I nets the Section 1231 items: sales listed on line 2, a casualty net gain from Form 4684 on line 3 and the Part III gain on line 6. Line 7 is the net. A net loss goes to Part II, line 11. For a net gain, line 8 holds the nonrecaptured Section 1231 losses from the past five years, which go to Part II, line 12 (if line 8 uses up the whole gain, line 7 goes there instead), and line 9 is the rest, which goes to Schedule D, line 11 as long-term gain. Morgan, Year 1: the land's ($20,000) on line 2 and $120,000 on line 6 make $100,000 on line 7. Line 8 is $30,000 and line 9 is $70,000. Lines 7 and 8 also feed the Unrecaptured Section 1250 Gain Worksheet.",
+      "icon": "messagebus"
     },
     {
       "id": "f8949a",
       "lane": "cap",
       "col": 0,
-      "type": "external",
+      "type": "cloud",
       "label": "Form 8949, Part I",
       "sublabel": "Short-term sales",
       "tag": "one row per sale",
       "explanation": "Each capital asset held one year or less gets a row: description, dates, proceeds, basis, any adjustment, and the gain or loss. The box checked at the top says how the sale was reported to the taxpayer, and the totals for each box go to the matching Schedule D line. Box A (basis shown on a Form 1099-B) goes to line 1b. A sale with basis reported and no adjustment can skip Form 8949 and go straight to line 1a. Morgan, Year 1: Stock C ($9,000) and Stock D $2,000, Box A, total ($7,000) to Schedule D, line 1b. Year 2: Stock E ($6,000).",
-      "yOffset": 120
+      "yOffset": 120,
+      "icon": "messagebus"
     },
     {
       "id": "f8949b",
       "lane": "cap",
       "col": 0,
-      "type": "external",
+      "type": "cloud",
       "label": "Form 8949, Part II",
       "sublabel": "Long-term sales",
       "tag": "one row per sale",
       "explanation": "The same layout for capital assets held more than one year. Box D (basis shown on a Form 1099-B) goes to Schedule D, line 8b. Collectibles gain listed here is also line 1 of the 28% Rate Gain Worksheet. Morgan, Year 1: gold coins $8,000, Stock A $12,000 and Stock B ($25,000), Box D, total ($5,000) to Schedule D, line 8b. Year 2: Stock F ($4,000).",
-      "yOffset": -120
+      "yOffset": -120,
+      "icon": "messagebus"
     },
     {
       "id": "sdp1",
       "lane": "cap",
       "col": 1,
-      "type": "backend",
+      "type": "cloud",
       "label": "Schedule D, Part I",
       "sublabel": "Short-term totals",
       "tag": "lines 1a–7",
       "explanation": "Line 1a takes totals of short-term sales not listed on Form 8949, and lines 1b to 3 take the Form 8949 totals by box. Lines 4 and 5 bring short-term gain or loss from other forms and Schedules K-1. Line 6 is last year's short-term loss carryover. Line 7 is the net short-term gain or loss. Morgan: Year 1 line 1b and line 7 are ($7,000). Year 2 line 7 is ($6,000). Year 3 line 6 is ($3,000), from the Capital Loss Carryover Worksheet.",
-      "yOffset": 120
+      "yOffset": 120,
+      "icon": "messagebus"
     },
     {
       "id": "sdp2",
       "lane": "cap",
       "col": 1,
-      "type": "backend",
+      "type": "cloud",
       "label": "Schedule D, Part II",
       "sublabel": "Long-term totals",
       "tag": "lines 8a–15",
       "explanation": "Line 8a takes totals of long-term sales not listed on Form 8949 (never collectibles), and lines 8b to 10 take the Form 8949 totals by box. Line 11 takes the gain from Form 4797, Part I, along with long-term amounts from Form 4684 and a few other forms. Lines 12 and 13 bring Schedule K-1 gain and capital gain distributions. Line 14 is last year's long-term loss carryover. Line 15 is the net long-term gain or loss. Schedule D does not split long-term gain by rate group; the worksheets do. Morgan: Year 1 line 8b is ($5,000), line 11 is $70,000 and line 15 is $65,000. Year 2 line 15 is ($4,000). Year 3 line 14 is ($4,000).",
-      "yOffset": -120
+      "yOffset": -120,
+      "icon": "messagebus"
     },
     {
       "id": "sdp3",
       "lane": "cap",
       "col": 2,
-      "type": "backend",
+      "type": "cloud",
       "emphasis": true,
       "label": "Schedule D, Part III",
       "sublabel": "Combine, then limit a loss",
       "tag": "lines 16, 21",
-      "explanation": "Line 16 adds the short-term result on line 7 and the long-term result on line 15. A gain goes to Form 1040, line 7a, and Schedule D goes on to lines 17 to 20. A loss is limited on line 21 to $3,000 ($1,500 if married filing separately), and that amount goes to Form 1040, line 7a instead. Morgan: Year 1 line 16 is $58,000. Year 2 line 16 is ($10,000) and line 21 is ($3,000)."
+      "explanation": "Line 16 adds the short-term result on line 7 and the long-term result on line 15. A gain goes to Form 1040, line 7a, and Schedule D goes on to lines 17 to 20. A loss is limited on line 21 to $3,000 ($1,500 if married filing separately), and that amount goes to Form 1040, line 7a instead. Morgan: Year 1 line 16 is $58,000. Year 2 line 16 is ($10,000) and line 21 is ($3,000).",
+      "icon": "messagebus"
     },
     {
       "id": "wcarry",
       "lane": "cap",
       "col": 1,
-      "type": "database",
+      "type": "backend",
       "label": "Loss Carryover Worksheet",
       "sublabel": "Last year's unused capital loss",
       "tag": "lines 1–13",
       "explanation": "This worksheet in the Schedule D instructions uses last year's return to split the unused loss. Last year's deduction (line 4) is taken from the short-term loss first. Line 8 is the short-term carryover, entered on Schedule D, line 6. Line 13 is the long-term carryover, entered on Schedule D, line 14. Low or negative taxable income last year can make the carryover larger. Morgan, Year 3, from the Year 2 return: line 4 is $3,000, line 8 is $3,000 and line 13 is $4,000.",
-      "yOffset": 0
+      "yOffset": 0,
+      "icon": "neutral"
     },
     {
       "id": "sd1820",
       "lane": "ws",
       "col": 3,
-      "type": "backend",
+      "type": "cloud",
       "label": "Schedule D, lines 18–20",
       "sublabel": "28% and 25% amounts",
       "tag": "Part III",
-      "explanation": "When lines 15 and 16 are both gains, line 18 takes the 28% amount from the 28% Rate Gain Worksheet and line 19 takes the 25% amount from the Unrecaptured Section 1250 Gain Worksheet. Line 20 asks whether both are zero (and no Form 4952 is filed). If so, the Qualified Dividends and Capital Gain Tax Worksheet figures the tax. If not, the Schedule D Tax Worksheet does. Morgan, Year 1: line 18 is $1,000 and line 19 is $50,000, so line 20 is No."
+      "explanation": "When lines 15 and 16 are both gains, line 18 takes the 28% amount from the 28% Rate Gain Worksheet and line 19 takes the 25% amount from the Unrecaptured Section 1250 Gain Worksheet. Line 20 asks whether both are zero (and no Form 4952 is filed). If so, the Qualified Dividends and Capital Gain Tax Worksheet figures the tax. If not, the Schedule D Tax Worksheet does. Morgan, Year 1: line 18 is $1,000 and line 19 is $50,000, so line 20 is No.",
+      "icon": "messagebus"
     },
     {
       "id": "w28",
       "lane": "ws",
       "col": 1,
-      "type": "database",
+      "type": "backend",
       "label": "28% Rate Gain Worksheet",
       "sublabel": "Collectibles gain",
       "tag": "line 7 to Sch. D line 18",
-      "explanation": "Line 1 is collectibles gain or loss from Form 8949, Part II, and line 2 adds the taxable part of a partly excluded § 1202 gain. Line 5 subtracts a long-term loss carryover and line 6 a short-term loss from Schedule D, line 7, so those losses come off the 28% gain first. Line 7 goes to Schedule D, line 18. Morgan, Year 1: line 1 is $8,000, line 6 is ($7,000) and line 7 is $1,000."
+      "explanation": "Line 1 is collectibles gain or loss from Form 8949, Part II, and line 2 adds the taxable part of a partly excluded § 1202 gain. Line 5 subtracts a long-term loss carryover and line 6 a short-term loss from Schedule D, line 7, so those losses come off the 28% gain first. Line 7 goes to Schedule D, line 18. Morgan, Year 1: line 1 is $8,000, line 6 is ($7,000) and line 7 is $1,000.",
+      "icon": "neutral"
     },
     {
       "id": "w1250",
       "lane": "ws",
       "col": 2,
-      "type": "database",
+      "type": "backend",
       "label": "§ 1250 Gain Worksheet",
       "sublabel": "Unrecaptured § 1250 gain",
       "tag": "line 18 to Sch. D line 19",
-      "explanation": "Line 1 takes the smaller of the building's depreciation and its gain (Form 4797, lines 22 and 24). Line 7 caps the total at the net Section 1231 gain on Form 4797, line 7. Line 8 subtracts the lookback amount on Form 4797, line 8. Lines 14 to 17 take off any loss the 28% group could not absorb. Line 18 goes to Schedule D, line 19. Morgan, Year 1: line 1 is $80,000, line 7 is $80,000, line 8 is $30,000 and line 9 is $50,000. Line 17 is $0, because the 28% gain absorbed the short-term loss, so line 18 is $50,000."
+      "explanation": "Line 1 takes the smaller of the building's depreciation and its gain (Form 4797, lines 22 and 24). Line 7 caps the total at the net Section 1231 gain on Form 4797, line 7. Line 8 subtracts the lookback amount on Form 4797, line 8. Lines 14 to 17 take off any loss the 28% group could not absorb. Line 18 goes to Schedule D, line 19. Morgan, Year 1: line 1 is $80,000, line 7 is $80,000, line 8 is $30,000 and line 9 is $50,000. Line 17 is $0, because the 28% gain absorbed the short-term loss, so line 18 is $50,000.",
+      "icon": "neutral"
     },
     {
       "id": "wtax",
       "lane": "ws",
       "col": 4,
-      "type": "database",
+      "type": "backend",
       "label": "Schedule D Tax Worksheet",
       "sublabel": "Tax at each group's rate",
       "tag": "to Form 1040 line 16",
-      "explanation": "Used when Schedule D, line 18 or 19 has an amount. It stacks net capital gain on top of ordinary income and taxes each group at its own rate: up to 28%, up to 25%, then 0%, 15% or 20%. When both lines are zero, the shorter Qualified Dividends and Capital Gain Tax Worksheet in the Form 1040 instructions does the job instead. The tax goes to Form 1040, line 16. The bracket amounts inside it change every year. Morgan, Year 1: Schedule D, line 20 is No, so Morgan uses this worksheet."
+      "explanation": "Used when Schedule D, line 18 or 19 has an amount. It stacks net capital gain on top of ordinary income and taxes each group at its own rate: up to 28%, up to 25%, then 0%, 15% or 20%. When both lines are zero, the shorter Qualified Dividends and Capital Gain Tax Worksheet in the Form 1040 instructions does the job instead. The tax goes to Form 1040, line 16. The bracket amounts inside it change every year. Morgan, Year 1: Schedule D, line 20 is No, so Morgan uses this worksheet.",
+      "icon": "neutral"
     },
     {
       "id": "f1040",
@@ -221,10 +242,28 @@
       "label": "Form 1040",
       "sublabel": "Total income and tax",
       "tag": "lines 7a, 8, 16",
-      "explanation": "Line 7a takes the capital gain, or the limited loss, from Schedule D, line 16 or 21. Line 8 takes Schedule 1, line 10, which carries the Form 4797 total. Line 16 is the tax, from the Schedule D Tax Worksheet when there is 28% or 25% gain. Morgan: Year 1 line 7a is $58,000, and the $35,000 from Form 4797 reaches line 8 through Schedule 1. Year 2 line 7a is ($3,000)."
+      "explanation": "Line 7a takes the capital gain, or the limited loss, from Schedule D, line 16 or 21. Line 8 takes Schedule 1, line 10, which carries the Form 4797 total. Line 16 is the tax, from the Schedule D Tax Worksheet when there is 28% or 25% gain. Morgan: Year 1 line 7a is $58,000, and the $35,000 from Form 4797 reaches line 8 through Schedule 1. Year 2 line 7a is ($3,000).",
+      "icon": "messagebus"
     }
   ],
   "edges": [
+    {
+      "id": "e_start_p3",
+      "from": "start",
+      "to": "p3"
+    },
+    {
+      "id": "e_start_f8949b",
+      "from": "start",
+      "to": "f8949b"
+    },
+    {
+      "id": "e_start_p2",
+      "from": "start",
+      "to": "p2",
+      "label": "line 10",
+      "variant": "dashed"
+    },
     {
       "id": "e_84_p2",
       "from": "f4684",
@@ -333,6 +372,12 @@
       "to": "f1040",
       "label": "line 16 or 21 to 7a",
       "variant": "emphasis"
+    },
+    {
+      "id": "e_sd3_1820",
+      "from": "sdp3",
+      "to": "sd1820",
+      "label": "lines 15, 16 gains"
     },
     {
       "id": "e_st_28",

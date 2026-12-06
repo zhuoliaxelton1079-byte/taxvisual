@@ -1,34 +1,46 @@
 {
   "version": 2,
   "title": "Must You File a Return?",
-  "intro": "Whether you must file a federal income tax return depends on a short series of questions. Gross income above a threshold is the usual reason, and there are others. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "intro": "Whether you must file a federal income tax return depends on a short series of questions. The chart starts at the top left with one box: a taxpayer's facts for the year and one question, must this taxpayer file? The first question, whether someone can claim you as a dependent, sends you to one of two lanes: the dependent limits, or your own threshold. Both lead to the must-file box, or down to the other triggers that require a return at any income. The bottom lane covers who need not file, and when filing still pays. Each decision box asks one yes/no question. Watch each step, then click any box to read its rule.",
   "outro": "Start with whether someone can claim you as a dependent, because that sets which limits apply. Compare gross income with your threshold, or with the three dependent limits. Below the limits, any special trigger, such as self-employment earnings of $400 or more or advance premium tax credit payments, still requires a return. With no requirement at all, file anyway if withholding or a refundable credit would come back to you.",
   "scenes": [
     {
-      "title": "1 · Can someone claim you?",
+      "title": "1 · The start",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Start with the taxpayer's year: gross income, filing status, age and any special items. The chart asks one question: must this taxpayer file a return?",
+          "caption": "One question: must you file?"
+        }
+      ]
+    },
+    {
+      "title": "2 · Can someone claim you?",
       "points": [
         {
           "anchor": "claimed",
           "title": "The first fork",
           "text": "A person who can be claimed as someone's dependent has a smaller standard deduction, so the filing limits are lower. The question is whether you can be claimed, even if no one does. IRC § 6012(a)(1), (f).",
-          "caption": "Dependency status picks which limits apply."
+          "caption": "Dependency status picks which limits apply.",
+          "via": "e_start_claimed"
         }
       ]
     },
     {
-      "title": "2 · Your own threshold",
+      "title": "3 · Your own threshold",
       "points": [
         {
           "anchor": "own_limits",
           "via": "e_claim_no",
           "title": "Status and age",
-          "text": "For 2025 the threshold is the standard deduction plus the extra amount for age 65: $15,750 single, $23,625 head of household, $31,500 married filing jointly. A single filer 65 or older uses $17,750. Married filing separately is only $5. Pub. 501, Table 1.",
+          "text": "For 2025 the threshold is the standard deduction plus the extra amount for age 65: $15,750 single, $23,625 head of household, $31,500 married filing jointly. A single filer 65 or older uses $17,750. Married filing separately is only $5. Pub. 501, Table 1. Joint filers use the joint figure only if they lived together at year end. Anyone born before January 2, 1961 counts as 65.",
           "caption": "The threshold follows the standard deduction."
         }
       ]
     },
     {
-      "title": "3 · Compare gross income",
+      "title": "4 · Compare gross income",
       "points": [
         {
           "anchor": "own_test",
@@ -40,7 +52,7 @@
       ]
     },
     {
-      "title": "4 · A dependent's limits",
+      "title": "5 · A dependent's limits",
       "points": [
         {
           "anchor": "dep_limits",
@@ -52,19 +64,19 @@
       ]
     },
     {
-      "title": "5 · Over any limit?",
+      "title": "6 · Over any limit?",
       "points": [
         {
           "anchor": "dep_test",
           "via": "e_dep_lim",
           "title": "One is enough",
-          "text": "A teenager with $1,500 of interest and no job must file. A student with $9,000 of summer wages and no other income does not have to.",
+          "text": "A teenager with $1,500 of interest and no job must file, unless a parent elects to report it on the parent's return (Form 8814). A student with $9,000 of summer wages and no other income does not have to.",
           "caption": "Crossing any one limit requires a return."
         }
       ]
     },
     {
-      "title": "6 · Must file",
+      "title": "7 · Must file",
       "action": "parallel",
       "points": [
         {
@@ -84,7 +96,7 @@
       ]
     },
     {
-      "title": "7 · Below the limits: other triggers",
+      "title": "8 · Below the limits: other triggers",
       "action": "parallel",
       "points": [
         {
@@ -104,7 +116,7 @@
       ]
     },
     {
-      "title": "8 · A trigger is present",
+      "title": "9 · A trigger is present",
       "points": [
         {
           "anchor": "must",
@@ -116,7 +128,7 @@
       ]
     },
     {
-      "title": "9 · Is money owed to you?",
+      "title": "10 · Is money owed to you?",
       "points": [
         {
           "anchor": "refund",
@@ -128,7 +140,7 @@
       ]
     },
     {
-      "title": "10 · The two endings",
+      "title": "11 · The two endings",
       "action": "parallel",
       "points": [
         {

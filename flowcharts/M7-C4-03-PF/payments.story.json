@@ -1,22 +1,34 @@
 {
   "version": 2,
   "title": "Who Taxes This Payment?",
-  "intro": "A payer who sends money to a foreign person has to decide whether to withhold U.S. tax and how much. The answer comes from the source of the income, the kind of income, and the documents the recipient has given the payer. Each decision box asks one yes/no question. Watch the steps, then click any box to read its rule. The last lane follows a U.S. owner of a foreign corporation.",
-  "outro": "Source comes first, because only U.S.-source income of a foreign person is collected at the source. Then check the special regimes, then effectively connected income, then exemptions, then a treaty claim. The full statutory rate applies only when none of them does, and the forms on file decide which answer the payer can use. The residence of the parties does not set the result. For a U.S. owner of a foreign corporation, a controlled foreign corporation brings Subpart F income and tested income into the owner's return each year.",
+  "intro": "A payer who sends money to a foreign person has to decide whether to withhold U.S. tax and how much. The chart starts at the top left with one start box, which feeds two routes. A payment runs down the middle lanes in the order a preparer asks: source and payee, then effectively connected income, then other U.S.-source income (FDAP), then the special regimes and the reports. A foreign-source item or a U.S. payee drops to the \"No U.S. withholding\" lane. The bottom lane follows a U.S. owner of a foreign corporation. Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
+  "outro": "Source comes first, because only U.S.-source income of a foreign person is collected at the source. Then check the special regimes, then effectively connected income, then exemptions, then a treaty claim. The full statutory rate applies only when none of them does, and the forms on file decide which answer the payer can use. The residence of the parties does not decide the source. For a U.S. owner of a foreign corporation, a controlled foreign corporation brings Subpart F income and tested income into the owner's return each year.",
   "scenes": [
     {
-      "title": "1 · Source of the item",
+      "title": "1 · The start",
       "points": [
         {
-          "anchor": "s_src",
-          "title": "One item at a time",
-          "text": "Each kind of income has its own connecting factor. Interest and dividends follow the payer. Services follow where they are performed. Royalties follow where the intangible is used. Gains follow the asset. Income that is not U.S.-source is foreign-source. IRC §§ 861 to 865.",
-          "caption": "Start with the source of the item."
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Start with income that crosses a border. The chart asks who taxes it, and how.",
+          "caption": "Who taxes it?"
         }
       ]
     },
     {
-      "title": "2 · Who is paid",
+      "title": "2 · Source of the item",
+      "points": [
+        {
+          "anchor": "s_src",
+          "title": "One item at a time",
+          "text": "Each kind of income has its own connecting factor. Interest and dividends follow the payer. Services follow where they are performed. Royalties follow where the intangible is used. Gains on real property follow the property, and most other gains follow the seller's residence. Income that is not U.S.-source is foreign-source. IRC §§ 861 to 865.",
+          "caption": "Start with the source of the item.",
+          "via": "e_start_s_src"
+        }
+      ]
+    },
+    {
+      "title": "3 · Who is paid",
       "points": [
         {
           "anchor": "s_for",
@@ -28,7 +40,7 @@
       ]
     },
     {
-      "title": "3 · No U.S. withholding",
+      "title": "4 · No U.S. withholding",
       "points": [
         {
           "anchor": "n_none",
@@ -40,39 +52,39 @@
       ]
     },
     {
-      "title": "4 · Special regimes first",
+      "title": "5 · Special regimes first",
       "points": [
         {
           "anchor": "s_spec",
           "via": "e_for_yes",
           "title": "Real property, partnerships, FATCA",
           "text": "A sale of a U.S. real property interest, a foreign partner's share of partnership income, a transfer of a partnership interest, and a payment to a noncompliant foreign financial institution each have their own withholding rule. IRC §§ 1445, 1446, 1446(f), 1471.",
-          "caption": "These regimes take priority for their items."
+          "caption": "These items follow their own withholding rules."
         }
       ]
     },
     {
-      "title": "5 · Effectively connected income",
+      "title": "6 · Effectively connected income",
       "points": [
         {
           "anchor": "c_eci",
           "via": "e_spec_no",
           "title": "Taxed on a net basis",
-          "text": "Income effectively connected with a U.S. trade or business is taxed after deductions, at the regular rates. The recipient gives the payer a Form W-8ECI and the payer withholds nothing. IRC § 864(c).",
+          "text": "Income effectively connected with a U.S. trade or business is taxed after deductions, at the regular rates. With a Form W-8ECI on file the payer withholds nothing. Pay for personal services is the exception: it cannot go on a W-8ECI. IRC § 864(c).",
           "caption": "A Form W-8ECI removes the payment from withholding."
         },
         {
           "anchor": "p_eci",
           "via": "e_eci_yes",
           "title": "A return, not withholding",
-          "text": "The recipient files Form 1120-F or Form 1040-NR. A foreign corporation can also owe the branch profits tax under IRC § 884.",
+          "text": "The recipient files Form 1120-F or Form 1040-NR. A foreign corporation can also owe the branch profits tax under IRC § 884. The payer still reports the payment on Form 1042-S.",
           "caption": "Effectively connected income is reported on a return."
         }
       ],
       "action": "parallel"
     },
     {
-      "title": "6 · A statutory exemption",
+      "title": "7 · A statutory exemption",
       "points": [
         {
           "anchor": "f_ex",
@@ -84,7 +96,7 @@
       ]
     },
     {
-      "title": "7 · A treaty claim",
+      "title": "8 · A treaty claim",
       "points": [
         {
           "anchor": "f_tr",
@@ -96,7 +108,7 @@
       ]
     },
     {
-      "title": "8 · The result",
+      "title": "9 · The result",
       "action": "parallel",
       "points": [
         {
@@ -110,13 +122,13 @@
           "anchor": "f_30",
           "via": "e_tr_no",
           "title": "Full statutory rate",
-          "text": "The payer withholds 30 percent of the gross payment, with no deduction for the recipient's expenses. IRC §§ 1441(a), 1442(a).",
+          "text": "The payer withholds 30 percent of the gross payment, with no deduction for the recipient's expenses. IRC §§ 871(a), 881(a), 1441(a), 1442(a).",
           "caption": "Nothing displaces the default."
         }
       ]
     },
     {
-      "title": "9 · Report",
+      "title": "10 · Report",
       "points": [
         {
           "anchor": "rep",
@@ -128,18 +140,27 @@
       ]
     },
     {
-      "title": "10 · A foreign subsidiary",
+      "title": "11 · A foreign subsidiary",
       "points": [
         {
           "anchor": "cfc_q",
           "title": "A controlled foreign corporation",
-          "text": "A foreign corporation is a CFC when U.S. shareholders, each owning 10 percent or more, together own more than half of its vote or value. IRC §§ 951(b), 957(a). A foreign subsidiary is taxed separately from its U.S. owner, which is the reason these rules exist.",
-          "caption": "Now the view from the U.S. owner."
+          "text": "A foreign corporation is a CFC when U.S. shareholders, each owning 10 percent or more, together own more than half of its vote or value. IRC §§ 951(b), 957(a). A foreign subsidiary is taxed separately from its U.S. owner, which is the reason these rules exist. Only a U.S. shareholder includes CFC income.",
+          "caption": "Now the view from the U.S. owner.",
+          "via": "e_start_cfc_q"
+        },
+        {
+          "anchor": "cfc_no",
+          "via": "e_cfc_no",
+          "title": "No CFC inclusion",
+          "text": "A corporation that is not a CFC, or an owner under 10 percent, has no inclusion. The income is taxed when a dividend is paid or the stock is sold.",
+          "caption": "Under 10 percent: no inclusion."
         }
-      ]
+      ],
+      "action": "parallel"
     },
     {
-      "title": "11 · Subpart F income",
+      "title": "12 · Subpart F income",
       "points": [
         {
           "anchor": "cfc_sf",
@@ -159,7 +180,7 @@
       "action": "parallel"
     },
     {
-      "title": "12 · Tested income",
+      "title": "13 · Tested income",
       "points": [
         {
           "anchor": "cfc_t",
@@ -174,12 +195,19 @@
           "title": "GILTI, then net CFC tested income",
           "text": "For tax years beginning before 2026 the inclusion is GILTI and is reduced by a routine return on tangible assets. P.L. 119-21 renames it net CFC tested income for tax years beginning after 2025 and repeals that reduction.",
           "caption": "Same regime, new name and no asset reduction from 2026."
+        },
+        {
+          "anchor": "cfc_def",
+          "via": "e_t_no",
+          "title": "Deferred or exempt",
+          "text": "Income that is neither Subpart F nor tested income waits for a dividend, which a domestic corporation can usually deduct under IRC § 245A.",
+          "caption": "The rest waits for a dividend."
         }
       ],
       "action": "parallel"
     },
     {
-      "title": "13 · Report the CFC",
+      "title": "14 · Report the CFC",
       "points": [
         {
           "anchor": "cfc_rep",

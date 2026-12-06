@@ -5,53 +5,73 @@
   "outro": "Omar petitions the Tax Court within 90 days and disputes the $2,800 of tax and the $560 penalty without paying anything first. Had he ignored the 30-day letter, the IRS still could not have assessed the tax: it would have had to send the 90-day letter first. Only missing the 90-day deadline closes the Tax Court, which would leave Omar mainly the route of paying in full and suing for a refund. The 30-day letter is the way into Appeals, and the 90-day letter is the way into the Tax Court.",
   "scenes": [
     {
-      "title": "1 · Selected by matching",
+      "title": "1 · The facts",
       "points": [
         {
           "anchor": "select",
           "title": "A missing Form 1099-NEC",
-          "text": "The IRS compares Omar's return with the Form 1099-NEC his client filed and finds $12,000 of income missing. Because Omar also claims expenses against that income, the case goes to a correspondence examination.",
+          "text": "Omar's return showed $10,500 of tax, but it left out $12,000 of freelance income that his client reported on a Form 1099-NEC. The IRS matching program finds the gap and sends a notice. Omar answers by claiming expenses he can't fully document, so the case is referred for a correspondence examination.",
           "caption": "Step 1: information matching flags the return."
         }
       ]
     },
     {
-      "title": "2 · A correspondence examination",
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "select",
+          "title": "Where can Omar dispute it?",
+          "text": "If the IRS proposes more tax and a penalty, where can Omar argue, and does he have to pay before a court will hear him?",
+          "caption": "Step 2: the question."
+        }
+      ]
+    },
+    {
+      "title": "3 · A correspondence examination",
       "points": [
         {
           "anchor": "exam_type",
           "via": "e_sel",
           "title": "By mail",
           "text": "The examination covers one issue and is handled by letter. Omar may authorize a CPA or enrolled agent to deal with the IRS for him.",
-          "caption": "Step 2: an audit by mail."
+          "caption": "Step 3: an audit by mail."
         }
       ]
     },
     {
-      "title": "3 · Omar disagrees",
+      "title": "4 · Changes proposed",
+      "action": "parallel",
       "points": [
         {
+          "anchor": "changes",
+          "via": "e_exam",
+          "title": "More tax and a penalty",
+          "text": "The examiner proposes $3,500 of additional tax with no allowance for expenses, plus a 20% negligence penalty.",
+          "caption": "Step 4: changes are proposed."
+        },
+        {
           "anchor": "agree",
+          "via": "e_chg_yes",
           "title": "He won't sign Form 4549",
           "text": "Omar accepts that the income was taxable, but not the examiner's refusal to allow his expenses or the penalty.",
-          "caption": "Step 3: he disputes part of the findings."
+          "caption": "Step 4: he disputes part of the findings."
         }
       ]
     },
     {
-      "title": "4 · The 30-day letter",
+      "title": "5 · The 30-day letter",
       "points": [
         {
           "anchor": "letter30",
           "via": "e_agree_no",
           "title": "The report and the penalty",
           "text": "The report proposes $3,500 of tax. The understatement is not substantial: the threshold is the greater of $1,400 (10% of $14,000) or $5,000, and $3,500 does not exceed $5,000. So the examiner proposes the 20% negligence penalty instead, $700, because Omar left out income reported on an information return.",
-          "caption": "Step 4: below the substantial-understatement line, negligence still applies."
+          "caption": "Step 5: below the substantial-understatement line, negligence still applies."
         }
       ]
     },
     {
-      "title": "5 · Appeals",
+      "title": "6 · Appeals",
       "action": "parallel",
       "points": [
         {
@@ -59,31 +79,31 @@
           "via": "e_30",
           "title": "A small case request",
           "text": "Omar asks for Appeals within 30 days. He argues reasonable cause: he relied on his preparer. The defense fails because he never gave the preparer the 1099-NEC, and reliance counts only when the adviser had all the facts. Disclosure on Form 8275 could not help either, because it never removes a negligence penalty.",
-          "caption": "Step 5: the penalty defense needs support."
+          "caption": "Step 6: the penalty defense needs support."
         },
         {
           "anchor": "settle",
           "via": "e_app_yes",
           "title": "A partial offer",
           "text": "Appeals allows the $2,500 of documented expenses, so the tax falls to $2,800 and the penalty to $560. The $1,500 without receipts is not allowed.",
-          "caption": "Appeals moves on the expenses, not the penalty."
+          "caption": "Step 6: Appeals moves on the expenses, not the penalty."
         }
       ]
     },
     {
-      "title": "6 · No settlement",
+      "title": "7 · No settlement",
       "points": [
         {
           "anchor": "letter90",
           "via": "e_set_no",
           "title": "The 90-day letter",
           "text": "Omar rejects the offer, so the IRS mails a notice of deficiency for $2,800 of tax and a $560 penalty. It states the last day to petition the Tax Court.",
-          "caption": "Step 6: the notice of deficiency arrives."
+          "caption": "Step 7: the notice of deficiency arrives."
         }
       ]
     },
     {
-      "title": "7 · To the Tax Court",
+      "title": "8 · To the Tax Court",
       "action": "parallel",
       "points": [
         {
@@ -91,19 +111,19 @@
           "via": "e_90",
           "title": "Filed on time",
           "text": "Omar files his petition before the date on the notice. The IRS can't assess the tax while the case is pending.",
-          "caption": "Step 7: he petitions within 90 days."
+          "caption": "Step 8: he petitions within 90 days."
         },
         {
           "anchor": "tax_court",
           "via": "e_pet_yes",
           "title": "A small tax case",
           "text": "The amount in dispute is well under $50,000, so Omar can choose the small tax case procedure. He has paid nothing yet.",
-          "caption": "He gets a hearing without paying first."
+          "caption": "Step 8: a hearing without paying first."
         }
       ]
     },
     {
-      "title": "8 · What if Omar had ignored the letters?",
+      "title": "9 · What if Omar had ignored the letters?",
       "action": "parallel",
       "points": [
         {
@@ -111,14 +131,14 @@
           "via": "e_app_no",
           "title": "Ignoring the 30-day letter",
           "text": "If Omar had not responded, he would have skipped Appeals, but the IRS would still have had to send the 90-day letter before assessing.",
-          "caption": "Silence skips Appeals, not the Tax Court."
+          "caption": "Step 9: silence skips Appeals, not the Tax Court."
         },
         {
           "anchor": "assessed",
           "via": "e_pet_no",
           "title": "Ignoring the 90-day letter",
           "text": "If he also missed the 90-day deadline, the IRS would assess the full $3,500 and the $700 penalty, and he could contest them mainly by paying in full and suing for a refund.",
-          "caption": "Missing the 90 days costs the prepayment hearing."
+          "caption": "Step 9: missing the 90 days costs the prepayment hearing."
         }
       ]
     }

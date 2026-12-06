@@ -2,30 +2,33 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "From Notice to Court: The Audit Path",
+    "title": "The Audit Path: Where Can You Dispute the Tax, and Must You Pay First?",
     "locale": "en",
     "quality_profile": "showcase",
     "feedback_links": false,
     "output": "flowcharts/_build/M1-C3-03-PF.native.html",
     "legend": {
       "entries": {
-        "database": {
-          "label": "Decision (yes / no)"
+        "external": {
+          "label": "Start: facts or question"
         },
-        "frontend": {
-          "label": "IRS step"
+        "database": {
+          "label": "Test (yes / no)"
         },
         "backend": {
-          "label": "Letter with a deadline"
+          "label": "Computation or procedure"
         },
         "cloud": {
-          "label": "Agreed and closed"
-        },
-        "external": {
-          "label": "Court"
+          "label": "Form, line or notice"
         },
         "security": {
-          "label": "Assessed without a hearing"
+          "label": "Tax effect now"
+        },
+        "frontend": {
+          "label": "No tax effect now"
+        },
+        "messagebus": {
+          "label": "Status or category"
         }
       }
     }
@@ -33,24 +36,23 @@
   "lanes": [
     {
       "id": "exam",
-      "label": "Examination"
+      "label": "Examination (§ 7602)"
     },
     {
       "id": "appeals",
-      "label": "Appeals"
+      "label": "Appeals (§ 7803(e))"
     },
     {
       "id": "notice",
-      "label": "Notice of deficiency"
+      "label": "Notice of deficiency (§ 6212)"
     },
     {
       "id": "assess",
-      "label": "Assessed, no hearing",
-      "variant": "exception"
+      "label": "Assessed, no petition (§ 6213(c))"
     },
     {
       "id": "court",
-      "label": "Court"
+      "label": "Court (§§ 7442, 7422)"
     }
   ],
   "nodes": [
@@ -58,61 +60,87 @@
       "id": "select",
       "lane": "exam",
       "col": 0,
-      "type": "frontend",
-      "icon": "flag",
-      "label": "Start: return selected",
-      "sublabel": "scoring, matching, related",
-      "tag": "IRM 4.1",
-      "explanation": "The IRS scores every individual return with the Discriminant Function System (DIF), which rates the chance of a material change, and the Unreported Income DIF (UIDIF), which flags likely unreported income. A high score sends the return to a classifier, who decides whether to examine it. Information matching compares the return with Forms W-2, 1099 and other third-party reports; a mismatch often produces a notice proposing more tax (a CP2000) rather than a full examination. Returns are also picked because a related return is under examination, such as a partner's or a business associate's, and a small number are picked at random for research."
+      "type": "external",
+      "icon": "external",
+      "label": "A return is selected",
+      "sublabel": "by score, match or related return",
+      "tag": "dispute where, and pay first?",
+      "explanation": "The IRS scores every individual return with the Discriminant Function System (DIF), which rates the chance of a material change, and the Unreported Income DIF (UIDIF), which flags likely unreported income. A high score sends the return to a classifier, who decides whether to examine it. Information matching compares the return with Forms W-2, 1099 and other third-party reports; a mismatch often produces a notice proposing more tax (a CP2000) rather than a full examination. A CP2000 is not an examination: if it isn't resolved, the IRS usually mails the 90-day letter directly, with no 30-day letter or Appeals step. Returns are also picked because a related return is under examination, such as a partner's or a business associate's, and a small number are picked at random for research. The chart answers two questions for the taxpayer: where can the result be disputed, and when must the tax be paid before a court will hear it?"
     },
     {
       "id": "exam_type",
       "lane": "exam",
       "col": 1,
-      "type": "frontend",
-      "icon": "flag",
+      "type": "backend",
+      "icon": "neutral",
       "label": "The examination",
       "sublabel": "by mail, office or field",
-      "tag": "IRC § 7521; Pub. 556",
+      "tag": "§§ 7602, 7521; Pub. 556",
       "explanation": "The IRS notifies the taxpayer by mail. A correspondence examination is handled entirely by letter and is the most common. An office examination is an interview at an IRS office. A field examination happens at the taxpayer's home, business or representative's office and is the most thorough. The taxpayer has the rights in the Taxpayer Bill of Rights (IRC § 7803(a)(3); Publication 1), including the right to be represented by an attorney, CPA or enrolled agent (§ 7521(c)), to make an audio recording of an in-person interview with advance notice (§ 7521(a)), and to appeal. The IRS generally has three years from the filing date to assess more tax (§ 6501(a)), and examiners often ask the taxpayer to extend that period on Form 872."
     },
     {
-      "id": "agree",
+      "id": "changes",
       "lane": "exam",
       "col": 2,
       "type": "database",
       "icon": "decision",
-      "label": "Agree with the findings?",
-      "sublabel": "the proposed changes",
-      "tag": "Form 4549",
-      "explanation": "At the end of the examination the examiner explains the findings. If there is no change, the IRS sends a no-change letter and the case closes. If the examiner proposes changes, the taxpayer can agree by signing Form 4549 (Income Tax Examination Changes), which consents to immediate assessment of the tax, penalties and interest (§ 6213(d)). The taxpayer can also agree to some issues and dispute the rest."
+      "label": "Changes proposed?",
+      "sublabel": "at the end of the examination",
+      "tag": "IRM 4.10.8",
+      "explanation": "At the end of the examination the examiner explains the findings. If the return needs no change, the IRS sends a no-change letter and the case closes. If the examiner proposes changes, usually more tax, penalties or both, though a change can also lower the tax, the next question is whether the taxpayer agrees.",
+      "yOffset": -55
+    },
+    {
+      "id": "nochange",
+      "lane": "exam",
+      "col": 2,
+      "type": "frontend",
+      "icon": "ring",
+      "label": "No change: case closed",
+      "sublabel": "no-change letter",
+      "tag": "IRM 4.10.8",
+      "explanation": "The IRS accepts the return as filed for the items examined and closes the case with a no-change letter. No additional tax, penalty or interest is assessed.",
+      "yOffset": 55
+    },
+    {
+      "id": "agree",
+      "lane": "exam",
+      "col": 3,
+      "type": "database",
+      "icon": "decision",
+      "label": "Agree with the changes?",
+      "sublabel": "sign Form 4549",
+      "tag": "§ 6213(d)",
+      "explanation": "The taxpayer can agree by signing Form 4549 (Income Tax Examination Changes), which consents to immediate assessment of the tax, penalties and interest (§ 6213(d)). The taxpayer can also agree to some issues and dispute the rest; the disputed issues follow the \"no\" arrow.",
+      "yOffset": -55
     },
     {
       "id": "agreed",
       "lane": "exam",
-      "col": 4,
-      "type": "cloud",
-      "icon": "success",
+      "col": 5,
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Agreed: tax assessed",
       "sublabel": "pay or set up a plan",
-      "tag": "§ 6213(d)",
-      "explanation": "The IRS assesses the agreed tax, penalties and interest and sends a bill. Interest runs from the original due date of the return until the tax is paid (§ 6601(a)). Paying when signing stops the interest. A taxpayer who can't pay in full can request an installment agreement. An agreed case gives up the chance to go to the Tax Court on those issues. After signing Form 4549, a taxpayer can still pay and claim a refund. A Form 870-AD settlement usually gives up that right too."
+      "tag": "§§ 6213(d), 6601",
+      "explanation": "The IRS assesses the agreed tax, penalties and interest and sends a bill. Interest runs from the original due date of the return until the tax is paid (§ 6601(a)). Paying when signing stops the interest. A taxpayer who can't pay in full can request an installment agreement. An agreed case gives up the chance to go to the Tax Court on those issues. After signing Form 4549, a taxpayer can still pay and claim a refund. A Form 870-AD settlement with Appeals, by contrast, usually waives the right to a refund claim.",
+      "yOffset": -55
     },
     {
       "id": "letter30",
       "lane": "appeals",
-      "col": 2,
-      "type": "backend",
-      "icon": "neutral",
+      "col": 3,
+      "type": "cloud",
+      "icon": "messagebus",
       "label": "30-day letter",
       "sublabel": "the examination report",
-      "tag": "IRM 4.10.8",
-      "explanation": "If the taxpayer doesn't agree, the IRS sends a 30-day letter, also called a preliminary letter (for example Letter 525 or 950). It encloses the examination report (Form 4549 or 4549-A) and Publication 5 on appeal rights, and gives 30 days to agree or ask for Appeals. The report can propose penalties. The accuracy-related penalty is 20% of the underpayment due to negligence, disregard of rules, or a substantial understatement (§ 6662(a), (b)). For an individual, an understatement is substantial if it exceeds the greater of 10% of the correct tax (5% with a qualified business income deduction) or $5,000 (§ 6662(d)(1)(A), (C)). Civil fraud is 75% of the part due to fraud, with no 20% on that part (§§ 6663(a), 6662(b)). A late return can add the failure-to-file penalty: 5% a month up to 25%, reduced by the failure-to-pay penalty for any month both apply (§ 6651(a)(1), (c)(1)). Over 60 days late, it is at least the lesser of the tax due or $525 for returns due in 2026 (Rev. Proc. 2024-40)."
+      "tag": "IRM 4.10.8; Pub. 5",
+      "explanation": "If the taxpayer doesn't agree, the IRS sends a 30-day letter, also called a preliminary letter (for example Letter 525 or 950). It encloses the examination report (Form 4549 or 4549-A) and Publication 5 on appeal rights, and gives 30 days to agree or ask for Appeals. Examination sends this letter, not Appeals. If little time is left on the assessment period and the taxpayer won't extend it on Form 872, the IRS may skip this letter and send the 90-day letter. The report can propose penalties. The accuracy-related penalty is 20% of the underpayment due to negligence, disregard of rules, or a substantial understatement (§ 6662(a), (b)). For an individual, an understatement is substantial if it exceeds the greater of 10% of the correct tax (5% with a qualified business income deduction) or $5,000 (§ 6662(d)(1)(A), (C)). Civil fraud is 75% of the part due to fraud, with no 20% on that part (§§ 6663(a), 6662(b)). A late return can add the failure-to-file penalty: 5% a month up to 25%, reduced by the failure-to-pay penalty for any month both apply (§ 6651(a)(1), (c)(1)). Over 60 days late, it is at least the lesser of the tax due or $525 for returns due in 2026 (Rev. Proc. 2024-40)."
     },
     {
       "id": "appeal",
       "lane": "appeals",
-      "col": 3,
+      "col": 4,
       "type": "database",
       "icon": "decision",
       "label": "Ask for Appeals in time?",
@@ -123,7 +151,7 @@
     {
       "id": "settle",
       "lane": "appeals",
-      "col": 4,
+      "col": 5,
       "type": "database",
       "icon": "decision",
       "label": "Settle with Appeals?",
@@ -134,9 +162,9 @@
     {
       "id": "letter90",
       "lane": "notice",
-      "col": 3,
-      "type": "backend",
-      "icon": "neutral",
+      "col": 4,
+      "type": "cloud",
+      "icon": "messagebus",
       "label": "90-day letter",
       "sublabel": "notice of deficiency",
       "tag": "§§ 6212, 6213(a)",
@@ -145,46 +173,46 @@
     {
       "id": "petition",
       "lane": "notice",
-      "col": 4,
+      "col": 5,
       "type": "database",
       "icon": "decision",
       "label": "Petition the Tax Court?",
       "sublabel": "within the 90 days",
       "tag": "§ 6213(a)",
-      "explanation": "The taxpayer files a petition with the U.S. Tax Court within 90 days of the mailing date. Filing a petition doesn't require paying the tax first, which makes the Tax Court the main court that hears a tax dispute before the tax is paid. Treat the deadline as strict. A late petition is usually dismissed. Some courts of appeals let a taxpayer excuse a late filing in rare cases, but no one should count on that."
-    },
-    {
-      "id": "tax_court",
-      "lane": "court",
-      "col": 4,
-      "type": "external",
-      "icon": "neutral",
-      "label": "U.S. Tax Court",
-      "sublabel": "no need to pay first",
-      "tag": "§§ 7442, 7482",
-      "explanation": "Most docketed cases go back to Appeals and settle before trial. Cases that are tried end in a decision, and the IRS assesses any deficiency only after the decision is final (§ 6213(a)). For a disputed amount of $50,000 or less for a year, including penalties, the taxpayer can choose the small tax case procedure: it is less formal, but the decision can't be appealed or cited as precedent (§ 7463). A regular decision can be appealed to the Court of Appeals for the taxpayer's circuit (§ 7482(b)), which is why that circuit's decisions bind the Tax Court in the taxpayer's case (see the chapter 1.1 authority chart)."
+      "explanation": "The taxpayer files a petition with the U.S. Tax Court within 90 days of the mailing date. Filing a petition doesn't require paying the tax first, which makes the Tax Court the main court that hears a tax dispute before the tax is paid. A petition mailed on time counts as filed on time (§ 7502). Treat the deadline as strict. A late petition is usually dismissed. Some courts of appeals let a taxpayer excuse a late filing in rare cases, but no one should count on that."
     },
     {
       "id": "assessed",
       "lane": "assess",
-      "col": 3,
+      "col": 4,
       "type": "security",
-      "icon": "failure",
+      "icon": "ring-dot",
       "label": "Tax assessed and billed",
       "sublabel": "no prepayment hearing",
       "tag": "§§ 6213(c), 6303",
-      "explanation": "If no petition is filed in time, the IRS assesses the deficiency (§ 6213(c)) and sends notice and demand for payment (§ 6303). If the bill isn't paid within 21 calendar days of the notice (10 business days for a large bill), the failure-to-pay penalty runs at 0.5% a month up to 25% (§ 6651(a)(3)), and interest continues. Unpaid tax can lead to a federal tax lien and a levy, each with its own notice and hearing rights (§§ 6320, 6330). The taxpayer can still contest the tax, mainly by paying it first. Audit reconsideration and an offer in compromise based on doubt as to liability are narrower routes."
+      "explanation": "If no petition is filed in time, the IRS assesses the deficiency (§ 6213(c)) and sends notice and demand for payment (§ 6303). If the bill isn't paid within 21 calendar days of the notice (10 business days for a large bill), the failure-to-pay penalty runs at 0.5% a month up to 25% (§ 6651(a)(3)), rising to 1% a month after a notice of intent to levy (§ 6651(d)), and interest continues. Unpaid tax can lead to a federal tax lien and a levy, each with its own notice and hearing rights (§§ 6320, 6330). The taxpayer can still contest the tax, mainly by paying it first. Audit reconsideration and an offer in compromise based on doubt as to liability are narrower routes."
     },
     {
       "id": "refund",
       "lane": "court",
-      "col": 2,
-      "type": "external",
-      "icon": "neutral",
+      "col": 3,
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Pay, then sue for refund",
-      "sublabel": "District Court or Claims",
-      "tag": "§ 7422(a)",
-      "explanation": "A taxpayer who pays the full assessment can file a claim for refund (Form 843, or Form 1040-X for an income tax year), generally within three years of filing the return or two years of paying, whichever is later (§ 6511(a)). Full payment is required before suing (Flora v. United States, 362 U.S. 145 (1960)). After the IRS denies the claim, or six months pass without a decision, the taxpayer can sue in a U.S. District Court, where a jury is available, or in the U.S. Court of Federal Claims, within two years of the denial (§§ 7422(a), 6532(a)(1))."
+      "sublabel": "District Court or Federal Claims",
+      "tag": "§§ 6511, 6512(a), 7422(a)",
+      "explanation": "A taxpayer who pays the full assessment can file a claim for refund (Form 843, or Form 1040-X for an income tax year), generally within three years of filing the return or two years of paying, whichever is later (§ 6511(a)). Full payment is required before suing (Flora v. United States, 362 U.S. 145 (1960)). After the IRS denies the claim, or six months pass without a decision, the taxpayer can sue in a U.S. District Court, where a jury is available, or in the U.S. Court of Federal Claims, within two years of the denial (§§ 7422(a), 6532(a)(1)). The same route is open to a taxpayer who agreed on Form 4549 and later wants to contest the tax. Once a Tax Court petition is filed for a year, a refund suit for that year is generally barred (§ 6512(a)), so the taxpayer picks one court."
+    },
+    {
+      "id": "tax_court",
+      "lane": "court",
+      "col": 5,
+      "type": "messagebus",
+      "icon": "ring-half",
+      "label": "U.S. Tax Court",
+      "sublabel": "no need to pay first",
+      "tag": "§§ 7442, 7463, 7482",
+      "explanation": "Most docketed cases go back to Appeals and settle before trial. Cases that are tried end in a decision, and the IRS assesses any deficiency only after the decision is final (§ 6213(a)). For a disputed amount of $50,000 or less for a year, including penalties, the taxpayer can elect the small tax case procedure, with the court's agreement: it is less formal, but the decision can't be appealed or cited as precedent (§ 7463). A regular decision can be appealed to the Court of Appeals for the taxpayer's circuit (§ 7482(b)), which is why that circuit's decisions bind the Tax Court in the taxpayer's case (see the chapter 1.1 authority chart)."
     }
   ],
   "edges": [
@@ -196,7 +224,19 @@
     {
       "id": "e_exam",
       "from": "exam_type",
-      "to": "agree"
+      "to": "changes"
+    },
+    {
+      "id": "e_chg_no",
+      "from": "changes",
+      "to": "nochange",
+      "label": "no"
+    },
+    {
+      "id": "e_chg_yes",
+      "from": "changes",
+      "to": "agree",
+      "label": "yes"
     },
     {
       "id": "e_agree_yes",
@@ -254,7 +294,7 @@
       "id": "e_pet_no",
       "from": "petition",
       "to": "assessed",
-      "label": "no",
+      "label": "no, or late",
       "variant": "dashed"
     },
     {
@@ -263,35 +303,44 @@
       "to": "refund",
       "label": "pay first",
       "variant": "dashed"
+    },
+    {
+      "id": "e_agreed_refund",
+      "from": "agreed",
+      "to": "refund",
+      "label": "pay first",
+      "variant": "dashed"
     }
   ],
   "cards": [
     {
       "dot": "violet",
-      "title": "Two letters, two doors",
+      "title": "Order of the questions",
       "items": [
-        "The 30-day letter opens the door to Appeals inside the IRS.",
-        "The 90-day letter opens the door to the Tax Court, without paying first.",
-        "Miss both and the only route left is to pay the tax and sue for a refund."
-      ]
-    },
-    {
-      "dot": "rose",
-      "title": "Penalties the report can propose",
-      "items": [
-        "Accuracy-related: 20% for negligence, disregard of rules or a substantial understatement (§ 6662).",
-        "Civil fraud: 75% of the part of the underpayment due to fraud (§ 6663).",
-        "Failure to file and failure to pay, with the failure-to-file rate reduced for months both apply (§ 6651(c)(1)).",
-        "Interest on the unpaid tax from the due date (§ 6601)."
+        "Start: a return is selected and examined. Where can the taxpayer dispute the result, and when must the tax be paid first?",
+        "No change closes the case. Agreeing to proposed changes leads to assessment; disagreeing brings the 30-day letter.",
+        "The 30-day letter opens Appeals. No request, no reply or no settlement brings the 90-day letter.",
+        "A timely Tax Court petition stops assessment until the case ends. No petition means assessment, and paying first, then suing for a refund, is the main route left."
       ]
     },
     {
       "dot": "amber",
-      "title": "Defenses",
+      "title": "Two letters, two doors",
       "items": [
+        "The 30-day letter opens the door to Appeals inside the IRS.",
+        "The 90-day letter opens the door to the Tax Court, without paying first.",
+        "Miss both and the main route left is to pay the tax and sue for a refund."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Penalties and defenses",
+      "items": [
+        "Accuracy-related: 20% for negligence, disregard of rules or a substantial understatement (§ 6662). Civil fraud: 75% of the part of the underpayment due to fraud (§ 6663).",
+        "Failure to file and failure to pay, with the failure-to-file rate reduced for months both apply (§ 6651(c)(1)). Interest runs on unpaid tax from the due date (§ 6601).",
         "Reasonable cause and good faith remove the accuracy-related penalty (§ 6664(c)); reasonable cause without willful neglect removes the late-filing and late-payment penalties (§ 6651(a)).",
-        "Adequate disclosure with a reasonable basis removes only the substantial-understatement and disregard-of-rules parts.",
-        "Neither defense removes the tax or the interest, and disclosure never covers negligence or fraud."
+        "Adequate disclosure with a reasonable basis removes only the substantial-understatement and disregard-of-rules parts, never negligence or fraud.",
+        "Neither defense removes the tax or the interest."
       ]
     },
     {
@@ -301,7 +350,8 @@
         "Criminal investigations and prosecution (§ 7201 and following).",
         "Collection due process hearings, offers in compromise and installment agreements in detail.",
         "Partnership audits under the centralized regime, and large-business procedures.",
-        "Docketed cases sent back to Appeals, and the arithmetic of each penalty."
+        "Docketed cases sent back to Appeals, and the arithmetic of each penalty.",
+        "CP2000 matching notices, which skip the 30-day letter."
       ]
     }
   ]

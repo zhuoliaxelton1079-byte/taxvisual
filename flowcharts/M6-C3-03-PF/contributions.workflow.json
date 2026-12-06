@@ -9,23 +9,66 @@
     "output": "flowcharts/_build/M6-C3-03-PF.native.html",
     "legend": {
       "entries": {
-        "database": { "label": "Decision (yes / no)" },
-        "frontend": { "label": "Step" },
-        "security": { "label": "Taxed now" },
-        "cloud": { "label": "Not taxed now" },
-        "backend": { "label": "Basis result" }
+        "external": {
+          "label": "Start: facts or question"
+        },
+        "database": {
+          "label": "Test (yes / no)"
+        },
+        "backend": {
+          "label": "Computation or procedure"
+        },
+        "security": {
+          "label": "Tax effect now"
+        },
+        "frontend": {
+          "label": "No tax effect now"
+        }
       }
     }
   },
   "lanes": [
-    { "id": "start", "label": "What goes in" },
-    { "id": "svc", "label": "Services" },
-    { "id": "prop", "label": "Cash or property" },
-    { "id": "liab", "label": "Liabilities" },
-    { "id": "res", "label": "Basis after formation" },
-    { "id": "taxed", "label": "Taxed now", "variant": "exception" }
+    {
+      "id": "facts",
+      "label": "Partner and partnership (§§ 721–723)"
+    },
+    {
+      "id": "start",
+      "label": "What goes in (§ 721)"
+    },
+    {
+      "id": "svc",
+      "label": "Services (§ 83)"
+    },
+    {
+      "id": "prop",
+      "label": "Cash or property (§§ 721, 707)"
+    },
+    {
+      "id": "liab",
+      "label": "Liabilities (§ 752)"
+    },
+    {
+      "id": "res",
+      "label": "Basis after formation (§§ 722, 723)"
+    },
+    {
+      "id": "taxed",
+      "label": "Taxed now (§§ 721(b), 707, 731)"
+    }
   ],
   "nodes": [
+    {
+      "id": "start",
+      "lane": "facts",
+      "col": 0,
+      "type": "external",
+      "icon": "external",
+      "label": "A partner contributes",
+      "sublabel": "cash, property, services or debt",
+      "tag": "taxed now; what basis?",
+      "explanation": "Start with what a partner puts into a partnership: cash, property (with its basis, value and any debt on it) or services, and what the partner gets back. The chart asks two questions. Is anything taxed now (IRC §§ 721, 707(a)(2)(B), 731, 83)? And what basis results: the partner's outside basis in the interest (§§ 722, 752) and the partnership's inside basis in the property (§ 723)?"
+    },
     {
       "id": "what",
       "lane": "start",
@@ -33,9 +76,9 @@
       "type": "database",
       "icon": "decision",
       "label": "Property or services?",
-      "sublabel": "what the partner gives",
+      "sublabel": "both? follow each path",
       "tag": "§ 721(a)",
-      "explanation": "A partner can contribute cash, property or services for a partnership interest. Under IRC § 721(a), neither the partner nor the partnership recognizes gain or loss when property is contributed for an interest. Services are not property, so § 721 does not apply to them (Reg. § 1.721-1(b)(1)). Follow the cash and property side for money or assets, and the services side for an interest received for work."
+      "explanation": "A partner can contribute cash, property or services for a partnership interest. Under IRC § 721(a), neither the partner nor the partnership recognizes gain or loss when property is contributed for an interest. Services are not property, so § 721 does not apply to them (Reg. § 1.721-1(b)(1)). Follow the cash and property side for money or assets, and the services side for an interest received for work. A partner who gives both property and services follows each path for its part, and the outside bases add together."
     },
     {
       "id": "cap",
@@ -66,19 +109,19 @@
       "col": 2,
       "yOffset": 55,
       "type": "security",
-      "icon": "failure",
+      "icon": "ring-dot",
       "label": "Compensation income",
-      "sublabel": "taxed at the grant",
+      "sublabel": "taxed at grant or vesting",
       "tag": "§ 83; Reg. § 1.721-1(b)",
-      "explanation": "The partner reports the fair market value of the interest as compensation, which is ordinary income. The partnership is treated as transferring a share of its assets to the partner, who puts them back in. It can recognize gain on that share, and it deducts or capitalizes the value, depending on what the services were for. The partner's outside basis equals the income recognized, and the holding period starts the day after receipt."
+      "explanation": "The partner reports the fair market value of the interest as compensation, which is ordinary income. It is taxed at the grant, or at vesting if the interest is unvested and no § 83(b) election was made (§ 83(a), (b); Reg. § 1.83-3). The partnership is treated as transferring a share of its assets to the partner, who puts them back in. It can recognize gain on that share, and it deducts or capitalizes the value, depending on what the services were for. The partner's outside basis equals the income recognized, and the holding period starts the day after receipt."
     },
     {
       "id": "svc_ok",
       "lane": "svc",
       "col": 3,
       "yOffset": -55,
-      "type": "cloud",
-      "icon": "success",
+      "type": "frontend",
+      "icon": "ring",
       "label": "Not taxed at grant",
       "sublabel": "basis from the grant is zero",
       "tag": "Rev. Proc. 93-27",
@@ -93,7 +136,7 @@
       "label": "Investment company?",
       "sublabel": "diversifies marketable assets",
       "tag": "§ 721(b)",
-      "explanation": "Section 721(a) does not apply if the transfer would be a transfer to an investment company had the partnership been a corporation (§ 721(b); § 351(e)). That means the transfer diversifies the partners' holdings, and the partnership holds mostly readily marketable stocks, securities and similar assets (more than 80 percent of its assets by value, not counting cash and plain debt instruments, Reg. § 1.351-1(c)). Gain, but not loss, is recognized on the transfer. A partnership that mostly runs a business or holds real estate usually fails this test."
+      "explanation": "Section 721(a) does not apply if the transfer would be a transfer to an investment company had the partnership been a corporation (§ 721(b); § 351(e)). That means the transfer diversifies the partners' holdings, and more than 80 percent of the partnership's assets by value are held for investment and are readily marketable stocks or securities. For this test, money, debt instruments, options, derivatives, foreign currency and REIT or mutual-fund shares all count as stock and securities (§ 351(e)(1); Reg. § 1.351-1(c)), so a partnership funded mostly with cash can fail it. Gain, but not loss, is recognized on the transfer. A partnership that mostly runs a business or holds real estate usually fails this test. After the gain, the contributor still works through the liabilities and both bases."
     },
     {
       "id": "dsale",
@@ -102,20 +145,20 @@
       "type": "database",
       "icon": "decision",
       "label": "Value back in 2 years?",
-      "sublabel": "disguised-sale presumption",
+      "sublabel": "cash, or recent debt taken over",
       "tag": "§ 707(a)(2)(B)",
-      "explanation": "A contribution paired with a payment back to the partner can be a sale of part of the property (IRC § 707(a)(2)(B); Reg. § 1.707-3). A transfer to the partnership and a transfer from it that happen within two years of each other are presumed to be a sale, unless the facts and circumstances clearly show otherwise (Reg. § 1.707-3(c)). Transfers more than two years apart are presumed not to be a sale (Reg. § 1.707-3(d)). Some payments are not counted as consideration, such as guaranteed payments, reasonable preferred returns, operating cash flow distributions and reimbursements of certain preformation capital spending (Reg. § 1.707-4). Liabilities the partnership assumes have their own rules (Reg. § 1.707-5)."
+      "explanation": "A contribution paired with a payment back to the partner can be a sale of part of the property (IRC § 707(a)(2)(B); Reg. § 1.707-3). A transfer to the partnership and a transfer from it that happen within two years of each other are presumed to be a sale, unless the facts and circumstances clearly show otherwise (Reg. § 1.707-3(c)). Transfers more than two years apart are presumed not to be a sale (Reg. § 1.707-3(d)). Some payments are not counted as consideration, such as guaranteed payments, reasonable preferred returns, operating cash flow distributions and reimbursements of certain preformation capital spending (Reg. § 1.707-4). Liabilities the partnership assumes have their own rules (Reg. § 1.707-5). A liability the partner took on within two years in anticipation of the transfer is not a qualified liability. If the partnership takes it over, the debt relief can count as sale proceeds even with no cash back (Reg. § 1.707-5(a)(1), (a)(6))."
     },
     {
       "id": "net",
       "lane": "liab",
       "col": 2,
-      "type": "frontend",
-      "icon": "flag",
+      "type": "backend",
+      "icon": "neutral",
       "label": "Net the liability shares",
       "sublabel": "relief minus new share",
       "tag": "Reg. § 1.752-1(f)",
-      "explanation": "Debt that moves with the property changes outside basis in two ways. The partner's share of partnership liabilities increases, which is treated as a contribution of money (§ 752(a)). The debt the partner is relieved of is treated as a distribution of money (§ 752(b)). The two are netted, so only the net decrease is a deemed distribution (Reg. § 1.752-1(f)). Recourse debt goes to the partners who bear the economic risk of loss (Reg. § 1.752-2). Nonrecourse debt is shared in three tiers (Reg. § 1.752-3(a)). First, each partner's share of partnership minimum gain, which arises only when the debt is more than the property's book value. Second, the gain § 704(c) would give the contributor if the partnership gave up the property just for the debt. That is the amount by which the debt is more than the property's tax basis. Third, whatever is left, usually by profit share, though the regulations allow other methods. A contributor gets the second tier only when the debt is more than the property's basis."
+      "explanation": "Debt that moves with the property changes outside basis in two ways. The partner's share of partnership liabilities increases, which is treated as a contribution of money (§ 752(a)). The debt the partner is relieved of is treated as a distribution of money (§ 752(b)). The two are netted, so only the net decrease is a deemed distribution (Reg. § 1.752-1(f)). Recourse debt goes to the partners who bear the economic risk of loss (Reg. § 1.752-2). Nonrecourse debt is shared in three tiers (Reg. § 1.752-3(a)). First, each partner's share of partnership minimum gain, which arises only when the debt is more than the property's book value. Second, the gain § 704(c) would give the contributor if the partnership gave up the property just for the debt. That is the amount by which the debt (up to the property's book value) is more than its tax basis. Third, whatever is left, usually by profit share, though the regulations allow other methods. A contributor gets the second tier only when the debt is more than the property's basis."
     },
     {
       "id": "excess",
@@ -137,7 +180,7 @@
       "label": "Outside basis",
       "sublabel": "cash + basis ± debt shares",
       "tag": "§§ 722, 752",
-      "explanation": "Outside basis starts with the money contributed plus the adjusted basis of the property contributed (IRC § 722), adds the partner's share of partnership liabilities (§ 752(a)), and subtracts the liabilities the partner is relieved of (§ 752(b)). At formation it cannot be below zero. The holding period of the interest includes the holding period of contributed capital assets and § 1231 assets (§ 1223(1)); for other property or cash it starts the day after the exchange."
+      "explanation": "Outside basis starts with the money contributed plus the adjusted basis of the property contributed (IRC § 722), adds the partner's share of partnership liabilities (§ 752(a)), and subtracts the liabilities the partner is relieved of (§ 752(b)). At formation it cannot be below zero. The holding period of the interest includes the holding period of contributed capital assets and § 1231 assets (§ 1223(1)); for other property or cash it starts the day after the exchange. If the net decrease exceeded basis, outside basis is zero after the gain."
     },
     {
       "id": "inside",
@@ -148,65 +191,160 @@
       "label": "Inside basis",
       "sublabel": "carryover; § 704(c) gain",
       "tag": "§§ 723, 704(c)",
-      "explanation": "The partnership's basis in each contributed asset is the contributor's adjusted basis (IRC § 723), and its holding period includes the partner's (§ 1223(2)). The built-in gain or loss stays inside the property. Under § 704(c)(1)(A), tax items from the property are allocated so that the contributing partner bears the built-in gain or loss, using a method allowed by Reg. § 1.704-3. Book capital accounts show fair market value, so tax and book figures differ until the built-in gain is taxed. In a simple formation, the partners' outside bases add up to the partnership's inside basis, even when the partnership takes on debt."
+      "explanation": "The partnership's basis in each contributed asset is the contributor's adjusted basis (IRC § 723), and its holding period includes the partner's (§ 1223(2)). The built-in gain or loss stays inside the property. Under § 704(c)(1)(A), tax items from the property are allocated so that the contributing partner bears the built-in gain or loss, using a method allowed by Reg. § 1.704-3. A built-in loss is narrower: only the contributor can use it, and for every other partner the property's basis is treated as its value when contributed (§ 704(c)(1)(C)). Book capital accounts show fair market value, so tax and book figures differ until the built-in gain is taxed. In a simple formation, the partners' outside bases add up to the partnership's inside basis, even when the partnership takes on debt."
     },
     {
       "id": "t_inv",
       "lane": "taxed",
       "col": 1,
       "type": "security",
-      "icon": "failure",
+      "icon": "ring-dot",
       "label": "Gain taxed now",
       "sublabel": "investment company",
       "tag": "§ 721(b)",
-      "explanation": "The contributor recognizes gain on the transfer, but not loss. Outside basis is increased by the gain recognized (§ 722), and the partnership's basis in the property is increased by the same gain (§ 723)."
+      "explanation": "The contributor recognizes gain on the transfer, but not loss. Outside basis is increased by the gain recognized (§ 722), and the partnership's basis in the property is increased by the same gain (§ 723). The liability netting and both bases still apply, so go on to the liabilities lane."
     },
     {
       "id": "t_sale",
       "lane": "taxed",
       "col": 2,
       "type": "security",
-      "icon": "failure",
+      "icon": "ring-dot",
       "label": "Part taxed as a sale",
       "sublabel": "disguised sale",
       "tag": "§ 707(a)(2)(B)",
-      "explanation": "The part treated as sold is taxed as a sale. The partner recognizes gain or loss on the money or other value received less the basis allocated to the part sold, and the partnership takes a cost basis in that part (Reg. § 1.707-3(a)). The rest of the transfer is still a contribution under § 721. A transfer within two years that the partners do not treat as a sale must be disclosed on Form 8275 (Reg. § 1.707-3(c)(2))."
+      "explanation": "The part treated as sold is taxed as a sale. The partner recognizes gain or loss (a loss is disallowed if the partner owns more than 50 percent, § 707(b)(1)) on the money or other value received less the basis allocated to the part sold, and the partnership takes a cost basis in that part (Reg. § 1.707-3(a)). The rest of the transfer is still a contribution under § 721. A transfer within two years that the partners do not treat as a sale must be disclosed on Form 8275 (Reg. § 1.707-3(c)(2))."
     },
     {
       "id": "t_731",
       "lane": "taxed",
       "col": 3,
       "type": "security",
-      "icon": "failure",
+      "icon": "ring-dot",
       "label": "Gain on the excess",
       "sublabel": "net decrease over basis",
       "tag": "§ 731(a)(1)",
-      "explanation": "The partner recognizes gain equal to the part of the net liability decrease that exceeds outside basis, and outside basis becomes zero. The gain is treated as gain from the sale of the partnership interest, so it is generally capital."
+      "explanation": "The partner recognizes gain equal to the part of the net liability decrease that exceeds outside basis, and outside basis becomes zero. The gain is treated as gain from the sale of the partnership interest, so it is generally capital. Then set outside basis and the partnership's inside basis."
     }
   ],
   "edges": [
-    { "id": "e_what_svc", "from": "what", "to": "cap", "label": "services" },
-    { "id": "e_what_prop", "from": "what", "to": "inv", "label": "cash or property" },
-    { "id": "e_cap_yes", "from": "cap", "to": "t_svc", "label": "yes", "variant": "dashed" },
-    { "id": "e_cap_no", "from": "cap", "to": "prof", "label": "no" },
-    { "id": "e_prof_yes", "from": "prof", "to": "svc_ok", "label": "yes" },
-    { "id": "e_prof_no", "from": "prof", "to": "t_svc", "label": "no", "variant": "dashed" },
-    { "id": "e_inv_yes", "from": "inv", "to": "t_inv", "label": "yes", "variant": "dashed" },
-    { "id": "e_inv_no", "from": "inv", "to": "dsale", "label": "no" },
-    { "id": "e_dsale_yes", "from": "dsale", "to": "t_sale", "label": "yes", "variant": "dashed" },
-    { "id": "e_dsale_no", "from": "dsale", "to": "net", "label": "no" },
-    { "id": "e_sale_rest", "from": "t_sale", "to": "net", "label": "the rest" },
-    { "id": "e_net", "from": "net", "to": "excess" },
-    { "id": "e_exc_yes", "from": "excess", "to": "t_731", "label": "yes", "variant": "dashed" },
-    { "id": "e_exc_no", "from": "excess", "to": "basis", "label": "no" },
-    { "id": "e_basis_inside", "from": "basis", "to": "inside" }
+    {
+      "id": "e_start_what",
+      "from": "start",
+      "to": "what"
+    },
+    {
+      "id": "e_what_svc",
+      "from": "what",
+      "to": "cap",
+      "label": "services"
+    },
+    {
+      "id": "e_what_prop",
+      "from": "what",
+      "to": "inv",
+      "label": "cash or property"
+    },
+    {
+      "id": "e_cap_yes",
+      "from": "cap",
+      "to": "t_svc",
+      "label": "yes",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_cap_no",
+      "from": "cap",
+      "to": "prof",
+      "label": "no"
+    },
+    {
+      "id": "e_prof_yes",
+      "from": "prof",
+      "to": "svc_ok",
+      "label": "yes"
+    },
+    {
+      "id": "e_prof_no",
+      "from": "prof",
+      "to": "t_svc",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_inv_yes",
+      "from": "inv",
+      "to": "t_inv",
+      "label": "yes",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_inv_no",
+      "from": "inv",
+      "to": "dsale",
+      "label": "no"
+    },
+    {
+      "id": "e_dsale_yes",
+      "from": "dsale",
+      "to": "t_sale",
+      "label": "yes",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_dsale_no",
+      "from": "dsale",
+      "to": "net",
+      "label": "no"
+    },
+    {
+      "id": "e_sale_rest",
+      "from": "t_sale",
+      "to": "net",
+      "label": "the rest"
+    },
+    {
+      "id": "e_net",
+      "from": "net",
+      "to": "excess"
+    },
+    {
+      "id": "e_exc_yes",
+      "from": "excess",
+      "to": "t_731",
+      "label": "yes",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_exc_no",
+      "from": "excess",
+      "to": "basis",
+      "label": "no"
+    },
+    {
+      "id": "e_basis_inside",
+      "from": "basis",
+      "to": "inside"
+    },
+    {
+      "id": "e_731_basis",
+      "from": "t_731",
+      "to": "basis",
+      "label": "then"
+    },
+    {
+      "id": "e_inv_rest",
+      "from": "t_inv",
+      "to": "net",
+      "label": "then"
+    }
   ],
   "cards": [
     {
       "dot": "violet",
       "title": "Order of the questions",
       "items": [
-        "First: is the contribution property or cash, or is it services?",
+        "First: is it property or cash, or services? A partner who gives both follows each path for its part; the outside bases add together.",
         "For property: investment company, then disguised sale, then the liability netting.",
         "Only after those do outside basis (§ 722) and inside basis (§ 723) get set.",
         "Services are a separate path: a capital interest is taxed, a profits interest in the safe harbor is not."

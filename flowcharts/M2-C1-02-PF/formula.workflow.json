@@ -2,7 +2,7 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "The Individual Tax Formula",
+    "title": "The Tax Formula: How Does Income Become a Refund or Balance Due?",
     "locale": "en",
     "quality_profile": "showcase",
     "feedback_links": false,
@@ -10,25 +10,19 @@
     "legend": {
       "entries": {
         "external": {
-          "label": "Start"
+          "label": "Start: facts or question"
         },
         "database": {
-          "label": "Decision (yes / no)"
+          "label": "Test (yes / no)"
         },
         "backend": {
-          "label": "Add or subtract"
-        },
-        "frontend": {
-          "label": "Deduction"
-        },
-        "messagebus": {
-          "label": "Tax and credits"
-        },
-        "cloud": {
-          "label": "Subtotal or result"
+          "label": "Computation or procedure"
         },
         "security": {
-          "label": "Left out of income"
+          "label": "Tax effect now"
+        },
+        "frontend": {
+          "label": "No tax effect now"
         }
       }
     }
@@ -36,24 +30,23 @@
   "lanes": [
     {
       "id": "inc",
-      "label": "Income"
+      "label": "Income (§§ 61, 62)"
     },
     {
       "id": "excl",
-      "label": "Not in income",
-      "variant": "exception"
+      "label": "Not in income (§§ 101–140)"
     },
     {
       "id": "ded",
-      "label": "Deductions"
+      "label": "Deductions (§ 63)"
     },
     {
       "id": "tax",
-      "label": "Tax and credits"
+      "label": "Tax and credits (§§ 1, 26)"
     },
     {
       "id": "pay",
-      "label": "Payments"
+      "label": "Payments (§§ 31, 6402)"
     }
   ],
   "nodes": [
@@ -62,11 +55,11 @@
       "lane": "inc",
       "col": 0,
       "type": "external",
-      "icon": "start",
-      "label": "Start: amounts received",
+      "icon": "external",
+      "label": "Amounts received",
       "sublabel": "cash, property, services",
-      "tag": "§ 61(a)",
-      "explanation": "The formula starts with everything of value received during the year: wages, tips, interest, dividends, business receipts, gains on sales, rents, prizes and more. Gross income means all income from whatever source derived (IRC § 61(a)). Income can arrive as cash, property or services, and property or services count at fair market value. A loan you must repay is not income, and neither is the return of your own investment."
+      "tag": "refund or balance due?",
+      "explanation": "The formula starts with everything of value received during the year: wages, tips, interest, dividends, business receipts, gains on sales, rents, prizes and more. Gross income means all income from whatever source derived (IRC § 61(a)). Income can arrive as cash, property or services, and property or services count at fair market value. A loan you must repay is not income, and neither is the return of your own investment. The chart follows these amounts through the formula to one question: does the taxpayer get a refund, or owe a balance?"
     },
     {
       "id": "excl",
@@ -74,21 +67,21 @@
       "col": 1,
       "type": "database",
       "icon": "decision",
-      "label": "Excluded by law?",
-      "sublabel": "a specific Code section",
+      "label": "In gross income?",
+      "sublabel": "unless a Code section excludes it",
       "tag": "§§ 101–140",
-      "explanation": "An amount stays out of gross income only if a specific provision excludes it. Common exclusions are gifts and inheritances (IRC § 102), life insurance paid at death (§ 101), interest on state and local bonds (§ 103), employer-paid health coverage (§ 106), qualified scholarships for tuition and books (§ 117) and gain on selling a main home up to the § 121 limit. If no provision applies, the amount is gross income. The 2025 deductions for tips and overtime are not exclusions: the tips and overtime pay are gross income, and the deduction comes later, after AGI."
+      "explanation": "Every amount received is gross income unless a specific provision excludes it, so the usual answer is yes. Common exclusions are gifts and inheritances (IRC § 102), life insurance paid at death (§ 101), interest on state and local bonds (§ 103), employer-paid health coverage (§ 106), qualified scholarships for tuition and books (§ 117) and gain on selling a main home up to the § 121 limit. If no provision applies, the amount is gross income. The 2025 deductions for tips and overtime are not exclusions: the tips and overtime pay are gross income, and the deduction comes later, after AGI."
     },
     {
       "id": "gi",
       "lane": "inc",
       "col": 2,
-      "type": "cloud",
+      "type": "backend",
       "icon": "neutral",
       "label": "Gross income",
       "sublabel": "all income not excluded",
       "tag": "§ 61",
-      "explanation": "Gross income is the total of every item that is not excluded (IRC § 61). Form 1040 calls this total income. A business or a rental enters as its net profit or loss, figured on its own schedule (Schedule C, Schedule E). The expenses subtracted there are above-the-line deductions under § 62(a)(1) and (a)(4), taken before the total is added up."
+      "explanation": "Gross income is the total of every item that is not excluded (IRC § 61). Form 1040, line 9 (total income) is the closest line. It already nets business and rental expenses and limits a net capital loss to $3,000 (§ 1211(b)). A business or a rental enters as its net profit or loss, figured on its own schedule (Schedule C, Schedule E). The expenses subtracted there are above-the-line deductions under § 62(a)(1) and (a)(4), taken before the total is added up."
     },
     {
       "id": "adj",
@@ -105,7 +98,7 @@
       "id": "agi",
       "lane": "inc",
       "col": 4,
-      "type": "cloud",
+      "type": "backend",
       "icon": "neutral",
       "label": "Adjusted gross income",
       "sublabel": "the benchmark for limits",
@@ -116,8 +109,8 @@
       "id": "excl_out",
       "lane": "excl",
       "col": 1,
-      "type": "security",
-      "icon": "failure",
+      "type": "frontend",
+      "icon": "ring",
       "label": "Not in gross income",
       "sublabel": "left out of the formula",
       "tag": "§§ 101–140",
@@ -139,7 +132,7 @@
       "lane": "ded",
       "col": 3,
       "yOffset": -55,
-      "type": "frontend",
+      "type": "backend",
       "icon": "neutral",
       "label": "Limited standard amount",
       "sublabel": "based on earned income",
@@ -151,12 +144,12 @@
       "lane": "ded",
       "col": 3,
       "yOffset": 55,
-      "type": "frontend",
+      "type": "backend",
       "icon": "neutral",
       "label": "Full standard amount",
       "sublabel": "set by filing status",
       "tag": "§ 63(c)",
-      "explanation": "For 2025 the basic standard deduction is $15,750 for single or married filing separately, $31,500 for married filing jointly or a qualifying surviving spouse, and $23,625 for head of household (IRC § 63(c), as amended by P.L. 119-21). A single or head-of-household filer who is 65 or older or blind adds $2,000 for each condition; a married filer adds $1,600 for each (Rev. Proc. 2024-40). The standard deduction is zero for a married person filing separately whose spouse itemizes (§ 63(c)(6))."
+      "explanation": "For 2025 the basic standard deduction is $15,750 for single or married filing separately, $31,500 for married filing jointly or a qualifying surviving spouse, and $23,625 for head of household (IRC § 63(c), as amended by P.L. 119-21). A single or head-of-household filer who is 65 or older or blind adds $2,000 for each condition; a married filer adds $1,600 for each (Rev. Proc. 2024-40). The standard deduction is zero for a married person filing separately whose spouse itemizes (§ 63(c)(6)(A)), and for a nonresident or dual-status alien (§ 63(c)(6)(B))."
     },
     {
       "id": "itm",
@@ -167,14 +160,14 @@
       "label": "Itemized larger?",
       "sublabel": "Schedule A vs. standard",
       "tag": "§ 63(b), (d), (e)",
-      "explanation": "Itemized deductions are certain personal expenses listed on Schedule A: medical expenses over 7.5% of AGI (IRC § 213), state and local taxes (§ 164), home mortgage interest (§ 163(h)), charitable gifts (§ 170) and a few others. For 2025 the state and local tax cap is $40,000 ($20,000 married filing separately), reduced when modified AGI is over $500,000 but never below $10,000 (§ 164(b)(7), added by P.L. 119-21). You take either the standard deduction or itemized deductions, never both (§ 63(b), (e)), so itemizing pays only when the total is larger."
+      "explanation": "Itemized deductions are certain personal expenses listed on Schedule A: medical expenses over 7.5% of AGI (IRC § 213), state and local taxes (§ 164), home mortgage interest (§ 163(h)), charitable gifts (§ 170) and a few others. For 2025 the state and local tax cap is $40,000 ($20,000 married filing separately), reduced by 30% of modified AGI over $500,000 ($250,000 married filing separately), but never below $10,000 ($5,000) (§ 164(b)(7), added by P.L. 119-21). You take either the standard deduction or itemized deductions, never both (§ 63(b), (e)), so itemizing pays only when the total is larger."
     },
     {
       "id": "take_itm",
       "lane": "ded",
       "col": 1,
       "yOffset": -55,
-      "type": "frontend",
+      "type": "backend",
       "icon": "neutral",
       "label": "Deduct itemized total",
       "sublabel": "from Schedule A",
@@ -186,7 +179,7 @@
       "lane": "ded",
       "col": 1,
       "yOffset": 55,
-      "type": "frontend",
+      "type": "backend",
       "icon": "neutral",
       "label": "Deduct standard amount",
       "sublabel": "no receipts needed",
@@ -197,18 +190,18 @@
       "id": "extra",
       "lane": "ded",
       "col": 0,
-      "type": "frontend",
+      "type": "backend",
       "icon": "neutral",
       "label": "QBI and Schedule 1-A",
       "sublabel": "taken with either choice",
       "tag": "§§ 199A, 63(b)",
-      "explanation": "Some deductions come after AGI but are allowed whether or not you itemize (IRC § 63(b), (d)). The qualified business income deduction is generally up to 20% of qualified business income from a sole proprietorship or pass-through business (§ 199A, made permanent by P.L. 119-21). P.L. 119-21 added four more for 2025 through 2028, claimed on the new Schedule 1-A: qualified tips, up to $25,000 (§ 224); the premium part of qualified overtime pay, up to $12,500, or $25,000 on a joint return (§ 225); interest on a loan for a new U.S.-assembled personal vehicle, up to $10,000 (§ 163(h)(4)); and $6,000 for each taxpayer age 65 or older (§ 151(d)(5)(C)). Each phases out above a modified AGI level, and married couples must file jointly for all but the vehicle interest deduction. Because they come after AGI, they lower taxable income but not AGI."
+      "explanation": "Some deductions come after AGI but are allowed whether or not you itemize (IRC § 63(b), (d)). The qualified business income deduction is generally up to 20% of qualified business income from a sole proprietorship or pass-through business (§ 199A, made permanent by P.L. 119-21). P.L. 119-21 added four more for 2025 through 2028, claimed on the new Schedule 1-A: qualified tips, up to $25,000 (§ 224); the premium part of qualified overtime pay, up to $12,500, or $25,000 on a joint return (§ 225); interest on a loan for a new U.S.-assembled personal vehicle, up to $10,000 (§ 163(h)(4)); and $6,000 for each taxpayer age 65 or older (§ 151(d)(5)(C)). Each phases out above a modified AGI level, and married couples must file jointly for all but the vehicle interest deduction. Because they come after AGI, they lower taxable income but not AGI. The tips, overtime and seniors deductions also require a valid Social Security number."
     },
     {
       "id": "ti",
       "lane": "tax",
       "col": 0,
-      "type": "cloud",
+      "type": "backend",
       "icon": "neutral",
       "label": "Taxable income",
       "sublabel": "never below zero",
@@ -219,18 +212,18 @@
       "id": "tent",
       "lane": "tax",
       "col": 1,
-      "type": "messagebus",
+      "type": "backend",
       "icon": "neutral",
       "label": "Tax on taxable income",
       "sublabel": "rates set by filing status",
-      "tag": "§ 1",
-      "explanation": "The rates in IRC § 1 apply to taxable income in layers of 10%, 12%, 22%, 24%, 32%, 35% and 37%. Each filing status has its own bracket edges, adjusted for inflation every year; P.L. 119-21 made these rates permanent. For 2025 a single filer pays 10% on the first $11,925 of taxable income and 12% on the amount from $11,925 to $48,475 (Rev. Proc. 2024-40). Qualified dividends and long-term capital gains are taxed at 0%, 15% or 20% instead (§ 1(h)). Filers with taxable income under $100,000 read the tax from the IRS Tax Table, which taxes the middle of each income band (most bands are $50 wide). The alternative minimum tax, if any, is added at this step."
+      "tag": "§§ 1, 55",
+      "explanation": "The rates in IRC § 1 apply to taxable income in layers of 10%, 12%, 22%, 24%, 32%, 35% and 37%. Each filing status has its own bracket edges, adjusted for inflation every year; P.L. 119-21 made these rates permanent. For 2025 a single filer pays 10% on the first $11,925 of taxable income and 12% on the amount from $11,925 to $48,475 (Rev. Proc. 2024-40). Qualified dividends and long-term capital gains are taxed at 0%, 15% or 20% instead (§ 1(h)). Filers with taxable income under $100,000 read the tax from the IRS Tax Table, which taxes the middle of each income band (most bands are $50 wide). The alternative minimum tax (§ 55) and any excess advance premium tax credit repayment (§ 36B(f)) are added at this step, before credits."
     },
     {
       "id": "nref",
       "lane": "tax",
       "col": 2,
-      "type": "messagebus",
+      "type": "backend",
       "icon": "neutral",
       "label": "Nonrefundable credits",
       "sublabel": "can't go below zero",
@@ -252,7 +245,7 @@
       "id": "total",
       "lane": "tax",
       "col": 4,
-      "type": "cloud",
+      "type": "backend",
       "icon": "neutral",
       "label": "Total tax",
       "sublabel": "the year's liability",
@@ -286,8 +279,8 @@
       "lane": "pay",
       "col": 2,
       "yOffset": -55,
-      "type": "cloud",
-      "icon": "success",
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Refund",
       "sublabel": "the overpayment",
       "tag": "§ 6402",
@@ -298,8 +291,8 @@
       "lane": "pay",
       "col": 2,
       "yOffset": 55,
-      "type": "cloud",
-      "icon": "stop",
+      "type": "security",
+      "icon": "ring-dot",
       "label": "Balance due",
       "sublabel": "owed with the return",
       "tag": "§ 6151",
@@ -313,17 +306,17 @@
       "to": "excl"
     },
     {
-      "id": "e_excl_yes",
+      "id": "e_excl_out",
       "from": "excl",
       "to": "excl_out",
-      "label": "yes",
+      "label": "no: excluded",
       "variant": "dashed"
     },
     {
-      "id": "e_excl_no",
+      "id": "e_excl_gi",
       "from": "excl",
       "to": "gi",
-      "label": "no"
+      "label": "yes"
     },
     {
       "id": "e_gi_adj",

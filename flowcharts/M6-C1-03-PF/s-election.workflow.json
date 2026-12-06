@@ -2,57 +2,70 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "The S Election: Eligibility, Start and End",
+    "title": "The S Election: Is It Valid, When Does It Start, and What Ends It?",
     "locale": "en",
     "quality_profile": "showcase",
     "feedback_links": false,
     "output": "flowcharts/_build/M6-C1-03-PF.native.html",
     "legend": {
       "entries": {
+        "external": {
+          "label": "Start: facts or question"
+        },
         "database": {
-          "label": "Decision (yes / no)"
-        },
-        "cloud": {
-          "label": "S status in effect"
-        },
-        "security": {
-          "label": "Not S, or S ends"
+          "label": "Test (yes / no)"
         },
         "backend": {
-          "label": "Allocation method"
+          "label": "Computation or procedure"
+        },
+        "messagebus": {
+          "label": "Status or category"
         }
       }
     }
   },
   "lanes": [
     {
+      "id": "start",
+      "label": "S status: start, keep, end? (§ 1362)"
+    },
+    {
       "id": "elig",
-      "label": "Eligibility every day"
+      "label": "Eligible on the filing date (§ 1361(b))"
     },
     {
       "id": "none",
-      "label": "Not an S corporation",
-      "variant": "exception"
+      "label": "Not an S corporation (§ 1362)"
     },
     {
       "id": "elect",
-      "label": "Election timing"
+      "label": "Election timing (§ 1362(b))"
     },
     {
       "id": "inforce",
-      "label": "Termination events"
+      "label": "Termination events (§ 1362(d))"
     },
     {
       "id": "ended",
-      "label": "S status ends",
-      "variant": "exception"
+      "label": "S status ends (§ 1362(d), (g))"
     },
     {
       "id": "sale",
-      "label": "Mid-year sale"
+      "label": "Mid-year sale (§ 1377(a))"
     }
   ],
   "nodes": [
+    {
+      "id": "start",
+      "lane": "start",
+      "col": 0,
+      "type": "external",
+      "icon": "external",
+      "label": "A corporation and owners",
+      "sublabel": "its stock, holders and elections",
+      "tag": "S status: start, keep, end?",
+      "explanation": "Start with a domestic corporation: its kind of business, its shareholders and their number, its classes of stock, when it filed Form 2553 and who consented, its passive investment income and any C-year earnings and profits, and any mid-year change in ownership. The question has three parts. Is the corporation eligible on the day Form 2553 is filed (IRC § 1361(b))? When does the S election take effect (§ 1362(b))? And what ends S status, and how is the year split when it ends or a shareholder sells (§§ 1362(d), 1377(a))?"
+    },
     {
       "id": "e1",
       "lane": "elig",
@@ -62,7 +75,7 @@
       "label": "Domestic, eligible type?",
       "sublabel": "no bank, insurer or DISC",
       "tag": "§ 1361(b)(1), (b)(2)",
-      "explanation": "A small business corporation must be a domestic corporation (IRC § 1361(b)(1)). An LLC or other eligible entity can qualify too: a timely Form 2553 also counts as its election to be taxed as a corporation (Reg. § 301.7701-3(c)(1)(v)(C)). It also cannot be an ineligible corporation: a financial institution that uses the reserve method for bad debts, an insurance company taxed under subchapter L, a corporation that has made the section 936 possessions election, or a DISC or former DISC (§ 1361(b)(2)). Eligibility is tested on every day, not once."
+      "explanation": "A small business corporation must be a domestic corporation (IRC § 1361(b)(1)). An LLC or other eligible entity can qualify too: a timely Form 2553 also counts as its election to be taxed as a corporation (Reg. § 301.7701-3(c)(1)(v)(C)). It also cannot be an ineligible corporation: a financial institution that uses the reserve method for bad debts, an insurance company taxed under subchapter L, a corporation that has made the section 936 possessions election, or a DISC or former DISC (§ 1361(b)(2)). Here, test the day Form 2553 is filed. Earlier days of the year are tested at the next filing step, and later days under the termination rules."
     },
     {
       "id": "e2",
@@ -84,7 +97,7 @@
       "label": "Only permitted holders?",
       "sublabel": "individuals, estates, trusts",
       "tag": "§ 1361(b)(1)(B), (C), (c)",
-      "explanation": "Every shareholder must be an individual, an estate, or one of a limited list of trusts and exempt organizations (IRC § 1361(b)(1)(B), (c)(2), (c)(6)). Permitted trusts include grantor trusts, qualified subchapter S trusts and electing small business trusts. Section 501(c)(3) organizations and qualified retirement plan trusts may also own stock. Partnerships, other corporations and nonresident aliens cannot. A shareholder who is a nonresident alien at any time ends eligibility, even for one day."
+      "explanation": "Every shareholder must be an individual, an estate, or one of a limited list of trusts and exempt organizations (IRC § 1361(b)(1)(B), (c)(2), (c)(6)). Permitted trusts include grantor trusts, qualified subchapter S trusts and electing small business trusts. Section 501(c)(3) organizations and qualified retirement plan trusts may also own stock. Partnerships, other corporations and nonresident aliens cannot. A nonresident alien shareholder on any day makes the corporation ineligible on that day."
     },
     {
       "id": "e4",
@@ -95,14 +108,14 @@
       "label": "One class of stock?",
       "sublabel": "equal economic rights",
       "tag": "§ 1361(b)(1)(D), (c)(4)",
-      "explanation": "The corporation may have only one class of stock (IRC § 1361(b)(1)(D)). All shares must carry identical rights to distributions and liquidation proceeds under the governing provisions, such as the articles, bylaws and shareholder agreements (Reg. § 1.1361-1(l)). Differences in voting rights alone do not create a second class (§ 1361(c)(4)). A preferred share, or an agreement giving one holder a larger distribution right, does."
+      "explanation": "The corporation may have only one class of stock (IRC § 1361(b)(1)(D)). All shares must carry identical rights to distributions and liquidation proceeds under the governing provisions, such as the articles, bylaws and shareholder agreements (Reg. § 1.1361-1(l)). Ordinary buy-sell and redemption agreements and employment contracts generally don't count (Reg. § 1.1361-1(l)(2)(iii)). Differences in voting rights alone do not create a second class (§ 1361(c)(4)). A preferred share, or an agreement giving one holder a larger distribution right, does."
     },
     {
       "id": "x_c",
       "lane": "none",
       "col": 1,
-      "type": "security",
-      "icon": "failure",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "Taxed as a C corporation",
       "sublabel": "no valid S election",
       "tag": "§ 1361(a)(2)",
@@ -117,7 +130,7 @@
       "label": "Filed by month 3, day 15?",
       "sublabel": "Form 2553, same tax year",
       "tag": "§ 1362(b)(1)",
-      "explanation": "Form 2553 must be filed during the preceding tax year, or by the 15th day of the third month of the tax year the election is to start (IRC § 1362(b)(1)). For a calendar-year corporation the deadline is March 15. For a new corporation, the first tax year starts on the earliest of the day it has shareholders, acquires assets or begins business, and the 2½-month period runs from that day. An election made before the corporation exists is invalid. All shareholders on the filing date must consent (§ 1362(a)(2)). A late filing may qualify for relief if the corporation had reasonable cause (Rev. Proc. 2013-30)."
+      "explanation": "Form 2553 must be filed during the preceding tax year, or by the 15th day of the third month of the tax year the election is to start (IRC § 1362(b)(1)). For a calendar-year corporation the deadline is March 15. For a new corporation, the first tax year starts on the earliest of the day it has shareholders, acquires assets or begins business, and the 2½-month period runs from that day. An election made before the corporation exists is invalid. All shareholders on the filing date must consent (§ 1362(a)(2)). A late filing may qualify for relief if the corporation had reasonable cause (Rev. Proc. 2013-30). If the form was filed in the preceding tax year, answer no: S status starts on the first day of the next year, the year the election names."
     },
     {
       "id": "f2",
@@ -128,25 +141,25 @@
       "label": "Eligible all earlier days?",
       "sublabel": "every holder consented",
       "tag": "§ 1362(b)(2)",
-      "explanation": "An election filed on time still takes effect for the current year only if two conditions hold (IRC § 1362(b)(2)). The corporation must have been a small business corporation on every day of the year before the election was filed, and every person who was a shareholder at any time before the filing, including those who have since left, must have consented. One ineligible day, such as a partnership holding shares in January, moves the start to the next year. The filing date by itself does not set the first S year; the calendar of eligibility does."
+      "explanation": "An election filed on time still takes effect for the current year only if two conditions hold (IRC § 1362(b)(2)). The corporation must have been a small business corporation on every day of this tax year before the day Form 2553 was filed, and every person who was a shareholder at any time before the filing, including those who have since left, must have consented. One ineligible day, such as a partnership holding shares in January, moves the start to the next year."
     },
     {
       "id": "s_next",
       "lane": "none",
       "col": 4,
-      "type": "security",
-      "icon": "failure",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "S starts next year",
       "sublabel": "first day of next tax year",
       "tag": "§ 1362(b)(2), (3)",
-      "explanation": "An election that misses the deadline (IRC § 1362(b)(3)), or that is filed on time but fails the earlier-day test (§ 1362(b)(2)), is treated as made for the next tax year. Until then the corporation is a C corporation. The consents still come from the shareholders on the day the form was filed (§ 1362(a)(2)), and the corporation must also be eligible on that new first day."
+      "explanation": "An election filed during the preceding tax year, or one that misses the deadline (IRC § 1362(b)(1)(A), (b)(3)), or that is filed on time but fails the earlier-day test (§ 1362(b)(2)), is treated as made for the next tax year. Until then the corporation is a C corporation. The consents still come from the shareholders on the day the form was filed (§ 1362(a)(2)). The corporation must have been eligible on the day the form was filed (Reg. § 1.1362-6(a)(2)(ii)(A)); if it stops qualifying before or after the start date, the termination rules apply."
     },
     {
       "id": "s_now",
       "lane": "inforce",
       "col": 4,
-      "type": "cloud",
-      "icon": "success",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "S status in effect",
       "sublabel": "from the first day of a year",
       "tag": "§ 1362(b)",
@@ -183,14 +196,14 @@
       "label": "Passive income 3 years?",
       "sublabel": "with C-year E&P, over 25%",
       "tag": "§ 1362(d)(3)",
-      "explanation": "A corporation that has C-year earnings and profits ends its S status if passive investment income is more than 25% of gross receipts for three consecutive tax years (IRC § 1362(d)(3)). The termination starts on the first day of the fourth year. Passive investment income includes royalties, rents, dividends, interest and annuities, but not rents from an actively run rental business. A corporation with no C-year earnings and profits is not subject to this rule. It can avoid the result by distributing the earnings and profits or reducing passive income. Separately, a 21% tax can apply to excess net passive income (§ 1375)."
+      "explanation": "A corporation that has accumulated earnings and profits from C years at the close of each of three consecutive S years, and passive investment income over 25% of gross receipts in each of those years, ends its S status (IRC § 1362(d)(3)(A)). The termination starts on the first day of the fourth year. Passive investment income includes royalties, rents, dividends, interest and annuities, but not rents from an actively run rental business. A corporation with no C-year earnings and profits is not subject to this rule. It can avoid the result by distributing the earnings and profits or reducing passive income. Separately, a 21% tax can apply to excess net passive income (§ 1375)."
     },
     {
       "id": "s_cont",
       "lane": "inforce",
       "col": 0,
-      "type": "cloud",
-      "icon": "success",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "S status continues",
       "sublabel": "until revoked or terminated",
       "tag": "§ 1362(c)",
@@ -200,12 +213,12 @@
       "id": "t_end",
       "lane": "ended",
       "col": 2,
-      "type": "security",
-      "icon": "failure",
+      "type": "messagebus",
+      "icon": "ring-half",
       "label": "S ends: C corporation",
       "sublabel": "5-year wait to re-elect",
       "tag": "§ 1362(d), (e), (g)",
-      "explanation": "When the election ends, the corporation is a C corporation from the termination date. It generally cannot re-elect S status until five tax years have passed, unless the IRS consents (IRC § 1362(g)). A post-termination transition period, usually about one year, lets shareholders deduct suspended losses up to their stock basis (§ 1366(d)(3)) and take cash distributions tax-free up to the accumulated adjustments account and their stock basis (§§ 1377(b), 1371(e))."
+      "explanation": "When the election ends, the corporation is a C corporation from the termination date. It generally cannot re-elect S status until five tax years have passed, unless the IRS consents (IRC § 1362(g)). A post-termination transition period, at least one year (longer if the last S return is on extension), lets shareholders deduct suspended losses up to their stock basis (§ 1366(d)(3)) and take cash distributions tax-free up to the accumulated adjustments account and their stock basis (§§ 1377(b), 1371(e)). If more than one event applies, the earliest effective date controls."
     },
     {
       "id": "m1",
@@ -216,7 +229,7 @@
       "label": "Whole interest sold?",
       "sublabel": "a shareholder leaves",
       "tag": "§ 1377(a)",
-      "explanation": "Items of an S corporation are assigned equally to each day of the year, then divided among the shares outstanding that day (IRC § 1377(a)(1)). A shareholder who sells shares is treated as owning them through the end of the day of the sale (Reg. § 1.1377-1(a)(2)(ii)). When a shareholder ends their entire interest, the corporation may instead close its books (§ 1377(a)(2)). A sale of only part of a holding stays on the per-day method unless the separate qualifying-disposition election applies (Reg. § 1.1368-1(g)(2))."
+      "explanation": "Items of an S corporation are assigned equally to each day of the year, then divided among the shares outstanding that day (IRC § 1377(a)(1)). A shareholder who sells shares is treated as owning them through the end of the day of the sale (Reg. § 1.1377-1(a)(2)(ii)). When a shareholder ends their entire interest, the corporation may instead close its books (§ 1377(a)(2)). A sale of only part of a holding stays on the per-day method unless the separate qualifying-disposition election applies (Reg. § 1.1368-1(g)(2)). First check the buyer: a sale to an ineligible holder, or one that adds a 101st holder, ends the election (§ 1362(d)(2)); go back to that test."
     },
     {
       "id": "m2",
@@ -255,6 +268,11 @@
     }
   ],
   "edges": [
+    {
+      "id": "e_start_e1",
+      "from": "start",
+      "to": "e1"
+    },
     {
       "id": "e1_n",
       "from": "e1",
@@ -420,16 +438,16 @@
       "dot": "violet",
       "title": "Order of the questions",
       "items": [
-        "First four eligibility tests, applied on every day.",
+        "First, four eligibility tests on the day Form 2553 is filed.",
         "Then the filing: Form 2553 by month 3, day 15, with eligibility on every earlier day of that year.",
         "Once the election is in effect, three events can end it, and a stock sale mid-year raises the allocation question."
       ]
     },
     {
       "dot": "rose",
-      "title": "Calendar, not the filing date",
+      "title": "Which year S status starts",
       "items": [
-        "The first S year depends on eligibility for every day of the year before the election was filed.",
+        "The first S year depends on eligibility for every day of this tax year before the day Form 2553 was filed.",
         "A shareholder who was ineligible for one early day moves the start to the next year, even if the form is filed on time.",
         "A form filed after the deadline always starts next year."
       ]

@@ -2,45 +2,68 @@
   "version": 2,
   "title": "Worked Example: Is Lena's Email Privileged?",
   "intro": "The IRS is conducting a civil examination of Dan's return and questions a $30,000 payment he deducted as a business expense. Dan's CPA, Lena, sends him an email marked \"Confidential\" explaining how the law treats the payment and how to respond to the examiner. Dan keeps the email to himself. Lena also prepared the return, using spreadsheets of Dan's expenses and the Forms 1099 he received. Nothing about the email promotes a tax shelter. All facts and amounts are made up for practice. Before you start, make a prediction: same advice, same CPA. Which one change would make the email unprivileged?",
-  "outro": "In the civil IRS audit, Lena's advice email is privileged. Her return work papers and Dan's records are not. The same email loses protection if the case becomes criminal, if a state audits the same return, if Dan forwards it to an outsider, or if it came from an adviser with no credential. Privilege follows the forum and the kind of work, not the word \"confidential\".",
+  "outro": "In the civil IRS audit, Lena's advice email is privileged. Her return work papers and Dan's records are not. The same email loses protection if the case becomes criminal, if a state audits the same return, if Dan forwards it to an outsider, or if it came from an adviser with no credential. The \"Confidential\" label on the email decided none of this.",
   "scenes": [
     {
-      "title": "1 · Lena is a CPA",
+      "title": "1 · The facts",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "The facts",
+          "text": "The IRS is examining Dan's return in a civil audit and questions a $30,000 payment he deducted as a business expense. His CPA, Lena, emails him advice marked \"Confidential\" on how the law treats the payment and how to answer the examiner, and Dan keeps the email to himself. Lena also prepared the return from Dan's expense spreadsheets and the Forms 1099 he received.",
+          "caption": "Step 1: the facts."
+        }
+      ]
+    },
+    {
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Is the email privileged?",
+          "text": "Is Lena's email privileged under § 7525, so the IRS can't compel it? And what about Dan's records and Lena's return work?",
+          "caption": "Step 2: the question."
+        }
+      ]
+    },
+    {
+      "title": "3 · Lena is a CPA",
       "points": [
         {
           "anchor": "practitioner",
           "title": "A federally authorized practitioner",
           "text": "Lena is a CPA advising Dan on his tax position, so she is acting as a federally authorized tax practitioner.",
-          "caption": "Step 1: the adviser qualifies."
+          "caption": "Step 3: the adviser qualifies.",
+          "via": "e_start_practitioner"
         }
       ]
     },
     {
-      "title": "2 · The email is tax advice",
+      "title": "4 · The email is tax advice",
       "points": [
         {
           "anchor": "advice",
           "via": "e_prac_yes",
           "title": "Advice on the $30,000 payment",
           "text": "The email explains how the law treats the payment and how to answer the examiner. That is tax advice.",
-          "caption": "Step 2: advice, not preparation."
+          "caption": "Step 4: advice, not preparation."
         }
       ]
     },
     {
-      "title": "3 · Kept in confidence",
+      "title": "5 · Kept in confidence",
       "points": [
         {
           "anchor": "confid",
           "via": "e_adv_yes",
           "title": "Dan kept it to himself",
           "text": "The email was sent to get Dan advice, and he has not shared it. The \"Confidential\" label adds nothing; keeping it private is what counts.",
-          "caption": "Step 3: made and kept in confidence."
+          "caption": "Step 5: made and kept in confidence."
         }
       ]
     },
     {
-      "title": "4 · The forum",
+      "title": "6 · The forum",
       "action": "parallel",
       "points": [
         {
@@ -48,7 +71,7 @@
           "via": "e_conf_yes",
           "title": "An IRS examination",
           "text": "The audit is a tax matter before the IRS.",
-          "caption": "Step 4: a federal tax matter."
+          "caption": "Step 6: a federal tax matter."
         },
         {
           "anchor": "noncrim",
@@ -60,7 +83,7 @@
       ]
     },
     {
-      "title": "5 · No shelter promotion",
+      "title": "7 · No shelter promotion",
       "action": "parallel",
       "points": [
         {
@@ -68,7 +91,7 @@
           "via": "e_nc_yes",
           "title": "Not a shelter",
           "text": "The email responds to an audit of an ordinary payment. It does not promote Dan's participation in a tax shelter.",
-          "caption": "Step 5: the exclusion doesn't apply."
+          "caption": "Step 7: the exclusion doesn't apply."
         },
         {
           "anchor": "privileged",
@@ -80,19 +103,19 @@
       ]
     },
     {
-      "title": "6 · Lena's return work",
+      "title": "8 · Lena's return work",
       "points": [
         {
           "anchor": "not_priv",
           "via": "e_adv_no",
-          "title": "Preparation is not advice",
-          "text": "The Forms 1099 and expense records are Dan's own records, not communications for advice, and Lena used them to prepare the return. The IRS can summons them.",
-          "caption": "Flip 1: return-preparation material is not privileged."
+          "title": "Records and return work",
+          "text": "Dan's expense spreadsheets and Forms 1099 are his own pre-existing records, not communications, so no privilege reaches them. What Dan told Lena so she could prepare the return, and her return workpapers, are return-preparation material, not tax advice. The IRS can summons all of it.",
+          "caption": "Flip 1: records and return work are not privileged."
         }
       ]
     },
     {
-      "title": "7 · The case turns criminal",
+      "title": "9 · The case turns criminal",
       "points": [
         {
           "anchor": "not_priv",
@@ -104,7 +127,7 @@
       ]
     },
     {
-      "title": "8 · A state audit",
+      "title": "10 · A state audit",
       "points": [
         {
           "anchor": "not_priv",
@@ -116,18 +139,22 @@
       ]
     },
     {
-      "title": "9 · No credential, or shared",
-      "action": "parallel",
+      "title": "11 · No credential",
       "points": [
         {
-          "anchor": "practitioner",
+          "anchor": "not_priv",
           "via": "e_prac_no",
           "title": "Advice from a friend",
           "text": "The same advice from a friend who is not a CPA, enrolled agent or attorney is not privileged.",
           "caption": "Flip 4: no credential, no privilege."
-        },
+        }
+      ]
+    },
+    {
+      "title": "12 · Forwarded to an outsider",
+      "points": [
         {
-          "anchor": "confid",
+          "anchor": "not_priv",
           "via": "e_conf_no",
           "title": "Forwarded to his brother",
           "text": "If Dan forwards the email to his brother, who is not part of the engagement, he can waive the privilege.",

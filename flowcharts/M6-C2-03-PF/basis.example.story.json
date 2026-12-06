@@ -5,98 +5,128 @@
   "outro": "Tomas deducts $5,000. The distribution came before the loss and left only $2,000 of stock basis, and his $3,000 of debt basis absorbed the rest up to its limit. The last $3,000 is suspended. The order of the adjustments decides the deduction.",
   "scenes": [
     {
-      "title": "1 · Increases",
+      "title": "1 · The facts",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "The facts",
+          "text": "Tomas owns all of Pinecrest Corp., an S corporation with no E&P. He starts with $10,000 of stock basis and a $3,000 loan to Pinecrest. This year he receives an $8,000 distribution and his share of the loss is $8,000.",
+          "caption": "Step 1: the facts."
+        }
+      ]
+    },
+    {
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Basis, tax and deduction?",
+          "text": "How is the distribution taxed, how much of the loss can Tomas deduct, and what basis is left?",
+          "caption": "Step 2: the question."
+        }
+      ]
+    },
+    {
+      "title": "3 · Increases",
       "points": [
         {
           "anchor": "s1",
           "title": "No income this year",
           "text": "Pinecrest has a loss this year, so no income items raise basis. Tomas's stock basis stays at $10,000.",
-          "caption": "Step 1: basis is $10,000."
+          "caption": "Step 3: basis is $10,000.",
+          "via": "e_start_s1"
         }
       ]
     },
     {
-      "title": "2 · The distribution",
+      "title": "4 · The distribution",
       "points": [
         {
           "anchor": "s2",
           "via": "e_s1",
           "title": "$8,000 comes out first",
           "text": "The distribution reduces Tomas's stock basis from $10,000 to $2,000. It comes before the loss.",
-          "caption": "Step 2: basis is $2,000."
+          "caption": "Step 4: basis is $2,000."
         }
       ]
     },
     {
-      "title": "3 · How it is taxed",
+      "title": "5 · How it is taxed",
       "action": "parallel",
       "points": [
         {
           "anchor": "t_aaa",
           "via": "e_s2t",
           "title": "Within AAA",
-          "text": "Pinecrest's AAA is $20,000, more than the $8,000 distribution.",
-          "caption": "Step 3: within AAA."
+          "text": "Pinecrest's AAA is $20,000, more than the $8,000 distribution, and it has no E&P.",
+          "caption": "Step 5: within AAA."
         },
         {
-          "anchor": "t_free",
+          "anchor": "t_bas",
           "via": "e_aaa_n",
+          "title": "Within basis",
+          "text": "The $8,000 is within his $10,000 of stock basis.",
+          "caption": "Within basis."
+        },
+        {
+          "anchor": "t_roc",
+          "via": "e_bas_n",
           "title": "Tax-free",
-          "text": "The distribution is tax-free to Tomas, since it is within AAA and within his basis.",
+          "text": "The distribution is tax-free to Tomas and reduces his stock basis.",
           "caption": "No tax."
         }
       ]
     },
     {
-      "title": "4 · Nondeductible expenses",
+      "title": "6 · Nondeductible expenses",
       "points": [
         {
           "anchor": "s3",
           "via": "e_s2",
           "title": "None this year",
           "text": "Pinecrest paid no nondeductible expenses, so basis stays at $2,000.",
-          "caption": "Step 4: no change."
+          "caption": "Step 6: no change."
         }
       ]
     },
     {
-      "title": "5 · The loss",
+      "title": "7 · The loss",
       "points": [
         {
           "anchor": "s4",
           "via": "e_s3",
           "title": "$8,000 of loss",
           "text": "Tomas's share of Pinecrest's ordinary loss is $8,000. Only $2,000 of stock basis is left.",
-          "caption": "Step 5: a loss larger than basis."
+          "caption": "Step 7: a loss larger than basis."
         }
       ]
     },
     {
-      "title": "6 · Stock basis",
+      "title": "8 · Stock basis",
       "points": [
         {
           "anchor": "l_stock",
           "via": "e_s4",
           "title": "$2,000 absorbed",
           "text": "The loss is more than stock basis. Stock basis absorbs $2,000 and drops to zero. $6,000 of loss remains.",
-          "caption": "Step 6: stock basis is used up."
+          "caption": "Step 8: stock basis is used up."
         }
       ]
     },
     {
-      "title": "7 · Debt basis",
+      "title": "9 · Debt basis",
       "points": [
         {
           "anchor": "l_debt",
           "via": "e_ls_y",
           "title": "$3,000 absorbed",
           "text": "Tomas lent $3,000 to Pinecrest on a note, so he has $3,000 of debt basis. It absorbs $3,000 of the remaining loss and drops to zero. $3,000 is still unused.",
-          "caption": "Step 7: debt basis is used up."
+          "caption": "Step 9: debt basis is used up."
         }
       ]
     },
     {
-      "title": "8 · The result",
+      "title": "10 · The result",
       "action": "parallel",
       "points": [
         {
@@ -104,7 +134,7 @@
           "via": "e_ld_n",
           "title": "$5,000 deducted",
           "text": "Tomas deducts $2,000 against stock basis and $3,000 against debt basis. He materially participates, and his stock and note are fully at risk, so no other limit applies.",
-          "caption": "Step 8: $5,000 deductible."
+          "caption": "Step 10: $5,000 deductible."
         },
         {
           "anchor": "l_susp",
@@ -116,14 +146,14 @@
       ]
     },
     {
-      "title": "9 · A later year",
+      "title": "11 · A later year",
       "points": [
         {
           "anchor": "r_rest",
           "via": "e_susp",
           "title": "Debt basis comes back first",
           "text": "In a later year, a net increase in basis, after that year's distributions and any suspended loss now allowed, restores Tomas's $3,000 of debt basis before it adds to stock basis.",
-          "caption": "Step 9: restoration order."
+          "caption": "Step 11: restoration order."
         }
       ]
     }

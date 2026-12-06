@@ -1,11 +1,22 @@
 {
   "version": 2,
-  "title": "Depreciating an Asset, Step by Step",
-  "intro": "Follow one business asset from the day it is placed in service to the year's deduction. Each yes/no box asks one question, and its answer picks the next arrow. The order never changes: basis, listed property, section 179, the special allowance, then MACRS. Click any box to read its rule.",
+  "title": "Depreciating an Asset: How Much Can Be Deducted This Year?",
+  "intro": "The chart starts at the top left on one box: a business asset placed in service this year, and the question of how much of its cost can be deducted this year. The top lane asks whether it can be depreciated at all, sets its basis and tests listed property (§§ 167, 168, 280F). The middle lane runs right to left through the first-year write-offs, section 179 and then the special allowance (§§ 179, 168(k)). The bottom lane runs left to right through MACRS: GDS or ADS, then the convention (§ 168). Each decision box asks one yes/no question, and the answer picks the next arrow. Watch each step, then click any box to read its rule.",
   "outro": "Basis, then section 179, then the special allowance on what is left, then MACRS on what is left after that, with listed property tested before any of them. The 2025 dollar limits and bonus rates come from P.L. 119-21 and change with the law, so check them each year.",
   "scenes": [
     {
-      "title": "1 · Is it depreciable?",
+      "title": "1 · The start",
+      "points": [
+        {
+          "anchor": "asset",
+          "title": "Facts and question",
+          "text": "Start with one business asset placed in service this year. The chart asks how much of its cost can be deducted this year.",
+          "caption": "One asset, one question."
+        }
+      ]
+    },
+    {
+      "title": "2 · Is it depreciable?",
       "points": [
         {
           "anchor": "depq",
@@ -24,7 +35,7 @@
       ]
     },
     {
-      "title": "2 · Tangible or not",
+      "title": "3 · Tangible or not",
       "points": [
         {
           "anchor": "tang",
@@ -37,13 +48,13 @@
           "anchor": "amort",
           "via": "e_tang_no",
           "title": "No: amortize instead",
-          "text": "Goodwill and other § 197 intangibles: 15 years straight line. Off-the-shelf software: 36 months.",
+          "text": "Goodwill and other § 197 intangibles: 15 years straight line. Off-the-shelf software: 36 months, after any section 179 or special allowance.",
           "caption": "Intangibles leave the chart."
         }
       ]
     },
     {
-      "title": "3 · Basis",
+      "title": "4 · Basis",
       "points": [
         {
           "anchor": "basis",
@@ -55,7 +66,7 @@
       ]
     },
     {
-      "title": "4 · Listed property",
+      "title": "5 · Listed property",
       "points": [
         {
           "anchor": "listed",
@@ -75,13 +86,13 @@
           "anchor": "adsonly",
           "via": "e_bus_no",
           "title": "50% or less: ADS only",
-          "text": "Straight line over the ADS period. No section 179 and no special allowance.",
+          "text": "Straight line over the ADS period. No section 179 and no special allowance. The 40% test at the bottom still sets its convention.",
           "caption": "Low business use loses both write-offs."
         }
       ]
     },
     {
-      "title": "5 · Section 179",
+      "title": "6 · Section 179",
       "points": [
         {
           "anchor": "e179",
@@ -103,7 +114,7 @@
       ]
     },
     {
-      "title": "6 · The special allowance",
+      "title": "7 · The special allowance",
       "points": [
         {
           "anchor": "bonq",
@@ -112,20 +123,20 @@
             "e_s179_bonq"
           ],
           "title": "Qualified property?",
-          "text": "Recovery period of 20 years or less, and not required to use ADS. Used property counts if it is new to you.",
+          "text": "Recovery period of 20 years or less, and not required to use ADS. Electing ADS keeps the allowance. Used property counts if it is new to you.",
           "caption": "Decision: qualified for bonus?"
         },
         {
           "anchor": "bonus",
           "via": "e_bonq_yes",
           "title": "100% or 40%",
-          "text": "Acquired after January 19, 2025: 100%. Acquired before January 20, 2025 and placed in service in 2025: 40%. It applies to the basis left after section 179.",
+          "text": "Acquired and placed in service after January 19, 2025: 100%. Acquired before January 20, 2025 and placed in service in 2025: 40%. It applies to the basis left after section 179.",
           "caption": "The binding contract date sets the rate."
         }
       ]
     },
     {
-      "title": "7 · Basis left",
+      "title": "8 · Basis left",
       "points": [
         {
           "anchor": "rest",
@@ -134,13 +145,13 @@
             "e_bonq_no"
           ],
           "title": "What MACRS recovers",
-          "text": "Basis minus section 179 minus the special allowance. After 100% bonus, nothing is left.",
+          "text": "Basis minus section 179 minus the special allowance. After 100% bonus, nothing is left. A passenger car is the exception: the § 280F caps limit each year, and the rest is deducted after the recovery period.",
           "caption": "Only what is left goes to MACRS."
         }
       ]
     },
     {
-      "title": "8 · GDS or ADS",
+      "title": "9 · GDS or ADS",
       "points": [
         {
           "anchor": "adsq",
@@ -166,7 +177,7 @@
       ]
     },
     {
-      "title": "9 · Buildings",
+      "title": "10 · Buildings",
       "points": [
         {
           "anchor": "realq",
@@ -175,7 +186,7 @@
             "e_ads_real"
           ],
           "title": "Real property?",
-          "text": "Residential rental and nonresidential buildings answer yes.",
+          "text": "Residential rental and nonresidential buildings answer yes. Qualified improvement property and land improvements answer no: they are 15-year property.",
           "caption": "Decision: real property?"
         },
         {
@@ -188,13 +199,16 @@
       ]
     },
     {
-      "title": "10 · The 40% test",
+      "title": "11 · The 40% test",
       "points": [
         {
           "anchor": "q4",
-          "via": "e_real_no",
+          "via": [
+            "e_real_no",
+            "e_adsonly_q4"
+          ],
           "title": "All of the year's personal property",
-          "text": "Compare the bases placed in service in the last three months with the year's total. Leave out buildings. Use bases after section 179 but before the special allowance.",
+          "text": "Compare the bases placed in service in the last three months with the year's total. Leave out buildings. Use each asset's business-use basis after section 179 but before the special allowance.",
           "caption": "Decision: fourth quarter more than 40%?"
         },
         {
