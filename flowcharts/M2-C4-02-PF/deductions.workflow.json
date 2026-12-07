@@ -173,7 +173,7 @@
       "label": "An itemized deduction?",
       "sublabel": "a Schedule A category",
       "tag": "§ 63(d); Sch. A",
-      "explanation": "Itemized deductions are the personal costs Congress allows on Schedule A. Medical and dental costs above 7.5% of AGI (§ 213). State and local income or sales tax plus property taxes, capped for 2025 at $40,000 ($20,000 married filing separately); the cap drops by 30% of MAGI over $500,000 ($250,000), to no less than $10,000 ($5,000) (§ 164(b)(6), (7), as amended by P.L. 119-21). Home mortgage interest (§ 163(h)(3)). Gifts to charity (§ 170). Casualty losses from a federally declared disaster (§ 165(h)(5)). A few others, such as gambling losses up to gambling winnings."
+      "explanation": "Itemized deductions are the personal costs Congress allows on Schedule A. Medical and dental costs above 7.5% of AGI (§ 213). State and local income or sales tax plus property taxes, capped for 2025 at $40,000 ($20,000 married filing separately); the cap drops by 30% of MAGI over $500,000 ($250,000), to no less than $10,000 ($5,000) (§ 164(b)(6), (7), as amended by P.L. 119-21). Home mortgage interest (§ 163(h)(3)). Gifts to charity (§ 170). Personal casualty and theft losses, but only from a federally declared disaster (§ 165(h)(5)). Each casualty is reduced by $100 and the total by 10% of AGI. A loss from a major disaster the President declared is a qualified disaster loss: it is reduced by $500 instead, skips the 10% cut, and can be taken without itemizing (§§ 165(h)(6), 63(b)(8)). A few others, such as gambling losses up to gambling winnings."
     },
     {
       "id": "beat",
@@ -208,7 +208,7 @@
       "label": "Standard deduction",
       "sublabel": "the item adds nothing",
       "tag": "§ 63(c); line 12e",
-      "explanation": "The standard deduction goes on line 12e. The itemized amount gives no benefit this year. The same cost may help in a year when the Schedule A total is higher, which is why some taxpayers bunch several years of charitable gifts into one year."
+      "explanation": "The standard deduction goes on line 12e. The itemized amount gives no benefit this year. One exception: a net qualified disaster loss is added to the standard deduction, so it still counts (§ 63(b)(8)). The same cost may help in a year when the Schedule A total is higher, which is why some taxpayers bunch several years of charitable gifts into one year."
     },
     {
       "id": "not_ded",

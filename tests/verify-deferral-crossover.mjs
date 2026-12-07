@@ -1,7 +1,7 @@
 // node tests/verify-deferral-crossover.mjs tools/deferral-crossover/index.html
 //
 // Extracts the model from the SHIPPED page (not a copy) and checks it against
-// IRC § 1(j) and the 2025 single brackets in Rev. Proc. 2024-40 § 3.01 (Table 3):
+// IRC § 1(j) and the 2025 single brackets in Rev. Proc. 2024-40 § 2.01 (Table 3):
 //   1. the roadmap's cases (2_Design/taxvisual/Tool_Roadmap.md, 1.4, recomputed
 //      by its reviewer), plus the tax on round incomes;
 //   2. the tax against an independent statement of the brackets, written as

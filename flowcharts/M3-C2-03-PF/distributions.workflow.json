@@ -183,7 +183,7 @@
       "label": "An RMD due this year?",
       "sublabel": "age 73; 75 if born 1960+",
       "tag": "§ 401(a)(9)(C)",
-      "explanation": "Owners of traditional IRAs and pre-tax plan accounts must take required minimum distributions starting at age 73 if born 1951 through 1959, or 75 if born in 1960 or later (IRC § 401(a)(9)(C), as amended by SECURE 2.0). The first RMD is due by April 1 of the year after the owner reaches that age, and each later one by December 31. An employee still working for the plan's sponsor who owns 5% or less of it can wait until April 1 after retiring; this applies to that employer's plan only. Roth IRA owners never take lifetime RMDs, and from 2024 neither do owners of designated Roth accounts (§ 402A(d)(5)). Beneficiaries follow separate rules, including the 10-year rule."
+      "explanation": "Owners of traditional IRAs and pre-tax plan accounts must take required minimum distributions starting at age 73 if born 1951 through 1959, or 75 if born in 1960 or later (IRC § 401(a)(9)(C), as amended by SECURE 2.0). For someone born in 1959 the statute can be read as 73 or 75; the IRS's 2024 proposed regulations say 73. The first RMD is due by April 1 of the year after the owner reaches that age, and each later one by December 31. An employee still working for the plan's sponsor who owns 5% or less of it can wait until April 1 after retiring; this applies to that employer's plan only. Roth IRA owners never take lifetime RMDs, and from 2024 neither do owners of designated Roth accounts (§ 402A(d)(5)). Beneficiaries follow separate rules, including the 10-year rule."
     },
     {
       "id": "rmd_taken",
