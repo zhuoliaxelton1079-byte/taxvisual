@@ -285,7 +285,7 @@
       "label": "Tested income inclusion",
       "sublabel": "GILTI; net CFC tested from 2026",
       "tag": "§ 951A; § 250",
-      "explanation": "The U.S. shareholder includes the net amount in gross income each year. A domestic corporation deducts part of it under IRC § 250: 50 percent for 2025, which gives an effective rate of 10.5 percent before foreign tax credits, and 40 percent for tax years beginning after 2025, which gives 12.6 percent. Only a domestic corporation gets the § 250 deduction and the deemed-paid credit automatically. An individual shareholder gets them only by making an election under § 962 to be taxed as a corporation on the inclusion. The deemed-paid credit for foreign taxes on this basket is 80 percent for 2025 and 90 percent for tax years beginning after 2025 (§ 960(d)). Because the 2026 forms were not yet final when this chart was reviewed, check Form 8992 and its instructions for the changes."
+      "explanation": "The U.S. shareholder includes the net amount in gross income each year. A domestic corporation deducts part of it under IRC § 250: 50 percent for 2025, which gives an effective rate of 10.5 percent before foreign tax credits, and 40 percent for tax years beginning after 2025, which gives 12.6 percent. Only a domestic corporation gets the § 250 deduction and the deemed-paid credit automatically. An individual shareholder gets them only by making an election under § 962 to be taxed as a corporation on the inclusion. The deemed-paid credit for foreign taxes on this basket is 80 percent for 2025 and 90 percent for tax years beginning after 2025 (§ 960(d)). From 2026 the inclusion is computed on Form 8992 (Rev. December 2026), retitled for net CFC tested income."
     },
     {
       "id": "cfc_def",
