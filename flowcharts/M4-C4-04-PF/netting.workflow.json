@@ -308,7 +308,7 @@
       "label": "Capital asset",
       "sublabel": "investment or personal-use",
       "tag": "§§ 1221, 165(c)",
-      "explanation": "Most other property held for investment or personal use, such as stock, bonds, mutual funds, collectibles, investment land, your car or home. A gain on personal-use property counts unless an exclusion applies, such as the home-sale exclusion. A loss on personal-use property is not deductible and leaves the chart here, by the dashed arrow. The exception is a casualty or theft loss allowed under § 165(h). Those are netted on Form 4684, Section A, and are capital only if personal casualty gains exceed the losses; otherwise the net loss is an itemized deduction. On the return, each sale goes on Form 8949. Sales whose basis was reported to the IRS and need no adjustment can go straight on Schedule D as totals (collectibles excepted). IRC §§ 1221, 165(c), (h)."
+      "explanation": "Most other property held for investment or personal use, such as stock, bonds, mutual funds, collectibles, investment land, your car or home. A gain on personal-use property counts unless an exclusion applies, such as the home-sale exclusion. A loss on personal-use property is not deductible and leaves the chart here, by the dashed arrow. The exception is a casualty or theft loss allowed under § 165(h). Those are netted on Form 4684, Section A, and are capital only if personal casualty gains exceed the losses; otherwise the net loss is a deduction, as the personal-loss box explains. On the return, each sale goes on Form 8949. Sales whose basis was reported to the IRS and need no adjustment can go straight on Schedule D as totals (collectibles excepted). IRC §§ 1221, 165(c), (h)."
     },
     {
       "id": "held_cap",
@@ -352,7 +352,7 @@
       "label": "Personal-use loss",
       "sublabel": "no deduction",
       "tag": "§ 165(c), (h)",
-      "explanation": "A loss on property held for personal use, such as your car, your home or furniture, is not deductible (§ 165(c)). It never enters capital netting. A personal casualty or theft loss is the exception. Under § 165(h), personal casualty gains and losses are netted on Form 4684, Section A. If the gains are larger, all of them are capital gains and losses. If the losses are larger, the net loss is an itemized deduction on Schedule A, and for 2025 only a loss in a federally declared disaster qualifies (§ 165(h)(5))."
+      "explanation": "A loss on property held for personal use, such as your car, your home or furniture, is not deductible (§ 165(c)). It never enters capital netting. A personal casualty or theft loss is the exception. Under § 165(h), personal casualty gains and losses are netted on Form 4684, Section A. If the gains are larger, all of them are capital gains and losses. If the losses are larger, only a loss from a federally declared disaster is deductible for 2025 (§ 165(h)(5)). It is reduced by $100 per casualty and by 10% of AGI, and it is an itemized deduction on Schedule A. A loss from a major disaster the President declared is a qualified disaster loss: it is reduced by $500 instead, skips the 10% cut, and can be deducted on top of the standard deduction (§§ 165(h)(6), 63(b)(8)). Form 4684, line 15 carries it to Schedule A, line 16."
     },
     {
       "id": "netloss",
