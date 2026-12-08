@@ -18,6 +18,7 @@ Disallow: /tools/line-16-to-refund/flowchart/
 Disallow: /tools/equity-compensation-timing/flowchart/
 Disallow: /tools/retirement-distribution-tax-penalty/flowchart/
 Disallow: /tools/gross-estate-inclusion/flowchart/
+Disallow: /tools/where-gain-lands/flowchart/
 Disallow: /tools/imputed-interest/flowchart/
 Disallow: /tools/section-351-exchange/flowchart/
 Disallow: /tools/book-income-to-taxable-income/flowchart/

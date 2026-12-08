@@ -1,0 +1,145 @@
+{
+  "version": 2,
+  "title": "Worked Example: Dana Sells Her Press and Her Shop",
+  "intro": "Dana runs a print shop as a sole proprietor. In 2025 she sells two business assets, each used in the business for more than a year. The first is a printing press that cost $100,000. She has taken $60,000 of depreciation on it, so its adjusted basis is $40,000. She sells it for $120,000: $30,000 at closing in 2025 and $90,000 in 2026, with adequate stated interest on the note. The second is her shop building, which cost $400,000 and has taken $100,000 of straight-line depreciation, so its adjusted basis is $300,000. The building's share of the sale price is $470,000 in cash, and its share of the commission is $20,000; the land is left out of the example. Dana has no other § 1231 gains or losses in 2025 and none in the past five years. All amounts are made up for practice. Before you start, predict: how much of Dana's 2025 gain is ordinary income?",
+  "outro": "Dana has $60,000 of ordinary income in 2025, all of it § 1245 recapture on the press, taxed in the year of the sale even though most of the price arrives in 2026. Her § 1231 gain for 2025 is $155,000: $5,000 from the press's first payment and $150,000 from the building. With no other § 1231 items and no losses to look back to, it is long-term capital gain, and $100,000 of it, the building's unrecaptured § 1250 gain, is taxed at no more than 25%. The press's other $15,000 of § 1231 gain comes in 2026.",
+  "scenes": [
+    {
+      "title": "1 · The facts",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "The facts",
+          "text": "Dana sells a printing press for $120,000, mostly paid in 2026, and her shop building for $470,000 cash less a $20,000 commission.",
+          "caption": "Step 1: the facts."
+        }
+      ]
+    },
+    {
+      "title": "2 · The question",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "How much, and as what?",
+          "text": "For 2025: how much gain does each sale produce, how much is taxed this year, and what kind of income is it?",
+          "caption": "Step 2: the question."
+        }
+      ]
+    },
+    {
+      "title": "3 · Measure both gains",
+      "points": [
+        {
+          "anchor": "realized",
+          "via": "e_start_real",
+          "title": "$80,000 and $150,000",
+          "text": "Press: $120,000 less its $40,000 adjusted basis is an $80,000 gain. Building: $470,000 less the $20,000 commission is a $450,000 amount realized; less its $300,000 adjusted basis, that is a $150,000 gain.",
+          "caption": "Step 3: realized gain."
+        }
+      ]
+    },
+    {
+      "title": "4 · Recognized now?",
+      "points": [
+        {
+          "anchor": "nonrec",
+          "via": "e_real_nonrec",
+          "title": "Nothing shelters them",
+          "text": "Neither sale is a home sale, an exchange or a related-party sale, so both gains are recognized.",
+          "caption": "Step 4: both gains count."
+        }
+      ]
+    },
+    {
+      "title": "5 · Installment method?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "paid",
+          "via": "e_nonrec_yes",
+          "title": "The press yes, the building no",
+          "text": "The building is paid in full in 2025, so the method doesn't apply. The press is an installment sale, with $90,000 due in 2026.",
+          "caption": "Step 5: one installment sale."
+        },
+        {
+          "anchor": "inst",
+          "via": "e_paid_inst",
+          "title": "Recapture first, then spread the rest",
+          "text": "All $60,000 of the press's recapture is taxed in 2025 and added to its basis, which becomes $100,000. Gross profit is $120,000 less $100,000, or $20,000, one-sixth of the contract price. So the $30,000 paid in 2025 brings $5,000 of gain, and the $90,000 in 2026 brings $15,000.",
+          "caption": "Only $5,000 of the rest is 2025 gain."
+        }
+      ]
+    },
+    {
+      "title": "6 · What kind of asset?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "kind",
+          "via": "e_paid_kind",
+          "title": "Both used in the business",
+          "text": "The press and the building are depreciable property used in Dana's business.",
+          "caption": "Step 6: business property."
+        },
+        {
+          "anchor": "kind",
+          "via": "e_inst_kind",
+          "title": "The press's payments too",
+          "text": "Each payment on the press keeps the character the gain would have had in a cash sale.",
+          "caption": "Sorted like a cash sale."
+        },
+        {
+          "anchor": "held",
+          "via": "e_kind_biz",
+          "title": "Held more than a year",
+          "text": "Both have been used in the business for more than a year, so both are § 1231 property.",
+          "caption": "On to recapture."
+        }
+      ]
+    },
+    {
+      "title": "7 · The press: § 1245",
+      "points": [
+        {
+          "anchor": "r1245",
+          "via": "e_recap_1245",
+          "title": "$60,000 ordinary",
+          "text": "Gain up to the $60,000 of depreciation taken is § 1245 recapture, ordinary income. The $20,000 above the $100,000 cost is § 1231 gain, $5,000 of it in 2025.",
+          "caption": "Step 7: the answer to the prediction."
+        }
+      ]
+    },
+    {
+      "title": "8 · The building: unrecaptured § 1250",
+      "points": [
+        {
+          "anchor": "u1250",
+          "via": "e_recap_1250",
+          "title": "$100,000 at 25% at most",
+          "text": "The building was depreciated straight-line, so § 1250 recaptures nothing as ordinary income. Of the $150,000 gain, the $100,000 that gives back depreciation is unrecaptured § 1250 gain; the other $50,000 is § 1231 gain outside the 25% layer.",
+          "caption": "Step 8: a 25% layer."
+        }
+      ]
+    },
+    {
+      "title": "9 · Dana's § 1231 total",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "s1231",
+          "via": "e_1245_1231",
+          "title": "$155,000 for 2025",
+          "text": "$5,000 from the press and $150,000 from the building make a $155,000 net § 1231 gain. With no losses in the past five years, all of it is long-term capital gain.",
+          "caption": "Step 9: § 1231 gain for 2025."
+        },
+        {
+          "anchor": "s1231",
+          "via": "e_1250_1231",
+          "title": "The 25% part",
+          "text": "$100,000 of it is unrecaptured § 1250 gain, taxed at no more than 25%; the other $55,000 is taxed at 0%, 15% or 20%.",
+          "caption": "Chapter 4.4 does the rate groups."
+        }
+      ]
+    }
+  ]
+}

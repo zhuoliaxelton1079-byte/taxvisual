@@ -290,19 +290,19 @@ window.TOOLS = [
   },
   {
     slug: 'where-gain-lands',
-    taxYear: 'Structural rule - no annual figures',
-    title: 'Where Does the Gain Land?',
-    description: 'Drag the sale price, adjusted basis and cost of a depreciated business asset to see the gain split into layers: a loss below adjusted basis, Section 1245 recapture or unrecaptured Section 1250 gain up to cost, and Section 1231 gain above it.',
-    category: 'property-transactions',
+    taxYear: 'Structural rule - only statutory figures (§ 121 limits, 25% cap)',
+    title: 'Where Does the Gain Land? How Much Is Taxed Now, and as What?',
+    description: 'Follow one sale from amount realized to character: realized gain, nonrecognition, the installment method, ordinary or capital assets, and how § 1245 recapture, unrecaptured § 1250 gain and § 1231 gain split the gain on business property. Includes a worked example with an installment sale.',
+    category: 'rule-flowcharts',
     status: 'live',
     url: 'tools/where-gain-lands/index.html',
-    order: 45,
+    order: 29.5,
     featured: false,
     facts: [
-      { label: 'Authority', value: 'IRC §§1001, 1231, 1245, 1250, 1(h)(6)' },
+      { label: 'Authority', value: 'IRC §§ 1001, 453, 1221, 1231, 1245, 1250, 1(h)(6)' },
       { label: 'Jurisdiction', value: 'US federal' },
-      { label: 'Model', value: 'Structural; no annual figures' },
-      { label: 'Not modelled', value: '§291, §1239, installment sales' }
+      { label: 'Format', value: 'Animated flowchart + worked example' },
+      { label: 'Not modelled', value: '§ 1231 and capital netting (see Netting Gains and Losses), § 1239, § 291, pre-1987 accelerated depreciation, casualty and theft, § 453A' }
     ]
   },
   {
