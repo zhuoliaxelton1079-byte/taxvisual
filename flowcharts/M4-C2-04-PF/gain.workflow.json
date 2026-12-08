@@ -1,0 +1,382 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Where Does the Gain Land? How Much Is Taxed Now, and as What?",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "flowcharts/_build/M4-C2-04-PF.native.html",
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Start: facts or question"
+        },
+        "database": {
+          "label": "Test (yes / no)"
+        },
+        "backend": {
+          "label": "Computation or procedure"
+        },
+        "frontend": {
+          "label": "No tax effect now"
+        },
+        "messagebus": {
+          "label": "Status or category"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "start",
+      "label": "Where does the gain land? (§§ 1001, 1221, 1231)"
+    },
+    {
+      "id": "rec",
+      "label": "Measure and recognize (§§ 1001, 453)"
+    },
+    {
+      "id": "none",
+      "label": "Not taxed now (§§ 121, 1031, 165(c))"
+    },
+    {
+      "id": "char",
+      "label": "What kind of asset? (§ 1221)"
+    },
+    {
+      "id": "biz",
+      "label": "Business property (§§ 1231, 1245, 1250)"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "start",
+      "col": 0,
+      "type": "external",
+      "icon": "external",
+      "label": "Property sold or exchanged",
+      "sublabel": "by an individual owner",
+      "tag": "how much is taxed now, as what?",
+      "explanation": "The facts: an individual sells or exchanges property. It may be an investment, a personal asset, inventory, or property used in a business. The question has three parts. How much gain or loss is there (IRC § 1001)? How much of it is recognized this year? And what is its character: ordinary, capital or § 1231, with any depreciation recapture split out first? The answer for one sale then feeds the year's netting, which the Netting Gains and Losses chart (chapter 4.4) draws."
+    },
+    {
+      "id": "realized",
+      "lane": "rec",
+      "col": 0,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Realized gain or loss",
+      "sublabel": "amount realized less adjusted basis",
+      "tag": "§ 1001(a), (b)",
+      "explanation": "Realized gain is the amount realized less the adjusted basis, and a realized loss is the reverse (IRC § 1001(a)). The amount realized is the money received, plus the fair market value of any other property received, plus any of the seller's debts the buyer takes over, less selling costs such as a commission (§ 1001(b); Reg. § 1.1001-2(a)). Adjusted basis usually starts at cost (§ 1012). Improvements add to it; depreciation allowed or allowable comes off it (§ 1016(a)(1), (2)). Depreciation the owner could have claimed but didn't still reduces basis."
+    },
+    {
+      "id": "nonrec",
+      "lane": "rec",
+      "col": 1,
+      "type": "database",
+      "icon": "decision",
+      "label": "Recognized now?",
+      "sublabel": "no exclusion or deferral",
+      "tag": "§ 1001(c)",
+      "explanation": "A realized gain or loss is recognized unless a Code section says otherwise (IRC § 1001(c)). The main exceptions are the home-sale exclusion (§ 121), like-kind exchanges of real property (§ 1031), involuntary conversions reinvested in time (§ 1033), losses on sales to related parties (§ 267(a)(1)), and wash-sale losses on stock (§ 1091). Chapter 4.3 covers them. Yes: go on. No: the gain or loss is excluded, deferred or disallowed. When only part is sheltered, such as gain above the § 121 limit or cash received in a like-kind exchange, the recognized part answers yes and goes on."
+    },
+    {
+      "id": "paid",
+      "lane": "rec",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "Installment method?",
+      "sublabel": "a payment after the sale year",
+      "tag": "§ 453(a), (b), (d)",
+      "explanation": "An installment sale is a sale where at least one payment comes after the year of the sale (IRC § 453(b)(1)). Gain on it is reported by the installment method unless the seller elects out (§ 453(d)). The method reaches only gain, never a loss (§ 453(a), (c)), and it doesn't cover a sale of inventory or by a dealer, or publicly traded stock and securities (§ 453(b)(2), (k)(2), (l)). A seller who elects out, and every one of those sales, answers no: all of the gain or loss is recognized this year. Yes: the gain is spread over the years the payments come in."
+    },
+    {
+      "id": "inst",
+      "lane": "rec",
+      "col": 3,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "Gain as payments arrive",
+      "sublabel": "profit share of each payment",
+      "tag": "§ 453(c), (i)",
+      "explanation": "Each year's gain is the payments received that year times the gross profit percentage: the gross profit divided by the contract price (IRC § 453(c); Temp. Reg. § 15a.453-1(b)). Gross profit is the selling price less the adjusted basis and selling costs. The contract price is usually the selling price less any mortgage the buyer takes over, up to the basis; any excess counts as a payment in the year of the sale (Temp. Reg. § 15a.453-1(b)(3)(i)). Depreciation recapture is the exception: all of it is recognized in the year of the sale, even if no payment arrives that year, and it is added to basis before the gross profit is figured (§ 453(i)). On a building, unrecaptured § 1250 gain comes out of the first payments (Reg. § 1.453-12). Interest on the note is separate interest income. Each payment's gain keeps the character it would have had in a cash sale, so go on to the character questions. Reported on Form 6252."
+    },
+    {
+      "id": "none",
+      "lane": "none",
+      "col": 1,
+      "type": "frontend",
+      "icon": "ring",
+      "label": "Nothing taxed now",
+      "sublabel": "excluded, deferred, disallowed",
+      "tag": "§§ 121, 1031, 165(c), 267",
+      "explanation": "Excluded gain is never taxed. An owner who meets the ownership and use tests can exclude up to $250,000 of gain on a principal residence, or $500,000 for most married couples filing jointly (IRC § 121). Deferred gain or loss is carried into the basis of the replacement property and taxed when that property is sold (§§ 1031(d), 1033(b)). A loss on personal-use property isn't deductible (§ 165(c)); a personal casualty or theft loss counts only in a federally declared disaster or against personal casualty gains (§ 165(h)(5)). A loss on a sale to a related party is disallowed, though the buyer can use it to reduce a later gain (§ 267(a)(1), (d)). Depreciation taken on a home after May 6, 1997 can't be excluded under § 121; that gain is taxed as unrecaptured § 1250 gain (§ 121(d)(6))."
+    },
+    {
+      "id": "kind",
+      "lane": "char",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "What kind of asset?",
+      "sublabel": "how the owner held it",
+      "tag": "§§ 1221(a), 1231(b)",
+      "explanation": "Character turns on how the owner held the asset. Inventory and property held mainly for sale to customers are ordinary assets (IRC § 1221(a)(1)), and so are trade accounts receivable and copyrights or creative works held by their creator (§ 1221(a)(3), (4)). Depreciable property and real property used in a trade or business aren't capital assets either (§ 1221(a)(2)); they go to the business property lane. Nearly everything else is a capital asset: stocks, bonds, investment land, a personal car or home (§ 1221). A gain on personal-use property is a capital gain, but a loss on it is not deductible (§ 165(c))."
+    },
+    {
+      "id": "ord",
+      "lane": "char",
+      "col": 3,
+      "yOffset": -55,
+      "type": "messagebus",
+      "icon": "ring-half",
+      "label": "Ordinary income or loss",
+      "sublabel": "taxed at the regular rates",
+      "tag": "§§ 64, 65",
+      "explanation": "Ordinary income is taxed at the regular rates. An ordinary loss is deductible against other income with no capital loss limit (IRC §§ 64, 65), though the at-risk, passive and business loss rules can still apply. Inventory and dealer sales end here."
+    },
+    {
+      "id": "capital",
+      "lane": "char",
+      "col": 3,
+      "yOffset": 55,
+      "type": "messagebus",
+      "icon": "ring-half",
+      "label": "Capital gain or loss",
+      "sublabel": "short- or long-term by holding",
+      "tag": "§§ 1222, 1(h)",
+      "explanation": "A capital asset held more than one year gives a long-term capital gain or loss; one held one year or less gives a short-term one (IRC § 1222). Short-term gain is taxed at the ordinary rates. Long-term gain is taxed at 0%, 15% or 20% for most assets and up to 28% for collectibles (§ 1(h)). The year's capital gains and losses are netted, and an individual deducts up to $3,000 of net capital loss a year ($1,500 married filing separately), carrying the rest forward (§§ 1211(b), 1212(b)). The Netting Gains and Losses chart (chapter 4.4) takes it from here."
+    },
+    {
+      "id": "held",
+      "lane": "biz",
+      "col": 2,
+      "type": "database",
+      "icon": "decision",
+      "label": "Held more than 1 year?",
+      "sublabel": "used in a trade or business",
+      "tag": "§ 1231(b)(1)",
+      "explanation": "Section 1231 property is depreciable property or real property used in a trade or business and held more than one year (IRC § 1231(b)(1)). It also covers some timber and coal (§ 1231(b)(2)), livestock (cattle and horses held 24 months or more, other livestock 12 months or more; § 1231(b)(3)) and unharvested crops (§ 1231(b)(4)). Business property held one year or less is neither § 1231 property nor a capital asset, so its gain or loss is ordinary, depreciation included."
+    },
+    {
+      "id": "ord2",
+      "lane": "biz",
+      "col": 3,
+      "yOffset": -55,
+      "type": "messagebus",
+      "icon": "ring-half",
+      "label": "Ordinary income or loss",
+      "sublabel": "held one year or less",
+      "tag": "§§ 1221(a)(2), 1231(b)",
+      "explanation": "Business property held one year or less is not § 1231 property, and as depreciable or real property used in a business it is not a capital asset either (IRC §§ 1221(a)(2), 1231(b)(1)). The whole gain or loss is ordinary. On a building held that short a time, § 1250 recaptures all of the depreciation as ordinary income too (§ 1250(b)(1))."
+    },
+    {
+      "id": "recap",
+      "lane": "biz",
+      "col": 3,
+      "yOffset": 55,
+      "type": "database",
+      "icon": "decision",
+      "label": "Equipment or building?",
+      "sublabel": "gain on depreciated property",
+      "tag": "§§ 1245(a)(3), 1250(c)",
+      "explanation": "Recapture applies only to a gain, and only on property that was depreciated or amortized. Section 1245 property is depreciable personal property, such as machinery, equipment, vehicles and furniture, plus amortized intangibles such as purchased goodwill (IRC § 1245(a)(3); § 197(f)(7)). It also takes in a few kinds of real property, such as single-purpose farm structures and any cost expensed under § 179. Section 1250 property is depreciable real property that isn't § 1245 property: buildings and their structural components (§ 1250(c)). Land is never depreciated, so a land sale has no recapture. A sale at a loss has none either. Both go straight to § 1231."
+    },
+    {
+      "id": "r1245",
+      "lane": "biz",
+      "col": 4,
+      "yOffset": -55,
+      "type": "messagebus",
+      "icon": "ring-half",
+      "label": "§ 1245 recapture: ordinary",
+      "sublabel": "gain up to depreciation taken",
+      "tag": "§ 1245(a)(1)",
+      "explanation": "The gain is ordinary income up to all the depreciation and amortization allowed or allowable, including § 179 expensing and bonus depreciation (IRC § 1245(a)(1), (2)). In practice that is the smaller of the gain and the depreciation taken. Only gain above the original cost is left over, and it is § 1231 gain. Recapture is reported on Form 4797, Part III, and is all recognized in the year of the sale, even on an installment sale (§ 453(i))."
+    },
+    {
+      "id": "u1250",
+      "lane": "biz",
+      "col": 4,
+      "yOffset": 55,
+      "type": "messagebus",
+      "icon": "ring-half",
+      "label": "Unrecaptured § 1250 gain",
+      "sublabel": "§ 1231 gain, 25% at most",
+      "tag": "§§ 1250(a), 1(h)(6)",
+      "explanation": "Section 1250 recaptures as ordinary income only additional depreciation: depreciation beyond straight-line (IRC § 1250(a), (b)). Buildings placed in service after 1986 must be depreciated straight-line (§ 168(b)(3)), so a building held more than a year almost never has § 1250 ordinary recapture. Gain up to the depreciation taken is unrecaptured § 1250 gain instead. It stays § 1231 gain. If the year's § 1231 netting ends in a net gain treated as long-term capital gain, this part is taxed at no more than 25% for an individual, and it can't be more than the net § 1231 gain left as long-term capital gain after the § 1231(c) lookback (§ 1(h)(1)(E), (h)(6); Notice 97-59). Gain above the depreciation taken is the rest of the § 1231 gain, taxed at 0%, 15% or 20% if the netting ends in a net gain. A corporation has no 25% rate; it recaptures 20% of the straight-line amount as ordinary income instead (§ 291(a)(1)), which isn't drawn here."
+    },
+    {
+      "id": "s1231",
+      "lane": "biz",
+      "col": 5,
+      "type": "messagebus",
+      "icon": "ring-half",
+      "label": "§ 1231 gain or loss",
+      "sublabel": "netted with the year's others",
+      "tag": "§ 1231(a), (c)",
+      "explanation": "Every § 1231 gain and loss for the year is netted on Form 4797 (IRC § 1231(a)). A net loss is ordinary. A net gain is long-term capital gain, except that it is ordinary income up to the net § 1231 losses deducted in the past five years and not yet recaptured (§ 1231(c)). Casualty and theft gains and losses are netted first. The Netting Gains and Losses chart (chapter 4.4) draws these steps."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_start_real",
+      "from": "start",
+      "to": "realized"
+    },
+    {
+      "id": "e_real_nonrec",
+      "from": "realized",
+      "to": "nonrec"
+    },
+    {
+      "id": "e_nonrec_yes",
+      "from": "nonrec",
+      "to": "paid",
+      "label": "yes, or part"
+    },
+    {
+      "id": "e_nonrec_no",
+      "from": "nonrec",
+      "to": "none",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_paid_kind",
+      "from": "paid",
+      "to": "kind",
+      "label": "no"
+    },
+    {
+      "id": "e_paid_inst",
+      "from": "paid",
+      "to": "inst",
+      "label": "yes"
+    },
+    {
+      "id": "e_inst_kind",
+      "from": "inst",
+      "to": "kind",
+      "label": "each payment"
+    },
+    {
+      "id": "e_kind_inv",
+      "from": "kind",
+      "to": "ord",
+      "label": "ordinary asset"
+    },
+    {
+      "id": "e_kind_cap",
+      "from": "kind",
+      "to": "capital",
+      "label": "capital asset"
+    },
+    {
+      "id": "e_kind_pers",
+      "from": "kind",
+      "to": "none",
+      "label": "personal loss",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_kind_biz",
+      "from": "kind",
+      "to": "held",
+      "label": "business or rental"
+    },
+    {
+      "id": "e_held_no",
+      "from": "held",
+      "to": "ord2",
+      "label": "no",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_held_yes",
+      "from": "held",
+      "to": "recap",
+      "label": "yes"
+    },
+    {
+      "id": "e_recap_1245",
+      "from": "recap",
+      "to": "r1245",
+      "label": "equipment"
+    },
+    {
+      "id": "e_recap_1250",
+      "from": "recap",
+      "to": "u1250",
+      "label": "building"
+    },
+    {
+      "id": "e_recap_loss",
+      "from": "recap",
+      "to": "s1231",
+      "label": "loss, or land",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_1245_1231",
+      "from": "r1245",
+      "to": "s1231",
+      "label": "above cost"
+    },
+    {
+      "id": "e_1250_1231",
+      "from": "u1250",
+      "to": "s1231",
+      "label": "all § 1231"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Order of the questions",
+      "items": [
+        "Measure: the amount realized less the adjusted basis is the realized gain or loss.",
+        "Recognize: it counts this year unless an exclusion or deferral applies; an installment sale spreads the gain over the years paid, but recapture comes first.",
+        "Sort: the kind of asset decides ordinary, capital or § 1231. Business property held over a year goes through recapture first."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Layers of gain on business property",
+      "items": [
+        "Sale below adjusted basis: a § 1231 loss.",
+        "From adjusted basis up to cost, the gain gives back depreciation. Equipment: § 1245 ordinary income. Building: unrecaptured § 1250 gain, a § 1231 gain taxed at 25% at most.",
+        "Above cost: § 1231 gain.",
+        "Recapture can never be more than the depreciation taken."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Installment sales",
+      "items": [
+        "Gain each year = payments received × gross profit ÷ contract price.",
+        "§ 1245 recapture (and any § 1250 ordinary recapture) is recognized in the year of the sale and added to basis first.",
+        "Unrecaptured § 1250 gain is spread, taken first from the early payments (Reg. § 1.453-12).",
+        "Losses, inventory, dealer sales and publicly traded securities can't use the method.",
+        "Interest on the note is separate interest income."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Not drawn here",
+      "items": [
+        "Netting the year's § 1231 and capital items, the five-year lookback and the rate groups: Netting Gains and Losses (chapter 4.4).",
+        "How the nonrecognition rules work (§§ 121, 1031, 1033, 267): chapter 4.3.",
+        "Gain on depreciable property sold to a related party, which is all ordinary (§ 1239).",
+        "Corporate recapture (§ 291) and accelerated depreciation on buildings placed in service before 1987.",
+        "Casualty and theft gains and losses, and the interest charge and pledge rules for large installment notes (§ 453A).",
+        "Holding-period tacking, collectibles and § 1202 stock.",
+        "Installment sales of depreciable property to a related party (§ 453(g)) and revolving credit plans (§ 453(k)(1))."
+      ]
+    }
+  ]
+}

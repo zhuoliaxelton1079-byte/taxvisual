@@ -106,6 +106,8 @@ const EMBEDS = new Set([
   'tools/retirement-distribution-tax-penalty/flowchart/example.html',
   'tools/gross-estate-inclusion/flowchart/rule.html',
   'tools/gross-estate-inclusion/flowchart/example.html',
+  'tools/where-gain-lands/flowchart/rule.html',
+  'tools/where-gain-lands/flowchart/example.html',
   'tools/imputed-interest/flowchart/rule.html',
   'tools/imputed-interest/flowchart/example.html',
   'tools/section-351-exchange/flowchart/rule.html',

@@ -1,0 +1,193 @@
+{
+  "version": 2,
+  "title": "Where Does the Gain Land? How Much Is Taxed Now, and as What?",
+  "intro": "One sale, three questions: how much gain or loss, how much of it counts this year, and what kind it is. The chart opens on one start box at the top left. The lane below it measures the gain and asks whether it is recognized now. The next lane collects what isn't taxed now, the fourth sorts the asset, and the bottom lane splits gain on business property into recapture and § 1231 gain. Watch each step, then click any box to read its rule.",
+  "outro": "Measure the gain as amount realized less adjusted basis. Unless an exclusion or deferral applies, it is recognized, all at once or as installment payments arrive. Then the kind of asset sorts it: inventory gives ordinary income, investments and personal assets give capital gain, and business property held over a year gives back its depreciation first, as ordinary income on equipment or as unrecaptured § 1250 gain on a building, with the rest § 1231 gain. The year's netting in chapter 4.4 comes next.",
+  "scenes": [
+    {
+      "title": "1 · The start",
+      "points": [
+        {
+          "anchor": "start",
+          "title": "Facts and question",
+          "text": "Someone sells or exchanges property. How much gain is there, how much is taxed this year, and as what?",
+          "caption": "One sale, three questions."
+        }
+      ]
+    },
+    {
+      "title": "2 · Measure the gain",
+      "points": [
+        {
+          "anchor": "realized",
+          "via": "e_start_real",
+          "title": "Amount realized less basis",
+          "text": "Add up the cash, the value of other property and any debt the buyer takes over, then subtract selling costs. Take away the adjusted basis: cost plus improvements, less depreciation. IRC § 1001.",
+          "caption": "Start with the realized gain."
+        }
+      ]
+    },
+    {
+      "title": "3 · Recognized now?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "nonrec",
+          "via": "e_real_nonrec",
+          "title": "The default is yes",
+          "text": "Every realized gain or loss is recognized unless a Code section says otherwise. IRC § 1001(c).",
+          "caption": "Recognition is the rule."
+        },
+        {
+          "anchor": "none",
+          "via": "e_nonrec_no",
+          "title": "Excluded, deferred or disallowed",
+          "text": "A home-sale exclusion, a like-kind exchange or an involuntary conversion takes the gain out of this year. Related-party losses are disallowed.",
+          "caption": "Not taxed this year, or ever."
+        }
+      ]
+    },
+    {
+      "title": "4 · Installment method?",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "paid",
+          "via": "e_nonrec_yes",
+          "title": "Cash sale or installment sale",
+          "text": "If any payment comes in a later year, a gain is reported as the payments arrive, unless the seller elects out. Losses, inventory and publicly traded securities don't qualify. IRC § 453.",
+          "caption": "This question is about timing only."
+        },
+        {
+          "anchor": "inst",
+          "via": "e_paid_inst",
+          "title": "Gross profit share of each payment",
+          "text": "Each payment carries its share of the gross profit. Recapture income is the exception: all of it is taxed in the year of the sale. IRC § 453(c), (i).",
+          "caption": "Recapture comes first."
+        }
+      ]
+    },
+    {
+      "title": "5 · What kind of asset?",
+      "points": [
+        {
+          "anchor": "kind",
+          "via": "e_paid_kind",
+          "title": "How the owner held it",
+          "text": "Inventory, investments and personal assets, and business property each go their own way. IRC § 1221.",
+          "caption": "Use decides character."
+        }
+      ]
+    },
+    {
+      "title": "6 · Ordinary or capital",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "ord",
+          "via": "e_kind_inv",
+          "title": "Inventory",
+          "text": "Goods held for sale to customers give ordinary income or loss.",
+          "caption": "Inventory is ordinary."
+        },
+        {
+          "anchor": "capital",
+          "via": "e_kind_cap",
+          "title": "Investments and personal assets",
+          "text": "Stocks, investment land and personal assets give capital gain or loss, short- or long-term by the holding period.",
+          "caption": "Capital assets go to the netting."
+        },
+        {
+          "anchor": "none",
+          "via": "e_kind_pers",
+          "title": "A personal-use loss",
+          "text": "A loss on a personal car or home isn't deductible. IRC § 165(c).",
+          "caption": "No deduction."
+        }
+      ]
+    },
+    {
+      "title": "7 · Business property",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "held",
+          "via": "e_kind_biz",
+          "title": "More than one year?",
+          "text": "Depreciable property and real property used in a business are § 1231 property only when held more than a year. IRC § 1231(b).",
+          "caption": "§ 1231 needs more than a year."
+        },
+        {
+          "anchor": "ord2",
+          "via": "e_held_no",
+          "title": "One year or less",
+          "text": "A short holding gives ordinary income or loss, depreciation and all.",
+          "caption": "Short holds are ordinary."
+        }
+      ]
+    },
+    {
+      "title": "8 · Which recapture rule?",
+      "points": [
+        {
+          "anchor": "recap",
+          "via": "e_held_yes",
+          "title": "Equipment or building",
+          "text": "Recapture applies only to a gain on depreciated property. Equipment and other personal property fall under § 1245; buildings under § 1250. Land and losses skip it.",
+          "caption": "Recapture follows the kind of property."
+        }
+      ]
+    },
+    {
+      "title": "9 · Equipment: § 1245",
+      "points": [
+        {
+          "anchor": "r1245",
+          "via": "e_recap_1245",
+          "title": "Depreciation comes back as ordinary",
+          "text": "Gain up to the depreciation taken is ordinary income. Only gain above the original cost escapes recapture. IRC § 1245(a).",
+          "caption": "Equipment gives back its depreciation."
+        }
+      ]
+    },
+    {
+      "title": "10 · Buildings: unrecaptured § 1250",
+      "points": [
+        {
+          "anchor": "u1250",
+          "via": "e_recap_1250",
+          "title": "Straight-line, so no ordinary recapture",
+          "text": "Buildings placed in service after 1986 are depreciated straight-line (§ 168(b)(3)), so § 1250 usually recaptures nothing as ordinary income. Gain up to the depreciation taken is unrecaptured § 1250 gain, taxed at no more than 25%. IRC § 1(h)(6).",
+          "caption": "Buildings: a 25% layer inside § 1231."
+        }
+      ]
+    },
+    {
+      "title": "11 · § 1231 gain or loss",
+      "action": "parallel",
+      "points": [
+        {
+          "anchor": "s1231",
+          "via": "e_1245_1231",
+          "title": "Above cost",
+          "text": "Equipment gain above cost is § 1231 gain.",
+          "caption": "What's left is § 1231."
+        },
+        {
+          "anchor": "s1231",
+          "via": "e_1250_1231",
+          "title": "The building's gain",
+          "text": "All of a building's gain is § 1231 gain, the 25% layer included.",
+          "caption": "Netted with the year's others."
+        },
+        {
+          "anchor": "s1231",
+          "via": "e_recap_loss",
+          "title": "Losses and land",
+          "text": "A loss on business property, or a gain on land, goes straight here. Chapter 4.4 nets them.",
+          "caption": "Next: the year's netting."
+        }
+      ]
+    }
+  ]
+}
